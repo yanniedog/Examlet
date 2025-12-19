@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question View | Examlet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f172a',
+                        primary: '#3b82f6',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">Examlet</a>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="browse.html" class="text-slate-400 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Browse</a>
+                            <a href="submit.html" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Submit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">
+                        <span class="text-yellow-500">✨</span>
+                        <span class="text-sm font-semibold">20</span>
+                    </div>
+                    <a href="profile.html" class="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center hover:border-blue-500 transition cursor-pointer">
+                        <span class="text-xs font-bold">JD</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+        <!-- Breadcrumbs -->
+        <nav class="flex mb-8 text-sm text-slate-500 font-medium">
+            <a href="browse.html" class="hover:text-blue-400">Australia</a>
+            <span class="mx-2">/</span>
+            <a href="browse.html" class="hover:text-blue-400">University of Sydney</a>
+            <span class="mx-2">/</span>
+            <span class="text-slate-300">MBBS 301</span>
+        </nav>
+
+        <div class="glass p-8 md:p-12 rounded-3xl shadow-2xl relative overflow-hidden">
+            <!-- Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10 pb-8 border-b border-slate-800">
+                <div class="flex-grow">
+                    <h1 class="text-2xl md:text-3xl font-bold leading-tight mb-2">Mechanism of action of Warfarin in cardiovascular prophylaxis</h1>
+                    <div class="flex items-center space-x-4 text-sm text-slate-500">
+                        <span>Posted by <span class="text-slate-300 font-semibold italic">MedStudent99</span></span>
+                        <span>•</span>
+                        <span>2 days ago</span>
+                        <span>•</span>
+                        <span class="text-blue-500 font-bold">Question ID: #12345</span>
+                    </div>
+                </div>
+                <!-- Vote Controls -->
+                <div class="flex items-center bg-slate-950 rounded-2xl p-2 border border-slate-800 space-x-3">
+                    <button class="w-10 h-10 rounded-xl hover:bg-emerald-500/20 hover:text-emerald-500 transition flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                    <span class="text-lg font-bold">42</span>
+                    <button class="w-10 h-10 rounded-xl hover:bg-rose-500/20 hover:text-rose-500 transition flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="prose prose-invert max-w-none mb-10 text-lg">
+                <p>A 65-year-old male with atrial fibrillation is started on warfarin for stroke prophylaxis. He has a history of hypertension and Type 2 Diabetes. His current medications include lisinopril and metformin.</p>
+                <p class="font-bold">Which of the following best describes the biochemical mechanism of action of warfarin?</p>
+            </div>
+
+            <!-- Options -->
+            <div class="space-y-4 mb-12">
+                <label class="block group">
+                    <input type="radio" name="option" class="hidden peer">
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 peer-checked:border-blue-500 peer-checked:bg-blue-500/5 transition cursor-pointer flex items-center group-hover:bg-slate-800">
+                        <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center mr-4 group-hover:text-slate-300 font-bold text-sm">A</span>
+                        <span class="flex-grow text-slate-300">Directly inhibits Factor Xa in the final common pathway</span>
+                    </div>
+                </label>
+                <label class="block group">
+                    <input type="radio" name="option" class="hidden peer">
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 peer-checked:border-blue-500 peer-checked:bg-blue-500/5 transition cursor-pointer flex items-center group-hover:bg-slate-800">
+                        <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center mr-4 group-hover:text-slate-300 font-bold text-sm">B</span>
+                        <span class="flex-grow text-slate-300">Inhibits Vitamin K Epoxide Reductase (VKOR), preventing recycling of Vitamin K</span>
+                    </div>
+                </label>
+                <label class="block group">
+                    <input type="radio" name="option" class="hidden peer">
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 peer-checked:border-blue-500 peer-checked:bg-blue-500/5 transition cursor-pointer flex items-center group-hover:bg-slate-800">
+                        <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center mr-4 group-hover:text-slate-300 font-bold text-sm">C</span>
+                        <span class="flex-grow text-slate-300">Acts as a competitive inhibitor of Thrombin (Factor IIa)</span>
+                    </div>
+                </label>
+                <label class="block group">
+                    <input type="radio" name="option" class="hidden peer">
+                    <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 peer-checked:border-blue-500 peer-checked:bg-blue-500/5 transition cursor-pointer flex items-center group-hover:bg-slate-800">
+                        <span class="w-8 h-8 rounded-lg bg-slate-800 text-slate-500 flex items-center justify-center mr-4 group-hover:text-slate-300 font-bold text-sm">D</span>
+                        <span class="flex-grow text-slate-300">Binds to Antithrombin III and potentiates its activity 1000-fold</span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Reveal Gating -->
+            <div id="explanation-gate" class="text-center p-10 bg-slate-900/50 rounded-3xl border border-slate-800 border-dashed">
+                <p class="text-slate-400 mb-6 font-medium">To see the correct answer and detailed explanation, you'll need to use some karma.</p>
+                <button onclick="revealExplanation()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-bold transition flex items-center space-x-2 mx-auto shadow-lg shadow-blue-500/20">
+                    <span>Reveal Answer</span>
+                    <span class="px-2 py-0.5 bg-blue-400/20 rounded-md text-sm italic">-2 Karma</span>
+                </button>
+            </div>
+
+            <!-- Hidden Explanation (Shown after karma spend) -->
+            <div id="explanation-content" class="hidden space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div class="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                    <div class="flex items-center space-x-2 text-emerald-500 font-bold mb-3">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <span>Correct Answer: B</span>
+                    </div>
+                    <p class="text-slate-200">Warfarin inhibits the enzyme vitamin K epoxide reductase (VKOR), which is responsible for converting inactive vitamin K epoxide back to its active reduced form. This reduction in active vitamin K prevents the gamma-carboxylation of Vitamin K-dependent clotting factors (II, VII, IX, X, and proteins C and S).</p>
+                </div>
+
+                <!-- Reference -->
+                <div class="text-sm text-slate-500 italic">
+                    <p>Reference: Robbins Basic Pathology, 10th Edition, Chapter 4: Hemodynamic Disorders, Thromboembolic Disease, and Shock.</p>
+                </div>
+
+                <!-- Feedback Section -->
+                <div class="pt-8 border-t border-slate-800">
+                    <h5 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">Rate this question</h5>
+                    <div class="flex space-x-2">
+                        <button class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-sm">Clear & Accurate</button>
+                        <button class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-sm">Too Easy</button>
+                        <button class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-600 transition text-sm">Outdated</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comments Section -->
+        <div class="mt-12 space-y-6">
+            <h3 class="text-2xl font-bold">Community Discussion</h3>
+            <div class="glass p-6 rounded-3xl">
+                <textarea placeholder="Add your thought or a tip for others..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 text-white focus:ring-2 focus:ring-blue-500 outline-none transition mb-4 min-h-[100px]"></textarea>
+                <div class="flex justify-end">
+                    <button class="bg-slate-800 hover:bg-slate-700 text-white px-6 py-2 rounded-xl font-bold transition text-sm">Post Comment</button>
+                </div>
+            </div>
+
+            <!-- Sample Comment -->
+            <div class="flex space-x-4 p-4">
+                <div class="w-10 h-10 rounded-full bg-slate-800 border border-slate-700 flex-shrink-0 flex items-center justify-center font-bold text-xs text-slate-500 italic">BK</div>
+                <div class="space-y-2">
+                    <div class="flex items-center space-x-2">
+                        <span class="font-bold text-blue-400">BioKing</span>
+                        <span class="text-xs text-slate-600 italic">1 day ago</span>
+                    </div>
+                    <p class="text-slate-400">Remember the mnemonic 1972 for factor numbers! II, IX, VII, X. Super helpful for these exams.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function revealExplanation() {
+            document.getElementById('explanation-gate').classList.add('hidden');
+            document.getElementById('explanation-content').classList.remove('hidden');
+            // Update karma mock-up
+            document.querySelector('#karma-count').textContent = '18';
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-slate-600 text-sm">
+                &copy; 2025 Examlet. Peer preparation platform.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

@@ -1,0 +1,23 @@
+name = "examlet-api"
+main = "workers/api.js"
+compatibility_date = "2025-12-19"
+
+# Cloudflare Pages static site configuration
+[pages_build_output_dir]
+directory = "./"
+
+# D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "examlet-db"
+database_id = "your-database-id-here" # To be filled after creation
+
+# Environment Variables
+[vars]
+DATA_REGION = "australia"
+ENVIRONMENT = "production"
+KARMA_STARTING_BALANCE = 20
+KARMA_SUBMIT_QUESTION = 5
+KARMA_VOTE_UP = 2
+KARMA_REVEAL_EXPLANATION = -2
+
