@@ -2,8 +2,8 @@ name = "examlet-api"
 main = "workers/api.js"
 compatibility_date = "2025-12-19"
 
-# Cloudflare Pages static site configuration
-[pages_build_output_dir]
+# Static site assets served by the Worker (frontend + API on one origin)
+[assets]
 directory = "./"
 
 # D1 Database Binding
