@@ -8,3 +8,12 @@ package-lock.json
 .assetsignore
 .gitignore
 AGENTS.md
+
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+*.log
+.github
+.cursor
+.codex

@@ -4,9 +4,10 @@
   "private": true,
   "description": "Examlet - peer-to-peer exam preparation platform (Cloudflare Worker + D1 API serving a static frontend)",
   "scripts": {
-    "db:init": "wrangler d1 execute examlet-db --local --persist-to /tmp/examlet-state --file=./workers/schema.sql",
-    "dev": "wrangler dev --port 8787 --persist-to /tmp/examlet-state",
-    "start": "npm run dev"
+    "db:init": "wrangler d1 execute examlet-db --local --persist-to node_modules/.wrangler/state --file=./workers/schema.sql",
+    "dev": "npm run build && wrangler dev --port 8787 --persist-to node_modules/.wrangler/state",
+    "start": "npm run dev",
+    "build": "node scripts/build-assets.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.107.0"
