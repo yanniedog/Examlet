@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, readFile, access, cp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { resolve, dirname, sep } from 'node:path';
+import { resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
@@ -12,8 +12,8 @@ test('rebuilding removes obsolete assets without touching persistent state', asy
   const fixture = await mkdtemp(resolve(base, 'examlet-assets-'));
   try {
     await cp(source, fixture, { recursive: true, filter: path => {
-      const relative = path.slice(source.length).replaceAll('\\', '/');
-      return !/^(node_modules|\.git|\.wrangler|\.assets-build)(\/|$)/.test(relative);
+      const name = relative(source, path).replaceAll('\\', '/');
+      return !/^(node_modules|\.git|\.wrangler|\.assets-build)(\/|$)/.test(name);
     } });
     const run = () => execFileSync(process.execPath, ['scripts/build-assets.mjs'], { cwd: fixture, windowsHide: true });
     run();
