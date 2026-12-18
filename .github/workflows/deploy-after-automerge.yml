@@ -32,7 +32,7 @@ jobs:
           pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | select(.base.ref == "main")][0].number // empty')
           if [ -z "$pr" ]; then echo "No PR into main for $HEAD_SHA"; exit 0; fi
           for i in $(seq 1 20); do
-            state=$(gh api "repos/$REPO/pulls/$pr" --jq '"\(.merged) \(.merged_by.login // "") \(.head.sha) \(.state)"')
+            state=$(gh api "repos/$REPO/pulls/$pr" --jq '"\(.merged) \(.merged_by.login // "-") \(.head.sha) \(.state)"')
             read -r merged by sha open <<<"$state"
             if [ "$sha" != "$HEAD_SHA" ]; then echo "PR $pr moved to a newer commit; its own CI run handles it"; exit 0; fi
             if [ "$merged" = "true" ]; then
