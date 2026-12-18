@@ -43,16 +43,19 @@ async function event(request, env) {
   if (v.error) return fail(400, 'invalid', v.error);
 
   // Daily site-wide write budget: one row, one write. Stops runaway writes cold.
-  const { n } = await env.DB.prepare(SQL.budgetTick).bind(today(), 1).first();
-  if (n > BUDGET.DAILY_WRITE_EVENTS) return fail(503, 'budget', 'Sending is paused until tomorrow. Your progress is still saved on this device.');
+  const admitted = await env.DB.prepare(SQL.budgetTick).bind(today(), BUDGET.DAILY_WRITE_EVENTS).first();
+  if (!admitted) return fail(503, 'budget', 'Sending is paused until tomorrow. Your progress is still saved on this device.');
 
   const db = env.DB;
   const iso = now.toISOString();
   if (v.member) {
     const m = v.member;
-    const res = await db.prepare(SQL.memberInsert).bind(m.email, m.exam, m.updates, m.results_email, m.terms, iso, BUDGET.TABLE_MAX_ROWS.members).run();
-    if (res.meta.changes === 1) await db.prepare(SQL.counterAdd).bind('founding', 'count', '').run();
-    else {
+    // Insert and count in one transaction, so concurrent sign-ups can never overshoot the cap.
+    const [ins] = await db.batch([
+      db.prepare(SQL.memberInsert).bind(m.email, m.exam, m.updates, m.results_email, m.terms, iso, BUDGET.TABLE_MAX_ROWS.members),
+      db.prepare(SQL.counterAddIfInserted).bind('founding', 'count', ''),
+    ]);
+    if (ins.meta.changes !== 1) {
       const row = await db.prepare(SQL.counterGet).bind('founding', 'count', '').first();
       if ((row ? row.n : 0) >= BUDGET.TABLE_MAX_ROWS.members) return fail(503, 'full', 'The list is full for now. Please email us.');
     }
@@ -60,9 +63,11 @@ async function event(request, env) {
   }
   if (v.report) {
     const r = v.report;
-    const res = await db.prepare(SQL.reportInsert).bind(r.item, r.problem, r.note, iso, BUDGET.TABLE_MAX_ROWS.reports).run();
-    if (res.meta.changes !== 1) return fail(503, 'full', 'The report inbox is full. Please email us instead.');
-    await db.prepare(SQL.counterAdd).bind('rows', 'reports', '').run();
+    const [ins] = await db.batch([
+      db.prepare(SQL.reportInsert).bind(r.item, r.problem, r.note, iso, BUDGET.TABLE_MAX_ROWS.reports),
+      db.prepare(SQL.counterAddIfInserted).bind('rows', 'reports', ''),
+    ]);
+    if (ins.meta.changes !== 1) return fail(503, 'full', 'The report inbox is full. Please email us instead.');
     return reply(200, { ok: true });
   }
   await db.batch(v.counters.map(([metric, k1, k2]) => db.prepare(SQL.counterAdd).bind(metric, k1, k2)));

@@ -59,3 +59,16 @@ test('API errors are JSON with a code and message', async ({ request }) => {
   expect(body.error.code).toBe('invalid');
   expect(body.error.message.length).toBeGreaterThan(0);
 });
+
+test('daily plan with nothing due shows a finished state, not an error', async ({ page }) => {
+  await page.goto('/akt');
+  const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
+  await page.evaluate((ids) => {
+    const h = Object.fromEntries(ids.map((id) => [id, { box: 3, due: '2999-01-01', seen: 1, right: 1 }]));
+    localStorage.setItem('examlet:v1:akt-history', JSON.stringify(h));
+  }, items.map((i) => i.id));
+  await page.reload();
+  await expect(page.getByText('All caught up for today.')).toBeVisible();
+  await page.goto('/practice?mode=daily&n=20');
+  await expect(page.getByRole('heading', { name: "You're up to date" })).toBeVisible();
+});

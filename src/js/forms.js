@@ -1,12 +1,11 @@
 // Founding sign-up, pre-exam self-rating, post-exam study survey, results report,
 // personal post-mortem and the public calibration report.
+import { inWindow } from './windows.js';
 import { calibrationStats, READINESS_MODEL, BAND_ORDER } from './calibration.js';
-import { $, el, clear, store, getData, submit, getStats, setStatus, setWidth, lifetimeStats, practiceBand, readinessScore, readinessBand, getSnapshot, snapshotReadiness } from './core.js';
+import { $, el, clear, store, getData, submit, getStats, setStatus, setWidth, getSnapshot, snapshotReadiness } from './core.js';
 
 const fmtDate = (d) => new Date(`${d}T12:00:00+11:00`).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' });
-const dayStart = (d) => Date.parse(`${d}T00:00:00+10:00`);
-const dayEnd = (d) => Date.parse(`${d}T23:59:59+11:00`);
-const open = (cfg, now = Date.now()) => cfg.enabled && now >= dayStart(cfg.opens) && now <= dayEnd(cfg.closes);
+const open = (cfg, now = Date.now()) => cfg.enabled && inWindow(cfg, now);
 const preview = () => new URLSearchParams(location.search).has('preview');
 
 const NET_ERR = 'Could not send. Check your connection and try again.';
@@ -142,8 +141,8 @@ function outcome(root, site, bank) {
     clear(root).append(el('div', { class: 'note' }, el('p', { text: `Results reports open ${fmtDate(cfg.opens)}, once RACGP releases results. You'll be able to add your result and score band, and get a personal post-mortem.` })));
     return;
   }
-  const { answered, correct } = lifetimeStats();
-  const snap = getSnapshot(cfg.exam_id, cfg.sitting) || { score: readinessScore(bank), band: readinessBand(readinessScore(bank)) };
+  // Only a score frozen before the exam counts. Without one, the result is linked as 'insufficient' and left out of calibration.
+  const snap = getSnapshot(cfg.exam_id, cfg.sitting) || { score: null, band: 'insufficient' };
   const result = el('select', { id: 'oc-result', name: 'result', required: true }, el('option', { value: '', text: 'Choose…' }),
     [['pass', 'Pass'], ['fail', 'Fail'], ['withheld', 'Prefer not to say']].map(([v, t]) => el('option', { value: v, text: t })));
   const band = el('select', { id: 'oc-band', name: 'band' }, el('option', { value: 'none', text: 'Prefer not to say' }), exam.bands.map((b) => el('option', { value: b, text: b })));
@@ -152,7 +151,7 @@ function outcome(root, site, bank) {
   const form = el('form', {},
     el('div', { class: 'field' }, el('label', { for: 'oc-result', text: 'Your AKT result' }), result),
     el('div', { class: 'field' }, el('label', { for: 'oc-band', text: 'Your score band (from your results letter)' }), band),
-    el('p', { class: 'muted small', text: `Sent with it: your readiness band before the exam (${snap.band}). Stored only as anonymous counts, never linked to your email.` }),
+    el('p', { class: 'muted small', text: snap.band === 'insufficient' ? 'No readiness score was saved on this device before the exam, so your result is counted but left out of the calibration report. Stored only as anonymous counts, never linked to your email.' : `Sent with it: your readiness band before the exam (${snap.band}). Stored only as anonymous counts, never linked to your email.` }),
     btn, status);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

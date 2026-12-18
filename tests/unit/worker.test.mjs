@@ -4,7 +4,7 @@ import worker from '../../src/worker/index.js';
 import { validate, suppress } from '../../src/worker/events.js';
 import { BUDGET } from '../../src/worker/budget.js';
 import { createD1 } from '../../scripts/d1-shim.mjs';
-import { ROOT } from '../helpers.mjs';
+import { ROOT, readJSON } from '../helpers.mjs';
 
 const ORIGIN = 'https://examlet.com';
 const ctx = { waitUntil() {} };
@@ -36,9 +36,23 @@ test('member and report tables refuse inserts past their caps', async () => {
 test('daily write budget stops writes', async () => {
   const env = setup();
   env.DB.raw.prepare('INSERT INTO budget VALUES (1, ?, ?)').run(new Date().toISOString().slice(0, 10), BUDGET.DAILY_WRITE_EVENTS);
-  const r = await json(await post(env, { kind: 'intent', intent: 'preorder-akt' }));
-  assert.equal(r.status, 503);
-  assert.equal(r.body.error.code, 'budget');
+  for (let i = 0; i < 3; i += 1) {
+    const r = await json(await post(env, { kind: 'intent', intent: 'preorder-akt' }));
+    assert.equal(r.status, 503);
+    assert.equal(r.body.error.code, 'budget');
+  }
+  assert.equal(env.DB.raw.prepare('SELECT n FROM budget').get().n, BUDGET.DAILY_WRITE_EVENTS, 'rejected requests must not write');
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) c FROM counters WHERE metric = 'intent'").get().c, 0);
+});
+
+test('caps hold under concurrent requests, and row counters match the rows', async () => {
+  const env = setup();
+  env.DB.raw.prepare("INSERT INTO counters VALUES ('rows','reports','',?)").run(BUDGET.TABLE_MAX_ROWS.reports - 1);
+  const results = await Promise.all([1, 2, 3].map(() => post(env, { kind: 'report', item: 'akt-0002', problem: 'typo', note: '' })));
+  assert.deepEqual(results.map((r) => r.status).sort(), [200, 503, 503]);
+  assert.equal(env.DB.raw.prepare("SELECT n FROM counters WHERE metric = 'rows' AND k1 = 'reports'").get().n, BUDGET.TABLE_MAX_ROWS.reports);
+  await Promise.all(['d@example.com', 'd@example.com', 'e@example.com'].map((e) => post(env, founding(e))));
+  assert.equal(env.DB.raw.prepare("SELECT n FROM counters WHERE metric = 'founding'").get().n, env.DB.raw.prepare('SELECT COUNT(*) c FROM members').get().c);
 });
 
 test('budget row resets on a new day and stays one row', async () => {
@@ -80,6 +94,11 @@ test('validation: windows, allowlists and the note screen', () => {
   const sr = { kind: 'self-rating', sitting: '2027.1', ratings: { [Object.keys({})[0] || 'x']: 3 } };
   assert.ok(validate(sr, new Date('2027-01-13')).error, 'unknown unit rejected');
   assert.ok(validate({ kind: 'study', sitting: '2027.1', answers: { weeks: '5-8' } }, new Date('2027-01-10')).error, 'survey closed before the exam');
+  const units = (u) => ({ kind: 'self-rating', sitting: '2027.1', ratings: { [u]: 3 } });
+  const unit = readJSON('content/akt/units.json').units[0].id;
+  assert.ok(!validate(units(unit), new Date('2027-01-14T12:00:00Z')).error, 'open late on 14 Jan in Sydney');
+  assert.ok(validate(units(unit), new Date('2027-01-14T13:00:00Z')).error, 'closed from midnight 15 Jan in Sydney (exam day)');
+  assert.ok(validate(units(unit), new Date('2027-01-15T12:00:00Z')).error, 'never open after the exam');
   assert.ok(!validate({ kind: 'study', sitting: '2027.1', answers: { weeks: '5-8' } }, new Date('2027-01-17')).error);
   assert.ok(validate({ kind: 'study', sitting: '2027.1', answers: { weeks: 'free text' } }, new Date('2027-01-17')).error, 'no free text after the exam');
   assert.ok(validate({ kind: 'outcome', sitting: '2027.1', result: 'pass', band: 'P2', readiness_band: '60-69' }, new Date('2027-01-20')).error, 'outcome closed until results');

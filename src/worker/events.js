@@ -5,6 +5,7 @@ import units from '../../content/akt/units.json' with { type: 'json' };
 import guards from '../../content/legal/guards.json' with { type: 'json' };
 
 import { BAND_ORDER } from '../js/calibration.js';
+import { inWindow } from '../js/windows.js';
 
 export const READINESS_BANDS = [...BAND_ORDER, 'insufficient'];
 const UNIT_IDS = new Set(units.units.map((u) => u.id));
@@ -35,13 +36,6 @@ export function suppress(rows) {
   return rows.filter((r) => !/^(self_rating|outcome):/.test(r.metric) || totals.get(`${r.metric}|${r.k1}`) >= k);
 }
 
-const dayOf = (d) => d.toISOString().slice(0, 10);
-// One day of slack each side so Australian and UTC dates both work.
-function inWindow(now, opens, closes) {
-  const shift = (iso, days) => dayOf(new Date(Date.parse(`${iso}T00:00:00Z`) + days * 86400000));
-  const t = dayOf(now);
-  return t >= shift(opens, -1) && t <= shift(closes, 1);
-}
 const str = (v, max) => (typeof v === 'string' && v.length <= max ? v : null);
 
 export function itemLike(text) {
@@ -77,14 +71,14 @@ export function validate(b, now = new Date()) {
     }
     case 'self-rating': {
       const c = site.debrief.self_rating;
-      if (!c.enabled || b.sitting !== c.sitting || !inWindow(now, c.opens, c.closes)) return { error: 'The self-rating is not open.' };
+      if (!c.enabled || b.sitting !== c.sitting || !inWindow(c, now)) return { error: 'The self-rating is not open.' };
       const r = b.ratings && typeof b.ratings === 'object' ? Object.entries(b.ratings) : [];
       if (!r.length || r.length > UNIT_IDS.size || r.some(([u, v]) => !UNIT_IDS.has(u) || ![1, 2, 3, 4, 5].includes(v))) return { error: 'Invalid ratings.' };
       return { counters: r.map(([u, v]) => [`self_rating:${c.sitting}`, u, String(v)]) };
     }
     case 'study': {
       const c = site.debrief.study_survey;
-      if (!c.enabled || b.sitting !== c.sitting || !inWindow(now, c.opens, c.closes)) return { error: 'The survey is not open.' };
+      if (!c.enabled || b.sitting !== c.sitting || !inWindow(c, now)) return { error: 'The survey is not open.' };
       const qs = new Map(c.questions.map((q) => [q.id, new Set(q.options)]));
       const a = b.answers && typeof b.answers === 'object' ? Object.entries(b.answers) : [];
       if (!a.length || a.length > qs.size || a.some(([q, v]) => !qs.get(q)?.has(v))) return { error: 'Invalid answers.' };
@@ -93,7 +87,7 @@ export function validate(b, now = new Date()) {
     case 'outcome': {
       const c = site.debrief.outcome;
       const bands = new Set([...AKT_BANDS, 'none']);
-      if (!c.enabled || b.sitting !== c.sitting || !inWindow(now, c.opens, c.closes)) return { error: 'Results reporting is not open.' };
+      if (!c.enabled || b.sitting !== c.sitting || !inWindow(c, now)) return { error: 'Results reporting is not open.' };
       if (!RESULTS.has(b.result) || !bands.has(b.band) || !READINESS_BANDS.includes(b.readiness_band)) return { error: 'Invalid result.' };
       return { counters: [[`outcome:${c.sitting}`, b.readiness_band, b.result], [`outcome_band:${c.sitting}`, b.readiness_band, b.band]] };
     }

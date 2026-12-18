@@ -424,6 +424,13 @@ async function mount(root) {
     }
     cfg.n = Math.min(site.shadow.items, bank.items.length);
   }
+  if (mode === 'daily' && !pickItems(bank.items, 'daily', cfg.n, cfg.unit).length) {
+    clear(root).append(el('div', { class: 'card' },
+      el('h2', { text: "You're up to date" }),
+      el('p', { text: 'Nothing is due for review today and you have seen every question. Come back tomorrow, or try a timed simulation.' }),
+      el('div', { class: 'row' }, el('a', { class: 'btn', href: '/practice?mode=exam&n=50', text: 'Start a simulation' }), el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }))));
+    return;
+  }
   const session = new Session(root, cfg, bank);
   const saved = store.get(`session:${mode}`, null);
   if (mode !== 'taste' && saved && !saved.finished && root.dataset.autostart === undefined) {
@@ -456,7 +463,9 @@ async function renderHub(root) {
     el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
       el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
       el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
-      el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, Math.max(due + unseen, 1))}`, text: 'Start today' }))));
+      due + unseen > 0
+        ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
+        : el('p', { class: 'status status-good', text: 'All caught up for today.' }))));
 }
 
 const root = document.querySelector('[data-practice]');
