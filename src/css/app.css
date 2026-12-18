@@ -213,3 +213,10 @@ dialog::backdrop { background: var(--backdrop); }
 @media print {
   .site-header, .site-footer, .toolbar { display: none; }
 }
+
+.town summary { cursor: pointer; list-style: none; display: grid; gap: var(--s1); min-height: 44px; }
+.town summary::-webkit-details-marker { display: none; }
+.town summary h2 { margin: 0; }
+.town summary h2::after { content: ' +'; color: var(--ink-2); font-weight: 400; }
+.town[open] summary h2::after { content: ' −'; }
+.town[open] summary { margin-bottom: var(--s3); }

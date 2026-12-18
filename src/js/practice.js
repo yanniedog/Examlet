@@ -290,7 +290,7 @@ class Session {
         el('p', { text: item.explanation }),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
-      q.append(el('p', { class: 'muted small', text: 'Choose an option to see the answer and explanation. Keys A to E work too.' }));
+      q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
     }
     return q;
   }

@@ -389,13 +389,16 @@ function renderHub(root, data) {
             el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(s.id)}&mode=examiner`, text: 'Partner' })));
       })));
   }).filter(Boolean);
+  // Scenarios first; the long town brief stays one click away so it doesn't bury the circuits.
   clear(root).append(
+    ...circuits,
     el('section', { class: 'card' },
-      el('h2', { text: `Your town: ${data.setting.name}` }),
-      renderProfile(data.setting.profile),
+      el('details', { class: 'town' },
+        el('summary', {}, el('h2', { text: `Your town: ${data.setting.name}` }),
+          el('span', { class: 'muted small', text: 'Hospital, services, staffing and retrieval. Open it before each scenario.' })),
+        renderProfile(data.setting.profile)),
       data.setting.scoring_note ? el('p', { class: 'muted small', text: data.setting.scoring_note }) : null,
-      data.disclaimer ? el('p', { class: 'muted small', text: data.disclaimer }) : null),
-    ...circuits);
+      data.disclaimer ? el('p', { class: 'muted small', text: data.disclaimer }) : null));
 }
 
 async function mount(root) {
