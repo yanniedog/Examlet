@@ -1,7 +1,7 @@
 name: Deploy
 
 # Deploys examlet.com from main after the full test suite passes again on the merged code.
-# Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts:Edit, D1:Edit, Workers Routes/Custom Domains for examlet.com)
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts:Edit, D1:Edit, Workers Routes edit + Zone read for examlet.com)
 # and CLOUDFLARE_ACCOUNT_ID. Without them the deploy job is skipped with a notice.
 on:
   push:

@@ -8,9 +8,12 @@ compatibility_date = "2026-10-01"
 workers_dev = false
 preview_urls = false
 
+# Zone routes, not custom domains: the apex and www already have proxied DNS records from the
+# old site (and mail records we keep), which custom domains refuse to take over (code 100117).
+# A route sends all proxied traffic to this Worker without touching DNS.
 routes = [
-  { pattern = "examlet.com", custom_domain = true },
-  { pattern = "www.examlet.com", custom_domain = true },
+  { pattern = "examlet.com/*", zone_name = "examlet.com" },
+  { pattern = "www.examlet.com/*", zone_name = "examlet.com" },
 ]
 
 # Static pages are served by the asset layer: free, unmetered, and the Worker never runs.
