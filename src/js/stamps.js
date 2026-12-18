@@ -63,9 +63,12 @@ class Recorder {
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
+      if (this.closed) return;
       this.status.textContent = 'Microphone permission was not given. You can still practise without recording.';
       return;
     }
+    // Permission can arrive after the answering phase ended: release the microphone and don't record.
+    if (this.closed) { this.stream.getTracks().forEach((t) => t.stop()); return; }
     this.chunks = [];
     this.rec = new MediaRecorder(this.stream);
     this.rec.addEventListener('dataavailable', (e) => e.data.size && this.chunks.push(e.data));
@@ -86,9 +89,11 @@ class Recorder {
   }
   /** Stop recording (if on) and keep the audio for playback. */
   finish() {
+    this.closed = true;
     if (this.rec && this.rec.state === 'recording') this.rec.stop();
   }
   destroy() {
+    this.closed = true;
     if (this.rec && this.rec.state === 'recording') this.rec.stop();
     if (this.url) URL.revokeObjectURL(this.url);
   }
