@@ -101,3 +101,18 @@ test('Shadow Sitting result stays readable after submissions close', async ({ pa
   await expect(page.getByRole('heading', { name: 'Your Shadow Sitting result' })).toBeVisible();
   await expect(page.getByText('72%')).toBeVisible();
 });
+
+test('StAMPS solo flow: read, answer, model answer and report an error', async ({ page }) => {
+  await page.goto('/stamps');
+  await page.getByRole('link', { name: 'Solo' }).first().click();
+  await page.getByRole('button', { name: 'Start answering' }).click();
+  await page.getByRole('button', { name: 'Next question' }).click();
+  await page.getByRole('button', { name: 'Next question' }).click();
+  await page.getByRole('button', { name: 'Finish and score' }).click();
+  await expect(page.getByRole('heading', { name: 'Model answer points' })).toBeVisible();
+  await page.getByRole('button', { name: 'Report an error' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Details (optional, up to 280 characters)').fill('Check wording on question 1.');
+  await dialog.getByRole('button', { name: 'Send report' }).click();
+  await expect(dialog.getByRole('status')).toContainText('Report received');
+});
