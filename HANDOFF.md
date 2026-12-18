@@ -156,8 +156,12 @@ file if you need it.
   waits for an approval it doesn't need, turn that option off in the ruleset.
 - Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` set 18 Dec (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). `GEMINI_API_KEY` is unused
   since the Gemini review workflow was removed; delete it if nothing else needs it.
-- Review bots: Codex (active), CodeRabbit (retry workflow), Sourcery (out of free lines until 6 Jan 2027),
-  gemini-code-assist.
+- Review bots (account-wide on all of Jay's repos, set 18 Dec): Codex, CodeRabbit (retry workflow), Sourcery (out of
+  free lines until 6 Jan 2027), Copilot (Jay's Copilot Pro: auto-review once when a PR opens, Lite effort, no re-review
+  on pushes or drafts; credits exhausted until 1 Jan). Gemini Code Assist is not used: the GitHub app now needs a paid
+  Google Cloud project. Never pay for review capacity without Jay's yes.
+- Antigravity (and any IDE agent) as reviewer: when Jay asks, read each open PR's diff, check it against this file,
+  AGENTS.md and the cost guard, and post one review comment ending with the tool's attribution. Don't review unasked.
 - Cloudflare: one account; the examlet.com zone is active there. Apex A and www CNAME are proxied legacy records
   that the Worker routes sit on top of; mail CNAMEs point at secureserver.net. Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
 - From the Claude cloud container, GitHub repo settings and Actions secrets writes are blocked; do them from Jay's PC.
