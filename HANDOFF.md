@@ -3,6 +3,23 @@
 This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, Antigravity or a human.
 Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
 
+## Takeover: start here (18 Dec 2026, handed from Claude to Google Antigravity)
+
+1. **PR #4** (`claude/project-thread-f4eqlo`) holds the whole rebuild. Auto-merge (squash) is on; it lands when
+   `ci_result` passes. If it is still open: check its checks and review threads, fix, push, resolve. Never weaken a test.
+   If it waits for an approval it doesn't need, turn off "require extra approval for unattributed changes" in ruleset 29901292.
+2. **Deploy:** Jay adds repo secret `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on
+   examlet.com). Then re-run the Deploy workflow on main and check https://examlet.com/api/health.
+3. **Before deploy goes live:** review examlet.com DNS in Cloudflare; the Worker custom domains need the apex and www free.
+   Keep any MX/TXT records.
+4. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank were being written in Claude's cloud project
+   folder (`/mnt/project-files/question-bank/fixed/`, `/mnt/project-files/stamps/`). Antigravity can't reach that folder:
+   ask Jay to download those files into `content/` (or a scratch folder) first. Map them into the existing schemas
+   (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
+   `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
+5. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
+6. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
+
 ## What Examlet is
 
 Free alpha exam rehearsal for Australian GP trainees: **RACGP AKT** (original single-best-answer items, timed simulation,

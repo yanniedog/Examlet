@@ -4,3 +4,4 @@ One line per session, newest last: date, who, what changed, what's next.
 
 - 2026-12-18 Claude: rebuilt Examlet from scratch (AKT + StAMPS alpha, 100 items, 8 scenarios, legal pages, Worker + capped D1, cost guard, 36 unit + 148 browser tests, CI and deploy workflows). Next: Cloudflare secrets, merge, deploy, swap in reviewed item bank.
 - 2026-12-18 Claude: fixed 9 Codex findings (atomic caps, budget stops writing at cap, AEDT windows, frozen-score-only calibration, empty daily plan, circuit totals, single PMF answer, Shadow results after close, recorder stops at scoring). GitHub ruleset and squash/auto-merge live. HANDOFF now maps every workstream. Next: CLOUDFLARE_API_TOKEN, merge PR 4, deploy.
+- 2026-12-18 Claude: added the takeover brief to HANDOFF.md for Google Antigravity. PR 4 on auto-merge. Next owner: Antigravity.
