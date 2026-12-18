@@ -21,8 +21,9 @@ You must be 18 or over. Examlet has no accounts or logins during the alpha. If y
 - **Practice:** original single-best-answer questions in the style of the RACGP AKT. Your progress is saved only in your own browser.
 - **Shadow Sitting:** a free timed mock. Only your percentage score is sent to us, without any identifier, so we can show where it sits among other Examlet users' scores. That comparison describes Examlet users only. It says nothing reliable about your exam result.
 - **StAMPS rehearsal studio:** original scenarios set in a fictional town, for practising for ACRRM's StAMPS. In solo mode your browser records your spoken answer, and the recording stays on your device. In partner mode you and a partner use your own video call. Nothing from that call passes through Examlet, and your video provider's terms apply to it.
-- **Readiness debrief (RACGP AKT only):** after a sitting has closed, you can rate, for each published curriculum domain, how prepared you felt and whether its emphasis was less, the same or more than you expected. There are no text boxes, and we never ask which specific topic, question or case came up.
-- **Outcome report:** after results are released, you can tell us anonymously whether you passed, your RACGP score band if you choose, and the Examlet accuracy band your browser calculated.
+- **Pre-exam self-rating (12 to 14 January, RACGP AKT only):** before the RACGP AKT sitting only, you can rate how prepared you feel per published curriculum domain using 1–5 dropdowns. This is never asked after the exam, and there are no text boxes.
+- **Post-exam study survey (16 to 20 January, RACGP AKT only):** after the sitting, four dropdown questions about your study process only (weeks studied, mocks done, main resource and hours per week). There are no per-domain questions and no free text after the exam, and we never ask which specific topic, question or case came up.
+- **Outcome report (from 1 March):** after results are released, you can tell us anonymously whether you passed, your optional RACGP score band, and the frozen pre-exam readiness band your browser saved before the sitting.
 - **Error reports and a one-question survey** about Examlet.
 
 ## 4. Alpha status
@@ -33,17 +34,17 @@ You must be 18 or over. Examlet has no accounts or logins during the alpha. If y
 
 ## 5. Educational content, not medical advice
 
-5.1 Our questions are drafted with AI and then reviewed by clinicians. That review is still in progress. Any item not yet reviewed is labelled **"AI-drafted, clinician review in progress"**. Unreviewed items are more likely to contain errors.
+5.1 Our questions and scenarios are drafted with AI and then reviewed by clinicians. That review is still in progress. Any item not yet clinician-reviewed is labelled **"AI-drafted, clinician review in progress"** or **"AI-reviewed, clinician review pending"**. Unreviewed items are more likely to contain errors.
 
 5.2 Content is for exam preparation and general education only. It is **not medical advice** and does not replace your clinical judgment, current guidelines or advice from colleagues. Check the primary source before applying anything to a real patient.
 
 5.3 If you find an error, use the "Report an error" link. We record errors and what we did about them in our public error log.
 
-5.4 We cannot promise any exam result. Shadow Sitting percentiles, debrief summaries and outcome summaries come from self-selected, anonymous users and may be incomplete or wrong.
+5.4 We cannot promise any exam result. Shadow Sitting percentiles, check-in summaries and outcome summaries come from self-selected, anonymous users and may be incomplete or wrong.
 
 ## 6. Exam confidentiality and acceptable use
 
-6.1 When you enrol in a college exam, you agree to keep its content confidential. You must not use Examlet, including error-report notes, emails to us and partner-mode sessions you arrange through Examlet, to share any question, case, scenario, wording, option, answer or marking detail from an exam, or to describe a patient from an exam. Ratings in the readiness debrief are at curriculum-domain level only. Do not attempt to name a specific topic or item anywhere on Examlet.
+6.1 When you enrol in a college exam, you agree to keep its content confidential. You must not use Examlet, including error-report notes, emails to us and partner-mode sessions you arrange through Examlet, to share any question, case, scenario, wording, option, answer or marking detail from an exam, or to describe a patient from an exam. Pre-exam self-ratings are at published curriculum-domain level only, and post-exam check-ins have no per-domain questions and no free text. Do not attempt to name a specific topic or item anywhere on Examlet.
 
 6.2 You must not:
 
@@ -87,7 +88,7 @@ You must be 18 or over. Examlet has no accounts or logins during the alpha. If y
 
 ## 10. What you send us
 
-Error reports, survey answers, debrief ratings, outcome reports and Shadow Sitting scores are anonymous. You let us use them to run and improve Examlet and to publish combined results and our error log. We publish our own summary of each error, not your note. Our Privacy Policy explains what we store.
+Error reports, survey answers, check-in ratings, outcome reports and Shadow Sitting scores are anonymous. You let us use them to run and improve Examlet and to publish combined results and our error log. We publish our own summary of each error, not your note. Our Privacy Policy explains what we store.
 
 ## 11. Our liability
 
