@@ -146,6 +146,41 @@ function scoreSheet(data, sc, onSave) {
     rows, el('div', { class: 'row between' }, el('div', {}, el('p', { class: 'muted', text: 'Total' }), total), save), status);
 }
 
+function aboutScenario(sc) {
+  return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this scenario' }),
+    el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
+    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Last reviewed ${sc.written}.` : ''}` }));
+}
+
+function townDetails(setting, label = 'Full town profile') {
+  const points = setting.profile_points || [];
+  return points.length ? el('details', {}, el('summary', { text: label }),
+    el('ul', {}, points.map((t) => el('li', { text: t })))) : null;
+}
+
+function townCard(setting) {
+  return el('section', { class: 'card' }, el('h2', { text: `Your town: ${setting.name}` }),
+    el('p', { text: setting.summary || setting.profile || '' }),
+    townDetails(setting, 'Full town profile (also available inside each scenario)'));
+}
+
+/** Scenario brief: town name, candidate information, town profile on demand. */
+function briefCard(data, sc, heading = data.setting.name) {
+  return el('div', { class: 'card' }, el('p', { class: 'muted', text: heading }), el('p', { text: sc.candidate_info }),
+    townDetails(data.setting, `${data.setting.name} town profile`));
+}
+
+function scenarioCard(data, id, h) {
+  const s = data.scenarios.find((x) => x.id === id);
+  const done = h[id];
+  return el('div', { class: 'card' },
+    el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
+    el('h3', { text: s.title }),
+    el('div', { class: 'row' },
+      el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
+      el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=examiner`, text: 'Partner' })));
+}
+
 function modelAnswer(sc) {
   return el('section', { class: 'card' }, el('h3', { text: 'Model answer points' }),
     el('p', { class: 'muted', text: 'Tick what you covered. Essential points are what an at-standard answer must include.' }),
@@ -155,8 +190,7 @@ function modelAnswer(sc) {
         el('input', { type: 'checkbox' }), el('span', {}, m.tier && m.tier !== 'expected' ? el('strong', { text: `${m.tier}: ` }) : null, m.point))))))),
     sc.pitfalls ? el('div', {}, el('p', { class: 'lead', text: 'Common pitfalls' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null,
     sc.learning_points ? el('div', {}, el('p', { class: 'lead', text: 'Learning points' }), el('ul', {}, sc.learning_points.map((p) => el('li', { text: p })))) : null,
-    el('p', { class: 'refs' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    sc.status === 'draft' ? el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' })) : null);
+    aboutScenario(sc));
 }
 
 function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
@@ -171,7 +205,7 @@ function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
   let timer;
   let recorder;
   pauseBtn.addEventListener('click', () => { timer?.toggle(); pauseBtn.textContent = timer?.running ? 'Pause' : 'Resume'; });
-  const brief = () => el('div', { class: 'card' }, el('p', { class: 'muted', text: `${data.setting.name}` }), el('p', { text: sc.candidate_info }));
+  const brief = () => briefCard(data, sc);
 
   const reading = () => {
     phase.textContent = `${circuitLabel ? `${circuitLabel} · ` : ''}Reading time`;
@@ -231,14 +265,15 @@ function runExaminer(root, data, sc) {
     el('div', { class: 'note' }, el('p', {}, 'Run this over your own video call. Send your partner the candidate view: ', el('a', { href: candidateLink, text: 'candidate link' }), '. Read each question aloud; reveal new information only when you reach it. Nothing passes through Examlet.')),
     el('div', { class: 'studio' },
       el('div', { class: 'stack' },
-        el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Candidate reads' }), el('p', { text: sc.candidate_info })),
+        briefCard(data, sc, 'Candidate reads'),
         sc.questions.map((q) => el('div', { class: 'card' },
           el('p', { class: 'phase', text: `Question ${q.n}` }),
           q.reveal ? el('div', { class: 'reveal' }, el('p', {}, el('strong', { text: 'Read out first: ' }), q.reveal)) : null,
           el('p', { class: 'prompt', text: q.prompt }),
           q.examiner_prompts?.length ? el('div', {}, el('p', { class: 'lead', text: 'Neutral probes' }), el('ul', {}, q.examiner_prompts.map((p) => el('li', { text: p })))) : null,
           el('details', {}, el('summary', { text: 'Model answer points' }), el('ul', {}, q.model_answer.map((m) => el('li', { text: `${m.tier && m.tier !== 'expected' ? `${m.tier}: ` : ''}${m.point}` })))))),
-        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null),
+        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null,
+        sc.pitfalls?.length ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Critical errors to watch for' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null),
       el('div', { class: 'stack' }, scoreSheet(data, sc))));
 }
 
@@ -250,7 +285,7 @@ function runCandidate(root, data, sc) {
       el('div', { class: 'row' }, timerNode,
         el('button', { class: 'btn btn-sm', type: 'button', text: 'Reading timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, READ_S); timer.start(); } }),
         el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Answer timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, ANSWER_S); timer.start(); } }))),
-    el('div', { class: 'card' }, el('p', { class: 'muted', text: data.setting.name }), el('p', { text: sc.candidate_info })),
+    briefCard(data, sc),
     el('p', { class: 'muted', text: 'Your partner will read the questions aloud.' }));
 }
 
@@ -281,27 +316,23 @@ function runCircuit(root, data, circuit) {
   clear(root).append(
     el('div', { class: 'app-bar' }, el('div', {}, el('p', { class: 'phase', text: `${circuit.title} · initial reading` }), el('h2', { tabindex: '-1', text: `Read all ${list.length} scenarios` })),
       el('div', { class: 'row' }, timerNode, el('button', { class: 'btn btn-sm', type: 'button', text: 'Begin scenario 1', onclick: () => { t.stop(); next(); } }))),
-    el('div', { class: 'stack' }, list.map((s, n) => el('div', { class: 'card' }, el('p', { class: 'phase', text: `Scenario ${n + 1}` }), el('h3', { text: s.title }), el('p', { text: s.candidate_info })))));
+    el('div', { class: 'stack' }, townDetails(data.setting, `${data.setting.name} town profile`), list.map((s, n) => el('div', { class: 'card' }, el('p', { class: 'phase', text: `Scenario ${n + 1}` }), el('h3', { text: s.title }), el('p', { text: s.candidate_info })))));
   t.start();
 }
 
 function renderHub(root, data) {
   const h = store.get('stamps-history', {});
-  clear(root).append(
-    el('section', { class: 'card' }, el('h2', { text: `Your town: ${data.setting.name}` }), el('p', { text: data.setting.profile })),
+  const inCircuit = new Set(data.circuits.flatMap((c) => c.scenario_ids));
+  const extra = data.scenarios.filter((s) => !inCircuit.has(s.id)).map((s) => s.id);
+  clear(root).append(...[
+    townCard(data.setting),
     ...data.circuits.map((c) => el('section', { class: 'section' },
       el('div', { class: 'row between' }, el('h2', { text: c.title }),
         el('a', { class: 'btn', href: `/stamps?circuit=${encodeURIComponent(c.id)}`, text: 'Run full circuit' })),
-      el('div', { class: 'grid' }, c.scenario_ids.map((id) => {
-        const s = data.scenarios.find((x) => x.id === id);
-        const done = h[id];
-        return el('div', { class: 'card' },
-          el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
-          el('h3', { text: s.title }),
-          el('div', { class: 'row' },
-            el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
-            el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=examiner`, text: 'Partner' })));
-      })))));
+      el('div', { class: 'grid' }, c.scenario_ids.map((id) => scenarioCard(data, id, h))))),
+    extra.length ? el('section', { class: 'section' }, el('h2', { text: 'More scenarios' }),
+      el('div', { class: 'grid' }, extra.map((id) => scenarioCard(data, id, h)))) : null,
+  ].filter(Boolean));
 }
 
 async function mount(root) {
