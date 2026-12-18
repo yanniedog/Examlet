@@ -3,33 +3,26 @@
 This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, Antigravity or a human.
 Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
 
-## Takeover: start here (18 Dec 2026, handed from Claude to Google Antigravity)
+## Current state & remaining human items (updated 19 Dec 2026)
 
-1. **PR #4** (`claude/project-thread-f4eqlo`) holds the whole rebuild. Auto-merge (squash) is on; it lands when
-   `ci_result` passes. If it is still open: check its checks and review threads, fix, push, resolve. Never weaken a test.
-   If it waits for an approval it doesn't need, turn off "require extra approval for unattributed changes" in ruleset 29901292.
-2. **Deploy:** Jay adds repo secret `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on
-   examlet.com). Then re-run the Deploy workflow on main and check https://examlet.com/api/health.
-3. **DNS:** the Worker uses zone routes `examlet.com/*` and `www.examlet.com/*` over the existing proxied apex A record
-   (old host 210.18.194.13) and www CNAME. Leave those records proxied; deleting or un-proxying them takes the site down.
-   Keep any MX/TXT records.
-4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` has 74 reviewed items (50 AKT,
-   24 select-n KFP), 0 validator errors, `unit_id` on each (new unit `haematology` must be added to `content/akt/units.json`).
-   `pending-fix.json` holds 96 drafts still to fix (79 of the current `akt-00NN` items, 17 women/children, 6 short-answer
-   KFPs not yet converted); 18 near-duplicates were cut (`reviews/chair-kills.json`). Finish steps: `question-bank/STATUS.md`.
-   Lessons: few fixers at once (web fetches are rate-limited); the "key is the longest option" cue is the main flaw.
-5. **StAMPS bank status:** 24 original scenarios in `/mnt/project-files/stamps/stamps-scenarios.json` (circuits A, B, C;
-   5 rating areas; places Calder Springs, Yellowbox Creek, Tanners Well, CDAHS, replacing the Wattle Creek preview).
-   11 are `reviewed` (ship behind an "AI-reviewed, clinician review pending" label); 13 are `draft` with `open_issues`:
-   don't show them. Still to revise against `bundles/`: 001, 002, 003, 006, 009, 011, 012, 015, 017, 018, 019, 022
-   (001 has a critical error: tenecteplase age cut-off must be 75+), review the new 021 (melanoma), then human clinician
-   sign-off. Rulings: `RULINGS.md`; status: `STATUS.md`.
-6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
-   `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
-   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
-   `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
-7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
-8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
+### Completed & live
+
+- **PRs #4–#11 merged into `main`** and auto-deploying via `.github/workflows/deploy.yml` + `deploy-after-automerge.yml`.
+- **GitHub & Cloudflare infra:** Ruleset `29901292` updated (`require_extra_approval_for_unattributed_changes: false`); unused `GEMINI_API_KEY` secret deleted; merged legacy branches pruned. Cloudflare zone `examlet.com` has Free-plan `http_ratelimit` rule on `/api/*` (block >30 req/10s) and DNS `examlet.com` SPF (`v=spf1 include:_spf.google.com ~all`) + `_dmarc.examlet.com` (`p=none`) TXT records alongside untouched proxied apex A, www CNAME, verification TXT, and 5 Google MX records.
+- **Question bank (`content/akt/items.json`, `content/akt/units.json`):** `140` AI-reviewed `racgp-akt` SBA items live across all `21` curriculum units (including `haematology`), preserving surviving `akt-00NN` IDs (with `akt-0073` retired and its tinea capitis replacement at `akt-0159`) and adding `akt-0101`..`akt-0158`. `tests/standards.json` `content.long_key_cue_max_fraction` ratcheted to `0`. Private master bank `materials/question-bank/racgp-akt-kfp.v1.json` holds `176` validated items (`140` AKT SBA + `36` KFP `select-n`, `0` `validate.py` errors, `pending-fix.json` empty).
+- **StAMPS bank (`content/stamps/scenarios.json`):** All `24` original Calder Springs scenarios (`stamps-001`..`stamps-024`, Circuits A/B/C, 5 rating areas, Yellowbox Creek / Tanners Well / CDAHS) live behind `"AI-reviewed, clinician review pending"`, with `"Report an error"`, ACRRM denylist & markup checks in `scripts/content-check.mjs`, and `materials/stamps/stamps-scenarios.json` passing `check.py` (`0` drafts).
+- **Legal & UX sync:** `terms.md`, `privacy.md`, and `integrity.md` synced with the 18 Dec check-in timing (pre-exam domain self-rating 12–14 Jan only; post-exam study-process survey 16–20 Jan; outcome report from 1 Mar) and `results_email`; clickable HTTPS source links, 3-tier honest review badges, and stale saved-session / retired-ID `renderHub` guards in `src/js/practice.js`.
+
+### Remaining human / future items for Jay
+
+- [ ] Generate Google Workspace DKIM key in Admin Console, add `google._domainkey` TXT record on Cloudflare DNS, and test `hello@examlet.com` delivery to Gmail, Outlook, and a state health inbox.
+- [ ] Manual one-time check of ACRRM's published StAMPS community profile against Calder Springs, Ellery, Yellowbox Creek, and Tanners Well place names (add any clashes to `scripts/content-check.mjs` `DENY_TOWNS`).
+- [ ] Named clinician sign-off: FRACGP reviewer for AKT items (`status` -> `reviewed`, populate `reviewers`); rural generalist + Aboriginal health clinician for StAMPS scenarios (`human_review_needed`).
+- [ ] Replace `entity_name` and `abn` placeholders in `content/site.json` once ABN is registered.
+- [ ] Send Link #1 to 3–5 named registrars (target Tue 22 Dec); Shadow Sitting opens Sun 3 Jan 2027 1 pm AEDT.
+- [ ] Future engineering: build KFP `select-n` practice UI (`36` reviewed KFP items are ready in `materials/question-bank/racgp-akt-kfp.v1.json`) and email delivery for founding confirmations (free tier only, after first users).
+
+Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
 
 ## What Examlet is
 
@@ -134,7 +127,7 @@ growth plan docs, is at `C:\code\examlet\materials\` on Jay's PC (copied 18 Dec 
 other local tools read it there; `materials/README.md` indexes it. Map `/mnt/project-files/X` below to `materials/X`.
 It is gitignored (`materials/`): never commit it or copy its contents into tracked files, because the repo is public.
 
-| Workstream | Status (18 Dec 2026) | Where |
+| Workstream | Status (19 Dec 2026) | Where |
 | --- | --- | --- |
 | Business plan and redesign | Done. Topic-intelligence pivot, free alpha, AKT first then StAMPS, AU$349/AU$449 planned. | https://claude.ai/artifact/YBXqT55bbKRUPz6dQ7wbBi |
 | Original-design appraisal | Done. 2011 design scored 3.5/10; relevance loop worth keeping on our own items only. | https://claude.ai/artifact/SD32KPQvsaZYx5tbugFF9t |
@@ -142,8 +135,8 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
 | Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
-| AKT and KFP question bank | In progress, paused on a usage limit. Drafts, reviews and fixed items (long-key cue fixed, free sources, no real town names). | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
-| StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
+| AKT and KFP question bank | Done (AI-reviewed; human clinician sign-off pending). 176 validated items (140 AKT SBA live in `content/akt/items.json`, 36 KFP `select-n` ready); 0 `validate.py` errors, `pending-fix.json` empty. | `materials/question-bank/` (`racgp-akt-kfp.v1.json`, `SCHEMA.md`, `AUTHOR_BRIEF.md`, `FIX_BRIEF.md`, `STATUS.md`) |
+| StAMPS scenario bank (24 scenarios, Calder Springs) | Done (AI-reviewed; human clinician sign-off pending). All 24 Calder Springs scenarios (`stamps-001`..`stamps-024`, Circuits A/B/C) live in `content/stamps/scenarios.json`; `check.py` passes (`0` drafts). | `materials/stamps/` (`stamps-scenarios.json`, `BLUEPRINT.md`, `SCHEMA.md`, `RULINGS.md`, `STATUS.md`) |
 | Economics model and legal memo | The working files were lost in a cleanup on 18 Dec. What they decided is in this repo: prices and invariants in `src/economics/pricing.mjs`, legal pages and copy rules in `content/legal/`, quality thresholds in `tests/standards.json`. Rebuild the full model only if needed. | this repo |
 
 ## Hosting decision history
@@ -154,33 +147,38 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 3. 18 Dec, same hour: Jay reversed to Cloudflare to keep one stack, on hard conditions: minimal D1, no churn, no scans
    or audits or crons, enforced budgets and rate limits, CI that blocks quota risk. That is what is built (see Rules 1).
 
-## Infrastructure state (18 Dec 2026)
+## Infrastructure state (19 Dec 2026)
 
 - GitHub: public repo. Squash merges only, auto-merge on, branches deleted after merge. Ruleset "main protection"
-  (id 29901292): no deletion or force-push, PR required (0 approvals, conversations resolved, squash only), required
-  check `ci_result`, no bypass. GitHub also switched on "require extra approval for unattributed changes"; if an agent PR
-  waits for an approval it doesn't need, turn that option off in the ruleset.
-- Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` set 18 Dec (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). `GEMINI_API_KEY` is unused
-  since the Gemini review workflow was removed; delete it if nothing else needs it.
+  (id `29901292`): no deletion or force-push, PR required (0 approvals, conversations resolved, squash only), required
+  check `ci_result`, no bypass; `require_extra_approval_for_unattributed_changes` is set to `false`. Merged legacy branches pruned.
+- Secrets: `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` set (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). Unused `GEMINI_API_KEY` secret has been deleted.
 - Review bots (account-wide on all of Jay's repos, set 18 Dec): Codex, CodeRabbit (retry workflow), Sourcery (out of
   free lines until 6 Jan 2027), Copilot (Jay's Copilot Pro: auto-review once when a PR opens, Lite effort, no re-review
   on pushes or drafts; credits exhausted until 1 Jan). Gemini Code Assist is not used: the GitHub app now needs a paid
   Google Cloud project. Never pay for review capacity without Jay's yes.
 - Antigravity (and any IDE agent) as reviewer: when Jay asks, read each open PR's diff, check it against this file,
   AGENTS.md and the cost guard, and post one review comment ending with the tool's attribution. Don't review unasked.
-- Cloudflare: one account; the examlet.com zone is active there. Apex A and www CNAME are proxied legacy records
-  that the Worker routes sit on top of; mail CNAMEs point at secureserver.net. Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
+- Cloudflare: one account; the `examlet.com` zone is active there. Apex A and `www` CNAME are proxied legacy records
+  that the Worker routes sit on top of; verification TXT and 5 Google MX records are untouched. Free-plan `http_ratelimit`
+  rule on `/api/*` (block >30 req/10s) plus DNS `examlet.com` SPF (`v=spf1 include:_spf.google.com ~all`) and
+  `_dmarc.examlet.com` (`p=none`) TXT records are configured; Google Workspace `google._domainkey` DKIM TXT record is
+  still to be added. Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
 - From the Claude cloud container, GitHub repo settings and Actions secrets writes are blocked; do them from Jay's PC.
 
 ## Roadmap
 
-- [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
-- [ ] Before link #1 (target Tue 22 Dec): 30-40 second-checked items, honest "Review pending", inbox delivery tested.
-- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep `akt-00NN` ids),
-      then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
-- [ ] Replace the Wattle Creek StAMPS preview circuit with the 24-scenario Calder Springs set when delivered.
-- [ ] Named FRACGP reviewer; flip items from `draft` to reviewed (validator then requires `reviewers`).
-- [ ] Email delivery for founding confirmations (free tier only, after first users).
+- [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (PR #5); ruleset `29901292` updated (`require_extra_approval_for_unattributed_changes: false`); `GEMINI_API_KEY` deleted; merged legacy branches pruned.
+- [x] Cloudflare Free-plan `http_ratelimit` rule on `/api/*` (block >30 req/10s) and `examlet.com` SPF + `_dmarc` TXT records configured.
+- [x] Replaced `content/akt/items.json` with 140 AI-reviewed AKT SBA items across all 21 units (including `haematology`), and ratcheted `tests/standards.json` `content.long_key_cue_max_fraction` from `0.35` to `0`.
+- [x] Replaced Wattle Creek StAMPS preview with the 24-scenario Calder Springs set (`stamps-001`..`stamps-024`, Circuits A/B/C) behind `"AI-reviewed, clinician review pending"` with `"Report an error"` and ACRRM denylist/markup checks.
+- [x] Synced `terms.md`, `privacy.md`, and `integrity.md` with 18 Dec check-in timing and `results_email`; added clickable HTTPS source links, 3-tier honest review badges, and stale saved-session / retired-ID `renderHub` guards in `src/js/practice.js`.
+- [ ] Generate Google Workspace DKIM key in Admin Console, add `google._domainkey` TXT record on Cloudflare DNS, and test `hello@examlet.com` delivery to Gmail, Outlook, and a state health inbox.
+- [ ] Manual one-time check of ACRRM's published StAMPS community profile against Calder Springs, Ellery, Yellowbox Creek, and Tanners Well place names (add any clashes to `scripts/content-check.mjs` `DENY_TOWNS`).
+- [ ] Named clinician sign-off: FRACGP reviewer for AKT items (`status` -> `reviewed`, populate `reviewers`); rural generalist + Aboriginal health clinician for StAMPS scenarios (`human_review_needed`).
+- [ ] Replace `entity_name` and `abn` placeholders in `content/site.json` once ABN is registered.
+- [ ] Send Link #1 to 3–5 named registrars (target Tue 22 Dec); Shadow Sitting opens Sun 3 Jan 2027 1 pm AEDT.
+- [ ] Future engineering: build KFP `select-n` practice UI (`36` reviewed KFP items are ready in `materials/question-bank/racgp-akt-kfp.v1.json`) and email delivery for founding confirmations (free tier only, after first users).
 - [ ] After results (1 Mar 2027): publish the calibration report; run the success test.
 
 ## What worked, what didn't
