@@ -4333,84 +4333,6 @@
    ]
   },
   {
-   "id": "akt-0073",
-   "exam": "racgp-akt",
-   "format": "sba",
-   "unit": "Dermatology",
-   "unit_id": "dermatology",
-   "topic_id": "dermatology.skin-infections",
-   "topic": "Skin infections and infestations",
-   "contexts": [],
-   "stem": "A 7-year-old boy is brought by his mother for review of a circular, scaly, itchy patch of hair loss on the crown of his scalp that has enlarged over three weeks. He has broken hairs at the surface and mild posterior cervical lymphadenopathy, with no fever or boggy swelling. Skin scrapings and plucked hairs sent last week confirm Trichophyton tonsurans infection. His mother has been applying clotrimazole cream twice daily without improvement.",
-   "lead_in": "What is the most appropriate treatment?",
-   "options": [
-    {
-     "key": "A",
-     "text": "Continue topical clotrimazole cream for six weeks"
-    },
-    {
-     "key": "B",
-     "text": "Oral terbinafine for four weeks"
-    },
-    {
-     "key": "C",
-     "text": "Topical mupirocin ointment twice daily"
-    },
-    {
-     "key": "D",
-     "text": "Oral cefalexin for seven days"
-    },
-    {
-     "key": "E",
-     "text": "Topical betamethasone dipropionate cream"
-    }
-   ],
-   "select_count": 1,
-   "answer": [
-    "B"
-   ],
-   "explanation": "This child has tinea capitis caused by Trichophyton tonsurans. Topical antifungal creams cannot penetrate deeply enough into hair follicles to clear dermatophytes from the hair shaft, so systemic oral antifungal therapy is required. Oral terbinafine is effective against Trichophyton species and is usually given for four weeks, whereas griseofulvin is preferred for Microsporum infections. Adjunctive antifungal shampoo reduces spore shedding and household transmission, alongside avoiding shared combs, hats or pillows. Continuing topical clotrimazole alone will fail. Antibacterials such as mupirocin or cefalexin do not treat dermatophytes unless secondary bacterial infection is present, and potent topical corticosteroids worsen fungal infections.",
-   "option_notes": {
-    "A": "Incorrect: topical antifungal creams cannot penetrate hair follicles deeply enough to cure tinea capitis.",
-    "B": "Correct: tinea capitis caused by Trichophyton tonsurans requires systemic oral antifungal therapy such as oral terbinafine for four weeks.",
-    "C": "Incorrect: topical mupirocin treats superficial bacterial infections and has no activity against dermatophytes.",
-    "D": "Incorrect: oral cefalexin treats bacterial skin infections rather than fungal scalp infection.",
-    "E": "Incorrect: potent topical corticosteroids suppress local immunity and worsen dermatophyte infections."
-   },
-   "difficulty": "easy",
-   "cognitive_level": "application",
-   "sources": [
-    {
-     "title": "Clinical Practice Guidelines: Skin conditions common in children",
-     "publisher": "The Royal Children's Hospital Melbourne",
-     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Skin_conditions_common_in_children/",
-     "version": "Current online edition, accessed 2026-12-19",
-     "accessed": "2026-12-19"
-    },
-    {
-     "title": "Superficial fungal infections",
-     "publisher": "The Royal Australian College of General Practitioners (Australian Journal of General Practice)",
-     "url": "https://www1.racgp.org.au/ajgp/2019/october/superficial-fungal-infections",
-     "version": "AJGP October 2019",
-     "accessed": "2026-12-19"
-    }
-   ],
-   "guideline_version": "RCH Melbourne Skin conditions common in children CPG & RACGP AJGP Superficial fungal infections (2019)",
-   "review_by": "2027-12-18",
-   "written": "2026-12-19",
-   "authors": [
-    "panel:gp-editor-build-c"
-   ],
-   "reviewers": [],
-   "originality": "Written new from the cited public Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
-   "status": "draft",
-   "ai_reviewers": [
-    "panel:hostile-clinical-reviewer-1",
-    "panel:psychometrician",
-    "panel:ai-legal-reviewer"
-   ]
-  },
-  {
    "id": "akt-0074",
    "exam": "racgp-akt",
    "format": "sba",
@@ -10800,6 +10722,84 @@
    "status": "draft",
    "unit_id": "paediatrics",
    "topic_id": "paediatrics.growth-nutrition",
+   "ai_reviewers": [
+    "panel:hostile-clinical-reviewer-1",
+    "panel:psychometrician",
+    "panel:ai-legal-reviewer"
+   ]
+  },
+  {
+   "id": "akt-0159",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Dermatology",
+   "unit_id": "dermatology",
+   "topic_id": "dermatology.skin-infections",
+   "topic": "Skin infections and infestations",
+   "contexts": [],
+   "stem": "A 7-year-old boy is brought by his mother for review of a circular, scaly, itchy patch of hair loss on the crown of his scalp that has enlarged over three weeks. He has broken hairs at the surface and mild posterior cervical lymphadenopathy, with no fever or boggy swelling. Skin scrapings and plucked hairs sent last week confirm Trichophyton tonsurans infection. His mother has been applying clotrimazole cream twice daily without improvement.",
+   "lead_in": "What is the most appropriate treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Continue topical clotrimazole cream for six weeks"
+    },
+    {
+     "key": "B",
+     "text": "Oral terbinafine for four weeks"
+    },
+    {
+     "key": "C",
+     "text": "Topical mupirocin ointment twice daily"
+    },
+    {
+     "key": "D",
+     "text": "Oral cefalexin for seven days"
+    },
+    {
+     "key": "E",
+     "text": "Topical betamethasone dipropionate cream"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "This child has tinea capitis caused by Trichophyton tonsurans. Topical antifungal creams cannot penetrate deeply enough into hair follicles to clear dermatophytes from the hair shaft, so systemic oral antifungal therapy is required. Oral terbinafine is effective against Trichophyton species and is usually given for four weeks, whereas griseofulvin is preferred for Microsporum infections. Adjunctive antifungal shampoo reduces spore shedding and household transmission, alongside avoiding shared combs, hats or pillows. Continuing topical clotrimazole alone will fail. Antibacterials such as mupirocin or cefalexin do not treat dermatophytes unless secondary bacterial infection is present, and potent topical corticosteroids worsen fungal infections.",
+   "option_notes": {
+    "A": "Incorrect: topical antifungal creams cannot penetrate hair follicles deeply enough to cure tinea capitis.",
+    "B": "Correct: tinea capitis caused by Trichophyton tonsurans requires systemic oral antifungal therapy such as oral terbinafine for four weeks.",
+    "C": "Incorrect: topical mupirocin treats superficial bacterial infections and has no activity against dermatophytes.",
+    "D": "Incorrect: oral cefalexin treats bacterial skin infections rather than fungal scalp infection.",
+    "E": "Incorrect: potent topical corticosteroids suppress local immunity and worsen dermatophyte infections."
+   },
+   "difficulty": "easy",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Skin conditions common in children",
+     "publisher": "The Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Skin_conditions_common_in_children/",
+     "version": "Current online edition, accessed 2026-12-19",
+     "accessed": "2026-12-19"
+    },
+    {
+     "title": "Superficial fungal infections",
+     "publisher": "The Royal Australian College of General Practitioners (Australian Journal of General Practice)",
+     "url": "https://www1.racgp.org.au/ajgp/2019/october/superficial-fungal-infections",
+     "version": "AJGP October 2019",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "RCH Melbourne Skin conditions common in children CPG & RACGP AJGP Superficial fungal infections (2019)",
+   "review_by": "2027-12-18",
+   "written": "2026-12-19",
+   "authors": [
+    "panel:gp-editor-build-c"
+   ],
+   "reviewers": [],
+   "originality": "Written new from the cited public Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+   "status": "draft",
    "ai_reviewers": [
     "panel:hostile-clinical-reviewer-1",
     "panel:psychometrician",
