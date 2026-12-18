@@ -142,7 +142,7 @@ function modelAnswer(sc) {
     sc.status === 'draft' ? el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' })) : null);
 }
 
-function runSolo(root, data, sc, { onDone, circuitLabel } = {}) {
+function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
   clear(root);
   const timerNode = el('span', { class: 'timer', role: 'timer', 'aria-label': 'Time remaining' });
   const phase = el('p', { class: 'phase' });
@@ -193,7 +193,7 @@ function runSolo(root, data, sc, { onDone, circuitLabel } = {}) {
   const scoring = () => {
     timer?.stop();
     phase.textContent = 'Review and score';
-    clear(body).append(modelAnswer(sc), scoreSheet(data, sc, () => onDone?.()));
+    clear(body).append(modelAnswer(sc), scoreSheet(data, sc, (t, max) => { onScore?.(t, max); onDone?.(); }));
     if (onDone) body.append(el('button', { class: 'btn', type: 'button', text: 'Next scenario', onclick: () => { recorder?.destroy(); onDone(); } }));
   };
 
@@ -241,21 +241,23 @@ function runCircuit(root, data, circuit) {
   const timerNode = el('span', { class: 'timer', role: 'timer', 'aria-label': 'Time remaining' });
   let i = -1;
   let cleanup = null;
+  const attempt = {};
   const next = () => {
     cleanup?.();
     i += 1;
     if (i >= list.length) {
-      const h = store.get('stamps-history', {});
-      const done = list.filter((s) => h[s.id]);
-      const total = done.reduce((s, x) => s + h[x.id].total, 0);
-      const max = done.reduce((s, x) => s + h[x.id].max, 0);
+      // Only scores saved during this attempt count; skipped scenarios stay unscored.
+      const done = Object.values(attempt);
+      const total = done.reduce((s, x) => s + x.total, 0);
+      const max = done.reduce((s, x) => s + x.max, 0);
       clear(root).append(el('h2', { tabindex: '-1', text: 'Circuit complete' }),
-        el('p', { class: 'stat', text: `${total} / ${max}` }),
-        el('p', { class: 'muted', text: 'Self-scored, saved on this device only.' }),
+        el('p', { class: 'stat', text: done.length ? `${total} / ${max}` : 'Not scored' }),
+        el('p', { class: 'muted', text: `${done.length} of ${list.length} scenarios self-scored in this attempt. Saved on this device only.` }),
         el('a', { class: 'btn', href: '/stamps', text: 'Back to the studio' }));
       return;
     }
-    cleanup = runSolo(root, data, list[i], { onDone: next, circuitLabel: `Scenario ${i + 1} of ${list.length}` });
+    const id = list[i].id;
+    cleanup = runSolo(root, data, list[i], { onDone: next, onScore: (total, max) => { attempt[id] = { total, max }; }, circuitLabel: `Scenario ${i + 1} of ${list.length}` });
   };
   const t = new Countdown(timerNode, CIRCUIT_READ_S, next);
   clear(root).append(

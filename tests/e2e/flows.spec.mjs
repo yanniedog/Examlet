@@ -72,3 +72,20 @@ test('daily plan with nothing due shows a finished state, not an error', async (
   await page.goto('/practice?mode=daily&n=20');
   await expect(page.getByRole('heading', { name: "You're up to date" })).toBeVisible();
 });
+
+test('PMF question accepts one answer only', async ({ page }) => {
+  await page.goto('/akt');
+  await page.evaluate(() => {
+    localStorage.setItem('examlet:v1:sessions-completed', '3');
+    localStorage.setItem('examlet:v1:first-use', String(Date.now() - 30 * 86400000));
+  });
+  const posts = [];
+  page.on('request', (r) => { if (r.url().endsWith('/api/e')) posts.push(JSON.parse(r.postData())); });
+  await page.goto('/practice?mode=tutor&n=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
+  await page.keyboard.press('A');
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('button', { name: 'Very disappointed' }).click();
+  await expect(page.getByRole('button', { name: 'Not disappointed' })).toHaveCount(0);
+  await expect.poll(() => posts.filter((p) => p.kind === 'pmf').length).toBe(1);
+});

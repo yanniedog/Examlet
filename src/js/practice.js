@@ -131,10 +131,13 @@ function pmfCard(root) {
     el('p', { text: 'How would you feel if you could no longer use Examlet?' }),
     el('div', { class: 'row' }, opts.map(([v, label]) => el('button', {
       class: 'btn btn-ghost btn-sm', type: 'button', text: label,
-      onclick: async () => {
+      onclick: async (e) => {
+        if (store.get('pmf-answered', false)) return;
         store.set('pmf-answered', true);
-        await submit({ kind: 'pmf', answer: v });
-        setStatus(status, 'Thank you. That helps us decide what to build.', 'good');
+        // One answer per person: the choices go away as soon as one is picked.
+        e.currentTarget.closest('.row').remove();
+        const res = await submit({ kind: 'pmf', answer: v });
+        setStatus(status, res.ok ? 'Thank you. That helps us decide what to build.' : 'Thanks. We could not send that, but there is no need to answer again.', res.ok ? 'good' : '');
       },
     }))), status);
   root.append(card);
