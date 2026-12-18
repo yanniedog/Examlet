@@ -9,3 +9,6 @@ playwright-report/
 
 # Jay's private 2011 design archive sits in the local working copy on his PC. Never commit it.
 Examlet source archive/
+
+# Private working material copied from the Claude project (strategy, banks, data). Never commit it.
+materials/

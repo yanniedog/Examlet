@@ -24,10 +24,9 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    don't show them. Still to revise against `bundles/`: 001, 002, 003, 006, 009, 011, 012, 015, 017, 018, 019, 022
    (001 has a critical error: tenecteplase age cut-off must be 75+), review the new 021 (melanoma), then human clinician
    sign-off. Rulings: `RULINGS.md`; status: `STATUS.md`.
-6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank were being written in Claude's cloud project
-   folder (`/mnt/project-files/question-bank/fixed/`, `/mnt/project-files/stamps/`). Antigravity can't reach that folder:
-   ask Jay to download those files into `content/` (or a scratch folder) first. Map them into the existing schemas
-   (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
+6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
+   `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
+   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
    `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
 7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
 8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
@@ -128,8 +127,12 @@ Exam calendar for later exams: https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK
 ## Project map (everything outside this repo)
 
 Private material stays out of this public repo; these links open only for Jay. Paths under `/mnt/project-files/` are
-the Claude project's shared folder (cloud). Codex, Cursor and other local tools can't read them: ask Jay to export a
-file if you need it.
+the Claude project's shared folder (cloud).
+
+**Local materials folder:** a full copy of that folder, plus Markdown exports of the business plan, design appraisal and
+growth plan docs, is at `C:\code\examlet\materials\` on Jay's PC (copied 18 Dec 2026). Antigravity, Codex, Cursor and
+other local tools read it there; `materials/README.md` indexes it. Map `/mnt/project-files/X` below to `materials/X`.
+It is gitignored (`materials/`): never commit it or copy its contents into tracked files, because the repo is public.
 
 | Workstream | Status (18 Dec 2026) | Where |
 | --- | --- | --- |
