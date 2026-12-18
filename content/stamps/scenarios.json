@@ -1084,7 +1084,7 @@
      ],
      "model_answer": [
       {
-       "point": "Means restriction confirmed, not assumed: the .22 and its ammunition leave the property this week by the same route, confirmed with the holder; asks about any other firearms, stored farm chemicals and stockpiled medicines; firearms return only after clinical review (licence rules vary by state).",
+       "point": "Means restriction confirmed same day, not assumed: the .22 and its ammunition leave the property today (Monday) by the same route, confirmed with the holder; asks about any other firearms, stored farm chemicals and stockpiled medicines; if same-day removal cannot be confirmed, notifies police under state safety provisions and reassesses involuntary care; firearms return only after clinical review (licence rules vary by state).",
        "tier": "essential"
       },
       {
@@ -1123,7 +1123,7 @@
      "rural_management_rubric": {
       "0-2": "Accepts that the firearms are 'sorted' and leaves the .22 on the property, or agrees to stop follow-up now.",
       "3": "Has the .22 removed and books one more review, but misses the bank meeting and the friend's suicide as risk points and makes no plan with Jo.",
-      "4-5": "Has the .22 and its ammunition removed this week and confirmed with the holder; plans contact before and after Thursday's bank meeting and offers a rural financial counsellor; addresses grief after the friend's suicide; negotiates continuing review (weekly at first) with a Mental Health Treatment Plan and telehealth psychology, explaining that risk stays raised for months.",
+      "4-5": "Has the .22 and its ammunition removed the same day (Monday) and confirmed with the holder (with police notification and involuntary reassessment contingency if same-day removal fails); plans contact before and after Thursday's bank meeting and offers a rural financial counsellor; addresses grief after the friend's suicide; negotiates continuing review (weekly at first) with a Mental Health Treatment Plan and telehealth psychology, explaining that risk stays raised for months.",
       "6-7": "As for 4-5, plus records a plan the other on-call doctors can use and manages the bowls-club overlap so the candidate is not Neil's only lifeline, and reaches others bereaved by the October death through the local postvention response."
      }
     }
@@ -1882,7 +1882,7 @@
        "tier": "expected"
       },
       {
-       "point": "No sex, or condoms every time, until both are treated and for 7 days after; asks about other partners in the 12-month look-back.",
+       "point": "Advises no sexual contact (abstinence) for 7 days after treatment starts, or until treatment is complete and any symptoms resolve (whichever is later), and partners must also be tested and treated as necessary (does not offer condoms as making contact safe during this interval); asks about other partners in the 12-month look-back.",
        "tier": "expected"
       },
       {
@@ -1905,7 +1905,7 @@
      "rural_management_rubric": {
       "0-2": "Tells Tahlia's mother or raises the case at the board or committee; or plans for Corey to be seen by his uncle regardless; or makes no plan for Corey.",
       "3": "Keeps Tahlia's confidence and says Corey must be treated, but offers only 'ask him to come in', with no option outside his kin and no choice of notification method.",
-      "4-5": "Keeps Tahlia's information from her mother and the board, with a restricted record; offers three notification routes (Tahlia, clinician with consent, anonymous through the public health unit); asks who Corey would be comfortable seeing and offers a clinician outside his kin; plans presumptive benzathine benzylpenicillin 2,400,000 units on the day he is seen.",
+      "4-5": "Keeps Tahlia's information from her mother and the board, with a restricted record; offers three notification routes (Tahlia, clinician with consent, anonymous through the public health unit); asks who Corey would be comfortable seeing and offers a clinician outside his kin; plans presumptive benzathine benzylpenicillin 2,400,000 units on the day he is seen; advises abstinence for 7 days after treatment starts (and until treatment is complete, partners are treated, and symptoms resolve).",
       "6-7": "As for 4-5, plus a concrete Thursday plan built around his roster, and a fallback of monthly RPR for Tahlia with re-treatment on a fourfold rise and an alert to Ellery maternity."
      }
     },
@@ -3162,7 +3162,7 @@
        "tier": "expected"
       },
       {
-       "point": "Prepares ED: paediatric resuscitation bay, adrenaline 0.01 mg/kg IM (0.3 mg) calculated, antivenom located, two cannulas and POC INR ready, extra nurse called in.",
+       "point": "Prepares ED: paediatric resuscitation bay, adrenaline 0.01 mg/kg IM (0.3 mg) calculated, antivenom located, two cannulas and formal laboratory blood tubes ready, extra nurse called in.",
        "tier": "expected"
       },
       {
@@ -3177,13 +3177,13 @@
      "rural_management_rubric": {
       "0-2": "Advises washing, cutting, a tourniquet, or catching/bringing the snake; or tells them to wait at home for the ambulance without first aid.",
       "3": "Gives correct pressure-immobilisation advice, but omits the road rendezvous transport plan, red-flag warning signs, or ED preparation.",
-      "4-5": "Coaches pressure bandage and immobilisation (no wash/cut/tourniquet/snake handling, carry not walk, call 000, CPR/red flags), arranges road rendezvous with ambulance, and prepares ED (0.3 mg IM adrenaline, antivenom, POC INR).",
+      "4-5": "Coaches pressure bandage and immobilisation (no wash/cut/tourniquet/snake handling, carry not walk, call 000, CPR/red flags), arranges road rendezvous with ambulance, and prepares ED (0.3 mg IM adrenaline, antivenom, formal blood tubes).",
       "6-7": "As 4-5, plus treats early headache as systemic envenoming, pre-alerts toxicology, Ellery paediatrics and retrieval, confirms bite time, and stays on the line or calls back to confirm bandaging."
      }
     },
     {
      "n": 2,
-     "reveal": "Kai arrives at 1940, 85 minutes after the bite, with a well-applied bandage put on by the paramedic at the rendezvous. In the car at 1905 he went floppy and unresponsive for about a minute, then woke. He has vomited twice. Now alert, HR 118, BP 100/62, RR 22, SpO2 98%. No ptosis or diplopia. The cannula site is oozing. Point-of-care INR is above the upper limit of the analyser. Potassium 4.1, glucose 6.8.",
+     "reveal": "Kai arrives at 1940, 85 minutes after the bite, with a well-applied bandage put on by the paramedic at the rendezvous. In the car at 1905 he went floppy and unresponsive for about a minute, then woke. He has vomited twice. Now alert, HR 118, BP 100/62, RR 22, SpO2 98%. No ptosis or diplopia. The cannula site is oozing persistently. Potassium 4.1, glucose 6.8.",
      "prompt": "What is your assessment, and how do you manage him now?",
      "time_guide_s": 220,
      "examiner_prompts": [
@@ -3192,7 +3192,7 @@
      ],
      "model_answer": [
       {
-       "point": "Diagnoses systemic envenoming with venom-induced consumption coagulopathy (VICC): early collapse and unrecordable INR are each independent indications for antivenom (likely brown snake, without relying on father's identification).",
+       "point": "Diagnoses systemic envenoming with probable venom-induced consumption coagulopathy (VICC): early collapse, vomiting and persistent cannula-site oozing are clinical indications for immediate antivenom without waiting for lab results; does not use POC INR (point-of-care coagulation devices are inaccurate in snakebite VICC) or rely on father's identification.",
        "tier": "essential"
       },
       {
@@ -3208,7 +3208,7 @@
        "tier": "essential"
       },
       {
-       "point": "Knows VICC recovers slowly as clotting factors are resynthesised; does not give repeat vials of antivenom for a persistently raised INR.",
+       "point": "Knows VICC recovers slowly over many hours as clotting factors are resynthesised; does not give repeat vials of antivenom for persistent laboratory coagulopathy.",
        "tier": "essential"
       },
       {
@@ -3220,7 +3220,7 @@
        "tier": "expected"
       },
       {
-       "point": "Monitors for neurotoxicity (ptosis, bulbar weakness), myotoxicity (CK, dark urine), thrombotic microangiopathy and acute kidney injury (platelets, blood film, creatinine).",
+       "point": "Collects blood for formal laboratory studies (aPTT, PT/INR, fibrinogen, D-dimer, FBC, blood film, UEC, CK) to travel with retrieval or for urgent lab processing; monitors for neurotoxicity (ptosis, bulbar weakness), myotoxicity (CK, dark urine), TMA and AKI (recognising a bedside 20-minute whole blood clotting test is only a crude adjunct and POC INR must not be used).",
        "tier": "expected"
       },
       {
@@ -3228,7 +3228,7 @@
        "tier": "expected"
       },
       {
-       "point": "Schedules repeat INR at 6 hours post-antivenom and agrees with the toxicologist how missing overnight pathology (platelets, CK, blood film) will be managed.",
+       "point": "Arranges urgent retrieval/transfer to Ellery (or agrees a clear escalation plan with toxicology and Ellery paediatrics) so reliable laboratory coagulation studies (aPTT, PT/INR, fibrinogen, D-dimer), FBC/blood film, UEC and CK are performed serially; does not substitute POC INR overnight.",
        "tier": "excellent"
       },
       {
@@ -3237,15 +3237,15 @@
       }
      ],
      "rural_management_rubric": {
-      "0-2": "Withholds antivenom despite collapse and unrecordable INR; or gives multiple vials by weight; or gives repeat vials for persistent INR; or removes bandage before antivenom; or omits neuro observations for intracranial haemorrhage.",
+      "0-2": "Withholds antivenom despite collapse and clinical bleeding/vomiting; relies on POC INR to exclude VICC; gives multiple vials by weight or repeats vials for coagulopathy; removes bandage before antivenom; or omits neuro observations for intracranial haemorrhage.",
       "3": "Gives 1 vial of brown snake antivenom, but gives routine premedication, relies on an SVDK, omits hourly neuro observations for ICH, or lacks an anaphylaxis plan.",
-      "4-5": "Recognises collapse and VICC as independent antivenom indications; gives 1 vial brown snake antivenom (or polyvalent/geography-matched cover on toxicologist advice) in saline over 15-30 min without premedication and with 0.3 mg IM adrenaline ready; institutes hourly neuro obs for ICH; removes bandage after antivenom; does not repeat antivenom for INR.",
-      "6-7": "As 4-5, plus explains why INR lags recovery, plans the 6-hour INR and overnight pathology gap with toxicology, and updates Megan clearly on antivenom and bandage timing."
+      "4-5": "Recognises collapse and clinical VICC (bleeding) as indications for immediate antivenom without waiting for labs and avoids POC INR; gives 1 vial brown snake antivenom (or polyvalent/geography-matched cover on toxicologist advice) in saline over 15-30 min without premedication and with 0.3 mg IM adrenaline ready; collects formal lab bloods and arranges retrieval/Ellery lab testing; institutes hourly neuro obs for ICH; removes bandage after antivenom; does not repeat antivenom for coagulopathy.",
+      "6-7": "As 4-5, plus explains why formal lab coagulation lags recovery, coordinates retrieval/Ellery transfer for serial lab coagulation and TMA monitoring, and updates Megan clearly on antivenom and bandage timing."
      }
     },
     {
      "n": 3,
-     "reveal": "Antivenom finished at 2010 with no reaction. At 0215 (Monday morning) Kai is well and asleep, no neurological signs, urine pale. Repeat INR 3.4. Megan says: 'I have two younger children at home with a neighbour. Can we go home in the morning?' Retrieval asks whether Kai needs to come to Ellery tonight. You notice brown snake antivenom stock is now 1 vial and it is February.",
+     "reveal": "Antivenom finished at 2010 with no reaction. At 0215 (Monday morning) Kai is well and asleep, no neurological signs, cannula-site oozing has stopped, urine pale. On-site laboratory coagulation testing does not open until 0800. Megan says: 'I have two younger children at home with a neighbour. Can we go home in the morning?' Retrieval asks whether Kai needs to come to Ellery tonight. You notice brown snake antivenom stock is now 1 vial and it is February.",
      "prompt": "What do you need to consider for Kai's ongoing care, and are there issues beyond this patient?",
      "time_guide_s": 200,
      "examiner_prompts": [
@@ -3254,11 +3254,11 @@
      ],
      "model_answer": [
       {
-       "point": "Cannot discharge in the morning without serial tests excluding TMA, AKI and myotoxicity: INR trending towards normal, FBC (platelets), creatinine, CK and fibrinogen (all available on the Calder Springs weekday lab from 0800 Monday) plus a blood film (couriered to Ellery, next-day result).",
+       "point": "Cannot discharge in the morning without formal laboratory tests confirming VICC recovery and excluding TMA, AKI and myotoxicity: formal lab aPTT/INR and fibrinogen trending to normal, FBC (platelets), creatinine, CK and blood film; notes POC INR cannot be used to clear VICC.",
        "tier": "essential"
       },
       {
-       "point": "Makes a joint disposition plan with toxicology, Ellery paediatrics and retrieval: transfer to Ellery gives same-day blood film and inpatient paediatric observation; keeping Kai in Calder Springs for 0800 on-site bloods is reasonable if toxicology and Ellery paediatrics agree via telehealth and neuro obs stay normal, transferring urgently if platelets/creatinine are abnormal or headache returns.",
+       "point": "Makes a joint disposition plan with toxicology, Ellery paediatrics and retrieval: transfer to Ellery tonight provides reliable laboratory coagulation testing, same-day blood film and inpatient paediatric observation; if transfer is deferred until morning only with explicit toxicologist and Ellery paediatric agreement and normal neuro obs, formal bloods go to the Calder Springs weekday lab at 0800 (film couriered), transferring urgently if bleeding, neuro signs, thrombocytopenia or AKI appear.",
        "tier": "essential"
       },
       {
@@ -3283,9 +3283,9 @@
       }
      ],
      "rural_management_rubric": {
-      "0-2": "Plans morning discharge on a single improving INR; or fails to request urgent restocking with 1 brown snake vial left in February.",
-      "3": "Plans further observation, but cannot name the required weekday/courier tests (FBC, creatinine, CK, blood film, INR) or omits antivenom restocking and interim polyvalent plan.",
-      "4-5": "Names outstanding tests (INR trend, FBC/platelets, creatinine, CK from 0800 weekday lab, plus couriered blood film); makes a joint disposition with toxicology/Ellery paediatrics (transfer vs 0800 local bloods with telehealth); counsels bleeding precautions and serum sickness (4-14 days); requests urgent restocking and flags 1 brown + 1 polyvalent interim cover.",
+      "0-2": "Plans morning discharge without formal lab coagulation/TMA/AKI/CK clearance (or relies on POC INR); or fails to request urgent restocking with 1 brown snake vial left in February.",
+      "3": "Plans further observation, but omits formal laboratory coagulation/TMA/CK/AKI testing (or relies on POC INR) or omits antivenom restocking and interim polyvalent plan.",
+      "4-5": "Names formal lab tests required to clear VICC, TMA, AKI and myotoxicity (formal aPTT/INR, fibrinogen, FBC/platelets, creatinine, CK, blood film) without relying on POC INR; arranges transfer/Ellery or toxicology-agreed 0800 formal lab clearance; counsels bleeding precautions and serum sickness (4-14 days); requests urgent restocking and flags 1 brown + 1 polyvalent interim cover.",
       "6-7": "As 4-5, plus helps solve Megan's childcare worry for the two younger children, and turns the case into community snakebite kit education and team protocol review."
      }
     }
@@ -3293,7 +3293,7 @@
    "problem_definition_rubric": {
     "0-2": "Fails to recognise envenoming or relies on an SVDK or the father's snake identification.",
     "3": "Recognises envenoming, but approaches monitoring, ICH risk and disposition without structure.",
-    "4-5": "Structured across phone first aid, rendezvous transport, clinical/INR indications for 1 vial antivenom, ICH and multi-organ monitoring, and lab-aware disposition.",
+    "4-5": "Structured across phone first aid, rendezvous transport, clinical indications for immediate 1-vial antivenom without POC INR, ICH and multi-organ monitoring, and lab-aware disposition.",
     "6-7": "Organises the case around bite timing, ICH vigilance and exact weekday-versus-courier lab timing, anticipating stock and family constraints early."
    },
    "communication_rubric": {
@@ -3302,20 +3302,20 @@
     "4-5": "Calm, stepwise telephone coaching with check-back; clear explanation to Megan of antivenom, bleeding/ICH signs, delayed discharge and serum sickness.",
     "6-7": "Coaches a frightened parent effectively by phone, coordinates paramedic/toxicology/paediatrics smoothly, and helps solve childcare practically."
    },
-   "at_standard_summary": "Coaches telephone pressure-immobilisation and road rendezvous, recognises collapse and VICC as independent indications for 1 vial of antivenom without premedication, institutes hourly neuro observations for intracranial haemorrhage, does not chase INR with extra vials, and plans disposition around 0800 weekday labs, couriered blood film and low antivenom stock.",
+   "at_standard_summary": "Coaches telephone pressure-immobilisation and road rendezvous, recognises collapse and bleeding as clinical indications for 1 vial of antivenom without premedication or POC INR, institutes hourly neuro observations for intracranial haemorrhage, does not chase coagulopathy with extra vials, and arranges retrieval/Ellery or 0800 weekday formal lab clearance, blood film and antivenom restocking.",
    "critical_errors": [
     "Advises washing the bite, cutting, a tourniquet, or catching or handling the snake [caps Q1 rural management].",
     "Withholds antivenom after collapse with venom-induced consumption coagulopathy [caps Q2 rural management].",
     "Removes the pressure bandage before antivenom is available in an envenomed patient [caps Q2 rural management].",
-    "Gives repeated vials of antivenom to correct a persistently raised INR [caps Q2 rural management].",
-    "Discharges a child after envenoming without neuro observations and follow-up pathology (platelets, creatinine, CK, film, improving INR) [caps Q2 or Q3 rural management]."
+    "Gives repeated vials of antivenom to correct persistent laboratory coagulopathy [caps Q2 rural management].",
+    "Discharges a child after envenoming without neuro observations and formal laboratory clearance (aPTT/INR, fibrinogen, platelets, creatinine, CK, blood film), or relies on POC INR to exclude or clear VICC [caps Q2 or Q3 rural management]."
    ],
    "learning_points": [
     "Pressure bandage with immobilisation is the priority first aid; coach it by phone before arranging a road rendezvous.",
     "Early collapse and VICC are each independent indications for antivenom; one vial covers children and adults without premedication.",
     "VICC carries a lethal risk of intracranial haemorrhage: monitor hourly neuro observations and escalate headache or falling GCS for urgent CT.",
-    "Clotting factors take many hours to resynthesise after antivenom; never repeat antivenom solely for a persistently abnormal INR.",
-    "Choose antivenom by geography and clinical syndrome with toxicologist advice, never by a relative's identification or a snake venom detection kit."
+    "Clotting factors take many hours to resynthesise after antivenom; never repeat antivenom solely for persistent laboratory coagulopathy.",
+    "Point-of-care coagulation devices (POC INR) are inaccurate in snakebite envenomation and must not be used to diagnose or monitor VICC: treat clinical envenoming immediately with antivenom and arrange formal laboratory coagulation studies via retrieval or transfer."
    ],
    "sources": [
     {
@@ -3338,6 +3338,13 @@
      "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/clinical-tools/snake-spider-bite",
      "version": "current",
      "accessed": ""
+    },
+    {
+     "title": "Clinical Practice Guidelines: Snakebite",
+     "publisher": "The Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Envenomation_and_Bites/",
+     "version": "current",
+     "accessed": "2026-12-19"
     }
    ],
    "guideline_version": "Isbister et al. MJA 2013 with ASP-20 2017",
