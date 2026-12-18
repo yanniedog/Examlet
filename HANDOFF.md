@@ -10,7 +10,8 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    If it waits for an approval it doesn't need, turn off "require extra approval for unattributed changes" in ruleset 29901292.
 2. **Deploy:** Jay adds repo secret `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on
    examlet.com). Then re-run the Deploy workflow on main and check https://examlet.com/api/health.
-3. **Before deploy goes live:** review examlet.com DNS in Cloudflare; the Worker custom domains need the apex and www free.
+3. **DNS:** the Worker uses zone routes `examlet.com/*` and `www.examlet.com/*` over the existing proxied apex A record
+   (old host 210.18.194.13) and www CNAME. Leave those records proxied; deleting or un-proxying them takes the site down.
    Keep any MX/TXT records.
 4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` has 74 reviewed items (50 AKT,
    24 select-n KFP), 0 validator errors, `unit_id` on each (new unit `haematology` must be added to `content/akt/units.json`).
@@ -85,7 +86,7 @@ npm test           # unit (content, copy, cost guard, API) then Playwright (axe,
 ## Deploy
 
 `deploy.yml` runs on every push to `main`: full tests, then finds or creates the D1 database (Oceania), applies
-migrations, `wrangler deploy` (custom domains examlet.com and www), smoke test. It needs two repo secrets set once by Jay:
+migrations, `wrangler deploy` (zone routes examlet.com/* and www.examlet.com/*), smoke test. It needs two repo secrets set once by Jay:
 `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on the examlet.com zone) and
 `CLOUDFLARE_ACCOUNT_ID`. Without them the deploy is skipped with a notice. Emergency stop for writes: set the Worker
 variable `WRITES` to `off` in the Cloudflare dashboard. Recommended extra fence (free): a Cloudflare WAF rate-limiting
@@ -153,17 +154,17 @@ file if you need it.
   (id 29901292): no deletion or force-push, PR required (0 approvals, conversations resolved, squash only), required
   check `ci_result`, no bypass. GitHub also switched on "require extra approval for unattributed changes"; if an agent PR
   waits for an approval it doesn't need, turn that option off in the ruleset.
-- Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` still needed for deploys. `GEMINI_API_KEY` is unused
+- Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` set 18 Dec (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). `GEMINI_API_KEY` is unused
   since the Gemini review workflow was removed; delete it if nothing else needs it.
 - Review bots: Codex (active), CodeRabbit (retry workflow), Sourcery (out of free lines until 6 Jan 2027),
   gemini-code-assist.
-- Cloudflare: one account; the examlet.com zone is active there. DNS records not yet reviewed (the laptop's token lacks
-  DNS read). Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
+- Cloudflare: one account; the examlet.com zone is active there. Apex A and www CNAME are proxied legacy records
+  that the Worker routes sit on top of; mail CNAMEs point at secureserver.net. Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
 - From the Claude cloud container, GitHub repo settings and Actions secrets writes are blocked; do them from Jay's PC.
 
 ## Roadmap
 
-- [ ] Jay: add the `CLOUDFLARE_API_TOKEN` secret so `main` deploys; review examlet.com DNS for records that clash with the Worker custom domains (keep any MX records).
+- [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
 - [ ] Before link #1 (target Tue 22 Dec): 30-40 second-checked items, honest "Review pending", inbox delivery tested.
 - [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep `akt-00NN` ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
