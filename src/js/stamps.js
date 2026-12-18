@@ -146,8 +146,10 @@ function scoreSheet(data, sc, onSave) {
     rows, el('div', { class: 'row between' }, el('div', {}, el('p', { class: 'muted', text: 'Total' }), total), save), status);
 }
 
-function reviewPill(sc) {
-  return sc.status === 'reviewed' ? el('p', {}, el('span', { class: 'pill pill-good', text: 'Reviewed by the Examlet expert panel' })) : null;
+function aboutScenario(sc) {
+  return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this scenario' }),
+    el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
+    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Last reviewed ${sc.written}.` : ''}` }));
 }
 
 function townDetails(setting, label = 'Full town profile') {
@@ -188,8 +190,7 @@ function modelAnswer(sc) {
         el('input', { type: 'checkbox' }), el('span', {}, m.tier && m.tier !== 'expected' ? el('strong', { text: `${m.tier}: ` }) : null, m.point))))))),
     sc.pitfalls ? el('div', {}, el('p', { class: 'lead', text: 'Common pitfalls' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null,
     sc.learning_points ? el('div', {}, el('p', { class: 'lead', text: 'Learning points' }), el('ul', {}, sc.learning_points.map((p) => el('li', { text: p })))) : null,
-    el('p', { class: 'refs' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    reviewPill(sc));
+    aboutScenario(sc));
 }
 
 function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
@@ -264,7 +265,6 @@ function runExaminer(root, data, sc) {
     el('div', { class: 'note' }, el('p', {}, 'Run this over your own video call. Send your partner the candidate view: ', el('a', { href: candidateLink, text: 'candidate link' }), '. Read each question aloud; reveal new information only when you reach it. Nothing passes through Examlet.')),
     el('div', { class: 'studio' },
       el('div', { class: 'stack' },
-        reviewPill(sc),
         briefCard(data, sc, 'Candidate reads'),
         sc.questions.map((q) => el('div', { class: 'card' },
           el('p', { class: 'phase', text: `Question ${q.n}` }),
@@ -285,7 +285,6 @@ function runCandidate(root, data, sc) {
       el('div', { class: 'row' }, timerNode,
         el('button', { class: 'btn btn-sm', type: 'button', text: 'Reading timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, READ_S); timer.start(); } }),
         el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Answer timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, ANSWER_S); timer.start(); } }))),
-    reviewPill(sc),
     briefCard(data, sc),
     el('p', { class: 'muted', text: 'Your partner will read the questions aloud.' }));
 }
