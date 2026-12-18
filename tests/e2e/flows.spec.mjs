@@ -89,3 +89,15 @@ test('PMF question accepts one answer only', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Not disappointed' })).toHaveCount(0);
   await expect.poll(() => posts.filter((p) => p.kind === 'pmf').length).toBe(1);
 });
+
+test('Shadow Sitting result stays readable after submissions close', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-12T00:00:00Z'));
+  await page.goto('/shadow');
+  await page.evaluate(() => {
+    localStorage.setItem('examlet:v1:shadow-result:akt-2027.1', JSON.stringify({ pct: 72, at: '2027-01-05T00:00:00Z' }));
+    localStorage.setItem('examlet:v1:shadow-submitted', JSON.stringify('akt-2027.1'));
+  });
+  await page.goto('/practice?mode=shadow');
+  await expect(page.getByRole('heading', { name: 'Your Shadow Sitting result' })).toBeVisible();
+  await expect(page.getByText('72%')).toBeVisible();
+});

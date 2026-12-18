@@ -352,7 +352,10 @@ class Session {
     const score = await readiness();
     $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
 
-    if (this.cfg.mode === 'shadow') root.append(await this.shadowPanel(pct));
+    if (this.cfg.mode === 'shadow') {
+      store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });
+      root.append(await this.shadowPanel(pct));
+    }
 
     const bars = el('div', { class: 'bars' });
     for (const [unit, u] of Object.entries(perUnit).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n)) {
@@ -417,9 +420,21 @@ async function mount(root) {
   };
   if (mode === 'shadow') {
     const now = Date.now();
+    const mine = store.get(`shadow-result:${site.shadow.id}`, null);
+    if (now > Date.parse(site.shadow.closes) && mine && !params.has('preview')) {
+      // Submissions are closed, but your own result and the comparison stay readable.
+      const session = new Session(root, cfg, bank);
+      clear(root).append(el('h2', { tabindex: '-1', text: 'Your Shadow Sitting result' }),
+        el('p', { class: 'score-ring', text: `${mine.pct}%` }), await session.shadowPanel(mine.pct));
+      return;
+    }
     if (now < Date.parse(site.shadow.opens) || now > Date.parse(site.shadow.closes)) {
       if (!params.has('preview')) {
-        clear(root).append(el('div', { class: 'note' }, el('p', { text: `The Shadow Sitting is open from ${new Date(site.shadow.opens).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' })} to ${new Date(site.shadow.closes).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' })}. Until then, try an exam simulation.` }),
+        const fmt = (iso) => new Date(iso).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
+        const text = now > Date.parse(site.shadow.closes)
+          ? `The Shadow Sitting closed on ${fmt(site.shadow.closes)}. You can still sit a timed simulation.`
+          : `The Shadow Sitting is open from ${fmt(site.shadow.opens)} to ${fmt(site.shadow.closes)}. Until then, try an exam simulation.`;
+        clear(root).append(el('div', { class: 'note' }, el('p', { text }),
           el('a', { class: 'btn', href: '/practice?mode=exam&n=50', text: 'Start a simulation' })));
         return;
       }

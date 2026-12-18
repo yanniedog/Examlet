@@ -84,6 +84,10 @@ class Recorder {
     this.btn.textContent = 'Stop recording';
     this.status.replaceChildren(el('span', { class: 'rec-dot', 'aria-hidden': 'true' }), ' Recording. Nothing is uploaded.');
   }
+  /** Stop recording (if on) and keep the audio for playback. */
+  finish() {
+    if (this.rec && this.rec.state === 'recording') this.rec.stop();
+  }
   destroy() {
     if (this.rec && this.rec.state === 'recording') this.rec.stop();
     if (this.url) URL.revokeObjectURL(this.url);
@@ -192,6 +196,7 @@ function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
 
   const scoring = () => {
     timer?.stop();
+    recorder?.finish();
     phase.textContent = 'Review and score';
     clear(body).append(modelAnswer(sc), scoreSheet(data, sc, (t, max) => { onScore?.(t, max); onDone?.(); }));
     if (onDone) body.append(el('button', { class: 'btn', type: 'button', text: 'Next scenario', onclick: () => { recorder?.destroy(); onDone(); } }));
