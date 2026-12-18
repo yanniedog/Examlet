@@ -4,6 +4,7 @@
     "/",
     "/akt",
     "/practice",
+    "/kfp",
     "/shadow",
     "/stamps",
     "/checkin",
@@ -21,6 +22,9 @@
       "debrief"
     ],
     "/practice": [
+      "practice"
+    ],
+    "/kfp": [
       "practice"
     ],
     "/pricing": [

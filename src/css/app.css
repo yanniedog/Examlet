@@ -158,9 +158,13 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .option[aria-pressed="true"] .key { background: var(--accent); color: var(--accent-ink); }
 .option.is-correct { border-color: var(--good); background: var(--good-soft); }
 .option.is-wrong { border-color: var(--bad); background: var(--bad-soft); }
+.option.is-missed { border-color: var(--good); border-style: dashed; }
 .option:disabled { cursor: default; }
 .explain { margin-top: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s5); }
 .refs { font-size: var(--fs-sm); color: var(--ink-2); }
+.about > summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.option-notes { padding-left: var(--s5); }
+.option-notes li + li { margin-top: var(--s2); }
 .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: var(--s2); max-width: none; padding: 0; list-style: none; }
 .palette li { margin: 0; }
 .palette button { width: 100%; min-height: 44px; border-radius: var(--r-sm); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 600 var(--fs-sm)/1 var(--font); cursor: pointer; }

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 
 test('landing page: answer five questions by keyboard, no account', async ({ page }) => {
   await page.goto('/');
@@ -100,4 +101,111 @@ test('Shadow Sitting result stays readable after submissions close', async ({ pa
   await page.goto('/practice?mode=shadow');
   await expect(page.getByRole('heading', { name: 'Your Shadow Sitting result' })).toBeVisible();
   await expect(page.getByText('72%')).toBeVisible();
+});
+
+async function kfpCase(page, items) {
+  const stem = await page.locator('.question .stem').textContent();
+  return items.find((i) => i.stem === stem);
+}
+
+test('KFP: reached from /akt, select up to N, check, explanation and a full set to results', async ({ page }) => {
+  const items = (await (await page.request.get('/data/kfp-items.json')).json()).items;
+  await page.goto('/akt');
+  await page.getByRole('link', { name: /KFP cases/ }).click();
+  await expect(page).toHaveURL(/\/kfp$/);
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  const total = Number((await page.locator('.app-bar .muted').textContent()).match(/of (\d+)/)[1]);
+  for (let n = 0; n < total; n += 1) {
+    await expect(page.locator('.question .stem')).toBeVisible();
+    const it = await kfpCase(page, items);
+    const check = page.getByRole('button', { name: 'Check answer' });
+    await expect(check).toBeDisabled();
+    const wrong = it.options.filter((o) => !it.answer.includes(o.key)).map((o) => o.key);
+    const picks = n === 0 ? [...it.answer.slice(1), wrong[0]] : it.answer;
+    for (const k of picks) await page.locator(`.option[data-key="${k}"]`).click();
+    // One more than asked is refused, not silently added.
+    const extra = it.options.find((o) => !picks.includes(o.key)).key;
+    await page.locator(`.option[data-key="${extra}"]`).click();
+    await expect(page.locator(`.option[data-key="${extra}"]`)).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.getByText(/Unselect one to change your answer/)).toBeVisible();
+    await check.click();
+    const explain = page.locator('.explain');
+    const n1 = it.select_count;
+    await expect(explain.locator('.pill')).toHaveText(n === 0 ? `${n1 - 1} of ${n1} correct` : `${n1} of ${n1} correct`);
+    await expect(explain).toContainText(`Answer: ${it.answer.join(', ')}`);
+    await expect(explain).toContainText(it.explanation.slice(0, 60));
+    await expect(page.locator('.option.is-correct')).toHaveCount(n === 0 ? n1 - 1 : n1);
+    if (n === 0) {
+      await expect(page.locator('.option.is-wrong')).toHaveCount(1);
+      await expect(page.locator('.option.is-missed')).toHaveCount(1);
+      const about = explain.locator('details.about').filter({ hasText: 'About this question' });
+      await expect(about).not.toHaveAttribute('open', '');
+      await expect(about.getByText(/expert panel of AI clinician reviewers/)).toBeHidden();
+      await about.locator('summary').click();
+      await expect(about.getByText(`Last reviewed ${it.written}`)).toBeVisible();
+      await expect(about.getByText(it.sources[0].title, { exact: false })).toBeVisible();
+    }
+    await page.getByRole('button', { name: n === total - 1 ? 'See results' : 'Next case' }).click();
+  }
+  await expect(page.getByRole('heading', { name: 'KFP practice: results' })).toBeVisible();
+  const ids = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('examlet:v1:kfp-history'))));
+  expect(ids.length).toBe(total);
+  await page.reload();
+  await expect(page.getByText(`${total} of ${items.length}`)).toBeVisible();
+});
+
+test('KFP: an unfinished set can be resumed', async ({ page }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByRole('button', { name: 'Next case' }).click();
+  const stem = await page.locator('.question .stem').textContent();
+  await page.reload();
+  await expect(page.getByText('Unfinished set')).toBeVisible();
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await expect(page.locator('.question .stem')).toHaveText(stem);
+  await expect(page.locator('.app-bar .muted')).toHaveText(/^Case 2 of/);
+});
+
+test('KFP: no review labels on the front end', async ({ page }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  const visible = await page.locator('main').innerText();
+  expect(visible).not.toMatch(/pending|in progress|needs verification|AI-drafted|clinician review|draft|reviewers?:|panel:/i);
+});
+
+for (const width of [375, 1280]) {
+  for (const scheme of ['light', 'dark']) {
+    test(`KFP answered case: axe ${scheme} ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme });
+      await page.setViewportSize({ width, height: width === 375 ? 667 : 800 });
+      await page.goto('/kfp');
+      await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+      await page.locator('.option').first().click();
+      await page.locator('.option').nth(1).click();
+      await page.getByRole('button', { name: 'Check answer' }).click();
+      await page.locator('.explain details.about summary').first().click();
+      const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((x) => x.target.join(' ')).slice(0, 3).join(', ')}`)).toEqual([]);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    });
+  }
+}
+
+test('KFP answered case: tap targets on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  const small = await page.evaluate((min) => [...document.querySelectorAll('main button, main .btn, main summary')]
+    .filter((n) => n.offsetParent !== null)
+    .map((n) => ({ n, r: n.getBoundingClientRect() }))
+    .filter(({ r }) => r.width > 0 && r.height < min)
+    .map(({ n, r }) => `${n.tagName}.${n.className} "${(n.textContent || '').trim().slice(0, 30)}" ${Math.round(r.height)}px`), 44);
+  expect(small).toEqual([]);
 });

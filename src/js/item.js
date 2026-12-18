@@ -1,0 +1,39 @@
+// Shared item furniture for AKT and KFP: the collapsed "About this question" panel
+// (sources and review note) and the "Report an error" dialog.
+import { checkNote } from './guard.js';
+import { el, submit, setStatus, dialog } from './core.js';
+
+export function citation(item, onReport) {
+  return el('div', { class: 'refs' },
+    el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this question' }),
+      el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }),
+        item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
+      el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI clinician reviewers. Last reviewed ${item.written}.` })),
+    el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' }));
+}
+
+export function reportDialog(item) {
+  const status = el('p', { class: 'status', role: 'status' });
+  const kind = el('select', { id: 'err-kind', name: 'kind' },
+    ['incorrect-answer', 'outdated-guideline', 'unclear-wording', 'typo', 'other'].map((k) =>
+      el('option', { value: k, text: k.replace('-', ' ').replace(/^\w/, (c) => c.toUpperCase()) })));
+  const note = el('textarea', { id: 'err-note', name: 'note', maxlength: '280', rows: '3' });
+  const send = el('button', { class: 'btn', type: 'submit', text: 'Send report' });
+  const form = el('form', {},
+    el('p', { text: `Item ${item.id}. Thank you: every confirmed error goes on the public error log.` }),
+    el('div', { class: 'field' }, el('label', { for: 'err-kind', text: 'What is wrong?' }), kind),
+    el('div', { class: 'field' }, el('label', { for: 'err-note', text: 'Details (optional, up to 280 characters)' }),
+      note, el('span', { class: 'hint', text: 'Please do not include personal information or any content from a real exam.' })),
+    send, status);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const problem = await checkNote(note.value);
+    if (problem) { setStatus(status, problem, 'bad'); return; }
+    send.disabled = true;
+    const res = await submit({ kind: 'report', item: item.id, problem: kind.value, note: note.value.trim() });
+    if (res.ok) { setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
+    else { setStatus(status, res.error || 'Could not send. Please check your connection and try again.', 'bad'); }
+    send.disabled = false;
+  });
+  dialog('Report an error', form);
+}

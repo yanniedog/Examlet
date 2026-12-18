@@ -1,8 +1,11 @@
 // Content validation shared by the build and the unit tests.
 // Returns a list of human-readable problems; empty means valid.
 const ITEM_ID = /^akt-[a-z0-9-]+$/;
+const KFP_ID = /^kfp-[a-z]{2,4}-\d{3}$/;
+const COUNT_WORDS = { 2: 'TWO', 3: 'THREE', 4: 'FOUR' };
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const KEYS = 'ABCDEFGHIJ';
+const KEYS_KFP = 'ABCDEFGHIJKLMNOP';
 
 export function validateItems(items, units) {
   const p = [];
@@ -45,6 +48,52 @@ export function validateItems(items, units) {
   return p;
 }
 
+export function validateKfp(kfp, units) {
+  const p = [];
+  const unitIds = new Set(units.units.map((u) => u.id));
+  const seenIds = new Set();
+  const seenStems = new Set();
+  const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
+  if (kfp.schema_version !== 1) p.push('kfp: schema_version must be 1');
+  if (!Array.isArray(kfp.items) || kfp.items.length === 0) p.push('kfp: items required');
+  for (const it of kfp.items || []) {
+    const at = `kfp ${it.id}`;
+    if (!KFP_ID.test(it.id)) p.push(`${at}: bad id`);
+    if (seenIds.has(it.id)) p.push(`${at}: duplicate id`);
+    seenIds.add(it.id);
+    if (it.exam !== 'racgp-kfp' || it.format !== 'select-n') p.push(`${at}: only racgp-kfp select-n items are supported`);
+    if (!unitIds.has(it.unit_id)) p.push(`${at}: unknown unit_id ${it.unit_id}`);
+    if (!it.topic) p.push(`${at}: topic required`);
+    if (words(it.stem) < 40 || words(it.stem) > 160) p.push(`${at}: stem should be 40-160 words`);
+    const n = it.select_count;
+    if (![2, 3, 4].includes(n)) p.push(`${at}: select_count must be 2, 3 or 4`);
+    else if (!new RegExp(`\\b${COUNT_WORDS[n]}\\b`).test(it.lead_in || '')) p.push(`${at}: lead_in must state the number to select (${COUNT_WORDS[n]})`);
+    const opts = it.options || [];
+    if (opts.length < 8 || opts.length > 16) p.push(`${at}: KFP items need 8-16 options`);
+    opts.forEach((o, i) => { if (o.key !== KEYS_KFP[i]) p.push(`${at}: option keys must run A, B, C...`); });
+    const texts = opts.map((o) => String(o.text || '').trim().toLowerCase());
+    if (texts.some((t) => !t)) p.push(`${at}: empty option`);
+    if (new Set(texts).size !== texts.length) p.push(`${at}: duplicate options`);
+    if (texts.some((t) => /\b(all|none) of the above\b/.test(t))) p.push(`${at}: "all/none of the above" not allowed`);
+    const ans = Array.isArray(it.answer) ? it.answer : [];
+    if (ans.length !== n || new Set(ans).size !== ans.length) p.push(`${at}: answer needs exactly select_count distinct keys`);
+    if (ans.some((k) => !opts.some((o) => o.key === k))) p.push(`${at}: answer key not among options`);
+    const notes = it.option_notes || {};
+    if (opts.some((o) => !String(notes[o.key] || '').trim())) p.push(`${at}: option_notes needs a note for every option`);
+    if (words(it.explanation) < 40) p.push(`${at}: explanation too short`);
+    if (!Array.isArray(it.sources) || it.sources.length < 1 || it.sources.some((s) => !s.title || !s.publisher)) p.push(`${at}: needs at least one source with title and publisher`);
+    for (const f of ['review_by', 'written']) if (!DATE.test(it[f] || '')) p.push(`${at}: ${f} must be YYYY-MM-DD`);
+    if (!it.guideline_version) p.push(`${at}: guideline_version required`);
+    if (!it.originality || !/original|written new/i.test(it.originality)) p.push(`${at}: originality statement required`);
+    if (it.status !== 'reviewed') p.push(`${at}: only panel-reviewed items ship (status must be reviewed)`);
+    if (!Array.isArray(it.reviewers) || it.reviewers.length === 0) p.push(`${at}: reviewed items must name reviewers`);
+    const stemKey = String(it.stem || '').trim().toLowerCase().slice(0, 120);
+    if (seenStems.has(stemKey)) p.push(`${at}: duplicate stem`);
+    seenStems.add(stemKey);
+  }
+  return p;
+}
+
 export function validateStamps(st) {
   const p = [];
   if (st.exam !== 'acrrm-stamps') p.push('stamps: exam must be acrrm-stamps');
@@ -80,11 +129,11 @@ export function validateSite(site) {
   return p;
 }
 
-export function validateContent({ site, items, units, stamps, labs, errata }) {
-  const p = [...validateSite(site), ...validateItems(items, units), ...validateStamps(stamps)];
+export function validateContent({ site, items, kfp, units, stamps, labs, errata }) {
+  const p = [...validateSite(site), ...validateItems(items, units), ...validateKfp(kfp, units), ...validateStamps(stamps)];
   if (!labs.groups || labs.groups.length === 0) p.push('lab values missing');
   if (!Array.isArray(errata.entries)) p.push('errata.entries must be an array');
-  const itemIds = new Set(items.items.map((i) => i.id));
+  const itemIds = new Set([...items.items, ...kfp.items].map((i) => i.id));
   for (const e of errata.entries) if (!itemIds.has(e.item_id)) p.push(`errata: unknown item ${e.item_id}`);
   return p;
 }

@@ -1,0 +1,2214 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "kfp-cvs-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Cardiovascular",
+      "topic": "New HFrEF: initiating the four foundational medicine classes",
+      "stem": "A 64-year-old man presents with six weeks of exertional breathlessness and ankle swelling that has now settled with a short course of furosemide. Echocardiography shows LVEF 30% with global hypokinesis. He is NYHA class II and euvolaemic. He does not have diabetes. BP 128/76 mmHg, HR 80 bpm sinus rhythm, potassium 4.4 mmol/L, eGFR 62 mL/min/1.73 m2. No history of angioedema, asthma or bradycardia.",
+      "lead_in": "Select the FOUR most appropriate medicines to start or plan now.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Digoxin"
+        },
+        {
+          "key": "B",
+          "text": "Perindopril"
+        },
+        {
+          "key": "C",
+          "text": "Aspirin"
+        },
+        {
+          "key": "D",
+          "text": "Bisoprolol"
+        },
+        {
+          "key": "E",
+          "text": "Ibuprofen"
+        },
+        {
+          "key": "F",
+          "text": "Dapagliflozin"
+        },
+        {
+          "key": "G",
+          "text": "Verapamil"
+        },
+        {
+          "key": "H",
+          "text": "Furosemide daily"
+        },
+        {
+          "key": "I",
+          "text": "Perindopril combined with losartan"
+        },
+        {
+          "key": "J",
+          "text": "Spironolactone"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "D",
+        "F",
+        "J"
+      ],
+      "explanation": "The 2022 Australian consensus statement recommends that people with HFrEF be started on four classes as soon as practical: an ARNI (preferred) or ACE inhibitor, a heart failure beta blocker, an MRA and an SGLT2 inhibitor such as dapagliflozin or empagliflozin. Perindopril is acceptable first, with a later switch to an ARNI. Doses start low and are doubled one drug at a time every 2 to 4 weeks, with potassium and renal function monitored. Diuretics are only for congestion, verapamil harms in LV systolic dysfunction, digoxin is not first line, NSAIDs worsen fluid retention and renal function, and ACE inhibitor plus ARB is not recommended.",
+      "option_notes": {
+        "A": "Digoxin is not first-line therapy for HFrEF.",
+        "B": "Correct: ACE inhibitor (ARNI preferred) is a foundational class.",
+        "C": "Aspirin has no role in HFrEF treatment.",
+        "D": "Correct: heart failure beta blocker is foundational.",
+        "E": "NSAIDs worsen heart failure and kidney function.",
+        "F": "Correct: SGLT2 inhibitor is now a foundational class, with or without diabetes.",
+        "G": "Verapamil is harmful in LV systolic dysfunction.",
+        "H": "He is euvolaemic; diuretics are for congestion only.",
+        "I": "Dual renin-angiotensin blockade increases hyperkalaemia and renal risk.",
+        "J": "Correct: MRA is foundational, with potassium and eGFR monitoring."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Consensus statement on the current pharmacological prevention and management of heart failure (Sindone et al)",
+          "publisher": "Medical Journal of Australia",
+          "url": "https://www.mja.com.au/journal/2022/217/4/consensus-statement-current-pharmacological-prevention-and-management-heart",
+          "version": "MJA 2022;217(4):212-217",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Up-titrating heart failure medicines: a practical guide",
+          "publisher": "NPS MedicineWise",
+          "url": "https://www.nps.org.au/news/up-titrating-heart-failure-medicines",
+          "version": "Web page, undated (based on 2018 Australian HF guideline)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "2022 MJA consensus; NHFA/CSANZ 2018 HF guideline",
+      "review_by": "2027-03-31",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "cardiovascular"
+    },
+    {
+      "id": "kfp-cvs-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Cardiovascular",
+      "topic": "New AF with reduced LVEF",
+      "stem": "A 68-year-old woman has new persistent AF. She has mild palpitations and fatigue for two weeks. She has hypertension and type 2 diabetes. Examination: irregularly irregular pulse 108 bpm, BP 134/80 mmHg, no signs of fluid overload. ECG confirms AF. Transthoracic echo shows LVEF 35% and normal valves. She is haemodynamically stable. eGFR is 75 mL/min/1.73 m2 and she drinks minimal alcohol.",
+      "lead_in": "Select the TWO most appropriate management steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start apixaban"
+        },
+        {
+          "key": "B",
+          "text": "Start aspirin alone"
+        },
+        {
+          "key": "C",
+          "text": "Start warfarin in preference to a DOAC"
+        },
+        {
+          "key": "D",
+          "text": "Start verapamil for rate control"
+        },
+        {
+          "key": "E",
+          "text": "Start a beta blocker for rate control"
+        },
+        {
+          "key": "F",
+          "text": "Urgent synchronised DC cardioversion in the practice"
+        },
+        {
+          "key": "G",
+          "text": "Start digoxin as first-line rate control"
+        },
+        {
+          "key": "H",
+          "text": "No anticoagulation until her bleeding risk score is calculated"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "A",
+        "E"
+      ],
+      "explanation": "Her CHA2DS2-VA score is 4 (LV systolic dysfunction, age 65 to 74, hypertension and diabetes each score 1), so anticoagulation is recommended. In non-valvular AF a DOAC such as apixaban is preferred to warfarin, and aspirin is not advised for stroke prevention. Long-term rate control normally uses a beta blocker or a non-dihydropyridine calcium channel blocker, but verapamil and diltiazem should be avoided with LV systolic dysfunction, so a beta blocker is the appropriate choice. Digoxin is second line. She is stable, so urgent cardioversion is not required. New AF with reduced LVEF also merits cardiology referral to consider tachycardia-mediated cardiomyopathy and rhythm control.",
+      "option_notes": {
+        "A": "Correct: DOAC preferred for stroke prevention at a score of 4.",
+        "B": "Aspirin is not recommended for stroke prevention in AF.",
+        "C": "DOACs are recommended over warfarin when starting.",
+        "D": "Verapamil should be avoided with LVEF 35%.",
+        "E": "Correct: beta blocker is first-line rate control and suitable with reduced LVEF.",
+        "F": "She is stable; urgent cardioversion is not indicated.",
+        "G": "Digoxin is second-line.",
+        "H": "Bleeding scores should not be used to avoid anticoagulation."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "National Heart Foundation of Australia and CSANZ: Australian clinical guidelines for the diagnosis and management of atrial fibrillation 2018",
+          "publisher": "Medical Journal of Australia",
+          "url": "https://www.mja.com.au/journal/2018/209/8/national-heart-foundation-australia-and-cardiac-society-australia-and-new",
+          "version": "2018",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "2018 Heart Foundation/CSANZ AF guideline",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "cardiovascular"
+    },
+    {
+      "id": "kfp-res-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Respiratory",
+      "topic": "COPD: follow-up after an exacerbation",
+      "contexts": [
+        "Older people"
+      ],
+      "stem": "A 72-year-old woman returns for review one week after an exacerbation treated with 5 days of prednisolone and 5 days of doxycycline. It is her first exacerbation in two years. She is back to baseline with SpO2 94% on room air. She has moderate COPD on a long-acting muscarinic antagonist and says she often misses doses because the inhaler is hard to use. She has no written action plan.",
+      "lead_in": "Select the TWO most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue prednisolone for a further two weeks at a lower dose"
+        },
+        {
+          "key": "B",
+          "text": "Start long-term azithromycin to prevent further exacerbations"
+        },
+        {
+          "key": "C",
+          "text": "Check inhaler technique and adherence, and address the device problem"
+        },
+        {
+          "key": "D",
+          "text": "Start triple ICS-LABA-LAMA therapy now, before addressing inhaler use"
+        },
+        {
+          "key": "E",
+          "text": "Prescribe a home nebuliser for routine daily use"
+        },
+        {
+          "key": "F",
+          "text": "Repeat chest X-ray and CT chest to exclude persistent infection"
+        },
+        {
+          "key": "G",
+          "text": "Cease the long-acting muscarinic antagonist and rely on reliever alone"
+        },
+        {
+          "key": "H",
+          "text": "Provide a written COPD action plan and consider a rescue pack"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "H"
+      ],
+      "explanation": "After an exacerbation, COPD-X follow-up includes documenting the event, reviewing inhaler technique and adherence, reinforcing the COPD action plan, and considering a rescue pack of prednisolone and/or antibiotics for people who can recognise an exacerbation and complete a 5-day course. This woman has an obvious modifiable problem in her device use and no written plan. Stepping up therapy is for frequent or severe exacerbations once these basics are addressed. Extended steroid courses add harm without benefit, she has recovered clinically so repeat imaging is unnecessary, and stopping her maintenance bronchodilator would be a step backwards.",
+      "option_notes": {
+        "A": "Her course is complete and she has recovered.",
+        "B": "Long-term macrolide is for frequent exacerbations after optimising other measures.",
+        "C": "Correct: poor technique and adherence are a likely driver of exacerbations.",
+        "D": "Stepping up before fixing inhaler use is premature after a single exacerbation.",
+        "E": "Not indicated; correct device and technique matter more.",
+        "F": "She has recovered clinically, so repeat imaging is not needed.",
+        "G": "Maintenance bronchodilator should continue and be made easier to use.",
+        "H": "Correct: action plan and rescue pack shorten time to treatment."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "COPD-X: Managing exacerbation algorithm",
+          "publisher": "Lung Foundation Australia",
+          "url": "https://lungfoundation.com.au/wp-content/uploads/2025/06/Managing_Exacerbation-Algorithm_Digital_Final.pdf",
+          "version": "2025",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "COPD-X exacerbation algorithm 2025",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "respiratory"
+    },
+    {
+      "id": "kfp-eme-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Emergency medicine and rural procedural practice",
+      "topic": "Anaphylaxis: partial response to first adrenaline dose",
+      "stem": "A 32-year-old woman, 60 kg, developed urticaria, throat tightness and wheeze 15 minutes after eating at a restaurant, and is brought to your practice. You gave adrenaline 0.5 mg IM to the outer thigh 5 minutes ago. She remains wheezy, with persistent throat tightness. BP is 84/50 mmHg, HR 126 bpm. She is lying flat and has IV access.",
+      "lead_in": "Select the FOUR most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give IV hydrocortisone as the priority treatment"
+        },
+        {
+          "key": "B",
+          "text": "Repeat IM adrenaline 0.5 mg now"
+        },
+        {
+          "key": "C",
+          "text": "Give IV promethazine for the urticaria"
+        },
+        {
+          "key": "D",
+          "text": "Give 0.9% saline 20 mL/kg IV rapidly"
+        },
+        {
+          "key": "E",
+          "text": "Give subcutaneous adrenaline into the upper arm"
+        },
+        {
+          "key": "F",
+          "text": "Give nebulised salbutamol and delay further adrenaline"
+        },
+        {
+          "key": "G",
+          "text": "Keep her lying flat and do not let her stand or walk"
+        },
+        {
+          "key": "H",
+          "text": "Give an intravenous adrenaline 0.5 mg bolus via the cannula with ECG monitoring"
+        },
+        {
+          "key": "I",
+          "text": "Give oral prednisolone and reassess in 30 minutes before any more adrenaline"
+        },
+        {
+          "key": "J",
+          "text": "Arrange ambulance transfer for at least 4 hours of observation after the last dose"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "D",
+        "G",
+        "J"
+      ],
+      "explanation": "Persisting symptoms 5 minutes after the first dose call for a repeat IM adrenaline dose, with further doses every 5 minutes as needed. Hypotension is treated with rapid IV normal saline at 20 mL/kg. She stays lying flat, and standing or walking can precipitate collapse. After two doses with continuing hypotension she needs ambulance transfer, and observation of at least 4 hours after the last adrenaline dose happens in the emergency department rather than the practice. Antihistamines, especially sedating injectables, do not treat airway or circulatory compromise and may worsen hypotension. Steroids are not first-line, salbutamol is an adjunct that must not delay adrenaline, and the subcutaneous route is inferior.",
+      "option_notes": {
+        "A": "Adrenaline remains the priority, not steroids.",
+        "B": "Correct: inadequate response at 5 minutes calls for a repeat dose.",
+        "C": "Promethazine does not treat airway or circulatory compromise and may cause hypotension.",
+        "D": "Correct: treats persistent hypotension.",
+        "E": "The IM route is recommended; subcutaneous is slower.",
+        "F": "Salbutamol is an adjunct and must not delay adrenaline.",
+        "G": "Correct: upright posture risks cardiovascular collapse.",
+        "H": "IV bolus adrenaline is unsafe outside a monitored setting.",
+        "I": "Steroids are slow-acting and do not replace further adrenaline.",
+        "J": "Correct: she needs ED-level care and at least 4 hours of observation."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "ASCIA guidelines: acute management of anaphylaxis",
+          "publisher": "Australasian Society of Clinical Immunology and Allergy",
+          "url": "https://allergy.org.au/hp/papers/acute-management-of-anaphylaxis-guidelines",
+          "version": "2023 (content updated January 2023)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "ASCIA 2023 anaphylaxis guidelines",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "emergency-rural"
+    },
+    {
+      "id": "kfp-ren-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Renal and urology",
+      "topic": "New CKD in an Aboriginal woman with hypertension",
+      "contexts": [
+        "Aboriginal and Torres Strait Islander health"
+      ],
+      "stem": "A 52-year-old Aboriginal woman attends her annual health check. She has hypertension and knee osteoarthritis, and has been taking over-the-counter ibuprofen daily. She does not have diabetes (HbA1c 5.6%). BP is 148/88 mmHg. eGFR has been 41 mL/min/1.73 m2 on three tests over four months and uACR 62 mg/mmol on three tests. Potassium is 4.6 mmol/L. Urinary studies and imaging have not been done.",
+      "lead_in": "Select the FOUR most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Switch ibuprofen to celecoxib for her knee pain"
+        },
+        {
+          "key": "B",
+          "text": "Early referral to nephrology"
+        },
+        {
+          "key": "C",
+          "text": "Add a thiazide diuretic before any ACE inhibitor"
+        },
+        {
+          "key": "D",
+          "text": "Start an ACE inhibitor or ARB"
+        },
+        {
+          "key": "E",
+          "text": "Start prednisolone for presumed glomerulonephritis"
+        },
+        {
+          "key": "F",
+          "text": "Combine an ACE inhibitor with an ARB from the outset"
+        },
+        {
+          "key": "G",
+          "text": "Stop regular ibuprofen and use paracetamol instead"
+        },
+        {
+          "key": "H",
+          "text": "Arrange a kidney biopsy through the practice"
+        },
+        {
+          "key": "I",
+          "text": "Midstream urine and renal tract ultrasound"
+        },
+        {
+          "key": "J",
+          "text": "Start spironolactone before the ACE inhibitor"
+        },
+        {
+          "key": "K",
+          "text": "Order a 24-hour urine collection"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "D",
+        "G",
+        "I"
+      ],
+      "explanation": "She has confirmed CKD G3b A3 with hypertension. Albuminuria warrants an ACE inhibitor or ARB regardless of baseline BP or eGFR, and regular NSAID use should be stopped because it is nephrotoxic and works against renin-angiotensin blockade. Referral is indicated because uACR is persistently 30 mg/mmol or more (RACGP National guide and KHA referral advice). A midstream urine and renal tract ultrasound form part of the initial work-up. Combining an ACE inhibitor with an ARB is not normally done, a thiazide or MRA first adds nothing compared with ACE inhibitor therapy, and biopsy or steroids are specialist decisions.",
+      "option_notes": {
+        "A": "Celecoxib is also an NSAID and is nephrotoxic.",
+        "B": "Correct: persistent uACR of 30 mg/mmol or more meets referral criteria.",
+        "C": "A thiazide first does not address albuminuria.",
+        "D": "Correct: first-line for albuminuric CKD.",
+        "E": "Steroids for presumed glomerulonephritis are a specialist decision after work-up.",
+        "F": "Dual blockade is not normally recommended.",
+        "G": "Correct: NSAID cessation is essential for kidney protection.",
+        "H": "Biopsy is a specialist decision.",
+        "I": "Correct: part of the investigation of confirmed CKD.",
+        "J": "MRAs are not first-line and risk hyperkalaemia.",
+        "K": "Not needed; uACR is the standard."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "National guide to a preventive health assessment for Aboriginal and Torres Strait Islander people: Chronic kidney disease",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/national-guide/chronic-kidney-disease",
+          "version": "Web chapter, edition not stated on page",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Chronic Kidney Disease (CKD) Management in Primary Care, 5th edition",
+          "publisher": "Kidney Health Australia",
+          "url": "https://jcu.pressbooks.pub/app/uploads/sites/119/2024/09/KHA-CKD-Handbook-5th-Ed-July2024.pdf",
+          "version": "5th edition, July 2024",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP National guide CKD chapter; KHA CKD Handbook 5th ed 2024",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "renal-urology"
+    },
+    {
+      "id": "kfp-ren-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Renal and urology",
+      "topic": "CKD and diabetes: sick day medication management",
+      "contexts": [
+        "Older people"
+      ],
+      "stem": "A 71-year-old man has type 2 diabetes, CKD G3b and hypertension. His medicines are metformin, perindopril, dapagliflozin, indapamide, atorvastatin, levothyroxine, low-dose aspirin and paracetamol as needed. He phones with 2 days of vomiting and diarrhoea, dizziness on standing and low urine output. He is afebrile and able to sip fluids. You arrange same-day review.",
+      "lead_in": "Select the FOUR medicines he should withhold during this illness.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Atorvastatin"
+        },
+        {
+          "key": "B",
+          "text": "Perindopril"
+        },
+        {
+          "key": "C",
+          "text": "Levothyroxine"
+        },
+        {
+          "key": "D",
+          "text": "Metformin"
+        },
+        {
+          "key": "E",
+          "text": "Paracetamol"
+        },
+        {
+          "key": "F",
+          "text": "Dapagliflozin"
+        },
+        {
+          "key": "G",
+          "text": "Low-dose aspirin"
+        },
+        {
+          "key": "H",
+          "text": "Indapamide"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "D",
+        "F",
+        "H"
+      ],
+      "explanation": "Kidney Health Australia lists medicines to pause during acute illness with poor fluid intake or volume depletion (the SADMANS group): sulfonylureas, ACE inhibitors, diuretics, metformin, ARBs, NSAIDs and SGLT2 inhibitors. They restart once he is eating and drinking normally. For this man perindopril (risk of AKI), metformin (lactic acidosis), dapagliflozin (volume depletion and euglycaemic ketoacidosis) and indapamide (diuretic) should be paused. Atorvastatin, levothyroxine, paracetamol and low-dose aspirin are not on the list. NSAIDs should be avoided and not newly started.",
+      "option_notes": {
+        "A": "Not on the sick-day list.",
+        "B": "Correct: ACE inhibitor.",
+        "C": "Not on the sick-day list and should continue.",
+        "D": "Correct: metformin.",
+        "E": "Safe analgesic choice.",
+        "F": "Correct: SGLT2 inhibitor.",
+        "G": "Low-dose aspirin is not on the sick-day list.",
+        "H": "Correct: diuretic."
+      },
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Chronic Kidney Disease (CKD) Management in Primary Care, 5th edition",
+          "publisher": "Kidney Health Australia",
+          "url": "https://jcu.pressbooks.pub/app/uploads/sites/119/2024/09/KHA-CKD-Handbook-5th-Ed-July2024.pdf",
+          "version": "5th edition, July 2024",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "KHA CKD Handbook 5th ed 2024",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-cardioresp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "renal-urology"
+    },
+    {
+      "id": "kfp-end-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Endocrine and metabolic",
+      "topic": "Diabetes screening at an adult health check for an Aboriginal young adult",
+      "contexts": [
+        "Aboriginal and Torres Strait Islander health"
+      ],
+      "stem": "A 26-year-old Aboriginal woman presents for her first Medicare 715 health check at an Aboriginal Community Controlled Health Service. She feels well. Her BMI is 29 kg/m2, blood pressure is normal and she does not smoke. She has never been screened for diabetes, and her aunt has type 2 diabetes. She is not pregnant.",
+      "lead_in": "Select the TWO most appropriate actions regarding diabetes detection.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Test every 3 years from age 18 because her BMI is below 30"
+        },
+        {
+          "key": "B",
+          "text": "75 g oral glucose tolerance test as the first test"
+        },
+        {
+          "key": "C",
+          "text": "Laboratory fasting plasma glucose or HbA1c today"
+        },
+        {
+          "key": "D",
+          "text": "Calculate an AUSDRISK score and test only if it is high"
+        },
+        {
+          "key": "E",
+          "text": "Random capillary glucose alone, with no confirmation if normal"
+        },
+        {
+          "key": "F",
+          "text": "Plan to repeat diabetes testing annually at the adult health check"
+        },
+        {
+          "key": "G",
+          "text": "Offer a 75 g OGTT only if her fasting glucose is raised"
+        },
+        {
+          "key": "H",
+          "text": "Repeat testing every 5 years if the first result is normal"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "F"
+      ],
+      "explanation": "The National Guide advises screening Aboriginal and Torres Strait Islander people for type 2 diabetes from age 18 rather than 40, using fasting plasma glucose, random venous glucose or HbA1c, ideally by laboratory test, and repeating it every year as part of the adult health check. AUSDRISK has limited use in this population, so people should go straight to blood testing. An OGTT is for equivocal results. Waiting for symptoms delays detection, and a 5-year interval is too long. Annual testing is a clear example of Aboriginal and Torres Strait Islander status changing the recommended starting age and frequency.",
+      "option_notes": {
+        "A": "Screening starts at 18 for her and is annual, not every 3 years.",
+        "B": "OGTT is for equivocal results, not first-line.",
+        "C": "Correct: laboratory glucose or HbA1c now.",
+        "D": "AUSDRISK has limited use and should not gate testing.",
+        "E": "A single normal random capillary glucose is not an adequate screen.",
+        "F": "Correct: annual repeat testing is recommended.",
+        "G": "An OGTT is not tied to a raised fasting glucose here; laboratory testing is the first step.",
+        "H": "Annual rather than 5-yearly testing is recommended."
+      },
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "National guide to a preventive health assessment for Aboriginal and Torres Strait Islander people: Type 2 diabetes prevention and early detection",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/national-guide/chapter-12-type-2-diabetes-prevention-and-early-de",
+          "version": "National Guide, 3rd edition web chapter",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP National Guide chapter on type 2 diabetes",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "endocrine"
+    },
+    {
+      "id": "kfp-gas-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Gastroenterology and hepatology",
+      "topic": "Positive iFOBT: GP follow-up",
+      "contexts": [],
+      "stem": "A 47-year-old woman brings in a letter reporting a positive national bowel screening kit, which she requested herself earlier this year. She is well, with no rectal bleeding, change in bowel habit, weight loss or abdominal pain. She has no family history of bowel cancer. She has mild haemorrhoids that occasionally itch. She takes no anticoagulants and is fit for day-surgery procedures.",
+      "lead_in": "Select the TWO most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Repeat the immunochemical kit in 6 months"
+        },
+        {
+          "key": "B",
+          "text": "Arrange CT colonography first"
+        },
+        {
+          "key": "C",
+          "text": "Advise that follow-up colonoscopy applies only from age 50 onwards"
+        },
+        {
+          "key": "D",
+          "text": "Refer for colonoscopy"
+        },
+        {
+          "key": "E",
+          "text": "Reassure that haemorrhoids explain the result"
+        },
+        {
+          "key": "F",
+          "text": "Discuss the result and take a symptom and family history"
+        },
+        {
+          "key": "G",
+          "text": "Request CEA level as the screening test of choice"
+        },
+        {
+          "key": "H",
+          "text": "Perform flexible sigmoidoscopy only"
+        },
+        {
+          "key": "I",
+          "text": "Advise rescreening with a kit in 2 years"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "D",
+        "F"
+      ],
+      "explanation": "After a positive national screening kit, the program step ends and the GP continues care: discuss the result, assess symptoms and family history, and refer for colonoscopy. People aged 45 to 49 enter the program by requesting a kit, but a positive result in this group is followed up in the same way as in older people. The pathway sends reminders when no colonoscopy is reported, so prompt follow-up is expected. A positive immunochemical test should not be put down to haemorrhoids, because colonoscopy examines the whole colon and allows biopsy and polypectomy. Repeat kits, CEA and rescreening at 2 years are not appropriate, and sigmoidoscopy or CT colonography under-evaluate the proximal colon.",
+      "option_notes": {
+        "A": "Repeating the test delays diagnosis.",
+        "B": "CT colonography is not first-line after a positive screen.",
+        "C": "A positive kit at any eligible age needs colonoscopy; the 45 to 49 group is not exempt.",
+        "D": "Correct: colonoscopy is the follow-up test.",
+        "E": "Haemorrhoids are not an accepted explanation without colonoscopy.",
+        "F": "Correct: discuss the result and take symptom and family history.",
+        "G": "CEA is not a screening test.",
+        "H": "Sigmoidoscopy does not examine the whole colon.",
+        "I": "Rescreening ignores the positive result."
+      },
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "National Bowel Cancer Screening Program participant screening pathway",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/sites/default/files/2025-10/national-bowel-cancer-screening-program-participant-screening-pathway.pdf",
+          "version": "October 2025",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "National Bowel Cancer Screening Program participant screening pathway (Oct 2025)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "gastroenterology"
+    },
+    {
+      "id": "kfp-gas-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Gastroenterology and hepatology",
+      "topic": "Suspected coeliac disease: appropriate testing",
+      "contexts": [],
+      "stem": "A 38-year-old man has had 8 months of bloating, loose stools and intermittent fatigue. He eats bread and pasta daily. Haemoglobin is normal and ferritin 24 microgram/L. His brother has type 1 diabetes. He has not changed his diet and has not seen a specialist. You suspect coeliac disease and are following an adult diagnostic pathway.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Advise him to start a gluten-free diet now to see whether symptoms resolve"
+        },
+        {
+          "key": "B",
+          "text": "Order HLA-DQ2/DQ8 typing as the initial diagnostic test"
+        },
+        {
+          "key": "C",
+          "text": "Order tTG-IgA with total IgA (or tTG-IgA with DGP-IgG)"
+        },
+        {
+          "key": "D",
+          "text": "Diagnose coeliac disease on positive serology and begin a gluten-free diet"
+        },
+        {
+          "key": "E",
+          "text": "Ask him to continue eating gluten until testing is complete"
+        },
+        {
+          "key": "F",
+          "text": "Order antigliadin IgA alone"
+        },
+        {
+          "key": "G",
+          "text": "Refer for gastroscopy with multiple duodenal biopsies if serology is positive"
+        },
+        {
+          "key": "H",
+          "text": "Order anti-endomysial antibody as sole screening test"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "E",
+        "G"
+      ],
+      "explanation": "Coeliac testing needs the person to be eating gluten. First-line serology is tTG-IgA with total IgA, or tTG-IgA with DGP-IgG, because around 2 to 3% of people with coeliac disease are IgA deficient. In adults a positive serology result is not diagnostic alone: multiple small-bowel biopsies are needed, and a gluten-free diet should not begin until a specialist confirms the diagnosis. Starting the diet first would invalidate later testing. HLA typing can only help exclude the disease, and antigliadin IgA alone is not recommended.",
+      "option_notes": {
+        "A": "Starting a gluten-free diet first invalidates testing.",
+        "B": "HLA typing is not an initial diagnostic test.",
+        "C": "Correct: guideline-endorsed first-line serology.",
+        "D": "Serology alone is not diagnostic.",
+        "E": "Correct: gluten exposure is required for valid results.",
+        "F": "Antigliadin IgA alone is not recommended.",
+        "G": "Correct: biopsy confirms the diagnosis if serology positive.",
+        "H": "Not the recommended first-line test."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Testing for coeliac disease (health professionals)",
+          "publisher": "Coeliac Australia",
+          "url": "https://coeliac.org.au/health-professionals/testing-for-coeliac-disease",
+          "version": "Current web page",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Coeliac Australia testing page (current)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "gastroenterology"
+    },
+    {
+      "id": "kfp-hae-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Haematology",
+      "topic": "Iron deficiency anaemia in a man: work-up and treatment",
+      "contexts": [],
+      "stem": "A 72-year-old woman has had 4 months of fatigue. She has no gastrointestinal symptoms, takes no NSAIDs or anticoagulants, and eats a mixed diet. Haemoglobin is 98 g/L, MCV 71 fL and ferritin 5 microgram/L. Her last national bowel screening kit 18 months ago was negative. She has no cardiac symptoms, no active infection and no previous gastrointestinal surgery, and she can take oral iron.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Capsule endoscopy as first-line investigation"
+        },
+        {
+          "key": "B",
+          "text": "Faecal occult blood test to decide whether endoscopy is needed"
+        },
+        {
+          "key": "C",
+          "text": "Oral ferrous iron replacement"
+        },
+        {
+          "key": "D",
+          "text": "Refer for upper and lower gastrointestinal endoscopy"
+        },
+        {
+          "key": "E",
+          "text": "Multivitamin with low-dose iron daily"
+        },
+        {
+          "key": "F",
+          "text": "Tissue transglutaminase IgA with total IgA"
+        },
+        {
+          "key": "G",
+          "text": "Immediate intravenous iron"
+        },
+        {
+          "key": "H",
+          "text": "Blood transfusion"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "D",
+        "F"
+      ],
+      "explanation": "In men and postmenopausal women, iron deficiency anaemia is investigated as gastrointestinal blood loss. Bidirectional endoscopy should be routinely considered, as about 1 in 10 has a GI malignancy, and faecal occult blood tests should not steer that decision. Coeliac serology, starting with tTG-IgA and checking IgA status, belongs in the work-up. Oral iron is first-line replacement when tolerated. Intravenous iron is kept for intolerance, malabsorption, ongoing losses or urgent need, and capsule endoscopy follows normal bidirectional endoscopy. Low-iron multivitamins are ineffective, and transfusion is not needed for stable anaemia of this degree.",
+      "option_notes": {
+        "A": "Capsule endoscopy follows unremarkable bidirectional endoscopy.",
+        "B": "FOBT should not guide investigation of iron deficiency.",
+        "C": "Correct: oral iron is first-line.",
+        "D": "Correct: bidirectional endoscopy.",
+        "E": "Low-iron multivitamins are ineffective.",
+        "F": "Correct: coeliac serology.",
+        "G": "No indication for IV iron in this stable patient who can take oral iron.",
+        "H": "Transfusion is not indicated for stable anaemia."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Updating the diagnosis and management of iron deficiency in the era of routine ferritin testing",
+          "publisher": "Medical Journal of Australia",
+          "url": "https://www.mja.com.au/journal/2024/221/7/updating-diagnosis-and-management-iron-deficiency-era-routine-ferritin-testing",
+          "version": "MJA 2024;221(7)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "MJA 2024;221(7)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "haematology"
+    },
+    {
+      "id": "kfp-inf-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Infectious disease and immunisation",
+      "topic": "Rheumatic heart disease in pregnancy",
+      "contexts": [
+        "Aboriginal and Torres Strait Islander health",
+        "Pregnancy"
+      ],
+      "stem": "A 24-year-old Aboriginal woman attends for her first antenatal visit at 9 weeks. She has known moderate rheumatic heart disease with mitral stenosis diagnosed by echocardiography after rheumatic fever at age 13. She is on 4-weekly intramuscular benzathine benzylpenicillin and her last dose was 3 weeks ago. She reports mild exertional breathlessness. She takes no anticoagulants and has not seen a dentist for 2 years. Her clinic is 2 hours from the nearest hospital.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange echocardiography at 28 weeks only"
+        },
+        {
+          "key": "B",
+          "text": "Phone the cardiologist or specialist team urgently to arrange pregnancy review"
+        },
+        {
+          "key": "C",
+          "text": "Review in 6 weeks by the clinic nurse and refer only if breathlessness worsens"
+        },
+        {
+          "key": "D",
+          "text": "Arrange dental review and discuss endocarditis prophylaxis for dental procedures"
+        },
+        {
+          "key": "E",
+          "text": "Switch to oral azithromycin daily"
+        },
+        {
+          "key": "F",
+          "text": "Continue 4-weekly benzathine penicillin G throughout the pregnancy"
+        },
+        {
+          "key": "G",
+          "text": "Cease benzathine penicillin during pregnancy"
+        },
+        {
+          "key": "H",
+          "text": "Start prophylactic low-molecular-weight heparin from the first trimester"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "F"
+      ],
+      "explanation": "Pregnancy in a woman with suspected or proven rheumatic heart disease calls for urgent specialist referral, initially by phone, especially with exertional breathlessness. Secondary prophylaxis with benzathine penicillin G should carry on through pregnancy, because stopping exposes her to recurrent rheumatic fever. People with established RHD need endocarditis prophylaxis for high-risk dental procedures, and regular dental review is part of prevention. Echocardiography, not auscultation, defines valve disease and is needed early. Anticoagulation is a specialist decision, and delaying referral risks decompensation as blood volume rises.",
+      "option_notes": {
+        "A": "Echocardiography is needed early, with specialist input, not only at 28 weeks.",
+        "B": "Correct: pregnancy with RHD needs urgent specialist input.",
+        "C": "Breathlessness with moderate mitral stenosis in pregnancy needs prompt specialist review.",
+        "D": "Correct: dental review and endocarditis prophylaxis.",
+        "E": "Azithromycin is not the preferred regimen.",
+        "F": "Correct: secondary prophylaxis continues through pregnancy.",
+        "G": "Stopping prophylaxis exposes her to recurrent rheumatic fever.",
+        "H": "Anticoagulation is a specialist decision and is not routine for mitral stenosis without atrial fibrillation or thrombus."
+      },
+      "difficulty": "hard",
+      "cognitive_level": "analysis",
+      "sources": [
+        {
+          "title": "National guide: Acute rheumatic fever and rheumatic heart disease",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/national-guide/chapter-10-acute-rheumatic-fever-and-rheumatic-hea",
+          "version": "National Guide web chapter",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Australian guideline for prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease (3rd edition, 2020)",
+          "publisher": "RHD Australia",
+          "url": "https://www.rhdaustralia.org.au/arf-rhd-guideline",
+          "version": "3rd edition 2020; landing page opened 2026-12-18 did not display the pregnancy section, so the BPG-in-pregnancy key rests on the National Guide chapter and needs a re-check against the full guideline",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP National Guide chapter on ARF and RHD (current web chapter)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "infectious-disease"
+    },
+    {
+      "id": "kfp-pop-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Preventive health and screening",
+      "topic": "Adult immunisation at a health check for an Aboriginal man in his fifties",
+      "contexts": [
+        "Aboriginal and Torres Strait Islander health"
+      ],
+      "stem": "A 54-year-old Aboriginal man attends for a health check at an Aboriginal Community Controlled Health Service. He has no immunocompromising condition, has not had shingles, and has never received a zoster vaccine. He has had no pneumococcal vaccination as an adult. He has no known allergies and is well today.",
+      "lead_in": "Select the TWO most appropriate vaccination actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Check varicella IgG before vaccinating"
+        },
+        {
+          "key": "B",
+          "text": "Defer zoster vaccination until age 65 to receive NIP funding"
+        },
+        {
+          "key": "C",
+          "text": "Offer 2 doses of recombinant zoster vaccine, 2 to 6 months apart"
+        },
+        {
+          "key": "D",
+          "text": "Offer a single dose of 21-valent pneumococcal conjugate vaccine"
+        },
+        {
+          "key": "E",
+          "text": "Defer pneumococcal vaccine until age 65"
+        },
+        {
+          "key": "F",
+          "text": "Offer a single dose of recombinant zoster vaccine"
+        },
+        {
+          "key": "G",
+          "text": "Offer 13vPCV followed by 23vPPV"
+        },
+        {
+          "key": "H",
+          "text": "Offer 2 doses of recombinant zoster vaccine 12 months apart"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "D"
+      ],
+      "explanation": "For immunocompetent adults aged 50 and over, recombinant zoster vaccine is given as two doses 2 to 6 months apart, and the NIP funds it from 50 for Aboriginal and Torres Strait Islander people (65 for other people). A single dose of 21vPCV is recommended for Aboriginal and Torres Strait Islander adults from age 25, with funding, and 23vPPV is no longer routinely needed. He therefore qualifies for both on Aboriginal and Torres Strait Islander status. Waiting until 65 applies to other adults, a single zoster dose is an incomplete course, and varicella IgG testing is unnecessary. This is a case where Aboriginal and Torres Strait Islander status legitimately changes eligibility.",
+      "option_notes": {
+        "A": "Varicella serology is not required before recombinant zoster vaccine.",
+        "B": "He is eligible for funding at 54.",
+        "C": "Correct: two-dose schedule, funded from age 50 for Aboriginal and Torres Strait Islander people.",
+        "D": "Correct: single 21vPCV dose from age 25.",
+        "E": "He is eligible now.",
+        "F": "A single dose is an incomplete course.",
+        "G": "The older two-vaccine schedule has been replaced.",
+        "H": "Doses are given 2 to 6 months apart; a 12-month gap is not the schedule."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Zoster (herpes zoster)",
+          "publisher": "Australian Immunisation Handbook, Australian Government Department of Health",
+          "url": "https://immunisationhandbook.health.gov.au/node/165",
+          "version": "Current online edition",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Pneumococcal disease",
+          "publisher": "Australian Immunisation Handbook, Australian Government Department of Health",
+          "url": "https://immunisationhandbook.health.gov.au/node/154",
+          "version": "Current online edition (21vPCV adult schedule)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Australian Immunisation Handbook, zoster and pneumococcal chapters (online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-metabolic-population"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "preventive-health"
+    },
+    {
+      "id": "kfp-men-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Mental health",
+      "topic": "Routine lithium monitoring",
+      "stem": "A 41-year-old woman has had bipolar II disorder for 8 years and takes lithium carbonate as a single night-time dose. She has been stable and well for two years. At her morning review today, about 12 hours after her dose, she reports no tremor, polyuria or gastrointestinal symptoms. Her last lithium level, urea, electrolytes and creatinine, and thyroid function were all done in June and were normal. Serum calcium, ECG and full blood count were done in August and were normal. Weight and waist were measured today and are unchanged.",
+      "lead_in": "Select the THREE most appropriate tests to order now.",
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "explanation": "Once the dose is stable, the WACHS guideline sets a lithium level every 3 to 6 months, taken about 12 hours after the dose. Renal function and electrolytes are also checked every 3 to 6 months. Thyroid function and a full blood count are repeated about every 6 months, calcium, phosphate and an ECG about every 12 months, and weight, waist and fasting glucose every 6 to 12 months. In this case the level, renal function and thyroid tests were last done six months ago and are due, whereas the calcium, ECG and full blood count were done recently and are not. Extra levels are needed 5 to 7 days after a dose change or the addition of an interacting drug such as an NSAID, ACE inhibitor, ARB or thiazide, and during illness.",
+      "sources": [
+        {
+          "title": "Specialised Medication: Lithium Guideline",
+          "publisher": "WA Country Health Service",
+          "url": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Specialised-Medication---Lithium-Guideline.pdf",
+          "version": "Version 4.01, published 15 June 2026",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "WACHS Lithium Guideline v4.01 (June 2026)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "options": [
+        {
+          "key": "A",
+          "text": "12-lead electrocardiogram"
+        },
+        {
+          "key": "B",
+          "text": "Serum lithium level"
+        },
+        {
+          "key": "C",
+          "text": "Liver function tests and gamma-GT"
+        },
+        {
+          "key": "D",
+          "text": "Renal function and electrolytes"
+        },
+        {
+          "key": "E",
+          "text": "Serum creatine kinase level"
+        },
+        {
+          "key": "F",
+          "text": "Thyroid function tests"
+        },
+        {
+          "key": "G",
+          "text": "Full blood count and differential"
+        },
+        {
+          "key": "H",
+          "text": "Serum calcium and phosphate levels"
+        },
+        {
+          "key": "I",
+          "text": "Bone densitometry (DXA) scan"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "F"
+      ],
+      "option_notes": {
+        "A": "Not due: annual and done 4 months ago.",
+        "B": "Correct: due every 3 to 6 months once stable, and the last was six months ago.",
+        "C": "Not indicated: not routine for lithium.",
+        "D": "Correct: renal function is checked every 3 to 6 months and the last was six months ago.",
+        "E": "Not indicated: no muscle symptoms.",
+        "F": "Correct: due six-monthly once the dose is stable; the last was six months ago.",
+        "G": "Not due: recently done and not needed at this interval.",
+        "H": "Not due: checked annually and done 4 months ago.",
+        "I": "Not indicated: no routine role."
+      },
+      "unit_id": "mental-health"
+    },
+    {
+      "id": "kfp-add-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Addiction medicine and alcohol and other drugs",
+      "topic": "Ambulatory alcohol withdrawal in general practice",
+      "stem": "A 52-year-old woman has drunk about 12 standard drinks daily for 10 years and wishes to stop. She has no history of withdrawal seizures or delirium, no other substance use and no significant medical problems. Her husband is supportive and can attend with her daily. She has a normal BMI and an adequate diet. Her last drink was this morning, and her withdrawal scores are mild.",
+      "lead_in": "Select the THREE most appropriate components of management.",
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "explanation": "Ambulatory withdrawal over 5 to 7 days suits patients without risk factors such as past seizures or delirium, multiple dependencies, significant illness or lack of reliable support. NSW guidance describes daily monitoring with medication supplied in 24-hour amounts. Diazepam is the usual medicine, given in a reducing regimen for 5 to 7 days, and thiamine is given to people in alcohol withdrawal; parenteral thiamine is reserved for those with poor nutrition or high-risk use. Glucose should not be given before thiamine, anticonvulsant prophylaxis is not helpful, and drinking alcohol or combining sedatives is unsafe. A week of diazepam handed over at the first visit, or sudden unsupervised cessation, does not meet the standard.",
+      "sources": [
+        {
+          "title": "Management of Withdrawal from Alcohol and Other Drugs: Clinical Guidance",
+          "publisher": "NSW Ministry of Health",
+          "url": "https://www.health.nsw.gov.au/aod/professionals/Publications/clinical-guidance-withdrawal-alcohol-and-other-drugs.pdf",
+          "version": "August 2022 (SHPN (CAOD) 220739)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "NSW Health Management of Withdrawal from Alcohol and Other Drugs, Aug 2022",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "options": [
+        {
+          "key": "A",
+          "text": "Carbamazepine to prevent withdrawal seizures"
+        },
+        {
+          "key": "B",
+          "text": "Oral thiamine in the withdrawal period"
+        },
+        {
+          "key": "C",
+          "text": "Symptom-triggered diazepam that she takes herself when unwell, without daily review"
+        },
+        {
+          "key": "D",
+          "text": "Intravenous glucose before thiamine if she feels faint"
+        },
+        {
+          "key": "E",
+          "text": "Fixed-dose reducing diazepam regimen over 5 to 7 days"
+        },
+        {
+          "key": "F",
+          "text": "Admission to a hospital ward for inpatient withdrawal"
+        },
+        {
+          "key": "G",
+          "text": "Seven-day supply of diazepam handed over at the first visit"
+        },
+        {
+          "key": "H",
+          "text": "Daily clinical review with monitoring and medication dispensed in 24-hour supplies"
+        },
+        {
+          "key": "I",
+          "text": "Allow small amounts of alcohol to ease symptoms"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "E",
+        "H"
+      ],
+      "option_notes": {
+        "A": "Wrong: anticonvulsant prophylaxis has no benefit.",
+        "B": "Correct: given to all patients in withdrawal.",
+        "C": "Unsafe: self-triggered dosing without daily review and supply control is inappropriate in the community.",
+        "D": "Wrong: glucose before thiamine can precipitate Wernicke's.",
+        "E": "Correct: diazepam is treatment of choice, limited to 5 to 7 days.",
+        "F": "Not indicated: she has no risk factors for complicated withdrawal and ambulatory care is suitable.",
+        "G": "Unsafe: supply should be daily.",
+        "H": "Correct: standard ambulatory care.",
+        "I": "Wrong: not recommended."
+      },
+      "unit_id": "addiction"
+    },
+    {
+      "id": "kfp-neu-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Neurology",
+      "topic": "TIA: urgent primary care response",
+      "stem": "A 71-year-old man had 25 minutes of right facial droop, slurred speech and right arm weakness this morning, about four hours ago, which resolved fully. He has hyperlipidaemia and is a former smoker. He takes atorvastatin. Now he is neurologically normal, BP 126/76 mmHg and pulse regular. ECG shows sinus rhythm. He is not on antiplatelet or anticoagulant therapy. His wife asks whether he should drive to work tomorrow.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "explanation": "Suspected TIA needs urgent assessment and urgent secondary prevention; ongoing or fluctuating symptoms mean it is treated as stroke. His ABCD2 score is 4 (age 1, motor weakness 2, duration 1), and motor symptoms place him in the high-risk group. Short-term aspirin plus clopidogrel, started within 24 hours for about three weeks, is recommended for high-risk TIA, once brain imaging has excluded haemorrhage; long-term dual therapy is not recommended. Brain imaging (MRI preferred) also excludes mimics, an ECG is done at assessment, and carotid imaging for anterior-circulation symptoms should not be delayed beyond two days. Treat blood pressure when clinic readings exceed 140/90 mmHg, which is not the case here. Driving is restricted for at least two weeks after a TIA.",
+      "sources": [
+        {
+          "title": "Clinical Guidelines for Stroke Management: summary for general practitioners",
+          "publisher": "Stroke Foundation",
+          "url": "https://informme.org.au/media/grmfajgt/general-practitioners-clinical-guidelines-summary_jun25.pdf",
+          "version": "June 2025",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Stroke Foundation Clinical Guidelines for Stroke Management, June 2025",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reassure and arrange routine neurology outpatient review"
+        },
+        {
+          "key": "B",
+          "text": "Start an antihypertensive since all TIA patients need BP lowering"
+        },
+        {
+          "key": "C",
+          "text": "Arrange same-day assessment through the TIA pathway or ED, with brain imaging"
+        },
+        {
+          "key": "D",
+          "text": "Advise driving can resume tomorrow because symptoms resolved"
+        },
+        {
+          "key": "E",
+          "text": "Start warfarin empirically for presumed cardioembolic cause"
+        },
+        {
+          "key": "F",
+          "text": "Arrange carotid imaging during the initial assessment"
+        },
+        {
+          "key": "G",
+          "text": "Prescribe lifelong aspirin plus clopidogrel"
+        },
+        {
+          "key": "H",
+          "text": "Request an outpatient MRI brain in 8 weeks to confirm whether infarction occurred"
+        },
+        {
+          "key": "I",
+          "text": "Aspirin plus clopidogrel for three weeks once brain imaging excludes haemorrhage"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "F",
+        "I"
+      ],
+      "option_notes": {
+        "A": "Unsafe.",
+        "B": "Wrong: BP is already below 140/90 mmHg.",
+        "C": "Correct: all suspected TIA needs urgent assessment.",
+        "D": "Wrong: at least 2 weeks advised after TIA.",
+        "E": "Wrong: no AF identified.",
+        "F": "Correct: carotid imaging for anterior-circulation symptoms should be done early and not delayed beyond two days.",
+        "G": "Wrong: not recommended long term.",
+        "H": "Wrong: not urgent enough.",
+        "I": "Correct: short-course dual antiplatelet therapy within 24 hours for high-risk TIA, started after haemorrhage is excluded."
+      },
+      "unit_id": "neurology"
+    },
+    {
+      "id": "kfp-old-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Older person's health and palliative care",
+      "topic": "Delirium in the community: first-line assessment",
+      "stem": "An 86-year-old man with mild vascular dementia lives with his wife. Over two days he has become inattentive, disorientated to place and drowsy, with vivid visual hallucinations at night. His wife reports he was normally alert and conversational last week. A locum started oxybutynin and a night-time sedative four days ago. Temperature is 37.2 degrees Celsius, he is dehydrated with a firm abdomen and has not opened his bowels for six days. He is not at risk to himself or others.",
+      "lead_in": "Select the FOUR most appropriate actions.",
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "explanation": "Delirium is an acute change in attention and awareness with a fluctuating course, often superimposed on dementia and triggered by illness, dehydration, constipation, retention or medicines. The Delirium Clinical Care Standard advises a validated tool such as the 4AT, asking family about recent change, reviewing anticholinergic and sedative medicines, treating underlying causes after comprehensive assessment, and non-drug supportive care. Antipsychotics are not recommended for treating delirium except for short-term low-dose use when there is imminent risk of harm and non-drug strategies have failed. Benzodiazepines should be avoided. Hospital transfer is reserved for causes that cannot be managed at home. In this case oxybutynin, a sedative, constipation and dehydration are all treatable contributors.",
+      "sources": [
+        {
+          "title": "Delirium Clinical Care Standard",
+          "publisher": "Australian Commission on Safety and Quality in Health Care",
+          "url": "https://www.safetyandquality.gov.au/sites/default/files/2021-09/delirium_clinical_care_standard_2021.pdf",
+          "version": "2021",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "ACSQHC Delirium Clinical Care Standard 2021",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start haloperidol regularly"
+        },
+        {
+          "key": "B",
+          "text": "Assess with a validated delirium tool such as the 4AT"
+        },
+        {
+          "key": "C",
+          "text": "Arrange outpatient MRI brain as first investigation"
+        },
+        {
+          "key": "D",
+          "text": "Prescribe lorazepam for night-time agitation"
+        },
+        {
+          "key": "E",
+          "text": "Look for precipitants including constipation, retention, infection and dehydration"
+        },
+        {
+          "key": "F",
+          "text": "Start a cholinesterase inhibitor for the hallucinations"
+        },
+        {
+          "key": "G",
+          "text": "Review and stop anticholinergic and sedative medicines"
+        },
+        {
+          "key": "H",
+          "text": "Arrange transfer to an acute psychogeriatric unit today for specialist behavioural management"
+        },
+        {
+          "key": "I",
+          "text": "Use non-drug measures such as familiar people, orientation cues and hydration"
+        },
+        {
+          "key": "J",
+          "text": "Start low-dose risperidone for the hallucinations"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "E",
+        "G",
+        "I"
+      ],
+      "option_notes": {
+        "A": "Wrong: not recommended; no imminent risk.",
+        "B": "Correct: validated tool to confirm delirium.",
+        "C": "Not first-line.",
+        "D": "Wrong: benzodiazepines should be avoided.",
+        "E": "Correct: treat underlying causes.",
+        "F": "Wrong: not a treatment for delirium.",
+        "G": "Correct: medicines are a leading cause.",
+        "H": "Wrong: he is at no risk of harm and the cause can be managed at home.",
+        "I": "Correct: first-line support.",
+        "J": "Wrong: antipsychotics are not recommended for delirium without imminent risk and failed non-drug measures."
+      },
+      "unit_id": "older-palliative"
+    },
+    {
+      "id": "kfp-pal-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Older person's health and palliative care",
+      "topic": "Terminal restlessness: assessment before sedation",
+      "stem": "A 79-year-old woman has advanced pancreatic cancer and is expected to die within days. She is at home, can no longer take oral medicines, and has received a stable subcutaneous opioid dose for two weeks with good analgesia. Over 10 hours she has become restless, grimaces and tries to climb out of bed. Her last bowel action was 6 days ago and she has not passed urine since yesterday. Her bladder is palpable and the room is noisy with visiting relatives. Her wishes are for comfort care at home.",
+      "lead_in": "Select the THREE most appropriate initial actions.",
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "explanation": "Restlessness in the dying has frequent reversible contributors that should be sought first: pain, opioid or other medicine toxicity, delirium, urinary retention, faecal loading, infection, metabolic disturbance and existential distress. Practical first steps are a bladder scan with catheterisation if retention is found, a rectal examination for faecal loading, and non-drug measures such as soft lighting, minimal noise, music, touch, a comfortable temperature and familiar people. Haloperidol or midazolam may be needed if distress persists once causes are addressed, with specialist palliative advice available. Here the palpable bladder, constipation and noisy room are all treatable. Stopping or escalating the opioid, restraint or transfer for CT does not suit her goals of care.",
+      "sources": [
+        {
+          "title": "Symptom assessment and management fact sheet: agitation and restlessness in the last days of life",
+          "publisher": "Queensland Health",
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0020/1501490/agitation-and-restlessness-in-the-last-days-of-life.pdf",
+          "version": "Qld Health fact sheet (undated; references to 2025), accessed 2026-12-18",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Queensland Health resource, agitation and restlessness in the last days of life",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apply physical restraint"
+        },
+        {
+          "key": "B",
+          "text": "Perform a bladder scan and catheterise if retention is confirmed"
+        },
+        {
+          "key": "C",
+          "text": "Give subcutaneous haloperidol before examination"
+        },
+        {
+          "key": "D",
+          "text": "Check for faecal loading with a rectal examination and treat it"
+        },
+        {
+          "key": "E",
+          "text": "Rotate to a different opioid"
+        },
+        {
+          "key": "F",
+          "text": "Give a benzodiazepine before examining for causes"
+        },
+        {
+          "key": "G",
+          "text": "Create a calm, quiet, softly lit space with familiar family at the bedside"
+        },
+        {
+          "key": "H",
+          "text": "Start a midazolam infusion before looking for causes"
+        },
+        {
+          "key": "I",
+          "text": "Transfer to hospital for CT brain and blood tests despite her comfort-care goals"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "G"
+      ],
+      "option_notes": {
+        "A": "Wrong.",
+        "B": "Correct: retention is a reversible cause.",
+        "C": "Premature: look for and treat reversible causes before sedating.",
+        "D": "Correct: faecal loading is a recognised reversible cause.",
+        "E": "Wrong: analgesia is good on a stable dose and rotation is not a first response to this picture.",
+        "F": "Premature: reversible causes first.",
+        "G": "Correct: non-drug measures.",
+        "H": "Premature: sedating first hides treatable causes.",
+        "I": "Not consistent with goals."
+      },
+      "unit_id": "older-palliative"
+    },
+    {
+      "id": "kfp-men-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Mental health",
+      "topic": "Suicide risk: safety planning in general practice",
+      "stem": "A 29-year-old farmer and regular patient of the practice attends with his partner. He lost his job after a drought-related sale and has fallen out with a close friend. He has had low mood for six weeks and passive thoughts of death. Today he discloses he has thought of using the rifle in the shed but has no intent to act, and says his family is the reason he would not. He is not intoxicated, agrees to engage and will see you again. His partner is supportive and he agrees that she can take the rifle to her brother's property today. K10 score is 34.",
+      "lead_in": "Select the FOUR most appropriate actions.",
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "explanation": "Ask directly about suicide and formulate risk from thoughts, plans and intent together with warning signs, risk factors and protective factors; the resource notes that no reliable method has been developed to identify who will die by suicide, so tools such as the K10 only gather information. He has access to a method but no intent, strong protective factors, no intoxication and an engaged partner, so community management is appropriate: a collaborative written safety plan, removal of the rifle by a trusted person today, early follow-up with crisis numbers, and ongoing care such as a GP Mental Health Treatment Plan (he is a regular patient of the practice). If intent emerges, he cannot agree a safety plan or means cannot be removed, contact the acute mental health crisis team the same day; if he cannot stay safe, use emergency services.",
+      "sources": [
+        {
+          "title": "Suicide prevention and first aid: a resource for GPs",
+          "publisher": "RACGP / GPMHSC",
+          "url": "https://mentalhealth.racgp.org.au/getattachment/43234f03-e4b5-4684-bf21-ee269e96c518/suicide-prevention-and-first-aid-a-resource-for-gps.pdf",
+          "version": "July 2016 (RACGP/GPMHSC)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP/GPMHSC Suicide prevention and first aid resource",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-mind-ageing"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "contexts": [
+        "Rural and remote"
+      ],
+      "options": [
+        {
+          "key": "A",
+          "text": "Ask him to sign a no-suicide contract before leaving"
+        },
+        {
+          "key": "B",
+          "text": "Arrange for the rifle to be stored away from the property by a trusted person"
+        },
+        {
+          "key": "C",
+          "text": "Advise him not to burden his family with his thoughts"
+        },
+        {
+          "key": "D",
+          "text": "Write a collaborative safety plan with warning signs, coping steps and contacts"
+        },
+        {
+          "key": "E",
+          "text": "Use the K10 score to classify him as low risk and discharge with routine review"
+        },
+        {
+          "key": "F",
+          "text": "Arrange a same-day crisis assessment team review"
+        },
+        {
+          "key": "G",
+          "text": "Book a follow-up appointment within days and provide crisis service numbers"
+        },
+        {
+          "key": "H",
+          "text": "Prescribe a month's supply of a tricyclic antidepressant for dispensing at once"
+        },
+        {
+          "key": "I",
+          "text": "Arrange involuntary admission today under mental health legislation"
+        },
+        {
+          "key": "J",
+          "text": "Prepare a GP Mental Health Treatment Plan and refer for psychological therapy"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "D",
+        "G",
+        "J"
+      ],
+      "option_notes": {
+        "A": "Wrong: contracts are not an evidence-based protection.",
+        "B": "Correct: means restriction reduces risk.",
+        "C": "Wrong: involving supports, with his agreement, is protective.",
+        "D": "Correct: collaborative safety planning is core GP care.",
+        "E": "Wrong: scales cannot predict risk; risk is formulated clinically.",
+        "F": "Not needed now: he has no intent, strong protective factors, no intoxication and means can be removed today; it becomes right if that changes.",
+        "G": "Correct: early follow-up and continuity are required.",
+        "H": "Wrong: lethal in overdose and supply should be limited.",
+        "I": "Wrong: no imminent risk or inability to stay safe.",
+        "J": "Correct: ongoing evidence-based care."
+      },
+      "unit_id": "mental-health"
+    },
+    {
+      "id": "kfp-der-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Dermatology",
+      "topic": "Skin sores (impetigo) in a remote community",
+      "contexts": [
+        "Rural and remote",
+        "Aboriginal and Torres Strait Islander health",
+        "Children"
+      ],
+      "stem": "A 7-year-old Aboriginal boy attends a remote community clinic with five crusted school sores on his legs and arms for a week. He is itchy at night, and his younger brother has similar spots. He is afebrile and otherwise well, with no known allergies. His family live in a crowded house.",
+      "lead_in": "Select the THREE most appropriate management steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral flucloxacillin for 10 days"
+        },
+        {
+          "key": "B",
+          "text": "Cover sores with a watertight dressing"
+        },
+        {
+          "key": "C",
+          "text": "Topical mupirocin twice daily to each sore"
+        },
+        {
+          "key": "D",
+          "text": "Examine for scabies and treat if present"
+        },
+        {
+          "key": "E",
+          "text": "Swab each sore and wait for results before treating"
+        },
+        {
+          "key": "F",
+          "text": "Antiseptic soap washes alone"
+        },
+        {
+          "key": "G",
+          "text": "Oral co-trimoxazole twice daily for 3 days"
+        },
+        {
+          "key": "H",
+          "text": "Advise school exclusion until all sores have healed"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "G"
+      ],
+      "explanation": "In people at high risk of acute rheumatic fever, skin sores are treated empirically rather than waiting for swabs. Oral co-trimoxazole twice daily for 3 days is a preferred option, with a single intramuscular benzathine benzylpenicillin dose as an alternative. Topical mupirocin is avoided where skin sores are common because of resistance. Look for and treat scabies, tinea and head lice, which drive recurrent sores, cover sores with a watertight dressing, and treat household contacts with similar spots. Swabs are reserved for treatment failure.",
+      "option_notes": {
+        "A": "Not the recommended regimen for skin sores in a high-risk child.",
+        "B": "Reduces spread; sores should be treated and covered before school return.",
+        "C": "Not recommended where the burden of skin sores is high, because of resistance concerns.",
+        "D": "Underlying scabies, tinea and head lice should be checked and treated.",
+        "E": "High-risk children are treated empirically; waiting for swab results delays treatment.",
+        "F": "Antibiotic treatment is needed for multiple crusted sores.",
+        "G": "Preferred oral option for skin sores in children at high risk of ARF.",
+        "H": "Exclusion is not until sores heal: antibiotics should start, and sores be covered, before return to school."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Primary prevention of acute rheumatic fever (summary of the 2020 Australian ARF/RHD guideline, 3rd edition)",
+          "publisher": "RACGP",
+          "url": "https://www1.racgp.org.au/getattachment/935ba803-28a9-455e-b47f-13393f8eec5e/Primary-prevention-of-acute-rheumatic-fever.aspx",
+          "version": "2020 guideline, 3rd edition",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Healthy Skin Program NT Health Guideline",
+          "publisher": "NT Health",
+          "url": "https://health.nt.gov.au/__data/assets/pdf_file/0005/1430654/healthy-skin-program-nt-health-guideline.PDF",
+          "version": "current NT guideline, review due 2029-07-26",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Australian ARF/RHD guideline 2020 (3rd edition)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "dermatology"
+    },
+    {
+      "id": "kfp-der-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Dermatology",
+      "topic": "Superficial BCC on the trunk",
+      "contexts": [
+        "Rural and remote"
+      ],
+      "stem": "A 58-year-old man attends a rural practice about a 14 mm pink, scaly, flat patch on his upper back, present for 18 months. Dermoscopy shows shiny white streaks, short fine telangiectasia and small ulceration. A punch biopsy shows superficial basal cell carcinoma. He is well, with no immunosuppression, and works outdoors.",
+      "lead_in": "Select the TWO most appropriate treatment options.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Radiotherapy as first-line treatment"
+        },
+        {
+          "key": "B",
+          "text": "Elliptical excision with histological clearance"
+        },
+        {
+          "key": "C",
+          "text": "Topical corticosteroid and review in 4 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Referral for Mohs surgery as first-line"
+        },
+        {
+          "key": "E",
+          "text": "Observation and review in 12 months"
+        },
+        {
+          "key": "F",
+          "text": "Wide excision with 10 mm margins"
+        },
+        {
+          "key": "G",
+          "text": "Cryotherapy"
+        },
+        {
+          "key": "H",
+          "text": "Sentinel lymph node biopsy"
+        },
+        {
+          "key": "I",
+          "text": "Oral acitretin"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "B",
+        "G"
+      ],
+      "explanation": "Superficial basal cell carcinoma under 2 cm can be treated with cryotherapy, and small uncomplicated keratinocyte cancers can be managed by elliptical excision under local anaesthetic with histological evidence of clearance. Topical options such as imiquimod are also accepted for superficial disease but are not listed here. Mohs surgery is reserved for high-risk sites or aggressive subtypes such as sclerosing BCC, not a superficial truncal lesion. Wide margins, sentinel node biopsy, radiotherapy as first line and systemic retinoids are not part of standard management.",
+      "option_notes": {
+        "A": "Not first-line for a small superficial lesion that can be treated locally.",
+        "B": "Appropriate for small uncomplicated lesions.",
+        "C": "Does not treat BCC.",
+        "D": "Not required for a superficial truncal lesion.",
+        "E": "Untreated invasive tumours grow.",
+        "F": "Excessive for BCC.",
+        "G": "An accepted option for superficial BCC under 2 cm.",
+        "H": "Not used for BCC.",
+        "I": "Not a treatment for an established BCC."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Quick reference guide: general practice management of keratinocyte cancer",
+          "publisher": "Cancer Council Australia",
+          "url": "https://cancer.org.au/assets/pdf/quick-reference-guide-general-practice-management-of-keratinocyte-cancer",
+          "version": "based on Cancer Council keratinocyte cancer clinical practice guidelines (2019); no page date",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Cancer Council keratinocyte cancer guidelines (2019) quick reference",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "dermatology"
+    },
+    {
+      "id": "kfp-der-003",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Dermatology",
+      "topic": "Crusted scabies in a remote community",
+      "contexts": [
+        "Rural and remote",
+        "Aboriginal and Torres Strait Islander health"
+      ],
+      "stem": "A 58-year-old man attends a remote clinic with thick, scaly, grey crusts on the hands, wrists and feet for 3 months. He is intensely itchy. He has poorly controlled type 2 diabetes and takes long-term oral prednisolone for COPD. Scrapings show numerous mites. Four people share his house.",
+      "lead_in": "Select the THREE most appropriate management steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Skin biopsy before any treatment"
+        },
+        {
+          "key": "B",
+          "text": "Treat all household and close contacts"
+        },
+        {
+          "key": "C",
+          "text": "One application of permethrin cream and review in 4 weeks"
+        },
+        {
+          "key": "D",
+          "text": "Potent topical corticosteroid to the crusts"
+        },
+        {
+          "key": "E",
+          "text": "Oral co-trimoxazole for presumed bacterial infection only"
+        },
+        {
+          "key": "F",
+          "text": "Multi-dose oral ivermectin schedule"
+        },
+        {
+          "key": "G",
+          "text": "Single oral ivermectin dose only"
+        },
+        {
+          "key": "H",
+          "text": "Discuss with infectious diseases or dermatology within 24 hours"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "F",
+        "H"
+      ],
+      "explanation": "Crusted scabies carries a huge mite burden and is highly transmissible. The NT guideline calls for confirmation of management with an infectious diseases or dermatology consultant within 24 hours, a multi-dose oral ivermectin schedule (for example days 0, 1 and 7, with further doses according to grade) plus topical treatment with a keratolytic. All household and close contacts are treated even without symptoms. His long-term prednisolone and poorly controlled diabetes are risk factors for crusted disease, so reviewing underlying immune compromise is part of ongoing care.",
+      "option_notes": {
+        "A": "Not required; mites are already demonstrated.",
+        "B": "Contacts are treated even if asymptomatic.",
+        "C": "Insufficient for crusted scabies.",
+        "D": "Does not treat mites.",
+        "E": "Treats secondary infection at most; it does not treat the mites.",
+        "F": "Crusted scabies needs repeated doses over days to weeks.",
+        "G": "Insufficient for crusted scabies.",
+        "H": "Crusted scabies requires specialist input."
+      },
+      "difficulty": "hard",
+      "cognitive_level": "analysis",
+      "sources": [
+        {
+          "title": "Healthy Skin Program NT Health Guideline",
+          "publisher": "NT Health",
+          "url": "https://health.nt.gov.au/__data/assets/pdf_file/0005/1430654/healthy-skin-program-nt-health-guideline.PDF",
+          "version": "current NT guideline, review due 2029-07-26",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "NT Healthy Skin Program Guideline (current)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "dermatology"
+    },
+    {
+      "id": "kfp-msk-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Musculoskeletal",
+      "topic": "Fragility fracture: starting osteoporosis treatment",
+      "contexts": [
+        "Rural and remote",
+        "Older people"
+      ],
+      "stem": "A 72-year-old woman presents to your rural practice 6 weeks after a fall from standing height that caused a distal radius fracture, managed with a cast. She has no other fractures. A DXA scan shows a lumbar spine T-score of -2.7. Her renal function, calcium and 25-hydroxyvitamin D are normal. She takes no regular medicines.",
+      "lead_in": "Select the TWO most appropriate management steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Defer treatment because the fracture was not hip or vertebral"
+        },
+        {
+          "key": "B",
+          "text": "Assess falls risk and arrange a strength and balance program"
+        },
+        {
+          "key": "C",
+          "text": "Vitamin D supplements alone, with review at 3 months"
+        },
+        {
+          "key": "D",
+          "text": "Calcium supplements alone, with review at 3 months"
+        },
+        {
+          "key": "E",
+          "text": "Start menopausal hormone therapy for fracture prevention"
+        },
+        {
+          "key": "F",
+          "text": "Repeat DXA in 3 months before starting any treatment"
+        },
+        {
+          "key": "G",
+          "text": "Start teriparatide as first-line anabolic therapy"
+        },
+        {
+          "key": "H",
+          "text": "Treat with a first-line antiresorptive such as zoledronic acid"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "B",
+        "H"
+      ],
+      "explanation": "Healthy Bones Australia recommends treatment after a recent minimal-trauma fracture, including non-vertebral fractures, and for a T-score of -2.5 or lower. First-line options include risedronate, zoledronic acid and denosumab. Falls prevention matters because most fragility fractures follow a fall: assess falls risk and arrange a strength and balance program alongside drug treatment. Calcium and vitamin D alone do not meet the need for treatment. Repeat bone density testing is usually no more often than every 2 years, so early rescanning is not helpful.",
+      "option_notes": {
+        "A": "Any recent non-vertebral fragility fracture warrants treatment.",
+        "B": "Falls prevention and strength and balance training complement drug treatment.",
+        "C": "Insufficient when levels are normal.",
+        "D": "Insufficient on its own.",
+        "E": "Not recommended as osteoporosis treatment at 72 years.",
+        "F": "Too soon, and treatment is already indicated.",
+        "G": "Anabolic agents are for very high risk or ongoing fractures despite antiresorptives.",
+        "H": "Fragility fracture with a T-score of -2.7 warrants treatment."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Position statement on the management of osteoporosis",
+          "publisher": "Healthy Bones Australia",
+          "url": "https://healthybonesaustralia.org.au/wp-content/uploads/2023/01/position-statement-on-osteoporosis-dec-2022.pdf",
+          "version": "December 2022",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Healthy Bones Australia position statement, December 2022",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "musculoskeletal"
+    },
+    {
+      "id": "kfp-eye-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Eyes and ENT",
+      "topic": "Giant cell arteritis with visual symptoms",
+      "contexts": [
+        "Rural and remote",
+        "Older people"
+      ],
+      "stem": "A 76-year-old woman attends a remote clinic 2 hours from the regional hospital with 3 weeks of new right temporal headache, scalp tenderness and jaw pain when chewing. This morning she had an episode of blurred vision in the right eye lasting several minutes. Visual acuity today is normal. The right temporal artery is tender and has reduced pulsation. She takes no regular medicines.",
+      "lead_in": "Select the THREE most appropriate steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start sumatriptan for presumed migraine"
+        },
+        {
+          "key": "B",
+          "text": "Contact ophthalmology urgently"
+        },
+        {
+          "key": "C",
+          "text": "Wait for temporal artery biopsy before starting steroids"
+        },
+        {
+          "key": "D",
+          "text": "Start high-dose oral prednisolone today"
+        },
+        {
+          "key": "E",
+          "text": "Start prednisolone 10 mg daily and review in 1 week"
+        },
+        {
+          "key": "F",
+          "text": "Take blood for ESR, CRP and full blood count"
+        },
+        {
+          "key": "G",
+          "text": "Prescribe topical lubricants and optometry review"
+        },
+        {
+          "key": "H",
+          "text": "Start aspirin alone"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "F"
+      ],
+      "explanation": "This presentation is giant cell arteritis with visual symptoms. In a person over 50 with new headache, jaw claudication, scalp or temporal artery tenderness and transient visual disturbance, treatment is started on a compelling clinical picture without waiting for inflammatory markers or biopsy, because vision loss can be sudden and permanent. Blood for ESR, CRP and a full blood count is collected before or with the first dose, and ophthalmology is contacted urgently, which matters in a remote clinic. High-dose glucocorticoid is the treatment; a biopsy can follow within days.",
+      "option_notes": {
+        "A": "Misses a sight-threatening diagnosis.",
+        "B": "Visual symptoms mean sight is at risk.",
+        "C": "Delay risks irreversible blindness.",
+        "D": "Treat on a compelling history without waiting.",
+        "E": "A low dose is inadequate when vision is threatened.",
+        "F": "Supports the diagnosis but must not delay treatment.",
+        "G": "Does not address the cause.",
+        "H": "Does not treat arteritis."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Eye Emergency Manual, 3rd edition",
+          "publisher": "NSW Agency for Clinical Innovation",
+          "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0013/155011/eye_manual.pdf",
+          "version": "3rd edition, December 2023",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "ACI Eye Emergency Manual, 3rd edition (2023)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "eyes-ent"
+    },
+    {
+      "id": "kfp-ent-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Eyes and ENT",
+      "topic": "Sore throat, ARF risk and penicillin rash",
+      "contexts": [
+        "Rural and remote",
+        "Aboriginal and Torres Strait Islander health",
+        "Children"
+      ],
+      "stem": "A 13-year-old Aboriginal girl attends a remote clinic with a 2-day sore throat, fever and exudative tonsils. She has no history of ARF. Her record notes a penicillin allergy label: two years ago she developed a widespread itchy rash two days into a course of amoxicillin, with no swelling, wheeze or breathing difficulty, and has avoided penicillins since. She is otherwise well.",
+      "lead_in": "Select the THREE most appropriate management steps.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Withhold antibiotics until swab results"
+        },
+        {
+          "key": "B",
+          "text": "Cefalexin for 10 days"
+        },
+        {
+          "key": "C",
+          "text": "Intramuscular benzathine benzylpenicillin despite the allergy label"
+        },
+        {
+          "key": "D",
+          "text": "Oral amoxicillin for 10 days"
+        },
+        {
+          "key": "E",
+          "text": "Throat swab for Streptococcus pyogenes"
+        },
+        {
+          "key": "F",
+          "text": "Azithromycin for 5 days"
+        },
+        {
+          "key": "G",
+          "text": "Phenoxymethylpenicillin for 10 days"
+        },
+        {
+          "key": "H",
+          "text": "Analgesia and supportive care"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "E",
+        "H"
+      ],
+      "explanation": "A young Aboriginal person in a remote area is at high risk of acute rheumatic fever, so antibiotics are started empirically and a throat swab is taken, with treatment stopped if it is negative. For a documented penicillin reaction that was not anaphylaxis, cefalexin for 10 days is the recommended alternative; azithromycin is kept for anaphylaxis, and the penicillins (benzathine benzylpenicillin, phenoxymethylpenicillin, amoxicillin) are avoided while the label stands. Offer analgesia and supportive care. Later allergy assessment may allow the label to be removed, which would simplify future care.",
+      "option_notes": {
+        "A": "Not recommended in a high-risk patient.",
+        "B": "Appropriate with a documented non-anaphylactic penicillin reaction.",
+        "C": "A penicillin; avoided while a documented reaction stands.",
+        "D": "A penicillin; the reaction was to this drug.",
+        "E": "Recommended in high-risk patients so antibiotics can be stopped if negative.",
+        "F": "Reserved for penicillin anaphylaxis.",
+        "G": "A penicillin; avoided with a documented reaction.",
+        "H": "Symptom relief is part of care."
+      },
+      "difficulty": "hard",
+      "cognitive_level": "analysis",
+      "sources": [
+        {
+          "title": "Primary prevention of acute rheumatic fever (summary of the 2020 Australian ARF/RHD guideline, 3rd edition)",
+          "publisher": "RACGP",
+          "url": "https://www1.racgp.org.au/getattachment/935ba803-28a9-455e-b47f-13393f8eec5e/Primary-prevention-of-acute-rheumatic-fever.aspx",
+          "version": "2020 guideline, 3rd edition",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Australian ARF/RHD guideline 2020 (3rd edition)",
+      "review_by": "2027-12-18",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-rural-procedural"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer"
+      ],
+      "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "eyes-ent"
+    }
+  ]
+}
