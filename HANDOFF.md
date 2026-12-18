@@ -2,7 +2,7 @@
 
 > **Do not use Google Antigravity on this repo (Jay, 19 Dec 2026).** Its PRs 9 to 12 were reverted in full: Jay does not
 
-> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). The site says "Reviewed by the Examlet expert panel" with sources and a last-reviewed date. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
+> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
 > trust AI-generated clinical or question content from it, and its front-end changes made the site look unfinished.
 > Any clinical or question content must come from the reviewed bank in the project files, never be generated ad hoc.
 
