@@ -164,8 +164,9 @@ class Session {
   }
 
   start(resume) {
+    this.byId = Object.fromEntries(this.bank.items.map((it) => [it.id, it]));
     const saved = store.get(this.key, null);
-    if (resume && saved && !saved.finished) {
+    if (resume && saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => this.byId[id])) {
       this.state = saved;
     } else {
       const picked = pickItems(this.bank.items, this.cfg.mode, this.cfg.n, this.cfg.unit);
@@ -175,7 +176,6 @@ class Session {
         limit: per ? Math.round(per * picked.length) : 0, elapsed: 0, started: Date.now(), finished: false,
       };
     }
-    this.byId = Object.fromEntries(this.bank.items.map((it) => [it.id, it]));
     this.save();
     if (this.state.limit) this.startClock();
     this.render();
@@ -460,9 +460,12 @@ async function mount(root) {
   }
   const session = new Session(root, cfg, bank);
   const saved = store.get(`session:${mode}`, null);
-  if (mode !== 'taste' && saved && !saved.finished && root.dataset.autostart === undefined) {
+  const validIds = new Set(bank.items.map((i) => i.id));
+  const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => validIds.has(id));
+  if (saved && !saved.finished && !canResume) store.remove(`session:${mode}`);
+  if (mode !== 'taste' && canResume && root.dataset.autostart === undefined) {
     clear(root).append(el('div', { class: 'card' },
-      el('p', { text: `You have an unfinished ${cfg.title.toLowerCase()} (${Object.keys(saved.answers).length} of ${saved.ids.length} answered).` }),
+      el('p', { text: `You have an unfinished ${cfg.title.toLowerCase()} (${Object.keys(saved.answers || {}).length} of ${saved.ids.length} answered).` }),
       el('div', { class: 'row' },
         el('button', { class: 'btn', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
         el('button', { class: 'btn btn-ghost', type: 'button', text: 'Start again', onclick: () => session.start(false) }))));

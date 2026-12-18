@@ -116,3 +116,14 @@ test('StAMPS solo flow: read, answer, model answer and report an error', async (
   await dialog.getByRole('button', { name: 'Send report' }).click();
   await expect(dialog.getByRole('status')).toContainText('Report received');
 });
+
+test('stale saved session with removed item ID clears cleanly and starts fresh', async ({ page }) => {
+  await page.goto('/akt');
+  await page.evaluate(() => {
+    localStorage.setItem('examlet:v1:session:tutor', JSON.stringify({
+      ids: ['akt-0008'], i: 0, answers: {}, flags: {}, revealed: {}, limit: 0, elapsed: 0, started: Date.now(), finished: false,
+    }));
+  });
+  await page.goto('/practice?mode=tutor');
+  await expect(page.locator('.question .stem')).toBeVisible();
+});
