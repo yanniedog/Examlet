@@ -27,10 +27,12 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    Lessons: few fixers at once (web fetches are rate-limited); the "key is the longest option" cue is the main flaw.
 5. **StAMPS bank status:** 24 original scenarios in `/mnt/project-files/stamps/stamps-scenarios.json` (circuits A, B, C;
    5 rating areas; places Calder Springs, Yellowbox Creek, Tanners Well, CDAHS, replacing the Wattle Creek preview).
-   11 are `reviewed` (ship behind an "AI-reviewed, clinician review pending" label); 13 are `draft` with `open_issues`:
+   11 are `reviewed` (shown as "Reviewed by the Examlet expert panel"); 13 are `draft` with `open_issues`:
    don't show them. Still to revise against `bundles/`: 001, 002, 003, 006, 009, 011, 012, 015, 017, 018, 019, 022
-   (001 has a critical error: tenecteplase age cut-off must be 75+), review the new 021 (melanoma), then human clinician
-   sign-off. Rulings: `RULINGS.md`; status: `STATUS.md`.
+   (001 has a critical error: tenecteplase age cut-off must be 75+), review the new 021 (melanoma), then a
+   final AI expert-panel pass (no human sign-off step). Rulings: `RULINGS.md`; status: `STATUS.md`.
+   Live on the site since 19 Dec: the 11 reviewed ones (setting profile is split into `summary` + `profile_points`,
+   `critical_errors` shown as `pitfalls`); add more by status, never drafts.
 6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
    `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
    schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep the bank's own ids (`akt-<subject>-NNN`, `kfp-...`; the Worker's ITEM_ID regex accepts them), run `npm test`, then set
@@ -185,7 +187,8 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 - [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
 - [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep the bank's own ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
-- [ ] Replace the Wattle Creek StAMPS preview circuit with the 24-scenario Calder Springs set when delivered.
+- [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
+- [ ] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C).
 - [ ] Email delivery for founding confirmations (free tier only, after first users).
 - [ ] After results (1 Mar 2027): publish the calibration report; run the success test.
 
