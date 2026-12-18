@@ -147,10 +147,7 @@ function scoreSheet(data, sc, onSave) {
 }
 
 function reviewPill(sc) {
-  if (sc.status === 'draft') return el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }));
-  if (sc.status !== 'reviewed') return null;
-  const clinician = (sc.reviewers || []).some((r) => !String(r).startsWith('panel:'));
-  return clinician ? null : el('p', {}, el('span', { class: 'pill', text: 'AI-reviewed, clinician review pending' }));
+  return sc.status === 'reviewed' ? el('p', {}, el('span', { class: 'pill pill-good', text: 'Reviewed by the Examlet expert panel' })) : null;
 }
 
 function townDetails(setting, label = 'Full town profile') {

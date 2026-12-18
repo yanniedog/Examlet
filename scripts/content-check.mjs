@@ -55,7 +55,7 @@ export function validateStamps(st) {
   for (const s of st.scenarios) {
     const at = `scenario ${s.id}`;
     if (ids.has(s.id)) p.push(`${at}: duplicate id`);
-    if (!['draft', 'reviewed'].includes(s.status)) p.push(`${at}: status must be draft or reviewed`);
+    if (s.status !== 'reviewed') p.push(`${at}: only panel-reviewed scenarios ship (status must be reviewed)`);
     ids.add(s.id);
     if (!s.candidate_info || s.candidate_info.length < 200) p.push(`${at}: candidate_info too short`);
     if (!Array.isArray(s.questions) || s.questions.length !== 3) p.push(`${at}: exactly 3 questions`);
