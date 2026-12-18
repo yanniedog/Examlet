@@ -36,8 +36,8 @@ export function validateItems(items, units) {
     for (const f of ['review_by', 'written']) if (!DATE.test(it[f] || '')) p.push(`${at}: ${f} must be YYYY-MM-DD`);
     if (!it.guideline_version) p.push(`${at}: guideline_version required`);
     if (!it.originality || !/original|written new/i.test(it.originality)) p.push(`${at}: originality statement required`);
-    if (!['draft', 'reviewed', 'alpha'].includes(it.status)) p.push(`${at}: bad status`);
-    if (it.status !== 'draft' && (!Array.isArray(it.reviewers) || it.reviewers.length === 0)) p.push(`${at}: reviewed items must name reviewers`);
+    if (it.status !== 'reviewed') p.push(`${at}: only panel-reviewed items ship (status must be reviewed)`);
+    if (!Array.isArray(it.reviewers) || it.reviewers.length === 0) p.push(`${at}: reviewed items must name reviewers`);
     const stemKey = it.stem.trim().toLowerCase().slice(0, 120);
     if (seenStems.has(stemKey)) p.push(`${at}: duplicate stem`);
     seenStems.add(stemKey);

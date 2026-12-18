@@ -72,16 +72,12 @@ function readiness() {
 }
 
 function citation(item, onReport) {
-  const reviewed = item.status !== 'draft' && item.reviewers && item.reviewers.length;
   return el('div', { class: 'refs' },
-    el('p', {}, el('strong', { text: 'Sources: ' }),
-      item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
-    el('p', { class: 'row' },
-      reviewed
-        ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
-        : el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }),
-      el('span', { text: `Review by ${item.review_by}` }),
-      el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' })));
+    el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this question' }),
+      el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }),
+        item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
+      el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI clinician reviewers. Last reviewed ${item.written}.` })),
+    el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' }));
 }
 
 function reportDialog(item) {

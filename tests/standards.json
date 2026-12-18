@@ -82,7 +82,7 @@
   "cost_ceiling_fraction_of_included": 0.1,
   "assumed_edge_locations_for_stats_cache": 60,
   "content": {
-    "long_key_cue_max_fraction": 0.35,
-    "$ratchet": "Drop to 0 when the reviewed bank from the question-bank thread replaces content/akt/items.json."
+    "long_key_cue_max_fraction": 0,
+    "$ratchet": "Set to 0 when the 50 reviewed SBA items replaced the drafts (19 Dec 2026)."
   }
 }

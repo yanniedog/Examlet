@@ -781,6 +781,16 @@
      "label": "Professional boundaries"
     }
    ]
+  },
+  {
+   "id": "haematology",
+   "label": "Haematology",
+   "topics": [
+    {
+     "id": "haematology.anaemia",
+     "label": "Anaemia and iron disorders"
+    }
+   ]
   }
  ]
 }

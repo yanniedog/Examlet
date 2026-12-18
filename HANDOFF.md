@@ -1,6 +1,8 @@
 # Examlet handoff (read this first, whatever AI or editor you are)
 
 > **Do not use Google Antigravity on this repo (Jay, 19 Dec 2026).** Its PRs 9 to 12 were reverted in full: Jay does not
+
+> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
 > trust AI-generated clinical or question content from it, and its front-end changes made the site look unfinished.
 > Any clinical or question content must come from the reviewed bank in the project files, never be generated ad hoc.
 
@@ -33,7 +35,7 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    `critical_errors` shown as `pitfalls`); add more by status, never drafts.
 6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
    `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
-   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
+   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep the bank's own ids (`akt-<subject>-NNN`, `kfp-...`; the Worker's ITEM_ID regex accepts them), run `npm test`, then set
    `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
 7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
 8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
@@ -124,8 +126,8 @@ rule on `/api/*`, and a billing usage notification.
 
 18 Dec 2026: growth panel (7 expert agents, 2 rounds). 15 Jan AKT is a launch event, not the 100-user deadline;
 target ~25 signups by 15 Jan, 100+ by 30 Apr from March resitters and 2027.2. Link #1 to 3-5 named people Tue 22 Dec
-once 30-40 second-checked items, honest Review pending, prototype copy removed, auth fixed and inbox delivery tested.
-Group posts only at ~60 checked items plus a named FRACGP reviewer, with admin approval. One Shadow Sitting 3-10 Jan
+once 30-40 panel-reviewed items, prototype copy removed, auth fixed and inbox delivery tested.
+Group posts only at ~60 panel-reviewed items, with admin approval. One Shadow Sitting 3-10 Jan
 (opens Sun 3 Jan 2027 1 pm AEDT, closes Sun 10 Jan, results Mon 11 Jan). Plan: https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt ;
 UX critique: /mnt/project-files/growth/ux-onboarding-critique.md (project files, not the repo).
 Didn't work / avoid: recall-style copy, karma, "national percentile", "full mock", unlock-by-recruiting loops, LinkedIn.
@@ -182,12 +184,11 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 ## Roadmap
 
 - [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
-- [ ] Before link #1 (target Tue 22 Dec): 30-40 second-checked items, honest "Review pending", inbox delivery tested.
-- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep `akt-00NN` ids),
+- [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
+- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep the bank's own ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
 - [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
-- [ ] Add the other 13 Calder Springs scenarios once each is revised to `reviewed` (circuits B and C).
-- [ ] Named FRACGP reviewer; flip items from `draft` to reviewed (validator then requires `reviewers`).
+- [ ] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C).
 - [ ] Email delivery for founding confirmations (free tier only, after first users).
 - [ ] After results (1 Mar 2027): publish the calibration report; run the success test.
 
