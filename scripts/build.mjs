@@ -172,7 +172,7 @@ const incumbentRows = INCUMBENTS.map((c) =>
 const unitCounts = units.units.map((u) => [u.label, items.items.filter((i) => i.unit_id === u.id).length]);
 const coverage = `<table class="table"><caption class="sr-only">Questions per curriculum area</caption><thead><tr><th scope="col">Curriculum area</th><th scope="col">Questions</th></tr></thead><tbody>${
   unitCounts.map(([l, n]) => `<tr><td>${esc(l)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
-const reviewed = items.items.filter((i) => i.status !== 'draft').length;
+const reviewed = items.items.filter((i) => i.status !== 'draft' && (i.reviewers || []).some((r) => !r.startsWith('panel:'))).length;
 const errataList = errata.entries.length
   ? `<table class="table"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">What changed</th></tr></thead><tbody>${
     errata.entries.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
