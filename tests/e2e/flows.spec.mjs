@@ -127,3 +127,18 @@ test('stale saved session with removed item ID clears cleanly and starts fresh',
   await page.goto('/practice?mode=tutor');
   await expect(page.locator('.question .stem')).toBeVisible();
 });
+
+test('daily plan excludes retired item IDs from akt-history counts', async ({ page }) => {
+  await page.goto('/akt');
+  const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
+  await page.evaluate((ids) => {
+    const h = Object.fromEntries(ids.slice(0, -1).map((id) => [id, { box: 3, due: '2999-01-01', seen: 1, right: 1 }]));
+    h['akt-0008'] = { box: 1, due: 0, seen: 1, right: 0 };
+    h['akt-0073'] = { box: 1, due: 0, seen: 1, right: 0 };
+    localStorage.setItem('examlet:v1:akt-history', JSON.stringify(h));
+  }, items.map((i) => i.id));
+  await page.reload();
+  await expect(page.getByText('1 questions')).toBeVisible();
+  await expect(page.getByText('0 due for review, 1 not yet seen')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Start today' })).toBeVisible();
+});

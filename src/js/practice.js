@@ -480,8 +480,10 @@ async function renderHub(root) {
   const sitting = exam.sittings[0];
   const { answered, correct } = lifetimeStats();
   const days = sitting ? daysUntil(sitting.date) : null;
-  const due = Object.values(store.get('akt-history', {})).filter((r) => r.due <= today()).length;
-  const unseen = bank.items.length - Object.keys(store.get('akt-history', {})).length;
+  const activeIds = new Set(bank.items.map((i) => i.id));
+  const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
+  const due = active.filter(([, r]) => r && r.due <= today()).length;
+  const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
   clear(root).append(el('div', { class: 'grid' },
     el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),
