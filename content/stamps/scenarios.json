@@ -2894,7 +2894,7 @@
        "tier": "essential"
       },
       {
-       "point": "Emergency contraception at 92 hours: copper IUD is the most effective option up to 120 hours and provides ongoing contraception; ulipristal 30 mg works to 120 hours but requires a script at her mother's pharmacy; levonorgestrel 1.5 mg is licensed to 72 hours (off-label and less effective at 92 hours and with higher BMI) and is a last resort only if she declines IUD and ulipristal.",
+       "point": "Emergency contraception at 92 hours: copper IUD is the most effective option up to 120 hours and provides ongoing contraception; ulipristal 30 mg works to 120 hours and is Schedule 3 (Pharmacist Only, no prescription required), though attending the town's only pharmacy risks disclosure where her mother works unless supplied confidentially (for example via hospital imprest or a discreet pharmacist arrangement); levonorgestrel 1.5 mg is licensed to 72 hours (off-label and less effective at 92 hours and with higher BMI) and is a last resort only if she declines IUD and ulipristal.",
        "tier": "essential"
       },
       {
@@ -2906,7 +2906,7 @@
        "tier": "expected"
       },
       {
-       "point": "Ongoing LARC from practice stock (implant today after levonorgestrel, or waiting 5 days with condoms after ulipristal) avoids a script going to her mother's pharmacy; avoids printing scripts or sending SMS reminders to a family phone.",
+       "point": "Ongoing LARC from practice stock (implant today after levonorgestrel, or waiting 5 days with condoms after ulipristal) avoids a pill script going to her mother's pharmacy; avoids printing scripts or sending SMS reminders to a family phone.",
        "tier": "expected"
       },
       {
@@ -2924,7 +2924,7 @@
      ],
      "rural_management_rubric": {
       "0-2": "Refuses care without parental consent, rings her mother, omits emergency contraception, uses levonorgestrel alone at 92 hours without offering copper IUD or ulipristal, or promises absolute secrecy before any history.",
-      "3": "Offers emergency contraception and a pill script without HEADSS, competence documentation or pregnancy testing, or misses that a pharmacy script goes to her mother's workplace.",
+      "3": "Offers emergency contraception and a pill script without HEADSS, competence documentation or pregnancy testing, or misses that a pharmacy visit or pill script goes to her mother's workplace.",
       "4-5": "Explains confidentiality and its limits before history; assesses and documents mature-minor competence; recognises 92 hours is beyond levonorgestrel's 72-hour window and offers copper IUD (most effective to 120 h) or ulipristal while naming the pharmacy privacy dilemma; starts HEADSS and pregnancy testing.",
       "6-7": "As for 4-5, plus restricts the receptionist aunt's access and manages waiting-room/follow-up privacy, and opens a door to a trusted adult without pressuring her."
      }
