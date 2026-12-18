@@ -6,3 +6,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-18 Claude: fixed 9 Codex findings (atomic caps, budget stops writing at cap, AEDT windows, frozen-score-only calibration, empty daily plan, circuit totals, single PMF answer, Shadow results after close, recorder stops at scoring). GitHub ruleset and squash/auto-merge live. HANDOFF now maps every workstream. Next: CLOUDFLARE_API_TOKEN, merge PR 4, deploy.
 - 2026-12-18 Claude: added the takeover brief to HANDOFF.md for Google Antigravity. PR 4 on auto-merge. Next owner: Antigravity.
 - 2026-12-18 StAMPS: 24 scenarios drafted, 6-reviewer critique, 20 rulings, 11 revised to reviewed; 13 drafts open (STATUS.md).
+- 2026-12-18 Claude: copied all Claude project material (project files + business plan, appraisal and growth docs as Markdown) to the gitignored `materials/` folder on Jay's PC; HANDOFF points local tools there.
