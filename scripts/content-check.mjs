@@ -46,7 +46,7 @@ export function validateItems(items, units) {
 }
 
 const DENY_TOWNS = /\b(stampsville|red\s+gully|station\s+creek|rgahs)\b/i;
-const STAMPS_MARKUP = /<|>|\*\*|```/;
+const STAMPS_MARKUP = /<!--|<\/?[a-zA-Z][^>]*>|\*\*|```/;
 const STAMPS_SKIP = new Set(['originality', 'sources', 'id', 'reviewers', 'authors']);
 
 function collectStrings(val, skipKeys = new Set(), out = []) {
@@ -114,7 +114,7 @@ export function validateContent({ site, items, units, stamps, labs, errata }) {
   const p = [...validateSite(site), ...validateItems(items, units), ...validateStamps(stamps)];
   if (!labs.groups || labs.groups.length === 0) p.push('lab values missing');
   if (!Array.isArray(errata.entries)) p.push('errata.entries must be an array');
-  const itemIds = new Set(items.items.map((i) => i.id));
+  const itemIds = new Set([...items.items.map((i) => i.id), ...stamps.scenarios.map((s) => s.id)]);
   for (const e of errata.entries) if (!itemIds.has(e.item_id)) p.push(`errata: unknown item ${e.item_id}`);
   return p;
 }
