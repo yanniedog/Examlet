@@ -148,16 +148,27 @@ function scoreSheet(data, sc, onSave) {
 
 function reviewPill(sc) {
   if (sc.status === 'draft') return el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }));
+  if (sc.status !== 'reviewed') return null;
   const clinician = (sc.reviewers || []).some((r) => !String(r).startsWith('panel:'));
   return clinician ? null : el('p', {}, el('span', { class: 'pill', text: 'AI-reviewed, clinician review pending' }));
 }
 
-function townCard(setting) {
+function townDetails(setting, label = 'Full town profile') {
   const points = setting.profile_points || [];
+  return points.length ? el('details', {}, el('summary', { text: label }),
+    el('ul', {}, points.map((t) => el('li', { text: t })))) : null;
+}
+
+function townCard(setting) {
   return el('section', { class: 'card' }, el('h2', { text: `Your town: ${setting.name}` }),
     el('p', { text: setting.summary || setting.profile || '' }),
-    points.length ? el('details', {}, el('summary', { text: 'Full town profile (keep it open during practice)' }),
-      el('ul', {}, points.map((t) => el('li', { text: t })))) : null);
+    townDetails(setting, 'Full town profile (also available inside each scenario)'));
+}
+
+/** Scenario brief: town name, candidate information, town profile on demand. */
+function briefCard(data, sc, heading = data.setting.name) {
+  return el('div', { class: 'card' }, el('p', { class: 'muted', text: heading }), el('p', { text: sc.candidate_info }),
+    townDetails(data.setting, `${data.setting.name} town profile`));
 }
 
 function scenarioCard(data, id, h) {
@@ -196,7 +207,7 @@ function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
   let timer;
   let recorder;
   pauseBtn.addEventListener('click', () => { timer?.toggle(); pauseBtn.textContent = timer?.running ? 'Pause' : 'Resume'; });
-  const brief = () => el('div', { class: 'card' }, el('p', { class: 'muted', text: `${data.setting.name}` }), el('p', { text: sc.candidate_info }));
+  const brief = () => briefCard(data, sc);
 
   const reading = () => {
     phase.textContent = `${circuitLabel ? `${circuitLabel} · ` : ''}Reading time`;
@@ -256,14 +267,16 @@ function runExaminer(root, data, sc) {
     el('div', { class: 'note' }, el('p', {}, 'Run this over your own video call. Send your partner the candidate view: ', el('a', { href: candidateLink, text: 'candidate link' }), '. Read each question aloud; reveal new information only when you reach it. Nothing passes through Examlet.')),
     el('div', { class: 'studio' },
       el('div', { class: 'stack' },
-        el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Candidate reads' }), el('p', { text: sc.candidate_info })),
+        reviewPill(sc),
+        briefCard(data, sc, 'Candidate reads'),
         sc.questions.map((q) => el('div', { class: 'card' },
           el('p', { class: 'phase', text: `Question ${q.n}` }),
           q.reveal ? el('div', { class: 'reveal' }, el('p', {}, el('strong', { text: 'Read out first: ' }), q.reveal)) : null,
           el('p', { class: 'prompt', text: q.prompt }),
           q.examiner_prompts?.length ? el('div', {}, el('p', { class: 'lead', text: 'Neutral probes' }), el('ul', {}, q.examiner_prompts.map((p) => el('li', { text: p })))) : null,
           el('details', {}, el('summary', { text: 'Model answer points' }), el('ul', {}, q.model_answer.map((m) => el('li', { text: `${m.tier && m.tier !== 'expected' ? `${m.tier}: ` : ''}${m.point}` })))))),
-        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null),
+        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null,
+        sc.pitfalls?.length ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Critical errors to watch for' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null),
       el('div', { class: 'stack' }, scoreSheet(data, sc))));
 }
 
@@ -275,7 +288,8 @@ function runCandidate(root, data, sc) {
       el('div', { class: 'row' }, timerNode,
         el('button', { class: 'btn btn-sm', type: 'button', text: 'Reading timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, READ_S); timer.start(); } }),
         el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Answer timer', onclick: () => { timer.stop(); timer = new Countdown(timerNode, ANSWER_S); timer.start(); } }))),
-    el('div', { class: 'card' }, el('p', { class: 'muted', text: data.setting.name }), el('p', { text: sc.candidate_info })),
+    reviewPill(sc),
+    briefCard(data, sc),
     el('p', { class: 'muted', text: 'Your partner will read the questions aloud.' }));
 }
 
@@ -306,7 +320,7 @@ function runCircuit(root, data, circuit) {
   clear(root).append(
     el('div', { class: 'app-bar' }, el('div', {}, el('p', { class: 'phase', text: `${circuit.title} · initial reading` }), el('h2', { tabindex: '-1', text: `Read all ${list.length} scenarios` })),
       el('div', { class: 'row' }, timerNode, el('button', { class: 'btn btn-sm', type: 'button', text: 'Begin scenario 1', onclick: () => { t.stop(); next(); } }))),
-    el('div', { class: 'stack' }, list.map((s, n) => el('div', { class: 'card' }, el('p', { class: 'phase', text: `Scenario ${n + 1}` }), el('h3', { text: s.title }), el('p', { text: s.candidate_info })))));
+    el('div', { class: 'stack' }, townDetails(data.setting, `${data.setting.name} town profile`), list.map((s, n) => el('div', { class: 'card' }, el('p', { class: 'phase', text: `Scenario ${n + 1}` }), el('h3', { text: s.title }), el('p', { text: s.candidate_info })))));
   t.start();
 }
 
