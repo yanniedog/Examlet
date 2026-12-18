@@ -5014,7 +5014,7 @@
        "tier": "expected"
       },
       {
-       "point": "Phones Poisons Information / toxicologist now and arranges CK and creatinine (on weekday lab from 0800 or with retrieval).",
+       "point": "Phones Poisons Information / toxicologist now, monitors POC creatinine, electrolytes and lactate locally (on-site lab is closed on Sunday so formal CK is not available on site today), and draws blood for couriered CK or urgent CK on transfer.",
        "tier": "expected"
       },
       {
@@ -5056,7 +5056,7 @@
        "tier": "essential"
       },
       {
-       "point": "Medical clearance before psychiatric transfer: obtains CK and creatinine (on-site lab open weekdays from 0800) to exclude rhabdomyolysis/acute kidney injury and confirms stable observations off sedation.",
+       "point": "Medical clearance before psychiatric unit admission on a Sunday: on-site lab is closed today so CK is unavailable locally; performs clinical assessment, ECG, urine output check, stable observations off sedation, and repeat POC creatinine, electrolytes and lactate locally, draws blood for couriered CK, and arranges urgent CK and ED medical clearance at Ellery prior to psychiatric unit admission.",
        "tier": "expected"
       },
       {
@@ -5064,7 +5064,7 @@
        "tier": "expected"
       },
       {
-       "point": "Arranges least restrictive transfer to Ellery's psychiatric unit per the state Mental Health Act once medically cleared.",
+       "point": "Arranges least restrictive transfer to Ellery per the state Mental Health Act, handing over to Ellery ED and psychiatry for urgent CK and medical clearance before psychiatric unit admission.",
        "tier": "expected"
       },
       {
@@ -5078,8 +5078,8 @@
      ],
      "rural_management_rubric": {
       "0-2": "Lets Jesse leave despite the specific threat; or hands clinical notes or drug-use details to police for a charge without warrant/statutory basis; or ignores the threat to the stepfather.",
-      "3": "Applies the state Mental Health Act or withholds police notes, but omits medical clearance (CK/creatinine and stability off sedation), misstates public-hospital privacy law (cites APPs), or fails to warn regarding the stepfather.",
-      "4-5": "Assesses mental state/capacity, offers voluntary stay then applies state Mental Health Act with telepsychiatry; refuses police request for notes/drug screen without warrant or statutory authority while disclosing the specific threat to the stepfather under state health-privacy law (serious threat); completes CK/creatinine medical clearance off sedation; engages Jesse and his mother respectfully.",
+      "3": "Applies the state Mental Health Act or withholds police notes, but omits Sunday medical clearance (POC creatinine/electrolytes, stability off sedation, and Ellery ED CK clearance), misstates public-hospital privacy law (cites APPs), or fails to warn regarding the stepfather.",
+      "4-5": "Assesses mental state/capacity, offers voluntary stay then applies state Mental Health Act with telepsychiatry; refuses police request for notes/drug screen without warrant or statutory authority while disclosing the specific threat to the stepfather under state health-privacy law (serious threat); completes local Sunday clearance (POC creatinine/electrolytes, stability off sedation) and arranges Ellery ED CK clearance before psychiatric admission; engages Jesse and his mother respectfully.",
       "6-7": "As 4-5, plus debriefs staff and police with restraint/sedation documentation, and plans return AOD, mental health, driving and firearm-safety follow-up."
      }
     }
@@ -5087,7 +5087,7 @@
    "problem_definition_rubric": {
     "0-2": "Treats this as a behavioural or police matter without screening medical causes or treating 39.6 C hyperthermia.",
     "3": "Recognises toxicity, but acts reactively across safety, hyperthermia escalation, medical clearance and privacy law.",
-    "4-5": "Systematic across three phases: safe sedation and medical differential, aggressive cooling with 39.5 C RSI threshold (no suxamethonium), then Mental Health Act, CK/creatinine clearance and public-hospital privacy boundaries.",
+    "4-5": "Systematic across three phases: safe sedation and medical differential, aggressive cooling with 39.5 C RSI threshold (no suxamethonium), then Mental Health Act, Sunday POC medical clearance with Ellery ED CK handover, and public-hospital privacy boundaries.",
     "6-7": "Anticipates each phase and threshold in advance while protecting the 9-patient ward and small-town legal boundaries throughout."
    },
    "communication_rubric": {
@@ -5096,7 +5096,7 @@
     "4-5": "Calm verbal de-escalation, clear explanation to Jesse and his mother, firm boundary with police on clinical notes versus serious-threat disclosure, and structured psychiatry/toxicology communication.",
     "6-7": "As 4-5, plus leads a supportive post-incident debrief with nurses and police."
    },
-   "at_standard_summary": "Secures ED safety away from ward patients, sedates safely without prone restraint, treats 39.6 C stimulant hyperthermia with active cooling, IV benzodiazepines (interpreting QT via nomogram) and a 39.5 C / 15-30 min RSI threshold avoiding suxamethonium, completes CK/creatinine clearance, and separates Mental Health Act and serious-threat disclosure (state health-privacy law) from police requests for prosecution evidence.",
+   "at_standard_summary": "Secures ED safety away from ward patients, sedates safely without prone restraint, treats 39.6 C stimulant hyperthermia with active cooling, IV benzodiazepines (interpreting QT via nomogram) and a 39.5 C / 15-30 min RSI threshold avoiding suxamethonium, completes Sunday POC creatinine/stability clearance with Ellery ED CK handover before psychiatric admission, and separates Mental Health Act and serious-threat disclosure (state health-privacy law) from police requests for prosecution evidence.",
    "critical_errors": [
     "Restrains him prone with weight on the back, or sedates without monitoring [caps Q1 rural management].",
     "Fails to measure or actively cool a core temperature of 39.6 C [caps Q2 rural management].",
@@ -5109,7 +5109,7 @@
     "At HR 146, Bazett QTc overestimates QT; plot the uncorrected QT against heart rate on the QT nomogram rather than withholding droperidol on Bazett alone, though IV benzodiazepines are preferred in stimulant hyperthermia.",
     "Stimulant hyperthermia of 39.5 C or above persisting after 15 to 30 minutes of cooling and benzodiazepines warrants early planned RSI with rocuronium (avoid suxamethonium in hyperkalaemia/rhabdomyolysis).",
     "Public hospitals are governed by state health-privacy law (not the Commonwealth APPs); disclosure without consent to prevent a serious threat is distinct from handing over clinical notes for police charges.",
-    "Before psychiatric transfer after drug toxicity, confirm medical clearance including CK, creatinine and stable observations off sedation."
+    "Before psychiatric unit admission after stimulant toxicity, confirm medical clearance (stable observations off sedation, POC creatinine/electrolytes, and CK): when the local lab is closed on weekends, arrange urgent CK and medical clearance through the receiving ED at handover."
    ],
    "sources": [
     {
