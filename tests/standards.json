@@ -1,0 +1,88 @@
+{
+  "$comment": "Merge-blocking thresholds. Tests read numbers from here; change a number only in a PR that says why. Context: HANDOFF.md.",
+  "pages": [
+    "/",
+    "/akt",
+    "/practice",
+    "/shadow",
+    "/stamps",
+    "/checkin",
+    "/calibration",
+    "/founding",
+    "/pricing",
+    "/errata",
+    "/for-ai",
+    "/terms",
+    "/privacy",
+    "/integrity"
+  ],
+  "copy_rules": {
+    "/checkin": [
+      "debrief"
+    ],
+    "/practice": [
+      "practice"
+    ],
+    "/pricing": [
+      "pricing_alpha"
+    ],
+    "*": [
+      "footer"
+    ]
+  },
+  "a11y": {
+    "axe_tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa",
+      "wcag22aa"
+    ],
+    "viewports": [
+      375,
+      1280
+    ],
+    "themes": [
+      "light",
+      "dark"
+    ]
+  },
+  "layout": {
+    "no_overflow_widths": [
+      320,
+      375,
+      768,
+      1280
+    ],
+    "tap_target_min_px": 44,
+    "tap_target_below_width_px": 1024
+  },
+  "seo": {
+    "title_min": 15,
+    "title_max": 65,
+    "description_min": 70,
+    "description_max": 160
+  },
+  "bytes_gzip_max": {
+    "html": 20000,
+    "css": 16000,
+    "js_per_page": 45000,
+    "data_items": 150000
+  },
+  "css": {
+    "id_selectors": 0,
+    "raw_colours_outside_tokens": 0
+  },
+  "cloudflare_included_monthly": {
+    "requests": 10000000,
+    "d1_rows_read": 25000000000,
+    "d1_rows_written": 50000000,
+    "d1_storage_mb": 5000
+  },
+  "cost_ceiling_fraction_of_included": 0.1,
+  "assumed_edge_locations_for_stats_cache": 60,
+  "content": {
+    "long_key_cue_max_fraction": 0.35,
+    "$ratchet": "Drop to 0 when the reviewed bank from the question-bank thread replaces content/akt/items.json."
+  }
+}

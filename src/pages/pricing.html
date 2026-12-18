@@ -1,0 +1,33 @@
+<!--meta
+{"title": "Pricing: free during alpha | Examlet", "description": "Examlet is free during alpha. Founding members are free for life. Planned prices once paid plans start, including GST, with nothing charged automatically.", "nav": "pricing", "scripts": ["forms"]}
+-->
+<div class="wrap stack">
+  <header>
+    <p class="eyebrow">Pricing</p>
+    <h1>Free during alpha</h1>
+    <p class="lede">Everything is free while Examlet is in alpha. The first {{founding_limit}} founding members stay free for life, for as long as Examlet operates the service (see the founding member terms in our <a href="/terms">Terms of Use</a>).</p>
+  </header>
+  <section aria-labelledby="planned-title">
+    <h2 id="planned-title">Planned prices at launch</h2>
+    <p>For transparency, these are the planned prices once paid plans start, in AU$ including GST. Nothing is charged now, and nothing will ever charge you automatically: when paid plans start you choose whether to buy.</p>
+    <div class="grid">{{pricing_cards}}</div>
+    <div class="row">
+      <button class="btn" type="button" data-intent="preorder-akt">I'd pay for AKT</button>
+      <button class="btn btn-ghost" type="button" data-intent="preorder-stamps">I'd pay for StAMPS</button>
+      {{pledge}}
+      <span class="status" role="status" data-intent-status></span>
+    </div>
+    <p class="muted small">These buttons only count interest. Any voluntary support is a gift: it buys nothing and gives no goods, services or benefits in return. Examlet is not a charity and gifts are not tax deductible. We cannot promise any exam result. Your rights under the Australian Consumer Law always apply, including refunds where the law requires them.</p>
+  </section>
+  <section aria-labelledby="compare-title">
+    <h2 id="compare-title">How that compares</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Price comparison">
+    <table class="table">
+      <caption class="sr-only">Published prices of other exam preparation products</caption>
+      <thead><tr><th scope="col">Product</th><th scope="col">Price (AU$)</th><th scope="col">Basis</th><th scope="col">Checked</th></tr></thead>
+      <tbody>{{incumbent_rows}}</tbody>
+    </table>
+    </div>
+    <p class="muted small">Public list prices on the date shown. Products differ in content and features.</p>
+  </section>
+</div>

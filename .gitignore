@@ -1,9 +1,11 @@
 node_modules/
+dist/
 .wrangler/
-*.log
 .dev.vars
-
-.assets-build/
-.dev.vars*
-.env*
+.env
+test-results/
+playwright-report/
 *.log
+
+# Jay's private 2011 design archive sits in the local working copy on his PC. Never commit it.
+Examlet source archive/
