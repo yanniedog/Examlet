@@ -146,6 +146,31 @@ function scoreSheet(data, sc, onSave) {
     rows, el('div', { class: 'row between' }, el('div', {}, el('p', { class: 'muted', text: 'Total' }), total), save), status);
 }
 
+function reviewPill(sc) {
+  if (sc.status === 'draft') return el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }));
+  const clinician = (sc.reviewers || []).some((r) => !String(r).startsWith('panel:'));
+  return clinician ? null : el('p', {}, el('span', { class: 'pill', text: 'AI-reviewed, clinician review pending' }));
+}
+
+function townCard(setting) {
+  const points = setting.profile_points || [];
+  return el('section', { class: 'card' }, el('h2', { text: `Your town: ${setting.name}` }),
+    el('p', { text: setting.summary || setting.profile || '' }),
+    points.length ? el('details', {}, el('summary', { text: 'Full town profile (keep it open during practice)' }),
+      el('ul', {}, points.map((t) => el('li', { text: t })))) : null);
+}
+
+function scenarioCard(data, id, h) {
+  const s = data.scenarios.find((x) => x.id === id);
+  const done = h[id];
+  return el('div', { class: 'card' },
+    el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
+    el('h3', { text: s.title }),
+    el('div', { class: 'row' },
+      el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
+      el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=examiner`, text: 'Partner' })));
+}
+
 function modelAnswer(sc) {
   return el('section', { class: 'card' }, el('h3', { text: 'Model answer points' }),
     el('p', { class: 'muted', text: 'Tick what you covered. Essential points are what an at-standard answer must include.' }),
@@ -156,7 +181,7 @@ function modelAnswer(sc) {
     sc.pitfalls ? el('div', {}, el('p', { class: 'lead', text: 'Common pitfalls' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null,
     sc.learning_points ? el('div', {}, el('p', { class: 'lead', text: 'Learning points' }), el('ul', {}, sc.learning_points.map((p) => el('li', { text: p })))) : null,
     el('p', { class: 'refs' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    sc.status === 'draft' ? el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' })) : null);
+    reviewPill(sc));
 }
 
 function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
@@ -287,21 +312,17 @@ function runCircuit(root, data, circuit) {
 
 function renderHub(root, data) {
   const h = store.get('stamps-history', {});
-  clear(root).append(
-    el('section', { class: 'card' }, el('h2', { text: `Your town: ${data.setting.name}` }), el('p', { text: data.setting.profile })),
+  const inCircuit = new Set(data.circuits.flatMap((c) => c.scenario_ids));
+  const extra = data.scenarios.filter((s) => !inCircuit.has(s.id)).map((s) => s.id);
+  clear(root).append(...[
+    townCard(data.setting),
     ...data.circuits.map((c) => el('section', { class: 'section' },
       el('div', { class: 'row between' }, el('h2', { text: c.title }),
         el('a', { class: 'btn', href: `/stamps?circuit=${encodeURIComponent(c.id)}`, text: 'Run full circuit' })),
-      el('div', { class: 'grid' }, c.scenario_ids.map((id) => {
-        const s = data.scenarios.find((x) => x.id === id);
-        const done = h[id];
-        return el('div', { class: 'card' },
-          el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
-          el('h3', { text: s.title }),
-          el('div', { class: 'row' },
-            el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
-            el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=examiner`, text: 'Partner' })));
-      })))));
+      el('div', { class: 'grid' }, c.scenario_ids.map((id) => scenarioCard(data, id, h))))),
+    extra.length ? el('section', { class: 'section' }, el('h2', { text: 'More scenarios' }),
+      el('div', { class: 'grid' }, extra.map((id) => scenarioCard(data, id, h)))) : null,
+  ].filter(Boolean));
 }
 
 async function mount(root) {
