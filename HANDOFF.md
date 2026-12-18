@@ -85,6 +85,9 @@ npm test           # unit (content, copy, cost guard, API) then Playwright (axe,
 
 ## Deploy
 
+Bot auto-merges don't fire push workflows (GITHUB_TOKEN), so `deploy-after-automerge.yml` waits for the merge after PR CI
+passes and dispatches Deploy. If a PR merges more than 10 minutes after its CI, run Deploy by hand.
+
 `deploy.yml` runs on every push to `main`: full tests, then finds or creates the D1 database (Oceania), applies
 migrations, `wrangler deploy` (zone routes examlet.com/* and www.examlet.com/*), smoke test. It needs two repo secrets set once by Jay:
 `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on the examlet.com zone) and

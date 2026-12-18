@@ -63,5 +63,6 @@ jobs:
         if: steps.secrets.outputs.ok == 'true'
         run: |
           sleep 10
-          curl -fsS https://examlet.com/api/health
-          curl -fsS -o /dev/null -w '%{http_code}\n' https://examlet.com/
+          # Retries cover a runner's resolver briefly failing on examlet.com (seen 18 Dec).
+          curl -fsS --retry 6 --retry-delay 10 --retry-all-errors https://examlet.com/api/health
+          curl -fsS --retry 6 --retry-delay 10 --retry-all-errors -o /dev/null -w '%{http_code}\n' https://examlet.com/
