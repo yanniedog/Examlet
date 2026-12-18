@@ -126,7 +126,7 @@ file if you need it.
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
 | AKT and KFP question bank | In progress, paused on a usage limit. Drafts, reviews and fixed items (long-key cue fixed, free sources, no real town names). | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
-| Economics model and legal memo | Done, private. Do not commit. | Jay's project files (not the repo) |
+| Economics model and legal memo | The working files were lost in a cleanup on 18 Dec. What they decided is in this repo: prices and invariants in `src/economics/pricing.mjs`, legal pages and copy rules in `content/legal/`, quality thresholds in `tests/standards.json`. Rebuild the full model only if needed. | this repo |
 
 ## Hosting decision history
 
