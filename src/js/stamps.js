@@ -60,20 +60,28 @@ class Recorder {
   }
   async toggle() {
     if (this.rec && this.rec.state === 'recording') { this.rec.stop(); return; }
+    if (this.acquiring) return; // one microphone request at a time
+    this.acquiring = true;
+    this.btn.disabled = true;
     try {
       this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     } catch {
+      this.acquiring = false;
+      this.btn.disabled = false;
       if (this.closed) return;
       this.status.textContent = 'Microphone permission was not given. You can still practise without recording.';
       return;
     }
+    this.acquiring = false;
+    this.btn.disabled = false;
     // Permission can arrive after the answering phase ended: release the microphone and don't record.
     if (this.closed) { this.stream.getTracks().forEach((t) => t.stop()); return; }
     this.chunks = [];
-    this.rec = new MediaRecorder(this.stream);
+    const stream = this.stream;
+    this.rec = new MediaRecorder(stream);
     this.rec.addEventListener('dataavailable', (e) => e.data.size && this.chunks.push(e.data));
     this.rec.addEventListener('stop', () => {
-      this.stream.getTracks().forEach((t) => t.stop());
+      stream.getTracks().forEach((t) => t.stop());
       if (this.url) URL.revokeObjectURL(this.url);
       const blob = new Blob(this.chunks, { type: this.rec.mimeType || 'audio/webm' });
       this.url = URL.createObjectURL(blob);
