@@ -45,17 +45,48 @@ export function validateItems(items, units) {
   return p;
 }
 
+const DENY_TOWNS = /\b(stampsville|red\s+gully|station\s+creek|rgahs)\b/i;
+const STAMPS_MARKUP = /<|>|\*\*|```/;
+const STAMPS_SKIP = new Set(['originality', 'sources', 'id', 'reviewers', 'authors']);
+
+function collectStrings(val, skipKeys = new Set(), out = []) {
+  if (typeof val === 'string') out.push(val);
+  else if (Array.isArray(val)) for (const x of val) collectStrings(x, skipKeys, out);
+  else if (val && typeof val === 'object') {
+    for (const [k, v] of Object.entries(val)) {
+      if (!skipKeys.has(k)) collectStrings(v, skipKeys, out);
+    }
+  }
+  return out;
+}
+
 export function validateStamps(st) {
   const p = [];
   if (st.exam !== 'acrrm-stamps') p.push('stamps: exam must be acrrm-stamps');
   if (!st.setting || !st.setting.name) p.push('stamps: setting.name required');
-  if (/stampsville/i.test(JSON.stringify(st))) p.push("stamps: never use ACRRM's own fictional town");
+  for (const txt of collectStrings([st.setting, st.disclaimer, st.generic_anchors])) {
+    const m = txt.match(DENY_TOWNS);
+    if (m) { p.push(`stamps: forbidden town or service name "${m[0]}"`); break; }
+  }
   if (!Array.isArray(st.rating_areas) || st.rating_areas.length < 3) p.push('stamps: rating_areas required');
   const ids = new Set();
   for (const s of st.scenarios) {
     const at = `scenario ${s.id}`;
     if (ids.has(s.id)) p.push(`${at}: duplicate id`);
     ids.add(s.id);
+    if (s.status && !['draft', 'ai-reviewed', 'reviewed', 'alpha'].includes(s.status)) p.push(`${at}: bad status`);
+    for (const txt of collectStrings(s, STAMPS_SKIP)) {
+      const m = txt.match(DENY_TOWNS);
+      if (m) { p.push(`${at}: forbidden town or service name "${m[0]}"`); break; }
+    }
+    const textFields = [
+      s.title, s.candidate_info,
+      (s.questions || []).map((q) => [q.prompt, q.reveal, q.model_answer]),
+      s.at_standard_summary, s.critical_errors, s.learning_points,
+    ];
+    for (const txt of collectStrings(textFields)) {
+      if (STAMPS_MARKUP.test(txt)) { p.push(`${at}: raw HTML or markdown markup not allowed`); break; }
+    }
     if (!s.candidate_info || s.candidate_info.length < 200) p.push(`${at}: candidate_info too short`);
     if (!Array.isArray(s.questions) || s.questions.length !== 3) p.push(`${at}: exactly 3 questions`);
     for (const q of s.questions || []) {

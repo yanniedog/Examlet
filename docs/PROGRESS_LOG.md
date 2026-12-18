@@ -7,3 +7,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-18 Claude: added the takeover brief to HANDOFF.md for Google Antigravity. PR 4 on auto-merge. Next owner: Antigravity.
 - 2026-12-18 StAMPS: 24 scenarios drafted, 6-reviewer critique, 20 rulings, 11 revised to reviewed; 13 drafts open (STATUS.md).
 - 2026-12-18 Claude: copied all Claude project material (project files + business plan, appraisal and growth docs as Markdown) to the gitignored `materials/` folder on Jay's PC; HANDOFF points local tools there.
+- 2026-12-18 Antigravity: added haematology unit, aligned legal docs with 18 Dec check-in timing, fixed meta descriptions and core.js JSDoc, added 3-tier review badges + source links + StAMPS error reporting/schema hardening/denylist/markup checks, and fixed StAMPS hub circuit spread bug. Next: merge PR and swap reviewed content banks.

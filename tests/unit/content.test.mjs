@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContent, validateItems } from '../../scripts/content-check.mjs';
+import { validateContent, validateItems, validateStamps } from '../../scripts/content-check.mjs';
 import { readJSON, standards } from '../helpers.mjs';
 
 const content = {
@@ -55,4 +55,28 @@ test('post-exam forms collect no free text and no per-domain data', () => {
   assert.ok(s.opens > content.site.debrief.self_rating.closes, 'self-rating closes before the study survey opens');
   assert.ok(s.questions.every((q) => !/domain|topic|question|case/i.test(q.label)), 'study survey must not ask about exam content');
   assert.ok(outcome.opens >= '2027-02-15', 'results form opens only after results');
+});
+
+test('validateStamps catches ACRRM denylist towns and raw markup', () => {
+  const base = content.stamps;
+  const good = base.scenarios[0];
+  const withTown = (id, text) => ({ ...good, id, candidate_info: `${good.candidate_info} ${text}` });
+  const bad = {
+    ...base,
+    circuits: [],
+    scenarios: [
+      withTown('stamps-901', 'Transferred from Red Gully clinic.'),
+      withTown('stamps-902', 'Outreach at Station Creek tomorrow.'),
+      withTown('stamps-903', 'Contact RGAHS on call team.'),
+      { ...good, id: 'stamps-904', title: 'Bold **markdown** title' },
+      { ...good, id: 'stamps-905', at_standard_summary: 'Avoid <script>alert(1)</script> tags.' },
+      { ...good, id: 'stamps-906', status: 'bogus' },
+    ],
+  };
+  const problems = validateStamps(bad);
+  for (const id of ['stamps-901', 'stamps-902', 'stamps-903', 'stamps-904', 'stamps-905', 'stamps-906']) {
+    assert.ok(problems.some((p) => p.includes(id)), `${id} should fail`);
+  }
+  const settingBad = validateStamps({ ...base, setting: { ...base.setting, profile: 'Based in Red Gully.' } });
+  assert.ok(settingBad.some((p) => p.includes('Red Gully')), 'setting denylist should fail');
 });

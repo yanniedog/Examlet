@@ -72,14 +72,23 @@ function readiness() {
 }
 
 function citation(item, onReport) {
-  const reviewed = item.status !== 'draft' && item.reviewers && item.reviewers.length;
+  const humanReviewed = item.status !== 'draft' && Array.isArray(item.reviewers) && item.reviewers.some((r) => !String(r).startsWith('panel:'));
+  const badge = humanReviewed
+    ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
+    : Array.isArray(item.ai_reviewers) && item.ai_reviewers.length
+      ? el('span', { class: 'pill pill-warn', text: 'AI-reviewed, clinician review pending' })
+      : el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' });
+  const sourceNodes = item.sources.flatMap((s, i) => {
+    const label = `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`;
+    const node = s.url && s.url.startsWith('https://')
+      ? el('a', { href: s.url, target: '_blank', rel: 'noopener', text: label })
+      : label;
+    return i ? ['; ', node] : [node];
+  });
   return el('div', { class: 'refs' },
-    el('p', {}, el('strong', { text: 'Sources: ' }),
-      item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
+    el('p', {}, el('strong', { text: 'Sources: ' }), sourceNodes),
     el('p', { class: 'row' },
-      reviewed
-        ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
-        : el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }),
+      badge,
       el('span', { text: `Review by ${item.review_by}` }),
       el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' })));
 }

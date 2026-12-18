@@ -1,7 +1,8 @@
 // StAMPS rehearsal studio: solo (timed, optional on-device recording, self-score),
 // partner mode (examiner script / candidate view over your own video call) and
 // a full timed circuit. Recordings never leave the device.
-import { $, el, clear, store, getData, fmtTime } from './core.js';
+import { checkNote } from './guard.js';
+import { $, el, clear, store, getData, submit, setStatus, fmtTime, dialog } from './core.js';
 
 let READ_S = 300;
 let ANSWER_S = 600;
@@ -36,6 +37,78 @@ class Countdown {
 }
 
 const ANCHOR_KEYS = (a) => Object.keys(a || {});
+const isVisible = (sc) => !Array.isArray(sc.open_issues) || sc.open_issues.length === 0;
+
+function renderProfile(text) {
+  const nodes = [];
+  let list = null;
+  const flush = () => { if (list) { nodes.push(el('ul', {}, list)); list = null; } };
+  for (const raw of String(text || '').split('\n')) {
+    const line = raw.trim();
+    if (!line) { flush(); continue; }
+    if (line.startsWith('- ')) {
+      list = list || [];
+      list.push(el('li', { text: line.slice(2).trim() }));
+      continue;
+    }
+    flush();
+    if (line.startsWith('## ')) nodes.push(el('h3', { text: line.slice(3).trim() }));
+    else if (line.startsWith('# ')) nodes.push(el('h3', { text: line.slice(2).trim() }));
+    else nodes.push(el('p', { text: line }));
+  }
+  flush();
+  return nodes;
+}
+
+function reviewBadge(sc) {
+  const human = sc.status !== 'draft' && Array.isArray(sc.reviewers) && sc.reviewers.some((r) => !String(r).startsWith('panel:'));
+  if (human) return el('span', { class: 'pill pill-good', text: `Reviewed by ${sc.reviewers.join(', ')}` });
+  if ((Array.isArray(sc.ai_reviewers) && sc.ai_reviewers.length) || sc.status === 'ai-reviewed') {
+    return el('span', { class: 'pill pill-warn', text: 'AI-reviewed, clinician review pending' });
+  }
+  return el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' });
+}
+
+function sourceList(sources) {
+  return (sources || []).flatMap((s, i) => {
+    const label = `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`;
+    const node = s.url && s.url.startsWith('https://')
+      ? el('a', { href: s.url, target: '_blank', rel: 'noopener', text: label })
+      : label;
+    return i ? ['; ', node] : [node];
+  });
+}
+
+const strList = (title, items) => items?.length
+  ? el('div', {}, el('p', { class: 'lead', text: title }),
+    el('ul', {}, items.map((x) => el('li', { text: typeof x === 'string' ? x : x.point || String(x) }))))
+  : null;
+
+function reportDialog(sc) {
+  const status = el('p', { class: 'status', role: 'status' });
+  const kind = el('select', { id: 'err-kind', name: 'kind' },
+    ['incorrect-answer', 'outdated-guideline', 'unclear-wording', 'typo', 'other'].map((k) =>
+      el('option', { value: k, text: k.replace('-', ' ').replace(/^\w/, (c) => c.toUpperCase()) })));
+  const note = el('textarea', { id: 'err-note', name: 'note', maxlength: '280', rows: '3' });
+  const send = el('button', { class: 'btn', type: 'submit', text: 'Send report' });
+  const form = el('form', {},
+    el('p', { text: `Scenario ${sc.id}. Thank you: every confirmed error goes on the public error log.` }),
+    el('div', { class: 'field' }, el('label', { for: 'err-kind', text: 'What is wrong?' }), kind),
+    el('div', { class: 'field' }, el('label', { for: 'err-note', text: 'Details (optional, up to 280 characters)' }),
+      note, el('span', { class: 'hint', text: 'Please do not include personal information or any content from a real exam.' })),
+    send, status);
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const problem = await checkNote(note.value);
+    if (problem) { setStatus(status, problem, 'bad'); return; }
+    send.disabled = true;
+    const res = await submit({ kind: 'report', item: sc.id, problem: kind.value, note: note.value.trim() });
+    if (res.ok) { setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
+    else { setStatus(status, res.error || 'Could not send. Please check your connection and try again.', 'bad'); }
+    send.disabled = false;
+  });
+  dialog('Report an error', form);
+}
 
 function anchorsFor(data, sc, areaId, q) {
   if (areaId.startsWith('rural')) return q?.rural_management_rubric || data.generic_anchors?.rural;
@@ -143,7 +216,21 @@ function scoreSheet(data, sc, onSave) {
   });
   return el('section', { class: 'card' }, el('h3', { text: 'Score yourself' }),
     el('p', { class: 'muted', text: `Each area is scored ${data.scale.min} to ${data.scale.max}. Be honest: a 4 is a safe, at-standard answer.` }),
+    data.setting?.scoring_note ? el('p', { class: 'muted small', text: data.setting.scoring_note }) : null,
     rows, el('div', { class: 'row between' }, el('div', {}, el('p', { class: 'muted', text: 'Total' }), total), save), status);
+}
+
+function scenarioMeta(sc) {
+  return [
+    sc.at_standard_summary ? el('div', {}, el('p', { class: 'lead', text: 'At-standard summary' }), el('p', { text: sc.at_standard_summary })) : null,
+    strList('Critical errors', sc.critical_errors),
+    strList('Common pitfalls', sc.pitfalls),
+    strList('Learning points', sc.learning_points),
+    el('p', { class: 'refs' }, el('strong', { text: 'Sources: ' }), sourceList(sc.sources)),
+    el('p', { class: 'row' },
+      reviewBadge(sc),
+      el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: () => reportDialog(sc), text: 'Report an error' })),
+  ];
 }
 
 function modelAnswer(sc) {
@@ -153,10 +240,7 @@ function modelAnswer(sc) {
       el('p', { class: 'lead', text: `Question ${q.n}: ${q.prompt}` }),
       el('ul', { class: 'options' }, q.model_answer.map((m) => el('li', {}, el('label', { class: 'check' },
         el('input', { type: 'checkbox' }), el('span', {}, m.tier && m.tier !== 'expected' ? el('strong', { text: `${m.tier}: ` }) : null, m.point))))))),
-    sc.pitfalls ? el('div', {}, el('p', { class: 'lead', text: 'Common pitfalls' }), el('ul', {}, sc.pitfalls.map((p) => el('li', { text: p })))) : null,
-    sc.learning_points ? el('div', {}, el('p', { class: 'lead', text: 'Learning points' }), el('ul', {}, sc.learning_points.map((p) => el('li', { text: p })))) : null,
-    el('p', { class: 'refs' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    sc.status === 'draft' ? el('p', {}, el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' })) : null);
+    scenarioMeta(sc));
 }
 
 function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
@@ -238,7 +322,8 @@ function runExaminer(root, data, sc) {
           el('p', { class: 'prompt', text: q.prompt }),
           q.examiner_prompts?.length ? el('div', {}, el('p', { class: 'lead', text: 'Neutral probes' }), el('ul', {}, q.examiner_prompts.map((p) => el('li', { text: p })))) : null,
           el('details', {}, el('summary', { text: 'Model answer points' }), el('ul', {}, q.model_answer.map((m) => el('li', { text: `${m.tier && m.tier !== 'expected' ? `${m.tier}: ` : ''}${m.point}` })))))),
-        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null),
+        sc.flexibility_twist ? el('div', { class: 'card' }, el('p', { class: 'phase', text: 'Context change' }), el('p', { text: sc.flexibility_twist })) : null,
+        el('div', { class: 'card' }, scenarioMeta(sc))),
       el('div', { class: 'stack' }, scoreSheet(data, sc))));
 }
 
@@ -255,7 +340,8 @@ function runCandidate(root, data, sc) {
 }
 
 function runCircuit(root, data, circuit) {
-  const list = circuit.scenario_ids.map((id) => data.scenarios.find((s) => s.id === id));
+  const list = circuit.scenario_ids.map((id) => data.scenarios.find((s) => s.id === id)).filter((s) => s && isVisible(s));
+  if (!list.length) { renderHub(root, data); return; }
   const timerNode = el('span', { class: 'timer', role: 'timer', 'aria-label': 'Time remaining' });
   let i = -1;
   let cleanup = null;
@@ -287,21 +373,29 @@ function runCircuit(root, data, circuit) {
 
 function renderHub(root, data) {
   const h = store.get('stamps-history', {});
-  clear(root).append(
-    el('section', { class: 'card' }, el('h2', { text: `Your town: ${data.setting.name}` }), el('p', { text: data.setting.profile })),
-    data.circuits.map((c) => el('section', { class: 'section' },
+  const circuits = (data.circuits || []).map((c) => {
+    const list = c.scenario_ids.map((id) => data.scenarios.find((x) => x.id === id)).filter((s) => s && isVisible(s));
+    if (!list.length) return null;
+    return el('section', { class: 'section' },
       el('div', { class: 'row between' }, el('h2', { text: c.title }),
         el('a', { class: 'btn', href: `/stamps?circuit=${encodeURIComponent(c.id)}`, text: 'Run full circuit' })),
-      el('div', { class: 'grid' }, c.scenario_ids.map((id) => {
-        const s = data.scenarios.find((x) => x.id === id);
-        const done = h[id];
+      el('div', { class: 'grid' }, list.map((s) => {
+        const done = h[s.id];
         return el('div', { class: 'card' },
           el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
           el('h3', { text: s.title }),
           el('div', { class: 'row' },
-            el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
-            el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=examiner`, text: 'Partner' })));
-      })))));
+            el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(s.id)}&mode=solo`, text: 'Solo' }),
+            el('a', { class: 'btn btn-ghost btn-sm', href: `/stamps?s=${encodeURIComponent(s.id)}&mode=examiner`, text: 'Partner' })));
+      })));
+  }).filter(Boolean);
+  clear(root).append(
+    el('section', { class: 'card' },
+      el('h2', { text: `Your town: ${data.setting.name}` }),
+      renderProfile(data.setting.profile),
+      data.setting.scoring_note ? el('p', { class: 'muted small', text: data.setting.scoring_note }) : null,
+      data.disclaimer ? el('p', { class: 'muted small', text: data.disclaimer }) : null),
+    ...circuits);
 }
 
 async function mount(root) {
@@ -311,8 +405,10 @@ async function mount(root) {
   ANSWER_S = t.scenario_s || ANSWER_S;
   CIRCUIT_READ_S = t.pre_exam_reading_s || CIRCUIT_READ_S;
   const p = new URLSearchParams(location.search);
-  const sc = data.scenarios.find((s) => s.id === p.get('s'));
-  const circuit = data.circuits.find((c) => c.id === p.get('circuit'));
+  const visible = new Set(data.scenarios.filter(isVisible).map((s) => s.id));
+  const sc = data.scenarios.find((s) => s.id === p.get('s') && visible.has(s.id));
+  const rawCircuit = data.circuits.find((c) => c.id === p.get('circuit'));
+  const circuit = rawCircuit && rawCircuit.scenario_ids.some((id) => visible.has(id)) ? rawCircuit : null;
   const intro = $('[data-stamps-intro]');
   if ((sc || circuit) && intro) intro.classList.add('hidden');
   if (circuit) runCircuit(root, data, circuit);

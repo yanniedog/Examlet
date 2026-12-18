@@ -56,11 +56,6 @@ export function getData(name) {
   return jsonCache.get(name);
 }
 
-/**
- * Send one anonymous record to the Google Form (no server of our own).
- * fields: {kind, exam, sitting, a, b, c, d, e, note}. Returns {ok, queued}.
- * With no form configured, records are kept on this device only.
- */
 /** Send one event to the API. Returns { ok, error? }. Never throws. */
 export async function submit(record) {
   const ctrl = new AbortController();

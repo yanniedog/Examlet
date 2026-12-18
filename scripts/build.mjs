@@ -140,7 +140,7 @@ function md(src) {
   const out = [];
   let list = null;
   const flush = () => { if (list) { out.push(`<ul>${list.join('')}</ul>`); list = null; } };
-  for (const raw of src.split(/\n{2,}/)) {
+  for (const raw of src.replace(/\r\n/g, '\n').split(/\n{2,}/)) {
     const block = raw.trim();
     if (!block || block === '---') { flush(); continue; }
     const lines = block.split('\n');
@@ -172,7 +172,9 @@ const incumbentRows = INCUMBENTS.map((c) =>
 const unitCounts = units.units.map((u) => [u.label, items.items.filter((i) => i.unit_id === u.id).length]);
 const coverage = `<table class="table"><caption class="sr-only">Questions per curriculum area</caption><thead><tr><th scope="col">Curriculum area</th><th scope="col">Questions</th></tr></thead><tbody>${
   unitCounts.map(([l, n]) => `<tr><td>${esc(l)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
-const reviewed = items.items.filter((i) => i.status !== 'draft').length;
+const reviewed = items.items.filter((i) => i.status !== 'draft' && Array.isArray(i.reviewers) && i.reviewers.some((r) => !String(r).startsWith('panel:'))).length;
+const aiReviewed = items.items.filter((i) => (Array.isArray(i.ai_reviewers) && i.ai_reviewers.length > 0) || (i.status !== 'draft' && Array.isArray(i.reviewers) && i.reviewers.length > 0)).length;
+const visibleStamps = stamps.scenarios.filter((s) => !Array.isArray(s.open_issues) || s.open_issues.length === 0).length;
 const errataList = errata.entries.length
   ? `<table class="table"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">What changed</th></tr></thead><tbody>${
     errata.entries.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
@@ -193,7 +195,8 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
     .replaceAll('{{errata_list}}', errataList)
     .replaceAll('{{item_count}}', String(items.items.length))
     .replaceAll('{{reviewed_count}}', String(reviewed))
-    .replaceAll('{{scenario_count}}', String(stamps.scenarios.length))
+    .replaceAll('{{ai_reviewed_count}}', String(aiReviewed))
+    .replaceAll('{{scenario_count}}', String(visibleStamps))
     .replaceAll('{{pledge}}', site.pledge_url ? `<a class="btn btn-ghost" data-intent="support" href="${esc(site.pledge_url)}" rel="noopener">Support Examlet</a>` : '');
   if (meta.markdown) body = `<article class="prose narrow">${md(fill(read(meta.markdown)))}</article>`;
   const path = meta.id === 'index' ? '/index' : `/${meta.id}`;
@@ -208,4 +211,4 @@ ${sitemap.sort().map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('
 `);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${site.origin}/sitemap.xml\n`);
 copyFileSync(join(ROOT, 'src/_headers'), join(DIST, '_headers'));
-console.log(`Built ${sitemap.length} indexable pages, ${items.items.length} AKT items, ${stamps.scenarios.length} StAMPS scenarios -> dist/`);
+console.log(`Built ${sitemap.length} indexable pages, ${items.items.length} AKT items, ${visibleStamps} StAMPS scenarios -> dist/`);
