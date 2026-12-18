@@ -1,0 +1,50 @@
+name: Deploy after auto-merge
+
+# A merge done by GitHub auto-merge that github-actions[bot] enabled is pushed with GITHUB_TOKEN,
+# and GitHub never starts push workflows for those, so deploy.yml would not run. When CI passes on
+# a PR, wait for its auto-merge, and if the bot merged it, dispatch Deploy (dispatch is allowed).
+# Merges by a person still trigger deploy.yml through its push trigger, so nothing deploys twice.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  pull-requests: read
+
+jobs:
+  dispatch:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Wait for the merge, then dispatch Deploy
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | select(.base.ref == "main")][0].number // empty')
+          if [ -z "$pr" ]; then echo "No PR into main for $HEAD_SHA"; exit 0; fi
+          for i in $(seq 1 20); do
+            state=$(gh api "repos/$REPO/pulls/$pr" --jq '"\(.merged) \(.merged_by.login // "-") \(.head.sha) \(.state)"')
+            read -r merged by sha open <<<"$state"
+            if [ "$sha" != "$HEAD_SHA" ]; then echo "PR $pr moved to a newer commit; its own CI run handles it"; exit 0; fi
+            if [ "$merged" = "true" ]; then
+              if [ "$by" = "github-actions[bot]" ]; then
+                gh workflow run deploy.yml --repo "$REPO" --ref main
+                echo "Dispatched Deploy for PR $pr"
+              else
+                echo "PR $pr merged by $by; deploy.yml runs from the push"
+              fi
+              exit 0
+            fi
+            if [ "$open" = "closed" ]; then echo "PR $pr closed without merging"; exit 0; fi
+            sleep 30
+          done
+          echo "PR $pr not merged within 10 minutes (waiting on review or approval); merge will need a manual Deploy run"
