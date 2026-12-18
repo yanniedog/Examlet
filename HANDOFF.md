@@ -93,9 +93,50 @@ UX critique: /mnt/project-files/growth/ux-onboarding-critique.md (project files,
 Didn't work / avoid: recall-style copy, karma, "national percentile", "full mock", unlock-by-recruiting loops, LinkedIn.
 Exam calendar for later exams: https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK (project file /mnt/project-files/exam-calendar/README.md).
 
+## Project map (everything outside this repo)
+
+Private material stays out of this public repo; these links open only for Jay. Paths under `/mnt/project-files/` are
+the Claude project's shared folder (cloud). Codex, Cursor and other local tools can't read them: ask Jay to export a
+file if you need it.
+
+| Workstream | Status (18 Dec 2026) | Where |
+| --- | --- | --- |
+| Business plan and redesign | Done. Topic-intelligence pivot, free alpha, AKT first then StAMPS, AU$349/AU$449 planned. | https://claude.ai/artifact/YBXqT55bbKRUPz6dQ7wbBi |
+| Original-design appraisal | Done. 2011 design scored 3.5/10; relevance loop worth keeping on our own items only. | https://claude.ai/artifact/SD32KPQvsaZYx5tbugFF9t |
+| 2011 source archive | Private, Jay's PC: `C:\code\examlet\Examlet source archive` (gitignored). The 2011 survey holds respondents' personal details: never commit or quote it. | local only |
+| First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
+| Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
+| Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
+| AKT and KFP question bank | In progress, paused on a usage limit. Drafts, reviews and fixed items (long-key cue fixed, free sources, no real town names). | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
+| StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
+| Economics model and legal memo | Done, private. Do not commit. | Jay's project files (not the repo) |
+
+## Hosting decision history
+
+1. Dec 2026 start: Cloudflare Worker + D1 (inherited from the 2011-era prototype).
+2. 18 Dec: Jay chose GitHub Pages + Google Forms after past Cloudflare overage (~$800 in a month on another project from
+   constant database audits).
+3. 18 Dec, same hour: Jay reversed to Cloudflare to keep one stack, on hard conditions: minimal D1, no churn, no scans
+   or audits or crons, enforced budgets and rate limits, CI that blocks quota risk. That is what is built (see Rules 1).
+
+## Infrastructure state (18 Dec 2026)
+
+- GitHub: public repo. Squash merges only, auto-merge on, branches deleted after merge. Ruleset "main protection"
+  (id 29901292): no deletion or force-push, PR required (0 approvals, conversations resolved, squash only), required
+  check `ci_result`, no bypass. GitHub also switched on "require extra approval for unattributed changes"; if an agent PR
+  waits for an approval it doesn't need, turn that option off in the ruleset.
+- Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` still needed for deploys. `GEMINI_API_KEY` is unused
+  since the Gemini review workflow was removed; delete it if nothing else needs it.
+- Review bots: Codex (active), CodeRabbit (retry workflow), Sourcery (out of free lines until 6 Jan 2027),
+  gemini-code-assist.
+- Cloudflare: one account; the examlet.com zone is active there. DNS records not yet reviewed (the laptop's token lacks
+  DNS read). Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
+- From the Claude cloud container, GitHub repo settings and Actions secrets writes are blocked; do them from Jay's PC.
+
 ## Roadmap
 
-- [ ] Jay: add the two Cloudflare secrets so `main` deploys; confirm examlet.com DNS has no records that clash.
+- [ ] Jay: add the `CLOUDFLARE_API_TOKEN` secret so `main` deploys; review examlet.com DNS for records that clash with the Worker custom domains (keep any MX records).
+- [ ] Before link #1 (target Tue 22 Dec): 30-40 second-checked items, honest "Review pending", inbox delivery tested.
 - [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep `akt-00NN` ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
 - [ ] Replace the Wattle Creek StAMPS preview circuit with the 24-scenario Calder Springs set when delivered.
