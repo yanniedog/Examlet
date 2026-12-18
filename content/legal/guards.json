@@ -1,0 +1,577 @@
+{
+ "banned_phrases": [
+  {
+   "pattern": "\\b(?:real|actual|genuine|authentic|official|live)\\s+(?:college\\s+)?(?:exam|test|akt|kfp|mcq)\\s+(?:questions?|items?|papers?|cases?|content|stems?)\\b",
+   "why": "Represents that Examlet supplies college exam content. Misleading (ACL ss 18, 29) if untrue; an admission of breach of confidence, copyright infringement and inducing breach of candidate agreements if true."
+  },
+  {
+   "pattern": "\\brecall(?:ed|s)?\\s+(?:questions?|bank|banks|items?|cases?|papers?|notes?|lists?|stems?)\\b",
+   "why": "Recall banks are what the product is designed not to be. Any copy describing recalls invites college action and candidate misconduct findings."
+  },
+  {
+   "pattern": "\\brecalled\\b",
+   "why": "Signals exam content reproduced from memory. Do not use in any product or marketing copy."
+  },
+  {
+   "pattern": "\\b(?:past|previous|old|last\\s+year'?s)\\s+(?:exam\\s+|akt\\s+|kfp\\s+|mcq\\s+)?papers?\\b",
+   "why": "Examlet does not offer past papers. Only the colleges' own published practice material exists lawfully, and Examlet may not redistribute it."
+  },
+  {
+   "pattern": "\\bleak(?:ed|s|y)?\\b",
+   "why": "Implies confidential exam content. Misleading if untrue; evidence of breach of confidence if true."
+  },
+  {
+   "pattern": "\\bbrain\\s*-?dumps?\\b",
+   "why": "Industry term for leaked exam content."
+  },
+  {
+   "pattern": "\\binsider\\b|\\binside\\s+(?:info|information|knowledge|track)\\b",
+   "why": "Implies access to confidential exam information."
+  },
+  {
+   "pattern": "\\bguarantee(?:d|s)?\\s+(?:a\\s+|you\\s+(?:a\\s+|will\\s+)?|to\\s+)?pass(?:es|ing)?\\b|\\bpass(?:ing)?\\s+guarantee",
+   "why": "No supplier can promise an exam result. Breaches ACL ss 18 and 29(1)(b), (g) and invites an ACL s 61 fitness-for-result claim. Resit cover must never be described as a pass guarantee."
+  },
+  {
+   "pattern": "\\b(?:results?|success|outcome)\\s+guarantee",
+   "why": "Outcome guarantee: same ACL problem as a pass guarantee."
+  },
+  {
+   "pattern": "\\b100\\s*%\\s*(?:pass|success|guaranteed)",
+   "why": "Unverifiable absolute performance claim (ACL ss 18, 29)."
+  },
+  {
+   "pattern": "\\b\\d{2,3}\\s*%\\s*(?:of\\s+(?:our\\s+)?(?:users|candidates|students|registrars|members)\\s+)?pass(?:ed|es)?\\b",
+   "why": "Pass-rate claims need audited data from colleges, which Examlet does not have. Treat as misleading unless substantiated and approved in writing."
+  },
+  {
+   "pattern": "\\bpass\\s+(?:first\\s+time|the\\s+first\\s+time|on\\s+your\\s+first\\s+(?:attempt|try|go))\\b",
+   "why": "Outcome promise. Raises ACL s 61(2) result guarantee and misleading-claim risk."
+  },
+  {
+   "pattern": "\\b(?:dmca|safe[\\s-]+harbou?r)\\b",
+   "why": "The Australian safe harbour in Copyright Act Pt V Div 2AA covers only carriage service providers and certain educational, cultural and disability bodies. It does not cover Examlet, and US DMCA language implies a protection that does not exist here."
+  },
+  {
+   "pattern": "\\b(?:endorsed|approved|accredited|recommended|certified|sanctioned|supported|recogni[sz]ed|partnered)\\s+(?:by|with)\\s+(?:the\\s+)?(?:racgp|acrrm|royal\\s+australian\\s+college|australian\\s+college\\s+of\\s+rural)",
+   "why": "False affiliation or approval claim (ACL s 29(1)(h), passing off, college trade marks). Neither college has approved Examlet."
+  },
+  {
+   "pattern": "\\b(?:racgp|acrrm)[\\s-]+(?:approved|endorsed|accredited|certified|official|partner|aligned\\s+and\\s+approved)\\b",
+   "why": "Same as above, written in adjective form."
+  },
+  {
+   "pattern": "\\b(?:official|authori[sz]ed)\\s+(?:racgp|acrrm)\\b",
+   "why": "Implies an official relationship with a college."
+  },
+  {
+   "pattern": "\\bpredict(?:s|ed|ing|ion|ions|or|ive)?\\b[^.]{0,40}\\b(?:exam|questions?|topics?|akt|kfp|mcq|sitting)\\b",
+   "why": "Radar shows what candidates reported after past sittings. Presenting it as a forecast is misleading, and it suggests access to the item bank."
+  },
+  {
+   "pattern": "\\bwhat(?:'s|\\s+is|\\s+will\\s+be)\\s+(?:on|in)\\s+(?:the|your|this|next)\\s+(?:exam|akt|kfp|mcq|sitting|paper)\\b|\\bknow\\s+what(?:'s|\\s+is)?\\s+coming\\b",
+   "why": "Implies foreknowledge of exam content."
+  },
+  {
+   "pattern": "\\bguaranteed\\s+(?:to\\s+(?:appear|come\\s+up|be\\s+(?:on|in)\\s+the\\s+exam)|topics?|questions?)\\b",
+   "why": "Implies foreknowledge of exam content; misleading."
+  },
+  {
+   "pattern": "\\b(?:same|identical|exact|very)\\s+questions?\\s+(?:as|to|that|which)\\b",
+   "why": "Implies Examlet's items reproduce exam items."
+  },
+  {
+   "pattern": "\\bquestions?\\s+from\\s+(?:the|this|last|previous|recent|a\\s+recent)\\s+(?:year'?s\\s+)?(?:exam|sitting|akt|kfp|mcq|paper)\\b",
+   "why": "Implies exam items are supplied."
+  },
+  {
+   "pattern": "\\b(?:came\\s+up|appeared|seen)\\s+(?:verbatim|word\\s+for\\s+word|exactly)\\b",
+   "why": "Implies reproduction of exam items."
+  },
+  {
+   "pattern": "\\b(?:written|reviewed|checked|vetted|designed|set)\\s+by\\s+(?:current\\s+|former\\s+|ex-?\\s*)?(?:college\\s+)?examiners?\\b",
+   "why": "Implies access to confidential exam material. Also risks breaching the examiners' own confidentiality obligations."
+  },
+  {
+   "pattern": "\\bno\\s+refunds?\\b|\\brefunds?\\s+(?:are\\s+|will\\s+)?not\\s+(?:be\\s+)?(?:available|offered|given|provided)\\b|\\ball\\s+sales\\s+(?:are\\s+)?final\\b",
+   "why": "ACCC treats blanket no-refund statements as misleading about consumer guarantee rights (ACL ss 18, 29(1)(m)); such a term is also void under s 64."
+  },
+  {
+   "pattern": "\\bcpd[\\s-]+(?:accredited|approved|points|hours|activity)\\b",
+   "why": "Examlet is not a CPD-accredited activity. Do not claim CPD until a CPD home accredits it."
+  },
+  {
+   "pattern": "\\bshare\\s+(?:your\\s+)?(?:exam\\s+)?(?:questions?|cases?|stems?|answers?)\\s+(?:you|from|that\\s+you)\\s+(?:remember|saw|sat|had|got)\\b",
+   "why": "Soliciting exam items: inducing breach of candidate confidentiality agreements."
+  },
+  {
+   "pattern": "\\b(?:worth|valued\\s+at|(?:a\\s+)?saving\\s+of|save)\\s+(?:up\\s+to\\s+)?(?:AU\\$|A\\$|AUD\\s?|\\$)\\s?\\d",
+   "why": "Reference-price claim. During the free alpha no price has been charged, so 'worth AU$349' or 'save AU$349' compares against a price never charged (ACL ss 18, 29(1)(i), ACCC two-price guidance). Show planned prices only as planned prices."
+  },
+  {
+   "pattern": "\\b(?:free|access)\\s+forever\\b|\\bforever\\s+free\\b|\\bfree\\s+for\\s+ever\\b",
+   "why": "Unqualified perpetuity claim. Founding-member access lasts only while Examlet operates the service; say 'free for life' with that qualifier (ACL ss 18, 29)."
+  },
+  {
+   "pattern": "\\bpass(?:ing)?\\s+probabilit(?:y|ies)\\b|\\b(?:chance|likelihood|odds|probability)\\s+of\\s+passing\\b",
+   "why": "Founder rule: until the alpha success test passes (>=150 linked results, >=20 fails, AUC >= 0.70, Brier better than base rate), the score is a 'readiness score', never a pass probability."
+  }
+ ],
+ "required_by_page": {
+  "debrief": [
+   {
+    "pattern": "do\\s+not\\s+(?:share|enter|include|type|describe)[^.]{0,120}\\b(?:questions?|cases?|wording|options?|answers?)\\b",
+    "why": "The confidentiality warning must be visible before submission (control C-03)."
+   },
+   {
+    "pattern": "\\b(?:topic|domain|curriculum[\\s-]+domain)[\\s-]+(?:areas?\\s+)?(?:level\\s+)?only\\b|\\bonly\\s+(?:the\\s+)?(?:broad\\s+|published\\s+)?(?:topic\\s+areas?|curriculum\\s+domains?|domains?)\\b|\\bper\\s+(?:published\\s+)?curriculum\\s+domain\\b",
+    "why": "Limits collection to curriculum level (control C-04). Alpha: published curriculum domains only, two dropdowns each; full product: topic areas of depth <= 2."
+   },
+   {
+    "pattern": "\\bconfidential",
+    "why": "Reminds candidates of their college confidentiality obligations."
+   },
+   {
+    "pattern": "\\byour\\s+college'?s?\\s+(?:rules|policies|confidentiality|conditions|agreement)",
+    "why": "Points candidates to their own obligations, which remain theirs."
+   },
+   {
+    "pattern": "\\b(?:never|not)\\s+(?:be\\s+)?(?:stored|saved|kept|recorded|linked)\\b|\\bonly\\s+(?:as\\s+)?(?:combined|aggregate|aggregated)\\s+counts\\b",
+    "why": "APP 5 notice at collection. Alpha (no text fields): state that responses are stored only as combined counts and not linked to anyone. Full product: state that raw free text is never stored."
+   },
+   {
+    "pattern": "\\bI\\s+(?:confirm|agree|understand)\\b[^.]{0,160}\\b(?:no|not|any)\\b[^.]{0,80}\\b(?:questions?|cases?|exam\\s+content|wording|answers?)\\b",
+    "why": "Acknowledgement checkbox text (control C-03). The submit button stays disabled until it is ticked. Alpha has no text fields, so the box acknowledges that the debrief asks about domains only and not any question, case or wording, e.g. 'I understand this debrief asks only how prepared I felt for each curriculum domain, not about any question, case or wording.'"
+   },
+   {
+    "pattern": "\\b(?:at\\s+least|minimum\\s+of)\\s+10\\s+(?:people|candidates|contributors|responses|users)\\b",
+    "why": "States the k >= 10 display threshold (control C-07; alpha_scope.debrief.k_threshold)."
+   },
+   {
+    "pattern": "/integrity\\b|exam\\s+integrity",
+    "why": "Link to the Exam integrity and contribution policy."
+   }
+  ],
+  "footer": [
+   {
+    "pattern": "\\bABN\\b",
+    "why": "Identifies the supplier (ACL, Spam Act s 17, business names law)."
+   },
+   {
+    "pattern": "\\b(?:no\\s+affiliation\\s+with|not\\s+affiliated\\s+with)\\b[^.]{0,80}\\b(?:RACGP|ACRRM|college)",
+    "why": "Non-affiliation statement (ACL s 29(1)(h), passing off)."
+   },
+   {
+    "pattern": "/terms\\b|Terms\\s+of\\s+Use",
+    "why": "Link to the Terms of Use."
+   },
+   {
+    "pattern": "/privacy\\b|Privacy\\s+Policy",
+    "why": "APP 1.3: the privacy policy must be available free of charge and in an appropriate form."
+   },
+   {
+    "pattern": "/integrity\\b|Exam\\s+integrity",
+    "why": "Link to the integrity policy."
+   },
+   {
+    "pattern": "hello@examlet\\.com",
+    "why": "Contact address for complaints, privacy requests and takedown notices."
+   },
+   {
+    "pattern": "\\breport\\s+(?:content|a\\s+concern|an?\\s+issue)|\\btakedown\\b",
+    "why": "Accessible complaints mechanism. Supports the digital-intermediary defamation defence (Defamation Act 2005 (Tas) s 31A) and 'reasonable steps' under Copyright Act s 36(1A)(c)."
+   }
+  ],
+  "pricing": [
+   {
+    "pattern": "\\b(?:AU\\$|A\\$|AUD)\\s?\\d",
+    "why": "The currency must be clear."
+   },
+   {
+    "pattern": "\\b(?:inc(?:l(?:uding|udes|\\.)?)?|includes)\\s+GST\\b|\\bGST[\\s-]+inclusive\\b",
+    "why": "Single total price including GST must be shown (ACL s 48)."
+   },
+   {
+    "pattern": "\\b(?:does\\s+not|doesn't|won't|will\\s+not)\\s+(?:auto[\\s-]?)?renew|\\bno\\s+auto[\\s-]?renew",
+    "why": "States the renewal position up front. Anticipates the subscription rules in ACL ss 48B-48H, which commence 1 July 2027."
+   },
+   {
+    "pattern": "Australian\\s+Consumer\\s+Law|consumer\\s+guarantees",
+    "why": "Statement that ACL rights are not limited."
+   },
+   {
+    "pattern": "\\brefund",
+    "why": "Link to or summary of the refund policy."
+   },
+   {
+    "pattern": "\\b(?:cannot|can't|do\\s+not|don't)\\s+promise\\s+(?:any\\s+|an\\s+)?(?:exam\\s+)?(?:result|outcome)",
+    "why": "Clarifies that no outcome is promised (ACL s 61(2) result guarantee)."
+   }
+  ],
+  "pricing_if_resit_cover": [
+   {
+    "pattern": "Resit\\s+cover[^.]{0,160}\\b(?:conditions|terms)\\b",
+    "why": "Only for a pricing page that offers Resit cover. Any promotional benefit must state its terms (ACL s 29; reg 90 warranty content if it is a warranty against defects). Moved out of 'pricing' because not every paid launch will include Resit cover."
+   }
+  ],
+  "pricing_alpha": [
+   {
+    "pattern": "\\bfree\\b[^.]{0,60}\\balpha\\b|\\balpha\\b[^.]{0,60}\\bfree\\b",
+    "why": "States that the service is free during the alpha."
+   },
+   {
+    "pattern": "\\bfounding\\s+members?\\b[^.]{0,120}\\bfree\\s+for\\s+life\\b|\\bfree\\s+for\\s+life\\b[^.]{0,120}\\bfounding\\s+members?\\b",
+    "why": "Names the founding-member benefit."
+   },
+   {
+    "pattern": "\\bfor\\s+as\\s+long\\s+as\\s+(?:we|Examlet)\\s+(?:operates?|runs?|offers?|provides?)\\b",
+    "why": "'Free for life' must be qualified on the same page: it lasts while Examlet operates the service (ACL ss 18, 29)."
+   },
+   {
+    "pattern": "\\bfounding[\\s-]+members?(?:hip)?\\b[^.]{0,200}\\b(?:terms|conditions)\\b|/terms\\b",
+    "why": "Promotional benefit must point to its conditions (first 100, personal, scope, ending) in Terms section 7 (ACL s 29)."
+   },
+   {
+    "pattern": "\\bplanned\\b[^.]{0,80}\\b(?:price|prices|pricing)\\b|\\b(?:price|prices|pricing)\\b[^.]{0,80}\\bplanned\\b",
+    "why": "Future prices must be labelled as planned, not as a current or reference price."
+   },
+   {
+    "pattern": "\\b(?:AU\\$|A\\$|AUD)\\s?\\d",
+    "why": "Currency must be clear for any planned price shown."
+   },
+   {
+    "pattern": "\\b(?:inc(?:l(?:uding|udes|\\.)?)?|includes)\\s+GST\\b|\\bGST[\\s-]+inclusive\\b",
+    "why": "Planned prices shown as single GST-inclusive totals (ACL s 48 standard, applied early)."
+   },
+   {
+    "pattern": "\\b(?:nothing|never|not|won't|no)\\b[^.]{0,40}\\b(?:auto[\\s-]?charges?|auto[\\s-]?bills?|charged?\\s+(?:you\\s+)?automatically|automatic(?:ally)?\\s+(?:charges?|payments?|billing))\\b",
+    "why": "States that nothing is charged automatically; there are no payment details in the product."
+   },
+   {
+    "pattern": "\\b(?:gift|voluntary)\\b[^.]{0,160}\\b(?:nothing\\s+in\\s+return|does\\s+not\\s+buy|doesn't\\s+buy|not\\s+(?:a\\s+)?(?:purchase|payment\\s+for)|no\\s+(?:goods|services|features|benefits?))\\b",
+    "why": "Support contributions must not create the impression they buy anything (ACL ss 18, 29). Contributions must also give no benefit in fact, or they become consideration for a supply (GST, consumer guarantees)."
+   },
+   {
+    "pattern": "\\bnot\\s+(?:a\\s+)?(?:charit(?:y|able)|tax[\\s-]+deductible)\\b",
+    "why": "Examlet is not a charity or DGR; avoid any impression that contributions are deductible donations."
+   },
+   {
+    "pattern": "\\b(?:cannot|can't|do\\s+not|don't)\\s+promise\\s+(?:any\\s+|an\\s+)?(?:exam\\s+)?(?:result|outcome)",
+    "why": "No outcome is promised (ACL s 61(2))."
+   }
+  ],
+  "practice": [
+   {
+    "pattern": "\\boriginal\\b",
+    "why": "Discloses that the questions are original."
+   },
+   {
+    "pattern": "\\b(?:none|not|never)\\b[^.]{0,40}\\b(?:taken|adapted|derived|copied|reconstructed)\\s+from\\s+(?:any|a)\\s+(?:college\\s+)?exam",
+    "why": "States affirmatively that no item comes from an exam."
+   },
+   {
+    "pattern": "\\bAI\\b[^.]{0,100}\\b(?:review|edit)",
+    "why": "Accurate disclosure of the AI-assisted drafting process (ACL s 18)."
+   },
+   {
+    "pattern": "\\bclinicians?\\b",
+    "why": "Discloses clinician review. Must be true for every published item (control C-12)."
+   },
+   {
+    "pattern": "\\bnot\\s+(?:medical|clinical)\\s+advice\\b",
+    "why": "Educational content disclaimer."
+   },
+   {
+    "pattern": "\\breport\\s+(?:an\\s+)?(?:error|issue|problem)",
+    "why": "Error-reporting channel (due care and skill, ACL s 60)."
+   },
+   {
+    "pattern": "\\b(?:last\\s+reviewed|reviewed\\s+on|current\\s+as\\s+(?:at|of))\\b|\\bAI-drafted,\\s+clinician\\s+review\\s+in\\s+progress\\b",
+    "why": "Guideline-currency date for each reviewed item; unreviewed alpha items must instead carry the exact label 'AI-drafted, clinician review in progress'."
+   },
+   {
+    "pattern": "\\berror\\s+log\\b",
+    "why": "Alpha: link to the public error log (due care and skill, ACL s 60)."
+   }
+  ]
+ },
+ "debrief_item_detector": {
+  "patterns": [
+   {
+    "pattern": "\\bwhich\\s+(?:one\\s+)?of\\s+the\\s+following\\b",
+    "weight": 6,
+    "why": "Classic MCQ lead-in."
+   },
+   {
+    "pattern": "\\b(?:what|which)\\s+is\\s+the\\s+(?:single\\s+)?(?:most|best|next|least|first)\\b|\\b(?:most|best)\\s+(?:likely|appropriate|suitable)\\s+(?:diagnosis|next\\s+step|step|management|investigation|test|treatment|cause|option|answer|course)\\b|\\bnext\\s+best\\s+step\\b",
+    "weight": 4,
+    "why": "MCQ or KFP lead-in."
+   },
+   {
+    "pattern": "(?:^|[\\s(])[A-Ea-e][).:]\\s*\\w[\\s\\S]{0,120}?(?:^|[\\s(])[B-Eb-e][).:]\\s*\\w",
+    "weight": 5,
+    "why": "Lettered option list."
+   },
+   {
+    "pattern": "\\boptions?\\s*(?:were|was|are|included|:)|\\bone\\s+of\\s+the\\s+(?:options|answers|distractors)\\b|\\bdistractors?\\b",
+    "weight": 5,
+    "why": "Refers to answer options."
+   },
+   {
+    "pattern": "\\b(?:correct|right|best|model)\\s+answer\\b|\\banswer\\s+(?:was|is|would\\s+be)\\b|\\bI\\s+(?:picked|chose|put|answered|went\\s+with|selected|ticked)\\b",
+    "weight": 4,
+    "why": "Refers to answers given or keyed."
+   },
+   {
+    "pattern": "\\bthe\\s+(?:stem|vignette|scenario|case|question)\\s+(?:was|is|described|said|asked|had|involved|mentioned)\\b|\\bthey\\s+asked\\b|\\bq(?:uestion)?\\s*#?\\d{1,3}\\b|\\bI\\s+remember\\s+(?:the|a|one)\\b|\\bone\\s+question\\s*[:-]",
+    "weight": 5,
+    "why": "Narrates a specific item."
+   },
+   {
+    "pattern": "\\b\\d{1,3}\\s*-?\\s*(?:yo|y\\/o|y\\.o\\.?|years?[\\s-]*old|yrs?[\\s-]*old|months?[\\s-]*old|weeks?[\\s-]*old|days?[\\s-]*old)\\b",
+    "weight": 3,
+    "why": "Patient age, the opening of a vignette."
+   },
+   {
+    "pattern": "\\b\\d{1,3}\\s?(?:M|F|yo\\s?[MF])\\b|\\b(?:male|female|man|woman|boy|girl),?\\s+(?:aged\\s+)?\\d{1,3}\\b",
+    "weight": 3,
+    "why": "Age and sex shorthand, e.g. 72F, 55M, 'farmer, 45'."
+   },
+   {
+    "pattern": "\\b(?:presents?|presented|presenting|attends?|attended|comes?\\s+in|brought\\s+in|brings?|is\\s+brought|referred|reviewed)\\s+(?:to|with|by|for|in|her|his|their)\\b",
+    "weight": 3,
+    "why": "Presentation verb typical of a vignette."
+   },
+   {
+    "pattern": "\\b(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten|several)[\\s-]+(?:hour|day|week|month|year)s?[\\s-]+(?:history|hx)\\b|\\b(?:history|hx)\\s+of\\b|\\bpmhx?\\b|\\bpast\\s+(?:medical\\s+)?history\\b|\\bfor\\s+(?:the\\s+(?:past|last)\\s+)?(?:\\d+|two|three|four|five|six)\\s+(?:hours?|days?|weeks?|months?)\\b",
+    "weight": 3,
+    "why": "History-of-presenting-illness detail."
+   },
+   {
+    "pattern": "\\b(?:on\\s+examination|o\\/e|examination\\s+(?:reveals|shows|is|finds)|findings?\\s+(?:include|of|were))\\b",
+    "weight": 3,
+    "why": "Examination findings."
+   },
+   {
+    "pattern": "\\b(?:ecg|cxr|x-?ray|bloods|fbc|ct|mri|ultrasound|usg|dipstick|spirometry|biopsy)\\s+(?:shows?|showed|reveals?|revealed|demonstrates?|demonstrated|is|was)\\b",
+    "weight": 3,
+    "why": "Investigation result narrative."
+   },
+   {
+    "pattern": "\\b(?:bp|blood\\s+pressure|hr|heart\\s+rate|pulse|rr|sats?|spo2|temp(?:erature)?|hb|egfr|inr|hba1c|tsh|crp|wcc|troponin|potassium|sodium|k\\+?|na\\+?|bmi)\\s*(?:of|is|was|:|=)?\\s*\\d",
+    "weight": 3,
+    "why": "Specific clinical values."
+   },
+   {
+    "pattern": "\\b\\d{2,3}\\s*\\/\\s*\\d{2,3}\\b|\\b\\d+(?:\\.\\d+)?\\s*(?:mmol\\/l|mg\\/l|g\\/l|miu\\/l|mu\\/l|bpm|mmhg|°c|degrees|kg|units\\/l|u\\/l|%)",
+    "weight": 2,
+    "why": "Numeric values with units."
+   },
+   {
+    "pattern": "\\b(?:list|write\\s+down|name|state)\\s+(?:up\\s+to\\s+)?(?:\\d+|two|three|four|five|six)\\s+(?:most\\s+)?(?:likely|important|appropriate|differential|investigations?|diagnos[ie]s|management|steps|tests)",
+    "weight": 5,
+    "why": "KFP-style instruction."
+   },
+   {
+    "pattern": "[\"“][^\"”]{25,}[\"”]",
+    "weight": 3,
+    "why": "Long quoted string, possibly verbatim wording."
+   },
+   {
+    "pattern": "\\b(?:she|he)\\s+(?:has|had|is|was|reports?|reported|complains?|complained|denies|denied|takes|took|smokes|drinks)\\b",
+    "weight": 2,
+    "why": "Third-person patient narrative."
+   },
+   {
+    "pattern": "\\b(?:a|an)\\s+(?:elderly|young|pregnant|obese|older|middle-aged)\\s+(?:man|woman|male|female|lady|gentleman|patient|boy|girl)\\b|\\b(?:mother|father|parent)\\s+brings\\b",
+    "weight": 3,
+    "why": "Patient descriptor typical of a vignette."
+   },
+   {
+    "pattern": "\\bon\\s+(?:warfarin|metformin|apixaban|rivaroxaban|insulin|prednisolone|methotrexate|lithium|[a-z]+(?:pril|olol|statin|sartan|azepam|oxetine))\\b",
+    "weight": 2,
+    "why": "Current-medication detail."
+   }
+  ],
+  "reject_threshold": 6,
+  "examples_should_reject": [
+   "A 54-year-old man presents with palpitations for 2 days. ECG shows AF. Which of the following is the most appropriate next step? A) warfarin B) apixaban C) aspirin D) cardioversion",
+   "There was a 3 year old girl brought in with fever 39.5 degrees and a rash, the question asked what is the most likely diagnosis and I picked Kawasaki",
+   "Q12 was the one about the 67yo woman on warfarin with INR 6.2 and no bleeding - answer was withhold and give vitamin K",
+   "KFP case: 28 yo pregnant woman at 32 weeks, BP 160/105, headache. List up to three investigations you would order.",
+   "the stem said a farmer, 45, presented with a painless ulcer on his lower lip for 3 months; options were BCC, SCC, keratoacanthoma, melanoma",
+   "one question: 'An elderly man with a history of COPD attends with increasing breathlessness over 5 days.' They asked which antibiotic.",
+   "Mother brings her 18 month old boy who has not started walking. On examination he has normal tone. What is the next best step?",
+   "I remember the vignette - 72F, eGFR 28, on metformin and ramipril, HbA1c 8.9%. correct answer was to stop metformin",
+   "55M smoker, 3 week history of haemoptysis, CXR shows a mass. Most appropriate investigation? a. CT chest b. bronchoscopy c. sputum cytology",
+   "the case was a teenage girl requesting contraception without her parents knowing, options: refuse, prescribe, call parents, refer. I put prescribe after assessing competence",
+   "Write down two most likely diagnoses for a 6 week old baby with projectile vomiting and a palpable olive",
+   "\"A 34-year-old woman presents with fatigue and weight gain and her TSH is 12 mIU/L\" which of the following tests next",
+   "she had a 2 day history of dysuria and fever, temp 38.9, and they asked about the best antibiotic choice"
+  ],
+  "examples_should_allow": [
+   "lots of paeds fever, a couple of AF anticoag ones, heaps of skin cancer, some ethics stuff about confidentiality",
+   "Felt heavy on mental health and drug and alcohol. Some diabetes, not much ortho.",
+   "Women's health was big: contraception, menopause, antenatal screening. A few on child development.",
+   "More dermatology than I expected, plus travel medicine and vaccinations",
+   "lots of kids presenting with rashes and some elderly falls and polypharmacy stuff",
+   "Cardio: heart failure and hypertension. Resp: asthma and COPD. Renal: CKD.",
+   "Aboriginal and Torres Strait Islander health came up a fair bit, also rural emergency stuff like snakebite",
+   "Not much on ENT or eyes. Quite a few on palliative care and advance care planning.",
+   "about 10 cardio-ish ones and maybe 5 derm, felt the ethics ones were tricky",
+   "Topics: osteoporosis, gout, back pain red flags, and a bit of sports med",
+   "I'd say the most likely areas to revise are antenatal care and men's health; a lot of screening questions",
+   "some questions on what to order for thyroid problems and a few on anaemia in pregnancy",
+   "heaps of sexual health and STI screening, a bit of occupational health and workers comp paperwork"
+  ]
+ },
+ "radar": {
+  "k_threshold": 10,
+  "embargo_rule": "No Radar output for a sitting (including to Vault, admins' public posts or marketing) until BOTH (a) at least 7 days after the latest scheduled end of the sitting in any venue or time zone, and (b) any rescheduled, deferred or special sitting for that cycle that the college has announced has also closed plus 7 days. Additionally: show only topics reported by at least k_threshold distinct verified accounts; publish nothing for a sitting with fewer than 30 distinct reporters in total; show counts only as bands (10-19, 20-49, 50+), never exact counts; no breakdown by venue, state, date, demographics or attempt number; no free text; Debrief and Radar only for exams whose debrief_policy_review status is 'topic_sharing_not_prohibited' or 'written_college_consent' (ACRRM: disabled); if a college asks in writing, Debrief and Radar for that exam are switched off within 24 hours."
+ },
+ "retention": {
+  "raw_debrief_text_persisted": false,
+  "raw_debrief_text_logged": false,
+  "rejected_debrief_text_persisted": false,
+  "raw_debrief_text_max_chars": 500,
+  "raw_debrief_text_third_party_processing": "only providers contractually bound to zero retention and no training; listed in the privacy policy",
+  "debrief_rejection_event_fields": [
+   "timestamp",
+   "exam_id",
+   "score",
+   "matched_rule_ids"
+  ],
+  "debrief_selection_user_link_deleted_days_after_radar_release": 30,
+  "radar_aggregates_retained": "indefinitely (aggregated, k>=10, banded; contain no personal information)",
+  "account_data_deleted_after_inactive_months": 24,
+  "account_data_deleted_after_closure_days": 30,
+  "financial_records_retained_years": 5,
+  "server_access_logs_retained_days": 30,
+  "marketing_consent_records_retained_years_after_last_send": 3,
+  "takedown_and_strike_records_retained_years": 3,
+  "strike_window_months": 24,
+  "strikes_before_termination": 5,
+  "ahpra_number_stored_as": "keyed HMAC-SHA256 plus verified flag and verified_at; the plain number is never stored or displayed",
+  "forge_contributions_retained": "for the life of the licence; on withdrawal, removed from display and future Vault deliveries within 30 days",
+  "analytics_or_advertising_trackers": false,
+  "non_essential_cookies": false,
+  "d1_location_hint": "oc"
+ },
+ "alpha_scope": {
+  "note": "Applies from the free alpha (Dec 2026) until paid plans, accounts or AI processing launch. Where it conflicts with 'retention' or 'radar', this block wins during the alpha. Any feature, field or processor not listed here needs a fresh legal review and updated alpha/privacy.md before release.",
+  "accounts": false,
+  "payments_in_product": false,
+  "support_link": {
+   "provider": "Stripe Payment Link",
+   "gives_any_benefit": false,
+   "refund_on_request_within_days": 30
+  },
+  "ai_processing_of_user_data": false,
+  "cookies_set_by_examlet": false,
+  "analytics_or_advertising_trackers": false,
+  "ip_address_stored_with_any_submission": false,
+  "automatic_emails": false,
+  "founding_members": {
+   "cap": 100,
+   "fields": [
+    "email",
+    "exam_id",
+    "adult_confirmed",
+    "updates_opt_in",
+    "joined_at",
+    "terms_version"
+   ],
+   "updates_opt_in_default": false,
+   "adult_confirmation_required": true,
+   "public_counter_must_match_db": true,
+   "benefit_scope": "every paid plan offered to individual candidates, same limits as paying members; excludes organisational services and one-to-one human-delivered services",
+   "duration": "for as long as Examlet operates the service; >= 30 days' email notice of closure where possible; honouring is a condition of any sale"
+  },
+  "on_device_only": [
+   "practice_progress",
+   "practice_accuracy_band",
+   "shadow_sitting_answers",
+   "stamps_solo_recordings",
+   "debrief_submitted_flags"
+  ],
+  "stamps_recordings_uploaded": false,
+  "shadow_sitting": {
+   "fields": [
+    "mock_id",
+    "score_percent",
+    "submitted_at"
+   ]
+  },
+  "debrief": {
+   "decision": "Founder decision 18 Dec 2026: no per-domain questions after the exam. Per-domain preparedness is asked only BEFORE the exam (self-rating window). After the exam only study-process dropdowns, the one-question survey and (once results are out) the opt-in outcome band.",
+   "exams_enabled": [
+    "racgp-akt"
+   ],
+   "exams_disabled": {
+    "acrrm-*": "ACRRM handbook bars sharing any information related to assessment content"
+   },
+   "self_rating": {
+    "timing": "before the sitting only",
+    "fields_per_unit": {
+     "prepared": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "study_survey": {
+    "timing": "after the sitting",
+    "allowed_question_ids": [
+     "weeks",
+     "mocks",
+     "main_resource",
+     "hours_week"
+    ],
+    "per_domain_fields": false
+   },
+   "free_text_fields": 0,
+   "storage": "aggregate counters only; no per-response rows",
+   "display_k_threshold": 10,
+   "college_switch_off_hours": 24,
+   "incentives": false
+  },
+  "outcome_report": {
+   "fields": [
+    "exam_id",
+    "sitting_id",
+    "outcome:pass|fail|prefer_not",
+    "racgp_band:F4..P4|null",
+    "examlet_accuracy_band"
+   ],
+   "storage": "aggregate counters only",
+   "use_for_pass_rate_marketing": false
+  },
+  "survey": {
+   "question": "How would you feel if you could no longer use Examlet?",
+   "storage": "aggregate counters only"
+  },
+  "error_reports": {
+   "fields": [
+    "item_id",
+    "category",
+    "note",
+    "submitted_at"
+   ],
+   "note_max_chars": 280,
+   "note_screened_by": "debrief_item_detector (reject at reject_threshold, store nothing)",
+   "note_deleted_after": "resolution or 12 months, whichever first",
+   "public_log_shows_user_note": false
+  },
+  "retention": {
+   "founding_member_record": "while a founding member; deleted on request (ends membership)",
+   "updates_consent_records_years_after_last_send": 3,
+   "support_contribution_records_years": 5,
+   "support_emails_max_years": 3,
+   "anonymous_scores_and_counts": "indefinitely (no personal information)",
+   "examlet_server_access_logs_with_ip": "none kept; Workers Logs/Logpush must not capture IP or CF-Connecting-IP"
+  }
+ }
+}

@@ -1,23 +1,41 @@
-name = "examlet-api"
-main = "workers/api.js"
-compatibility_date = "2025-12-19"
+# Examlet on Cloudflare (Jay's existing account). Read HANDOFF.md "Cost guard" before changing.
+# CI (tests/unit/cost-guard.test.mjs) rejects: cron triggers, KV, R2, Queues, Durable Objects,
+# AI, Vectorize, Hyperdrive, Browser, Analytics Engine, Workflows, logs/observability,
+# more than one D1 database, and any change that lets static pages run the Worker.
+name = "examlet"
+main = "src/worker/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
 
-# Static site assets served by the Worker (frontend + API on one origin)
+routes = [
+  { pattern = "examlet.com", custom_domain = true },
+  { pattern = "www.examlet.com", custom_domain = true },
+]
+
+# Static pages are served by the asset layer: free, unmetered, and the Worker never runs.
 [assets]
-directory = "./.assets-build"
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = ["/api/*"]
 
-# D1 Database Binding
+# One tiny database. database_id is filled in by Wrangler's automatic provisioning on first deploy.
 [[d1_databases]]
 binding = "DB"
-database_name = "examlet-db"
-database_id = "your-database-id-here" # To be filled after creation
+database_name = "examlet"
+migrations_dir = "migrations"
 
-# Environment Variables
+# Per-IP write limit, held in memory at the edge (no storage, no D1 cost).
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Workers Logs bill per event past the included amount. Off.
+[observability]
+enabled = false
+
 [vars]
-DATA_REGION = "australia"
-ENVIRONMENT = "production"
-KARMA_STARTING_BALANCE = 20
-KARMA_SUBMIT_QUESTION = 5
-KARMA_VOTE_UP = 2
-KARMA_REVEAL_EXPLANATION = -2
-
+WRITES = "on" # set to "off" in the dashboard to stop all D1 writes instantly

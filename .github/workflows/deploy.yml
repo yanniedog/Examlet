@@ -1,0 +1,67 @@
+name: Deploy
+
+# Deploys examlet.com from main after the full test suite passes again on the merged code.
+# Needs repo secrets CLOUDFLARE_API_TOKEN (Workers Scripts:Edit, D1:Edit, Workers Routes/Custom Domains for examlet.com)
+# and CLOUDFLARE_ACCOUNT_ID. Without them the deploy job is skipped with a notice.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER: npx --yes wrangler@4.176.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::notice::Cloudflare secrets not set; skipping deploy. See HANDOFF.md 'Deploy'."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.secrets.outputs.ok == 'true'
+        run: npm ci && npm run build
+      - name: Find or create the D1 database (control-plane call, no rows read)
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          id=$($WRANGLER d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));const d=l.find(x=>x.name==='examlet');process.stdout.write(d?d.uuid:'')")
+          if [ -z "$id" ]; then
+            $WRANGLER d1 create examlet --location oc
+            id=$($WRANGLER d1 list --json | node -e "const l=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(l.find(x=>x.name==='examlet').uuid)")
+          fi
+          sed -i "s/^migrations_dir = \"migrations\"/migrations_dir = \"migrations\"\ndatabase_id = \"$id\"/" wrangler.toml
+      - name: Apply migrations
+        if: steps.secrets.outputs.ok == 'true'
+        run: $WRANGLER d1 migrations apply examlet --remote
+      - name: Deploy Worker and static assets
+        if: steps.secrets.outputs.ok == 'true'
+        run: $WRANGLER deploy
+      - name: Smoke test
+        if: steps.secrets.outputs.ok == 'true'
+        run: |
+          sleep 10
+          curl -fsS https://examlet.com/api/health
+          curl -fsS -o /dev/null -w '%{http_code}\n' https://examlet.com/

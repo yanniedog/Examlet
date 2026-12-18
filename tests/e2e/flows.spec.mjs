@@ -1,0 +1,61 @@
+import { test, expect } from '@playwright/test';
+
+test('landing page: answer five questions by keyboard, no account', async ({ page }) => {
+  await page.goto('/');
+  for (let i = 0; i < 5; i += 1) {
+    await expect(page.locator('.question .stem')).toBeVisible();
+    await page.keyboard.press('A');
+    await expect(page.locator('.explain')).toBeVisible();
+    if (i < 4) await page.keyboard.press('ArrowRight');
+  }
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByRole('heading', { name: /results/i })).toBeVisible();
+});
+
+test('founding sign-up reaches the API and updates the counter', async ({ page }) => {
+  await page.goto('/founding');
+  const email = `e2e-${Date.now()}@example.com`;
+  await page.locator('#f-email').fill(email);
+  await page.locator('select[name="exam_id"]').selectOption({ index: 1 });
+  await page.locator('input[name="adult"]').check();
+  await page.getByRole('button', { name: /join/i }).click();
+  await expect(page.locator('[data-status]')).toContainText('You are in');
+  const stats = await (await page.request.get('/api/stats')).json();
+  expect(stats.rows.find((r) => r.metric === 'founding').n).toBeGreaterThan(0);
+});
+
+test('founding form rejects a bad email without a request', async ({ page }) => {
+  let posted = false;
+  page.on('request', (r) => { if (r.url().endsWith('/api/e')) posted = true; });
+  await page.goto('/founding');
+  await page.locator('#f-email').fill('not-an-email');
+  await page.locator('input[name="adult"]').check();
+  await page.getByRole('button', { name: /join/i }).click();
+  expect(posted).toBe(false);
+});
+
+test('pricing intent buttons count a click and charge nothing', async ({ page }) => {
+  await page.goto('/pricing');
+  const [req] = await Promise.all([page.waitForRequest('**/api/e'), page.getByRole('button', { name: /AKT/ }).first().click()]);
+  expect(JSON.parse(req.postData())).toMatchObject({ kind: 'intent', intent: 'preorder-akt' });
+  await expect(page.locator('[data-intent-status]')).toContainText('Nothing is charged');
+});
+
+test('report an error from an explanation', async ({ page }) => {
+  await page.goto('/practice?mode=tutor');
+  await expect(page.locator('.question .stem')).toBeVisible();
+  await page.keyboard.press('B');
+  await page.getByRole('button', { name: 'Report an error' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Details (optional, up to 280 characters)').fill('The explanation says 5 mg but the option says 10 mg.');
+  await dialog.getByRole('button', { name: 'Send report' }).click();
+  await expect(dialog.getByRole('status')).toContainText('Report received');
+});
+
+test('API errors are JSON with a code and message', async ({ request }) => {
+  const r = await request.post('/api/e', { data: { kind: 'nope' } });
+  expect(r.status()).toBe(400);
+  const body = await r.json();
+  expect(body.error.code).toBe('invalid');
+  expect(body.error.message.length).toBeGreaterThan(0);
+});

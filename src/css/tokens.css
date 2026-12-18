@@ -1,0 +1,73 @@
+/* Design tokens. Every colour in the site comes from here (tests enforce it). */
+:root {
+  color-scheme: light dark;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --ink: #0d1422;
+  --ink-2: #3d4757;
+  --line: #d9dee6;
+  --accent: #0b6b70;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2f1f1;
+  --good: #146c2e;
+  --good-soft: #e3f3e7;
+  --bad: #a3271f;
+  --bad-soft: #fbe7e5;
+  --warn: #7a4d00;
+  --warn-soft: #fdf1da;
+  --focus: #1f5fd1;
+  --backdrop: rgb(5 8 14 / 55%);
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.375rem;
+  --fs-xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  --fs-xxl: clamp(2.25rem, 1.5rem + 3.6vw, 3.75rem);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(13 20 34 / 6%), 0 1px 1px rgb(13 20 34 / 4%);
+  --shadow-2: 0 12px 32px rgb(13 20 34 / 10%);
+  --z-header: 10;
+  --z-drawer: 20;
+  --z-toast: 30;
+  --measure: 38em;
+  --page: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0e15;
+    --surface: #111722;
+    --surface-2: #19212f;
+    --ink: #e9edf4;
+    --ink-2: #aeb8c8;
+    --line: #2a3344;
+    --accent: #5fd4c8;
+    --accent-ink: #062321;
+    --accent-soft: #0f2a2b;
+    --good: #7ad694;
+    --good-soft: #10291a;
+    --bad: #ff9b91;
+    --bad-soft: #331513;
+    --warn: #f2c46b;
+    --warn-soft: #2c2310;
+    --focus: #8ab4ff;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-2: 0 12px 32px rgb(0 0 0 / 45%);
+  }
+}

@@ -1,0 +1,1504 @@
+{
+ "schema_version": 1,
+ "exam": "acrrm-stamps",
+ "setting": {
+  "name": "Wattle Creek",
+  "profile": "Wattle Creek is a fictional inland town of about 3,200 people near the New South Wales-Queensland border, serving farming families, a meat-processing works, outlying properties and a local Aboriginal community. Its multipurpose service has a 6-bed acute ward, a small emergency room, aged care beds and two nurses overnight, with GP-led medical cover. An Aboriginal Community Controlled Health Service runs an outreach clinic. The referral hospital at Marrin, with CT and specialist care, is 2.5 hours by road. RFDS retrieval and telehealth advice are available. The pharmacy closes at 6 pm.",
+  "timing": {
+   "pre_exam_reading_s": 600,
+   "reading_s": 300,
+   "scenario_s": 600
+  }
+ },
+ "rating_areas": [
+  {
+   "id": "rural-q1",
+   "label": "Management in the rural-remote context (question 1)"
+  },
+  {
+   "id": "rural-q2",
+   "label": "Management in the rural-remote context (question 2)"
+  },
+  {
+   "id": "rural-q3",
+   "label": "Management in the rural-remote context (question 3)"
+  },
+  {
+   "id": "problem",
+   "label": "Problem definition and structured approach"
+  },
+  {
+   "id": "communication",
+   "label": "Communication and professionalism"
+  }
+ ],
+ "scale": {
+  "min": 0,
+  "max": 7
+ },
+ "generic_anchors": {
+  "problem": {
+   "0-2": "Disorganised or narrow approach. Misses the core problem or an immediate threat to life. No clear prioritisation; lists actions without reasoning.",
+   "3-4": "Identifies the main problem and most priorities with a generally logical approach, but misses secondary issues or sequences actions inconsistently.",
+   "5-7": "Quickly defines core and secondary problems, prioritises safely using a clear framework, justifies decisions and updates the problem list as information changes."
+  },
+  "communication": {
+   "0-2": "Unclear, dismissive or jargon-laden. Ignores the perspectives of the patient, family or team. Neglects consent, confidentiality or cultural safety, or gives an unsafe handover.",
+   "3-4": "Generally clear and respectful. Addresses the main people involved, but explores concerns only partly, gives an incomplete handover or attends unevenly to culture and confidentiality.",
+   "5-7": "Clear, empathic and culturally safe. Tailors communication to patient, family, local team and receiving services, uses structured handover such as ISBAR, and maintains ethical and professional standards under pressure."
+  },
+  "flexibility": {
+   "0-2": "Persists with the original plan when the context changes, or abandons sound principles. Cannot generate safe alternatives.",
+   "3-4": "Recognises the change and adjusts parts of the plan, but alternatives are incomplete, slow to emerge or not fully safe.",
+   "5-7": "Promptly recognises the significance of the change, re-prioritises, offers safe and realistic alternatives, explains the trade-offs and keeps core principles intact."
+  },
+  "rural": {
+   "0-2": "Plan assumes metropolitan resources or is unsafe in the setting. Does not use local staff, retrieval or telehealth. No contingency planning for distance or delay.",
+   "3-4": "Plan is broadly workable locally and uses some rural resources such as retrieval, telehealth and local staff, but misses important logistical, workforce or distance-related issues.",
+   "5-7": "Plan is safe and practical with the resources actually available. Anticipates delays and escalation, uses retrieval, telehealth, the local team and community resources well, and considers staff fatigue and continuity of the service."
+  }
+ },
+ "circuits": [
+  {
+   "id": "P",
+   "title": "Preview circuit",
+   "scenario_ids": [
+    "stamps-p01",
+    "stamps-p02",
+    "stamps-p03",
+    "stamps-p04",
+    "stamps-p05",
+    "stamps-p06",
+    "stamps-p07",
+    "stamps-p08"
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "stamps-p01",
+   "slot": "P1",
+   "title": "Night-time chest pain at the multipurpose service",
+   "lead_domain": "emergency-rural",
+   "candidate_info": "You are the GP on call for the Wattle Creek multipurpose service. At 1:30 am the nurse phones: Mr Ray Duncan, a 61-year-old cattle farmer, has walked into the emergency room with 90 minutes of central crushing chest pain radiating to his jaw, with sweating and nausea. He smokes and has treated hypertension and type 2 diabetes. His heart rate is 58 beats per minute, blood pressure 108/70 mmHg and oxygen saturation 96% on room air. The nurse has recorded an ECG and sent you a photo: 3 mm ST elevation in leads II, III and aVF, with ST depression in leads I and aVL. Two nurses are on duty. The nearest percutaneous coronary intervention centre is beyond Marrin, and the retrieval coordinator estimates at least four hours to a catheter laboratory.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "What are your immediate priorities while you travel in, and when you arrive?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Why would you be cautious about giving glyceryl trinitrate to this man?",
+      "His oxygen saturation is 96%. Would you give oxygen?",
+      "Who will you phone first, and why?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises an inferior ST-elevation myocardial infarction needing time-critical reperfusion",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives phone orders while travelling: continuous cardiac monitoring, defibrillator pads on, two IV cannulas, bloods including troponin, electrolytes, full blood count, coagulation and glucose",
+       "tier": "expected"
+      },
+      {
+       "point": "Aspirin 300 mg chewed unless contraindicated; oxygen only if saturation falls below 93%",
+       "tier": "expected"
+      },
+      {
+       "point": "Right-sided ECG (V4R) to look for right ventricular involvement; caution with nitrates given borderline blood pressure",
+       "tier": "expected"
+      },
+      {
+       "point": "Titrated intravenous opioid analgesia and an antiemetic",
+       "tier": "expected"
+      },
+      {
+       "point": "Early single conference call with the retrieval service and on-call cardiologist to agree a reperfusion strategy",
+       "tier": "expected"
+      },
+      {
+       "point": "Starts the fibrinolysis contraindication checklist and records weight and symptom-onset time",
+       "tier": "expected"
+      },
+      {
+       "point": "Assigns roles to the two nurses and calls in extra help such as an off-duty nurse or local ambulance officers",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "The cardiologist agrees with the diagnosis. Retrieval reports that the aircraft is committed to another task and will arrive in about three hours. He has no contraindications on your checklist.",
+     "prompt": "How will you decide on, and deliver, reperfusion treatment here?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What would make you withhold thrombolysis?",
+      "How will you know whether it has worked, and what will you do if it has not?"
+     ],
+     "model_answer": [
+      {
+       "point": "Primary PCI cannot be delivered within 120 minutes of first medical contact, so fibrinolysis is indicated, as symptoms began less than 12 hours ago",
+       "tier": "expected"
+      },
+      {
+       "point": "Aims to give fibrinolysis as soon as possible, ideally within 30 minutes of arrival",
+       "tier": "expected"
+      },
+      {
+       "point": "Confirms absolute contraindications such as previous intracranial haemorrhage, recent ischaemic stroke, active bleeding, suspected aortic dissection and recent major surgery or head injury",
+       "tier": "expected"
+      },
+      {
+       "point": "Obtains informed consent, explaining benefit and the small risk of serious bleeding, including intracranial haemorrhage",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses the local weight-based tenecteplase protocol with adjunctive antiplatelet and anticoagulant therapy, adjusted for age and renal function",
+       "tier": "expected"
+      },
+      {
+       "point": "Monitors for reperfusion: pain relief, at least 50% ST-segment resolution at 60-90 minutes, reperfusion arrhythmias and bleeding",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans transfer to a PCI centre regardless: early angiography after successful lysis, or rescue PCI if reperfusion fails",
+       "tier": "expected"
+      },
+      {
+       "point": "Prepares for complications of inferior infarction: bradycardia, heart block and right ventricular hypotension responsive to fluids",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents times and decisions and gives a structured handover to retrieval",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "The monitor shows complete heart block at 34 beats per minute. Blood pressure is 78/40 mmHg. ST segments have fallen by about 60%.",
+     "prompt": "Forty minutes after thrombolysis he becomes pale and drowsy. How do you manage this?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What will you do if pacing does not capture?",
+      "Who else in town could you call in to help?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises complete heart block with hypotension, common in inferior infarction and often transient",
+       "tier": "expected"
+      },
+      {
+       "point": "Calls for help and allocates roles with closed-loop communication",
+       "tier": "expected"
+      },
+      {
+       "point": "Checks airway and breathing, and confirms pacing-capable defibrillator pads are in place",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives intravenous atropine, recognising it may be ineffective in complete heart block",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives a cautious fluid bolus if lungs are clear, given possible right ventricular involvement",
+       "tier": "expected"
+      },
+      {
+       "point": "Starts transcutaneous pacing with analgesia and sedation as needed, or an adrenaline infusion as a bridge on telehealth advice",
+       "tier": "expected"
+      },
+      {
+       "point": "Checks for bleeding complications and electrolytes, especially potassium",
+       "tier": "expected"
+      },
+      {
+       "point": "Escalates retrieval priority and updates the cardiologist",
+       "tier": "expected"
+      },
+      {
+       "point": "Keeps the family informed and continues documentation",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "As the aircraft is about to depart, Mr Duncan says he now feels fine and refuses to be flown out because he cares for his wife's frail mother at home. The candidate must assess capacity, explain the ongoing risk of re-occlusion and need for angiography, negotiate, arrange support for the family, and respect a competent, informed decision while keeping the door open.",
+   "pitfalls": [
+    "Delaying fibrinolysis while waiting for retrieval or troponin results",
+    "Giving nitrates to a hypotensive patient with inferior or right ventricular infarction",
+    "Treating fibrinolysis as definitive care and not arranging transfer for angiography",
+    "Managing alone instead of calling in local help and using telehealth early",
+    "Poor documentation of times, consent and decisions"
+   ],
+   "sources": [
+    {
+     "title": "Australian clinical guidelines for the management of acute coronary syndromes 2016",
+     "publisher": "National Heart Foundation of Australia and Cardiac Society of Australia and New Zealand",
+     "url": "",
+     "version": "2016",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Therapeutic Guidelines (eTG complete)",
+     "publisher": "Therapeutic Guidelines Limited",
+     "url": "",
+     "version": "2025",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p02",
+   "slot": "P2",
+   "title": "Diabetes and a foot ulcer on a distant property",
+   "lead_domain": "endocrine",
+   "candidate_info": "Mr Colin Barr, a 64-year-old sheep and wheat farmer, lives alone on a property 95 km from Wattle Creek, partly on unsealed road. He has type 2 diabetes, hypertension and chronic kidney disease. Today is his first visit in 14 months, because his boot has been rubbing. Recorded medicines: metformin 1 g twice daily, modified-release gliclazide 120 mg daily, perindopril 10 mg daily and atorvastatin 40 mg daily. Blood tests taken by the practice nurse last week show HbA1c 9.6% (81 mmol/mol), eGFR 38 mL/min/1.73 m2 and urine albumin-creatinine ratio 48 mg/mmol. There is a 1.5 cm ulcer over the right first metatarsal head with 1 cm of surrounding redness. A podiatrist visits monthly; the diabetes educator and endocrinologist are based in Marrin.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "How would you assess and prioritise his problems today?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Which of his medicines would you change today, and why?",
+      "What would make you send him to Marrin today?"
+     ],
+     "model_answer": [
+      {
+       "point": "Prioritises the foot: ulcer depth, probe-to-bone test, infection severity, pulses with ankle or toe pressures, neuropathy testing and footwear",
+       "tier": "expected"
+      },
+      {
+       "point": "Plain X-ray of the foot if available, looking for osteomyelitis, gas or foreign body",
+       "tier": "expected"
+      },
+      {
+       "point": "Treats mild diabetic foot infection with an oral antibiotic as per eTG, with debridement, offloading and an appropriate dressing",
+       "tier": "expected"
+      },
+      {
+       "point": "Reduces metformin to a dose appropriate for an eGFR of 30-44",
+       "tier": "expected"
+      },
+      {
+       "point": "Recognises hypoglycaemia risk from gliclazide with reduced kidney function and asks about hypoglycaemic episodes",
+       "tier": "expected"
+      },
+      {
+       "point": "Identifies chronic kidney disease with severely increased albuminuria; plans an SGLT2 inhibitor for kidney and cardiovascular protection and continues the ACE inhibitor with potassium monitoring",
+       "tier": "expected"
+      },
+      {
+       "point": "Recognises high cardiovascular risk and checks blood pressure, lipids and smoking",
+       "tier": "expected"
+      },
+      {
+       "point": "Explores why he has not attended: distance, cost, farm workload, health beliefs, mood and alcohol",
+       "tier": "expected"
+      },
+      {
+       "point": "Agrees priorities with him rather than imposing a long list",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "He agrees to come into town fortnightly when he collects supplies. He has a smartphone, with patchy coverage at the house.",
+     "prompt": "He says he cannot come in weekly because he has to feed stock and it is a three-hour round trip. How will you manage his foot and diabetes from here?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What sick day advice would you give with an SGLT2 inhibitor?",
+      "How will you know if the ulcer is getting worse?"
+     ],
+     "model_answer": [
+      {
+       "point": "Negotiates a plan that balances safety with what he can realistically do",
+       "tier": "expected"
+      },
+      {
+       "point": "Teaches him, or a neighbour or relative, to dress the wound; supplies dressings; uses photos sent when he has coverage",
+       "tier": "expected"
+      },
+      {
+       "point": "Provides offloading and advice on reducing time on his feet",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges telehealth with the high-risk foot service at Marrin and links with the visiting podiatrist",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives clear red flags and the 24-hour number of the multipurpose service for spreading redness, fever, odour, pain or dark tissue",
+       "tier": "expected"
+      },
+      {
+       "point": "Coordinates reviews, blood tests and podiatry with his town visits; uses a GP management plan and team care arrangements, including telehealth diabetes education",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans medicine supply around pharmacy hours, considers dose administration aids and a Home Medicines Review",
+       "tier": "expected"
+      },
+      {
+       "point": "Starts an SGLT2 inhibitor with sick day advice and rechecks kidney function and potassium",
+       "tier": "expected"
+      },
+      {
+       "point": "Mentions the state patient travel assistance scheme for specialist visits",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "His glucose log shows readings of 3.2 and 3.5 mmol/L in the late morning. He lives alone and drives every day.",
+     "prompt": "At review two weeks later he mentions two episodes of shaking and sweating while driving the farm truck. How do you respond?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "He says he has to drive to feed the stock. What do you say?",
+      "What would you document?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises hypoglycaemia, most likely from gliclazide with reduced kidney function and changed intake",
+       "tier": "expected"
+      },
+      {
+       "point": "Stops or substantially reduces gliclazide and sets an individualised, less stringent HbA1c target",
+       "tier": "expected"
+      },
+      {
+       "point": "Advises him not to drive until treatment is adjusted and he meets the national driving standards, and explains his own obligation to report conditions affecting driving to the licensing authority",
+       "tier": "expected"
+      },
+      {
+       "point": "Teaches 'above 5 to drive': check glucose before driving and regularly on long trips, and carry fast-acting glucose",
+       "tier": "expected"
+      },
+      {
+       "point": "Reviews hypoglycaemia recognition and treatment",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans for safety while living alone: neighbour check-ins, phone access and a personal alarm",
+       "tier": "expected"
+      },
+      {
+       "point": "Explores the effect on farm work, isolation and mood",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents the advice given and arranges early follow-up",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "Heavy rain cuts the road to his property for a week, leaving him with a healing ulcer and limited dressings. The candidate must adapt with phone or video review, supplies delivered by a neighbour or the SES, a clear escalation plan, and RFDS clinic or retrieval if he deteriorates.",
+   "pitfalls": [
+    "Focusing on HbA1c and ignoring the severity of the foot ulcer",
+    "Not adjusting metformin and gliclazide for his kidney function",
+    "Making a plan that needs weekly visits he has said he cannot manage",
+    "Not addressing driving safety after hypoglycaemia",
+    "Not exploring why he has stayed away"
+   ],
+   "sources": [
+    {
+     "title": "Management of type 2 diabetes: a handbook for general practice",
+     "publisher": "The Royal Australian College of General Practitioners",
+     "url": "",
+     "version": "2020",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Australian evidence-based guidelines for diabetes-related foot disease",
+     "publisher": "Diabetes Feet Australia",
+     "url": "",
+     "version": "2021",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Assessing Fitness to Drive for commercial and private vehicle drivers",
+     "publisher": "Austroads and National Transport Commission",
+     "url": "",
+     "version": "2022",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p03",
+   "slot": "P3",
+   "title": "A febrile toddler with a rash at 2 am",
+   "lead_domain": "paediatrics",
+   "candidate_info": "It is 2 am. Ella, aged 18 months, is brought to the Wattle Creek emergency room by her parents. She has been febrile and irritable since the previous evening and has vomited twice. In the last hour her mother noticed spots on her legs. The nurse reports temperature 39.4 °C, heart rate 182 beats per minute, respiratory rate 44 breaths per minute, capillary refill time 4 seconds and cool hands and feet. Ella is drowsy but rousable. There are several purple, non-blanching spots on her legs and trunk. She weighs about 11 kg and her immunisations are up to date. Two nurses are on duty. The Marrin paediatric team and the state paediatric retrieval service are available by phone.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "What is your immediate management?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What will you do if you cannot obtain IV access?",
+      "When would you consider intubation, and should it happen here?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises probable meningococcal septicaemia with shock, despite no hypotension",
+       "tier": "expected"
+      },
+      {
+       "point": "Calls for help and makes an early conference call to the paediatric retrieval service",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives high-flow oxygen and starts continuous monitoring",
+       "tier": "expected"
+      },
+      {
+       "point": "Obtains IV access, moving quickly to intraosseous access if IV attempts fail",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives parenteral ceftriaxone or cefotaxime immediately, intramuscularly if there is no access, without waiting for bloods or lumbar puncture",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives 10-20 mL/kg isotonic crystalloid boluses with reassessment after each",
+       "tier": "expected"
+      },
+      {
+       "point": "Checks and treats blood glucose; takes blood cultures and a blood gas if this causes no delay",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses droplet precautions for staff",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "Fifteen minutes later, after two fluid boluses, Ella remains tachycardic with cool peripheries. Retrieval is three hours away.",
+     "prompt": "What do you do now?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What will you hand over to the retrieval team?",
+      "Who else needs to know about this case tonight?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises fluid-refractory shock and discusses inotropic support, such as a low-dose adrenaline infusion, with the retrieval consultant",
+       "tier": "expected"
+      },
+      {
+       "point": "Prepares for airway deterioration, but avoids intubation unless needed and supported by retrieval advice and available skills",
+       "tier": "expected"
+      },
+      {
+       "point": "Monitors closely: frequent observations, glucose, electrolytes and urine output",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans the rest of the ward's care, with one nurse dedicated to Ella and extra staff called in",
+       "tier": "expected"
+      },
+      {
+       "point": "Notifies the public health unit urgently on clinical suspicion of meningococcal disease",
+       "tier": "expected"
+      },
+      {
+       "point": "Prepares documentation and a structured handover for the retrieval team",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives honest, regular updates to the parents and supports them",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "The Marrin laboratory reports Gram-negative diplococci in Ella's blood culture.",
+     "prompt": "Ella has been retrieved. In the morning her parents, her 4-year-old brother and her grandmother, who lives with them, ask what they need to do. A nurse who inserted Ella's cannula asks whether she needs treatment. How do you respond?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "The mother tells you she is 10 weeks pregnant. Does that change anything?",
+      "A local radio reporter phones asking about the case. What do you say?"
+     ],
+     "model_answer": [
+      {
+       "point": "Works with the public health unit, which leads contact tracing and advice",
+       "tier": "expected"
+      },
+      {
+       "point": "Explains that household contacts from the seven days before illness need clearance antibiotics as advised by public health",
+       "tier": "expected"
+      },
+      {
+       "point": "Knows the usual clearance options: ciprofloxacin for most adults, rifampicin for children, and ceftriaxone for pregnant women or as an alternative",
+       "tier": "expected"
+      },
+      {
+       "point": "Explains that vaccination may be offered to contacts once the serogroup is known",
+       "tier": "expected"
+      },
+      {
+       "point": "Explains that healthcare workers need clearance antibiotics only after unprotected exposure of the nose or mouth to respiratory secretions; inserting a cannula does not qualify",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives the family written information and clear advice to seek urgent care if symptoms develop",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges support for the family and a debrief for staff",
+       "tier": "expected"
+      },
+      {
+       "point": "Maintains confidentiality in a small town; public health handles any childcare contacts",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "Fog closes the airstrip and the retrieval team will now come by road, arriving in five hours. The candidate must plan prolonged stabilisation in a small hospital: continuing telehealth with the retrieval consultant, managing an inotrope infusion, staff fatigue and relief, the possibility of meeting the team part-way, and care of other ward patients.",
+   "pitfalls": [
+    "Delaying antibiotics to obtain cultures, lumbar puncture or IV access",
+    "Missing compensated shock because blood pressure is normal",
+    "Giving repeated fluid boluses without reassessment",
+    "Forgetting public health notification and clearance antibiotics",
+    "Attempting advanced airway management without need, skills or retrieval advice"
+   ],
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Sepsis - assessment and management",
+     "publisher": "The Royal Children's Hospital Melbourne",
+     "url": "",
+     "version": "2024",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Australian Immunisation Handbook",
+     "publisher": "Australian Government Department of Health, Disability and Ageing",
+     "url": "",
+     "version": "2025",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Therapeutic Guidelines (eTG complete)",
+     "publisher": "Therapeutic Guidelines Limited",
+     "url": "",
+     "version": "2025",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p04",
+   "slot": "P4",
+   "title": "A young man found with a rifle",
+   "lead_domain": "mental-health",
+   "candidate_info": "At 4 pm on a Friday, police bring Josh Kelly, a 23-year-old station hand, to the Wattle Creek multipurpose service. His girlfriend left him last week. This afternoon his employer found him in a shed with a loaded rifle, saying he 'just wanted it to stop'. Police removed the rifle and brought him in under the state's mental health legislation. He smells of alcohol and says he had 'a few beers and some ice' earlier today. He is sitting quietly with his head down, with two officers outside the room. His mother is driving in from a property 60 km away. The nearest mental health inpatient unit is at Marrin, and an on-call mental health clinician is available by phone and video.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "How would you assess Josh?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Can you rely on a suicide risk scale?",
+      "He says he is fine now and wants to go home. How do you respond?"
+     ],
+     "model_answer": [
+      {
+       "point": "Makes the environment safe: removes ligature points and sharp objects, considers exits and staff safety, and arranges one-to-one observation with police present until a plan is made",
+       "tier": "expected"
+      },
+      {
+       "point": "Performs a medical assessment for intoxication, co-ingestion or overdose, and injuries, with observations and blood glucose",
+       "tier": "expected"
+      },
+      {
+       "point": "Builds rapport in private, without judgement, and asks directly about suicidal intent, plans, means, timing, previous attempts and protective factors",
+       "tier": "expected"
+      },
+      {
+       "point": "Completes a mental state examination, including psychotic features related to methamphetamine",
+       "tier": "expected"
+      },
+      {
+       "point": "Gathers collateral from his employer, police and mother, with consent where possible or as allowed in an emergency",
+       "tier": "expected"
+      },
+      {
+       "point": "Forms a risk formulation rather than relying on a risk score, noting static and dynamic factors",
+       "tier": "expected"
+      },
+      {
+       "point": "Recognises that intoxication limits assessment and plans reassessment when he is sober",
+       "tier": "expected"
+      },
+      {
+       "point": "Confirms that police have secured all firearms on the property",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "Three hours later Josh is sober. He still says he cannot see a future but refuses to go to Marrin. The on-call psychiatrist reviews him by video and recommends inpatient assessment. The next road ambulance transfer is available in the morning.",
+     "prompt": "What are your options now?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "What will you do if he tries to leave at 2 am?",
+      "Would you sedate him for the journey?"
+     ],
+     "model_answer": [
+      {
+       "point": "Applies the criteria and correct process for involuntary assessment under the relevant state mental health legislation, and explains Josh's rights",
+       "tier": "expected"
+      },
+      {
+       "point": "Seeks the least restrictive option and tries to negotiate a voluntary admission, involving his mother",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans safe overnight care: a safe room, one-to-one observation, extra nursing or police support, and observation charts",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans transport by ambulance with police support if needed, avoiding a police cell",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses sedation only if needed, preferring oral medicine, with monitoring and awareness of stimulant and alcohol effects",
+       "tier": "expected"
+      },
+      {
+       "point": "Watches for alcohol withdrawal and gives thiamine if drinking is heavy",
+       "tier": "expected"
+      },
+      {
+       "point": "Communicates with the Marrin unit and documents the risk assessment, plan and legal status",
+       "tier": "expected"
+      },
+      {
+       "point": "Considers the safety of other ward patients and the two nurses on duty",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "",
+     "prompt": "Josh is discharged from the Marrin unit 10 days later and returns to Wattle Creek. How will you support his ongoing care?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "His employer phones to ask whether Josh is safe to come back to work. What can you tell him?",
+      "How will you know if he is getting worse?"
+     ],
+     "model_answer": [
+      {
+       "point": "Reviews him within days of discharge, the highest-risk period, with the discharge summary and safety plan",
+       "tier": "expected"
+      },
+      {
+       "point": "Develops a collaborative safety plan with Josh and his chosen supports, including restricting means such as firearms and supplies of medicines",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges a mental health treatment plan with psychological therapy, using telehealth if needed, and links with community mental health",
+       "tier": "expected"
+      },
+      {
+       "point": "Addresses alcohol and methamphetamine use with brief intervention and referral to alcohol and other drug services",
+       "tier": "expected"
+      },
+      {
+       "point": "Supports return to work with his consent, without disclosing information to the employer otherwise",
+       "tier": "expected"
+      },
+      {
+       "point": "Considers confidentiality in a small town where he may know clinic staff",
+       "tier": "expected"
+      },
+      {
+       "point": "Provides crisis numbers and rural support services, and plans regular follow-up",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges a debrief for staff involved",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "While waiting for transfer, Josh becomes acutely agitated and paranoid, believes the nurses are poisoning him, and tries to break a window. The candidate must prioritise safety, use de-escalation, call police, consider cautious sedation with monitoring and airway equipment ready, seek retrieval or psychiatric advice, and document the decisions.",
+   "pitfalls": [
+    "Discharging him based on a low risk score or reassurance given while intoxicated",
+    "Not ensuring firearms and other means are secured",
+    "Using sedation without monitoring capacity or senior advice",
+    "Confusing legal processes or failing to document his legal status",
+    "No follow-up plan after discharge"
+   ],
+   "sources": [
+    {
+     "title": "Clinical practice guidelines for deliberate self-harm",
+     "publisher": "Royal Australian and New Zealand College of Psychiatrists",
+     "url": "",
+     "version": "2016",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Mental Health Act 2007 (NSW)",
+     "publisher": "NSW Government",
+     "url": "",
+     "version": "2007",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Mental Health Act 2016 (Qld)",
+     "publisher": "Queensland Government",
+     "url": "",
+     "version": "2016",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p05",
+   "slot": "P5",
+   "title": "An unplanned birth and heavy bleeding",
+   "lead_domain": "womens-health",
+   "candidate_info": "At 11 pm, Sarah Nguyen, a 29-year-old in her second pregnancy, arrives at the Wattle Creek multipurpose service in strong labour. She is 37 weeks pregnant and booked to give birth at Marrin, and her antenatal care has been uncomplicated. Her first baby was born after a five-hour labour. The service does not offer planned births but has a birthing pack, oxytocin, a neonatal resuscitaire and a small supply of O-negative blood. One of the two nurses on duty is a midwife. Sarah's contractions are two minutes apart and she says she needs to push.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "What are your immediate priorities?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Would you put her in an ambulance to Marrin now?",
+      "What do you need ready for the baby?"
+     ],
+     "model_answer": [
+      {
+       "point": "Rapidly assesses maternal observations, fetal heart rate, presentation and signs of imminent birth",
+       "tier": "expected"
+      },
+      {
+       "point": "Reviews the antenatal record for blood group, group B streptococcus status, placental position and serology",
+       "tier": "expected"
+      },
+      {
+       "point": "Recognises that birth is imminent and plans to deliver locally rather than transfer during the second stage",
+       "tier": "expected"
+      },
+      {
+       "point": "Calls for help: obstetric or midwifery advice from Marrin, notifies retrieval, and calls in extra staff",
+       "tier": "expected"
+      },
+      {
+       "point": "Prepares for neonatal resuscitation: warm room, checked resuscitaire, correct mask sizes and a person allocated to the baby",
+       "tier": "expected"
+      },
+      {
+       "point": "Prepares for postpartum haemorrhage: IV access, blood for group and hold and full blood count, and oxytocin for active management of the third stage",
+       "tier": "expected"
+      },
+      {
+       "point": "Communicates calmly with Sarah and her partner and obtains consent",
+       "tier": "expected"
+      },
+      {
+       "point": "Assigns clear roles to the midwife and the second nurse",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "A healthy boy is born. Ten minutes after the placenta delivers there is heavy, continuing bleeding. Estimated blood loss is 900 mL and rising. Her heart rate is 120 beats per minute and blood pressure 95/60 mmHg. The uterus feels soft and boggy.",
+     "prompt": "How do you manage this?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "When would you avoid ergometrine?",
+      "Bleeding continues despite uterotonics. What next?"
+     ],
+     "model_answer": [
+      {
+       "point": "Calls for help, activates the postpartum haemorrhage protocol and requests retrieval and obstetric telehealth advice",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses the 4 Ts framework: tone, trauma, tissue and thrombin, recognising atony as most likely",
+       "tier": "expected"
+      },
+      {
+       "point": "Massages the uterus to rub up a contraction and empties the bladder with a catheter",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives uterotonics in sequence according to protocol: oxytocin bolus and infusion, then ergometrine if not hypertensive, misoprostol or carboprost",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives tranexamic acid early, within three hours of birth",
+       "tier": "expected"
+      },
+      {
+       "point": "Inserts two large-bore cannulas, gives warmed fluids, and uses O-negative blood early if compromise continues, while keeping her warm",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses bimanual compression if bleeding continues, checks the placenta is complete and examines for genital tract trauma",
+       "tier": "expected"
+      },
+      {
+       "point": "Measures blood loss, monitors closely and documents",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "",
+     "prompt": "The bleeding settles and retrieval is two hours away. How will you prepare Sarah and her baby for transfer, and what follow-up is needed?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Can the baby travel with her?",
+      "What will you include in your handover?"
+     ],
+     "model_answer": [
+      {
+       "point": "Continues monitoring observations, fundal tone, blood loss, urine output and haemoglobin",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans transfer of mother and baby together where possible and gives a structured handover to the retrieval team",
+       "tier": "expected"
+      },
+      {
+       "point": "Cares for the baby: temperature, feeding, neonatal check, and vitamin K and hepatitis B vaccine with consent",
+       "tier": "expected"
+      },
+      {
+       "point": "Checks Rh status and gives anti-D if indicated",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents the birth, third stage, medicines and blood products with times",
+       "tier": "expected"
+      },
+      {
+       "point": "Debriefs Sarah and her partner and offers follow-up support",
+       "tier": "expected"
+      },
+      {
+       "point": "Debriefs staff, reports the incident as required by policy, and restocks blood and medicines",
+       "tier": "expected"
+      },
+      {
+       "point": "Hands over to Marrin maternity services and the GP for postnatal care",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "As the bleeding starts, Sarah's partner says she is a Jehovah's Witness, and Sarah confirms she will not accept a blood transfusion. The candidate must confirm a competent and informed refusal, document it, respect it, maximise non-blood measures such as uterotonics, tranexamic acid, mechanical measures and early retrieval for surgery, and seek senior obstetric advice.",
+   "pitfalls": [
+    "Trying to transfer a woman in the second stage of labour by road",
+    "Not preparing for neonatal resuscitation and haemorrhage before the birth",
+    "Delaying tranexamic acid or calling for help",
+    "Forgetting to check for retained placenta or genital tract trauma",
+    "Not debriefing the family and staff"
+   ],
+   "sources": [
+    {
+     "title": "Management of postpartum haemorrhage (PPH)",
+     "publisher": "Royal Australian and New Zealand College of Obstetricians and Gynaecologists",
+     "url": "",
+     "version": "2021",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "ANZCOR Guideline 13: Neonatal resuscitation",
+     "publisher": "Australian and New Zealand Committee on Resuscitation",
+     "url": "",
+     "version": "2021",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p06",
+   "slot": "P6",
+   "title": "Leaving hospital for Sorry Business",
+   "lead_domain": "aboriginal-health",
+   "candidate_info": "Uncle Bill Simpson, a 54-year-old Aboriginal man and respected community member, was admitted to the Wattle Creek multipurpose service two days ago with cellulitis spreading from an infected ulcer on his left foot. He has type 2 diabetes, hypertension and chronic kidney disease. He is improving on intravenous antibiotics, is afebrile and the redness is receding. This morning he told the nurse he is leaving today for a funeral 300 km away and will be gone for a week. The nurse says he seems upset and 'won't listen'. Leanne, an Aboriginal Health Worker from the Aboriginal Community Controlled Health Service outreach clinic, is in the building.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "How would you approach this conversation?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "He says nobody listened to him last time. How do you respond?",
+      "What would you do if no Aboriginal Health Worker were available?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises Sorry Business as an important cultural obligation, not non-compliance",
+       "tier": "expected"
+      },
+      {
+       "point": "Asks Uncle Bill who he would like present and, with his agreement, involves Leanne early",
+       "tier": "expected"
+      },
+      {
+       "point": "Has an unhurried, private conversation in plain language and checks understanding with teach-back",
+       "tier": "expected"
+      },
+      {
+       "point": "Explores his priorities, concerns, previous hospital experiences and what would make it possible to go safely",
+       "tier": "expected"
+      },
+      {
+       "point": "Assesses his clinical status and the risks of leaving early, including infection, possible osteomyelitis, glucose control and kidney function",
+       "tier": "expected"
+      },
+      {
+       "point": "Recognises that he probably has capacity and respects his autonomy",
+       "tier": "expected"
+      },
+      {
+       "point": "Aims for a negotiated plan rather than a punitive 'discharge against medical advice' approach",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "The funeral is in a town with an Aboriginal Community Controlled Health Service and a small hospital. He will travel by car with his nephew.",
+     "prompt": "Uncle Bill is determined to go. How will you make his trip as safe as possible?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Which antibiotic would you choose, and why?",
+      "What will you put in the handover letter?"
+     ],
+     "model_answer": [
+      {
+       "point": "Changes to an appropriate oral antibiotic as per eTG if clinically suitable and supplies the full course",
+       "tier": "expected"
+      },
+      {
+       "point": "Supplies all regular medicines before leaving, allowing for the pharmacy closing at 6 pm",
+       "tier": "expected"
+      },
+      {
+       "point": "Provides wound dressings, teaches his nephew how to use them, and advises on offloading",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives a written and verbal plan with red flags and contact numbers",
+       "tier": "expected"
+      },
+      {
+       "point": "With consent, hands over directly by phone and letter to the health service in the funeral town and arranges wound review there",
+       "tier": "expected"
+      },
+      {
+       "point": "Gives glucose monitoring and sick day advice, considering travel and irregular meals",
+       "tier": "expected"
+      },
+      {
+       "point": "Books follow-up for his return, with a telehealth option",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents the discussion, his decision and the plan",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "",
+     "prompt": "Uncle Bill returns and his foot has healed. How would you work with him and the community-controlled health service on his chronic disease care?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "How would you know whether the multipurpose service is culturally safe for Aboriginal patients?",
+      "What Medicare and PBS supports are available to him?"
+     ],
+     "model_answer": [
+      {
+       "point": "Works in partnership with the Aboriginal Community Controlled Health Service and respects his choice of provider",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses the Aboriginal and Torres Strait Islander health assessment and its follow-up items, and a chronic disease management plan with team care",
+       "tier": "expected"
+      },
+      {
+       "point": "Registers him for the Closing the Gap PBS Co-payment Program to reduce medicine costs",
+       "tier": "expected"
+      },
+      {
+       "point": "Links with Integrated Team Care for care coordination and supplementary services",
+       "tier": "expected"
+      },
+      {
+       "point": "Optimises diabetes, kidney and cardiovascular care, including an SGLT2 inhibitor, ACE inhibitor and statin as appropriate",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges regular foot and eye checks and podiatry",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses yarning, involves family and asks about housing, transport and food security",
+       "tier": "expected"
+      },
+      {
+       "point": "Reflects on the cultural safety of the service and seeks feedback",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "Leanne tells you privately that during his last admission a staff member made a racist remark to Uncle Bill, which is part of why he wants to leave. The candidate must acknowledge this and apologise appropriately, protect Uncle Bill's safety and choices, escalate through the service's incident and complaints processes, and consider system-level improvements in cultural safety while respecting confidentiality.",
+   "pitfalls": [
+    "Treating Sorry Business as non-compliance or threatening a 'discharge against advice' form",
+    "Not asking Uncle Bill who he wants present or not involving the Aboriginal Health Worker",
+    "Letting him leave without medicines, dressings or a handover",
+    "Ignoring the disclosure of racism",
+    "Taking over his care instead of working in partnership with the community-controlled service"
+   ],
+   "sources": [
+    {
+     "title": "National guide to a preventive health assessment for Aboriginal and Torres Strait Islander people, 3rd edition",
+     "publisher": "National Aboriginal Community Controlled Health Organisation and The Royal Australian College of General Practitioners",
+     "url": "",
+     "version": "2018",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Australian evidence-based guidelines for diabetes-related foot disease",
+     "publisher": "Diabetes Feet Australia",
+     "url": "",
+     "version": "2021",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Therapeutic Guidelines (eTG complete)",
+     "publisher": "Therapeutic Guidelines Limited",
+     "url": "",
+     "version": "2025",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p07",
+   "slot": "P7",
+   "title": "Flood isolates the town",
+   "lead_domain": "infectious-disease",
+   "candidate_info": "After a week of heavy rain, the creek has broken its banks and all roads into Wattle Creek are expected to be cut for at least five days. The local emergency management committee has opened an evacuation centre in the school hall for 80 people from low-lying homes and the caravan park. A boil-water notice applies to mains water. You are the senior doctor in town and are working with the nurse unit manager of the multipurpose service. The airstrip is usable in daylight only, weather permitting. The pharmacy has about a week of routine stock.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "What are your priorities for health services in the first 24 hours?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Whom would you fly out before the weather closes in?",
+      "How will you keep track of who needs which medicines?"
+     ],
+     "model_answer": [
+      {
+       "point": "Links with the local emergency management committee or operations centre and agrees a health liaison role and communication plan",
+       "tier": "expected"
+      },
+      {
+       "point": "Identifies vulnerable people: dialysis patients, home oxygen users, insulin users, palliative patients, women near term, frail older people, people with serious mental illness and people on opioid treatment",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses the open airstrip to move high-risk patients out early",
+       "tier": "expected"
+      },
+      {
+       "point": "Secures medicine continuity: pharmacy stock, emergency supply arrangements and access to records such as My Health Record",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans staffing for sustained operations, including fatigue and staff whose own homes are flooded",
+       "tier": "expected"
+      },
+      {
+       "point": "Checks hospital supplies: oxygen, blood, IV fluids, food and generator fuel, and defers non-urgent activity",
+       "tier": "expected"
+      },
+      {
+       "point": "Provides health input at the evacuation centre: triage, hygiene, safe water, food safety, sanitation and psychological first aid",
+       "tier": "expected"
+      },
+      {
+       "point": "Sets up backup communications such as a satellite phone",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "On day three, 14 people at the evacuation centre develop vomiting and diarrhoea within 24 hours. Two are elderly and one is a 9-month-old infant. Some families have been drinking tank water from flooded properties.",
+     "prompt": "How do you respond?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Why is hand gel not enough here?",
+      "When can ill food handlers go back to work?"
+     ],
+     "model_answer": [
+      {
+       "point": "Recognises a probable outbreak, most likely norovirus or waterborne, and starts a case definition and line list",
+       "tier": "expected"
+      },
+      {
+       "point": "Notifies the public health unit urgently and follows its advice on investigation and stool samples",
+       "tier": "expected"
+      },
+      {
+       "point": "Assesses dehydration, prioritising the infant and older people, uses oral rehydration and admits those at high risk",
+       "tier": "expected"
+      },
+      {
+       "point": "Sets up isolation or cohorting with dedicated toilets",
+       "tier": "expected"
+      },
+      {
+       "point": "Promotes handwashing with soap and water, because alcohol rub is less effective against norovirus",
+       "tier": "expected"
+      },
+      {
+       "point": "Arranges environmental cleaning with a chlorine-based disinfectant",
+       "tier": "expected"
+      },
+      {
+       "point": "Excludes ill food handlers until 48 hours after symptoms stop",
+       "tier": "expected"
+      },
+      {
+       "point": "Reinforces safe water use, supplies bottled water and stops use of possibly contaminated tank water",
+       "tier": "expected"
+      },
+      {
+       "point": "Communicates clearly with evacuees and protects staff",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "",
+     "prompt": "The water recedes on day seven. What health problems do you anticipate over the following weeks and months, and how will you prepare?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "A farmer develops fever, headache and severe muscle pain after clean-up work. What do you consider?",
+      "How would you support staff whose own homes were flooded?"
+     ],
+     "model_answer": [
+      {
+       "point": "Anticipates leptospirosis after contact with flood water and wound infections, and checks tetanus vaccination status for wounds",
+       "tier": "expected"
+      },
+      {
+       "point": "Anticipates mosquito-borne diseases such as Ross River virus, Murray Valley encephalitis and Japanese encephalitis; promotes mosquito avoidance and vaccination where eligible",
+       "tier": "expected"
+      },
+      {
+       "point": "Expects respiratory problems from mould in damaged homes",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans for mental health effects: acute stress, depression, increased alcohol use and financial stress, with outreach and psychological first aid",
+       "tier": "expected"
+      },
+      {
+       "point": "Addresses disruption to chronic disease care, medicines and screening",
+       "tier": "expected"
+      },
+      {
+       "point": "Warns about clean-up injuries, carbon monoxide from generators and displaced snakes",
+       "tier": "expected"
+      },
+      {
+       "point": "Looks after staff wellbeing and organises a debrief",
+       "tier": "expected"
+      },
+      {
+       "point": "Reviews and updates the local disaster plan",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "On day four, a 68-year-old man who has haemodialysis three times a week in Marrin has missed two sessions and presents breathless with a potassium of 6.9 mmol/L. Low cloud prevents a fixed-wing landing. The candidate must manage hyperkalaemia and fluid overload locally with telehealth renal advice, plan alternative transport such as a helicopter or a convoy when safe, and revise plans for other dialysis patients.",
+   "pitfalls": [
+    "Focusing only on clinical care and not linking with emergency management",
+    "Not identifying vulnerable patients while the airstrip is open",
+    "Not notifying the public health unit of a suspected outbreak",
+    "Relying on alcohol hand rub for suspected norovirus",
+    "Overlooking delayed infectious and mental health effects after the flood"
+   ],
+   "sources": [
+    {
+     "title": "Guidelines for the public health management of gastroenteritis outbreaks due to norovirus or suspected viral agents in Australia",
+     "publisher": "Communicable Diseases Network Australia",
+     "url": "",
+     "version": "2010",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Australian Guidelines for the Prevention and Control of Infection in Healthcare",
+     "publisher": "National Health and Medical Research Council",
+     "url": "",
+     "version": "2019",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Australian Immunisation Handbook",
+     "publisher": "Australian Government Department of Health, Disability and Ageing",
+     "url": "",
+     "version": "2025",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  },
+  {
+   "id": "stamps-p08",
+   "slot": "P8",
+   "title": "A colleague on call",
+   "lead_domain": "professional-practice",
+   "candidate_info": "You are one of two GPs in Wattle Creek and share the multipurpose service on-call roster with Dr Mark Ellis, aged 58, who has worked in the town for 25 years and is widely respected. His wife died six months ago. At 10:30 pm on a Saturday, the senior nurse phones you at home. She says Dr Ellis, who is on call, came in to see a patient with chest pain. He smelled strongly of alcohol, was slurring his words and ordered a dose of morphine ten times the usual amount, which she did not give. He has now gone home. She asks you what to do.",
+   "questions": [
+    {
+     "n": 1,
+     "reveal": "",
+     "prompt": "What do you do now?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Should you phone Dr Ellis tonight?",
+      "The nurse asks you to keep this quiet. What do you say?"
+     ],
+     "model_answer": [
+      {
+       "point": "Puts patient safety first: goes in, assesses the chest pain patient and reviews any other patients and orders from tonight",
+       "tier": "expected"
+      },
+      {
+       "point": "Takes over on call and ensures Dr Ellis does not practise again tonight",
+       "tier": "expected"
+      },
+      {
+       "point": "Considers Dr Ellis's own safety, including whether he drove while intoxicated, and acts if there is immediate danger",
+       "tier": "expected"
+      },
+      {
+       "point": "Thanks and supports the nurse and asks her to document the facts",
+       "tier": "expected"
+      },
+      {
+       "point": "Lodges an incident report and notifies the health service manager or director of medical services according to policy",
+       "tier": "expected"
+      },
+      {
+       "point": "Plans cover for the rest of the weekend, using regional support, locum services or virtual emergency support",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents his or her own actions",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "reveal": "The next morning Dr Ellis phones you. He apologises, says it was a one-off and begs you not to report him. He admits that he has been drinking most nights since his wife died and has not seen his own GP.",
+     "prompt": "How do you respond?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "Would your obligation be different if you were his treating GP?",
+      "He says he will lose his livelihood and the town will lose its doctor. How do you respond?"
+     ],
+     "model_answer": [
+      {
+       "point": "Knows that under the National Law a practitioner who reasonably believes another practitioner has practised while intoxicated by alcohol or drugs must notify Ahpra",
+       "tier": "expected"
+      },
+      {
+       "point": "Explains this honestly and compassionately and does not agree to keep it secret",
+       "tier": "expected"
+      },
+      {
+       "point": "Encourages him to self-notify, see his own GP and contact a confidential doctors' health service",
+       "tier": "expected"
+      },
+      {
+       "point": "Asks about his wellbeing and suicide risk, given bereavement, alcohol use and his occupation",
+       "tier": "expected"
+      },
+      {
+       "point": "Avoids becoming his treating doctor",
+       "tier": "expected"
+      },
+      {
+       "point": "Suggests both contact their medical defence organisations",
+       "tier": "expected"
+      },
+      {
+       "point": "Agrees he should not practise until assessed, in line with the health service's clinical governance",
+       "tier": "expected"
+      },
+      {
+       "point": "Documents the conversation",
+       "tier": "expected"
+      }
+     ]
+    },
+    {
+     "n": 3,
+     "reveal": "",
+     "prompt": "How will you maintain services and manage the community and staff over the coming weeks?",
+     "time_guide_s": 200,
+     "examiner_prompts": [
+      "A patient at the supermarket asks you whether Dr Ellis is 'on the grog'. What do you say?",
+      "How will you look after yourself?"
+     ],
+     "model_answer": [
+      {
+       "point": "Secures workforce support through rural locum programs, the regional health service and telehealth emergency support, and limits his or her own on-call load",
+       "tier": "expected"
+      },
+      {
+       "point": "Shares information only on a need-to-know basis and agrees a neutral statement, such as 'Dr Ellis is on leave'",
+       "tier": "expected"
+      },
+      {
+       "point": "Protects the nurse who raised the concern from blame and offers staff debriefing and employee assistance",
+       "tier": "expected"
+      },
+      {
+       "point": "Ensures continuity of care for Dr Ellis's patients, including follow-up of urgent results",
+       "tier": "expected"
+      },
+      {
+       "point": "Supports a planned return to work for Dr Ellis when appropriate, in line with any regulatory conditions",
+       "tier": "expected"
+      },
+      {
+       "point": "Looks after his or her own health, with a personal GP and peer support or mentoring",
+       "tier": "expected"
+      },
+      {
+       "point": "Uses the event to review systems such as single-doctor on-call vulnerability and policies for impaired practitioners",
+       "tier": "expected"
+      }
+     ]
+    }
+   ],
+   "flexibility_twist": "During the morning call, Dr Ellis says he 'can't see the point any more' and has medicines at home. The candidate must shift from professional obligations to an immediate suicide-risk response: stay connected, assess risk, involve emergency services or family as needed and arrange urgent care while acknowledging the dual relationship, before returning to the notification obligations.",
+   "pitfalls": [
+    "Delaying action to protect the patient and to cover the on-call roster",
+    "Agreeing to keep it secret or to 'handle it informally'",
+    "Becoming Dr Ellis's treating doctor",
+    "Sharing his information with staff or the community beyond need-to-know",
+    "Neglecting the wellbeing of the nurse and of the candidate"
+   ],
+   "sources": [
+    {
+     "title": "Guidelines: Mandatory notifications about registered health practitioners",
+     "publisher": "Australian Health Practitioner Regulation Agency and National Boards",
+     "url": "",
+     "version": "2020",
+     "accessed": "2026-12-18"
+    },
+    {
+     "title": "Good medical practice: a code of conduct for doctors in Australia",
+     "publisher": "Medical Board of Australia",
+     "url": "",
+     "version": "2020",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:examlet-alpha-writer"
+   ],
+   "reviewers": [],
+   "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM or RACGP assessment, mock, study-group material, recall or worked example.",
+   "status": "draft"
+  }
+ ],
+ "source_note": "Preview circuit. Scored in five areas per the ACRRM Fellowship Assessment Handbook v1.7 (Oct 2026): rural-remote management for each of 3 questions, problem definition and systematic approach, communication and professionalism; 0-7 each, max 35 per scenario, 280 per circuit. Adapting to unfolding information is assessed within the rural management anchors."
+}

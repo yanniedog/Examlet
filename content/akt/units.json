@@ -1,0 +1,786 @@
+{
+ "schema_version": 1,
+ "source_note": "Topic areas derived from the public RACGP curriculum and syllabus for Australian general practice and the ACRRM Rural Generalist Curriculum. Granularity deliberately no finer than those published curricula.",
+ "units": [
+  {
+   "id": "cardiovascular",
+   "label": "Cardiovascular",
+   "topics": [
+    {
+     "id": "cardiovascular.af",
+     "label": "Atrial fibrillation"
+    },
+    {
+     "id": "cardiovascular.hypertension",
+     "label": "Hypertension"
+    },
+    {
+     "id": "cardiovascular.cvd-risk",
+     "label": "Cardiovascular risk assessment and prevention"
+    },
+    {
+     "id": "cardiovascular.chest-pain-acs",
+     "label": "Chest pain and acute coronary syndromes"
+    },
+    {
+     "id": "cardiovascular.heart-failure",
+     "label": "Heart failure"
+    },
+    {
+     "id": "cardiovascular.lipids",
+     "label": "Dyslipidaemia"
+    },
+    {
+     "id": "cardiovascular.vte",
+     "label": "Venous thromboembolism"
+    },
+    {
+     "id": "cardiovascular.peripheral-vascular",
+     "label": "Peripheral arterial and venous disease"
+    },
+    {
+     "id": "cardiovascular.valvular-disease",
+     "label": "Valvular heart disease and murmurs"
+    },
+    {
+     "id": "cardiovascular.palpitations-syncope",
+     "label": "Palpitations and syncope"
+    }
+   ]
+  },
+  {
+   "id": "respiratory",
+   "label": "Respiratory",
+   "topics": [
+    {
+     "id": "respiratory.asthma",
+     "label": "Asthma"
+    },
+    {
+     "id": "respiratory.copd",
+     "label": "Chronic obstructive pulmonary disease"
+    },
+    {
+     "id": "respiratory.pneumonia",
+     "label": "Pneumonia and lower respiratory tract infection"
+    },
+    {
+     "id": "respiratory.chronic-cough",
+     "label": "Chronic cough"
+    },
+    {
+     "id": "respiratory.lung-cancer",
+     "label": "Lung cancer"
+    },
+    {
+     "id": "respiratory.sleep-apnoea",
+     "label": "Sleep-disordered breathing"
+    },
+    {
+     "id": "respiratory.interstitial-lung-disease",
+     "label": "Interstitial and occupational lung disease"
+    }
+   ]
+  },
+  {
+   "id": "endocrine",
+   "label": "Endocrine and metabolic",
+   "topics": [
+    {
+     "id": "endocrine.type-2-diabetes",
+     "label": "Type 2 diabetes"
+    },
+    {
+     "id": "endocrine.type-1-diabetes",
+     "label": "Type 1 diabetes"
+    },
+    {
+     "id": "endocrine.thyroid",
+     "label": "Thyroid disorders"
+    },
+    {
+     "id": "endocrine.obesity",
+     "label": "Obesity and weight management"
+    },
+    {
+     "id": "endocrine.osteoporosis",
+     "label": "Osteoporosis and bone health"
+    },
+    {
+     "id": "endocrine.adrenal-pituitary",
+     "label": "Adrenal and pituitary disorders"
+    },
+    {
+     "id": "endocrine.calcium-electrolytes",
+     "label": "Calcium and metabolic bone disorders"
+    }
+   ]
+  },
+  {
+   "id": "mental-health",
+   "label": "Mental health",
+   "topics": [
+    {
+     "id": "mental-health.depression",
+     "label": "Depression"
+    },
+    {
+     "id": "mental-health.anxiety",
+     "label": "Anxiety disorders"
+    },
+    {
+     "id": "mental-health.psychosis",
+     "label": "Psychosis and schizophrenia"
+    },
+    {
+     "id": "mental-health.bipolar",
+     "label": "Bipolar disorder"
+    },
+    {
+     "id": "mental-health.suicide-risk",
+     "label": "Suicide and self-harm risk"
+    },
+    {
+     "id": "mental-health.eating-disorders",
+     "label": "Eating disorders"
+    },
+    {
+     "id": "mental-health.trauma-ptsd",
+     "label": "Trauma and stress-related disorders"
+    },
+    {
+     "id": "mental-health.perinatal",
+     "label": "Perinatal mental health"
+    },
+    {
+     "id": "mental-health.psychotropic-prescribing",
+     "label": "Psychotropic medicine safety"
+    },
+    {
+     "id": "mental-health.adhd-neurodevelopmental",
+     "label": "ADHD and neurodevelopmental conditions in adults"
+    }
+   ]
+  },
+  {
+   "id": "paediatrics",
+   "label": "Paediatrics and child health",
+   "topics": [
+    {
+     "id": "paediatrics.febrile-child",
+     "label": "The febrile infant and child"
+    },
+    {
+     "id": "paediatrics.respiratory-infections",
+     "label": "Childhood respiratory illness"
+    },
+    {
+     "id": "paediatrics.febrile-seizures",
+     "label": "Seizures in childhood"
+    },
+    {
+     "id": "paediatrics.growth-nutrition",
+     "label": "Growth, feeding and nutrition"
+    },
+    {
+     "id": "paediatrics.development",
+     "label": "Child development and behaviour"
+    },
+    {
+     "id": "paediatrics.gastroenteritis",
+     "label": "Gastroenteritis and dehydration"
+    },
+    {
+     "id": "paediatrics.child-protection",
+     "label": "Child protection and safety"
+    },
+    {
+     "id": "paediatrics.neonatal",
+     "label": "Neonatal problems"
+    },
+    {
+     "id": "paediatrics.adolescent-health",
+     "label": "Adolescent health"
+    }
+   ]
+  },
+  {
+   "id": "womens-health",
+   "label": "Women's health and obstetrics",
+   "topics": [
+    {
+     "id": "womens-health.contraception",
+     "label": "Contraception"
+    },
+    {
+     "id": "womens-health.antenatal-care",
+     "label": "Antenatal care"
+    },
+    {
+     "id": "womens-health.early-pregnancy",
+     "label": "Early pregnancy complications"
+    },
+    {
+     "id": "womens-health.menopause",
+     "label": "Menopause"
+    },
+    {
+     "id": "womens-health.abnormal-uterine-bleeding",
+     "label": "Abnormal uterine bleeding"
+    },
+    {
+     "id": "womens-health.pcos",
+     "label": "Polycystic ovary syndrome"
+    },
+    {
+     "id": "womens-health.pelvic-pain",
+     "label": "Pelvic pain and endometriosis"
+    },
+    {
+     "id": "womens-health.breast",
+     "label": "Breast problems"
+    },
+    {
+     "id": "womens-health.postnatal",
+     "label": "Postnatal care"
+    },
+    {
+     "id": "womens-health.fertility",
+     "label": "Fertility and preconception care"
+    }
+   ]
+  },
+  {
+   "id": "mens-sexual-health",
+   "label": "Men's health and sexual health",
+   "topics": [
+    {
+     "id": "mens-sexual-health.sti",
+     "label": "Sexually transmissible infections"
+    },
+    {
+     "id": "mens-sexual-health.hiv-prevention",
+     "label": "HIV prevention"
+    },
+    {
+     "id": "mens-sexual-health.erectile-dysfunction",
+     "label": "Erectile and sexual dysfunction"
+    },
+    {
+     "id": "mens-sexual-health.prostate-cancer",
+     "label": "Prostate cancer"
+    },
+    {
+     "id": "mens-sexual-health.testicular-scrotal",
+     "label": "Testicular and scrotal conditions"
+    },
+    {
+     "id": "mens-sexual-health.hypogonadism",
+     "label": "Male hypogonadism and infertility"
+    },
+    {
+     "id": "mens-sexual-health.gender-diverse-health",
+     "label": "Health of LGBTIQA+ people"
+    }
+   ]
+  },
+  {
+   "id": "musculoskeletal",
+   "label": "Musculoskeletal",
+   "topics": [
+    {
+     "id": "musculoskeletal.back-neck-pain",
+     "label": "Back and neck pain"
+    },
+    {
+     "id": "musculoskeletal.osteoarthritis",
+     "label": "Osteoarthritis"
+    },
+    {
+     "id": "musculoskeletal.gout-crystal",
+     "label": "Gout and crystal arthropathy"
+    },
+    {
+     "id": "musculoskeletal.inflammatory-arthritis",
+     "label": "Inflammatory arthritis and connective tissue disease"
+    },
+    {
+     "id": "musculoskeletal.shoulder",
+     "label": "Shoulder problems"
+    },
+    {
+     "id": "musculoskeletal.knee",
+     "label": "Knee problems"
+    },
+    {
+     "id": "musculoskeletal.sports-injuries",
+     "label": "Sports and soft tissue injuries"
+    },
+    {
+     "id": "musculoskeletal.polymyalgia-vasculitis",
+     "label": "Polymyalgia rheumatica and vasculitis"
+    },
+    {
+     "id": "musculoskeletal.paediatric-msk",
+     "label": "Musculoskeletal problems in children"
+    }
+   ]
+  },
+  {
+   "id": "dermatology",
+   "label": "Dermatology",
+   "topics": [
+    {
+     "id": "dermatology.skin-cancer",
+     "label": "Skin cancer"
+    },
+    {
+     "id": "dermatology.dermatitis",
+     "label": "Eczema and dermatitis"
+    },
+    {
+     "id": "dermatology.psoriasis",
+     "label": "Psoriasis"
+    },
+    {
+     "id": "dermatology.acne-rosacea",
+     "label": "Acne and rosacea"
+    },
+    {
+     "id": "dermatology.skin-infections",
+     "label": "Skin infections and infestations"
+    },
+    {
+     "id": "dermatology.urticaria-drug-reactions",
+     "label": "Urticaria and cutaneous drug reactions"
+    },
+    {
+     "id": "dermatology.chronic-wounds",
+     "label": "Chronic wounds and ulcers"
+    }
+   ]
+  },
+  {
+   "id": "eyes-ent",
+   "label": "Eyes and ENT",
+   "topics": [
+    {
+     "id": "eyes-ent.red-eye",
+     "label": "Red eye"
+    },
+    {
+     "id": "eyes-ent.vision-loss",
+     "label": "Visual loss"
+    },
+    {
+     "id": "eyes-ent.eye-trauma",
+     "label": "Eye injuries"
+    },
+    {
+     "id": "eyes-ent.otitis-media",
+     "label": "Otitis media"
+    },
+    {
+     "id": "eyes-ent.otitis-externa",
+     "label": "Otitis externa and ear canal problems"
+    },
+    {
+     "id": "eyes-ent.sore-throat",
+     "label": "Sore throat"
+    },
+    {
+     "id": "eyes-ent.sinusitis-rhinitis",
+     "label": "Sinusitis and rhinitis"
+    },
+    {
+     "id": "eyes-ent.hearing-loss",
+     "label": "Hearing loss and tinnitus"
+    },
+    {
+     "id": "eyes-ent.vertigo",
+     "label": "Dizziness and vertigo"
+    },
+    {
+     "id": "eyes-ent.epistaxis",
+     "label": "Epistaxis"
+    }
+   ]
+  },
+  {
+   "id": "infectious-disease",
+   "label": "Infectious disease and immunisation",
+   "topics": [
+    {
+     "id": "infectious-disease.adult-immunisation",
+     "label": "Adult immunisation"
+    },
+    {
+     "id": "infectious-disease.childhood-immunisation",
+     "label": "Childhood immunisation"
+    },
+    {
+     "id": "infectious-disease.travel-medicine",
+     "label": "Travel medicine"
+    },
+    {
+     "id": "infectious-disease.tropical-zoonotic",
+     "label": "Tropical, zoonotic and rural infections"
+    },
+    {
+     "id": "infectious-disease.sepsis",
+     "label": "Sepsis"
+    },
+    {
+     "id": "infectious-disease.antimicrobial-stewardship",
+     "label": "Antimicrobial stewardship"
+    },
+    {
+     "id": "infectious-disease.hiv",
+     "label": "HIV infection"
+    },
+    {
+     "id": "infectious-disease.tuberculosis",
+     "label": "Tuberculosis"
+    },
+    {
+     "id": "infectious-disease.notifiable-outbreak",
+     "label": "Notifiable diseases and outbreaks"
+    }
+   ]
+  },
+  {
+   "id": "gastroenterology",
+   "label": "Gastroenterology and hepatology",
+   "topics": [
+    {
+     "id": "gastroenterology.dyspepsia-gord",
+     "label": "Dyspepsia and reflux"
+    },
+    {
+     "id": "gastroenterology.ibd",
+     "label": "Inflammatory bowel disease"
+    },
+    {
+     "id": "gastroenterology.coeliac",
+     "label": "Coeliac disease"
+    },
+    {
+     "id": "gastroenterology.liver-disease",
+     "label": "Abnormal liver tests and chronic liver disease"
+    },
+    {
+     "id": "gastroenterology.viral-hepatitis",
+     "label": "Viral hepatitis"
+    },
+    {
+     "id": "gastroenterology.colorectal-cancer",
+     "label": "Colorectal cancer"
+    },
+    {
+     "id": "gastroenterology.rectal-bleeding",
+     "label": "Rectal bleeding and anorectal conditions"
+    },
+    {
+     "id": "gastroenterology.ibs-functional",
+     "label": "Irritable bowel syndrome and functional gut disorders"
+    }
+   ]
+  },
+  {
+   "id": "renal-urology",
+   "label": "Renal and urology",
+   "topics": [
+    {
+     "id": "renal-urology.ckd",
+     "label": "Chronic kidney disease"
+    },
+    {
+     "id": "renal-urology.uti",
+     "label": "Urinary tract infection"
+    },
+    {
+     "id": "renal-urology.haematuria",
+     "label": "Haematuria"
+    },
+    {
+     "id": "renal-urology.kidney-stones",
+     "label": "Kidney stones"
+    },
+    {
+     "id": "renal-urology.incontinence",
+     "label": "Urinary incontinence"
+    },
+    {
+     "id": "renal-urology.luts-bph",
+     "label": "Lower urinary tract symptoms in men"
+    },
+    {
+     "id": "renal-urology.aki-electrolytes",
+     "label": "Acute kidney injury and electrolyte disorders"
+    }
+   ]
+  },
+  {
+   "id": "neurology",
+   "label": "Neurology",
+   "topics": [
+    {
+     "id": "neurology.headache",
+     "label": "Headache and migraine"
+    },
+    {
+     "id": "neurology.stroke-tia",
+     "label": "Stroke and transient ischaemic attack"
+    },
+    {
+     "id": "neurology.seizures-epilepsy",
+     "label": "Seizures and epilepsy"
+    },
+    {
+     "id": "neurology.parkinsonism-movement",
+     "label": "Parkinson disease and movement disorders"
+    },
+    {
+     "id": "neurology.peripheral-neuropathy",
+     "label": "Peripheral neuropathy and nerve entrapment"
+    },
+    {
+     "id": "neurology.multiple-sclerosis",
+     "label": "Multiple sclerosis and demyelinating disease"
+    },
+    {
+     "id": "neurology.head-injury",
+     "label": "Head injury and concussion"
+    },
+    {
+     "id": "neurology.weakness-motor",
+     "label": "Weakness and motor neurone conditions"
+    }
+   ]
+  },
+  {
+   "id": "older-palliative",
+   "label": "Older person's health and palliative care",
+   "topics": [
+    {
+     "id": "older-palliative.dementia",
+     "label": "Cognitive impairment and dementia"
+    },
+    {
+     "id": "older-palliative.falls-frailty",
+     "label": "Falls and frailty"
+    },
+    {
+     "id": "older-palliative.polypharmacy",
+     "label": "Polypharmacy and deprescribing"
+    },
+    {
+     "id": "older-palliative.delirium",
+     "label": "Delirium"
+    },
+    {
+     "id": "older-palliative.palliative-care",
+     "label": "Palliative care and symptom management"
+    },
+    {
+     "id": "older-palliative.advance-care-planning",
+     "label": "Advance care planning"
+    },
+    {
+     "id": "older-palliative.elder-abuse",
+     "label": "Elder abuse"
+    },
+    {
+     "id": "older-palliative.residential-aged-care",
+     "label": "Residential aged care"
+    }
+   ]
+  },
+  {
+   "id": "aboriginal-health",
+   "label": "Aboriginal and Torres Strait Islander health",
+   "topics": [
+    {
+     "id": "aboriginal-health.health-assessment",
+     "label": "Preventive health assessment"
+    },
+    {
+     "id": "aboriginal-health.cultural-safety",
+     "label": "Cultural safety and communication"
+    },
+    {
+     "id": "aboriginal-health.arf-rhd",
+     "label": "Acute rheumatic fever and rheumatic heart disease"
+    },
+    {
+     "id": "aboriginal-health.ear-health",
+     "label": "Ear and hearing health"
+    },
+    {
+     "id": "aboriginal-health.skin-health",
+     "label": "Skin health"
+    },
+    {
+     "id": "aboriginal-health.chronic-disease",
+     "label": "Chronic disease prevention and management"
+    },
+    {
+     "id": "aboriginal-health.social-emotional-wellbeing",
+     "label": "Social and emotional wellbeing"
+    },
+    {
+     "id": "aboriginal-health.maternal-child-health",
+     "label": "Maternal and child health"
+    }
+   ]
+  },
+  {
+   "id": "emergency-rural",
+   "label": "Emergency medicine and rural procedural practice",
+   "topics": [
+    {
+     "id": "emergency-rural.resuscitation",
+     "label": "Resuscitation and the deteriorating patient"
+    },
+    {
+     "id": "emergency-rural.anaphylaxis",
+     "label": "Anaphylaxis"
+    },
+    {
+     "id": "emergency-rural.envenomation",
+     "label": "Envenomation and bites"
+    },
+    {
+     "id": "emergency-rural.trauma",
+     "label": "Trauma"
+    },
+    {
+     "id": "emergency-rural.burns-environmental",
+     "label": "Burns and environmental emergencies"
+    },
+    {
+     "id": "emergency-rural.poisoning",
+     "label": "Poisoning and overdose"
+    },
+    {
+     "id": "emergency-rural.obstetric-emergencies",
+     "label": "Obstetric emergencies"
+    },
+    {
+     "id": "emergency-rural.retrieval-telehealth",
+     "label": "Retrieval, transfer and telehealth support"
+    },
+    {
+     "id": "emergency-rural.procedural-skills",
+     "label": "Procedural skills and fractures"
+    }
+   ]
+  },
+  {
+   "id": "addiction",
+   "label": "Addiction medicine and alcohol and other drugs",
+   "topics": [
+    {
+     "id": "addiction.alcohol",
+     "label": "Alcohol use disorder and withdrawal"
+    },
+    {
+     "id": "addiction.tobacco-vaping",
+     "label": "Tobacco and nicotine vaping"
+    },
+    {
+     "id": "addiction.opioids",
+     "label": "Opioid use disorder"
+    },
+    {
+     "id": "addiction.stimulants",
+     "label": "Stimulant use"
+    },
+    {
+     "id": "addiction.cannabis",
+     "label": "Cannabis"
+    },
+    {
+     "id": "addiction.benzodiazepines",
+     "label": "Benzodiazepines and sedatives"
+    },
+    {
+     "id": "addiction.gambling-behavioural",
+     "label": "Gambling and behavioural addictions"
+    }
+   ]
+  },
+  {
+   "id": "preventive-health",
+   "label": "Preventive health and screening",
+   "topics": [
+    {
+     "id": "preventive-health.cervical-screening",
+     "label": "Cervical screening"
+    },
+    {
+     "id": "preventive-health.bowel-screening",
+     "label": "Bowel cancer screening"
+    },
+    {
+     "id": "preventive-health.breast-screening",
+     "label": "Breast cancer screening"
+    },
+    {
+     "id": "preventive-health.lung-cancer-screening",
+     "label": "Lung cancer screening"
+    },
+    {
+     "id": "preventive-health.lifestyle-risk",
+     "label": "Lifestyle risk factors (SNAP)"
+    },
+    {
+     "id": "preventive-health.health-checks",
+     "label": "Preventive health checks across the lifespan"
+    }
+   ]
+  },
+  {
+   "id": "professional-practice",
+   "label": "Professional and ethical practice",
+   "topics": [
+    {
+     "id": "professional-practice.consent-capacity",
+     "label": "Consent and decision-making capacity"
+    },
+    {
+     "id": "professional-practice.confidentiality-privacy",
+     "label": "Confidentiality and privacy"
+    },
+    {
+     "id": "professional-practice.mandatory-reporting",
+     "label": "Mandatory reporting and notifications"
+    },
+    {
+     "id": "professional-practice.fitness-to-drive",
+     "label": "Fitness to drive and work"
+    },
+    {
+     "id": "professional-practice.medicolegal",
+     "label": "Medicolegal practice and documentation"
+    },
+    {
+     "id": "professional-practice.open-disclosure-safety",
+     "label": "Patient safety and open disclosure"
+    },
+    {
+     "id": "professional-practice.doctors-health",
+     "label": "Doctors' health and wellbeing"
+    },
+    {
+     "id": "professional-practice.telehealth-digital",
+     "label": "Telehealth and digital health"
+    },
+    {
+     "id": "professional-practice.boundaries",
+     "label": "Professional boundaries"
+    }
+   ]
+  }
+ ]
+}

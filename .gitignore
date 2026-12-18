@@ -1,9 +1,8 @@
 node_modules/
+dist/
 .wrangler/
-*.log
 .dev.vars
-
-.assets-build/
-.dev.vars*
-.env*
+.env
+test-results/
+playwright-report/
 *.log
