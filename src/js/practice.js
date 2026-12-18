@@ -81,7 +81,7 @@ function citation(item, onReport) {
     el('p', { class: 'row' },
       reviewed
         ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
-        : el('span', { class: 'pill pill-warn', text: aiChecked ? 'AI-checked against the guideline, clinician review in progress' : 'AI-drafted, clinician review in progress' }),
+        : el('span', { class: 'pill pill-warn', text: aiChecked ? 'AI-reviewed, clinician review pending' : 'AI-drafted, clinician review in progress' }),
       el('span', { text: `Review by ${item.review_by}` }),
       el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' })));
 }

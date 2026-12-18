@@ -172,9 +172,10 @@ export function readinessScore(bank) {
   let seen = 0;
   let right = 0;
   for (const [id, rec] of Object.entries(h)) {
+    if (!unitOf[id]) continue; // attempts on questions no longer in the bank don't count
     seen += rec.seen || 0;
     right += rec.right || 0;
-    if (unitOf[id]) units.add(unitOf[id]);
+    units.add(unitOf[id]);
   }
   if (seen < 15) return null;
   return Math.round(100 * (right / seen) * (0.6 + 0.4 * (units.size / allUnits)));

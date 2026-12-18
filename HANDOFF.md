@@ -31,7 +31,7 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    sign-off. Rulings: `RULINGS.md`; status: `STATUS.md`.
 6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
    `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
-   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
+   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep the bank's own ids (`akt-<subject>-NNN`, `kfp-...`; the Worker's ITEM_ID regex accepts them), run `npm test`, then set
    `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
 7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
 8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
@@ -181,7 +181,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 
 - [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
 - [ ] Before link #1 (target Tue 22 Dec): 30-40 second-checked items, honest "Review pending", inbox delivery tested.
-- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep `akt-00NN` ids),
+- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep the bank's own ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
 - [ ] Replace the Wattle Creek StAMPS preview circuit with the 24-scenario Calder Springs set when delivered.
 - [ ] Named FRACGP reviewer; flip items from `draft` to reviewed (validator then requires `reviewers`).
