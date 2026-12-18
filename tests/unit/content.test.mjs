@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContent, validateItems, validateStamps } from '../../scripts/content-check.mjs';
+import { validateContent, validateItems } from '../../scripts/content-check.mjs';
 import { readJSON, standards } from '../helpers.mjs';
 
 const content = {
@@ -55,54 +55,4 @@ test('post-exam forms collect no free text and no per-domain data', () => {
   assert.ok(s.opens > content.site.debrief.self_rating.closes, 'self-rating closes before the study survey opens');
   assert.ok(s.questions.every((q) => !/domain|topic|question|case/i.test(q.label)), 'study survey must not ask about exam content');
   assert.ok(outcome.opens >= '2027-02-15', 'results form opens only after results');
-});
-
-test('validateStamps catches ACRRM denylist towns and raw markup while allowing clinical comparisons', () => {
-  const base = content.stamps;
-  const good = base.scenarios[0];
-  const withTown = (id, text) => ({ ...good, id, candidate_info: `${good.candidate_info} ${text}` });
-  const bad = {
-    ...base,
-    circuits: [],
-    scenarios: [
-      withTown('stamps-901', 'Transferred from Red Gully clinic.'),
-      withTown('stamps-902', 'Outreach at Station Creek tomorrow.'),
-      withTown('stamps-903', 'Contact RGAHS on call team.'),
-      { ...good, id: 'stamps-904', title: 'Bold **markdown** title' },
-      { ...good, id: 'stamps-905', at_standard_summary: 'Avoid <script>alert(1)</script> tags.' },
-      { ...good, id: 'stamps-906', learning_points: ['Use <b>bold</b> carefully'] },
-      { ...good, id: 'stamps-907', status: 'bogus' },
-    ],
-  };
-  const problems = validateStamps(bad);
-  for (const id of ['stamps-901', 'stamps-902', 'stamps-903', 'stamps-904', 'stamps-905', 'stamps-906', 'stamps-907']) {
-    assert.ok(problems.some((p) => p.includes(id)), `${id} should fail`);
-  }
-  const settingBad = validateStamps({ ...base, setting: { ...base.setting, profile: 'Based in Red Gully.' } });
-  assert.ok(settingBad.some((p) => p.includes('Red Gully')), 'setting denylist should fail');
-
-  const clinicalOk = validateStamps({
-    ...base,
-    circuits: [],
-    scenarios: [{
-      ...good,
-      id: 'stamps-908',
-      candidate_info: `${good.candidate_info} SpO2 < 93%, age > 75 years, lesion >= 1.0 mm.`,
-      at_standard_summary: 'Escalate if SpO2 < 93% or age > 75.',
-    }],
-  });
-  assert.deepEqual(clinicalOk, []);
-});
-
-test('validateContent accepts StAMPS IDs in errata and rejects unknown IDs', () => {
-  const stampsId = content.stamps.scenarios[0].id;
-  assert.deepEqual(validateContent({
-    ...content,
-    errata: { entries: [{ date: '2026-12-18', item_id: stampsId, change: 'Clarified threshold.' }] },
-  }), []);
-  const bad = validateContent({
-    ...content,
-    errata: { entries: [{ date: '2026-12-18', item_id: 'unknown-999', change: 'Nope.' }] },
-  });
-  assert.ok(bad.some((p) => p.includes('unknown-999')));
 });

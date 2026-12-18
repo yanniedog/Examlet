@@ -781,32 +781,6 @@
      "label": "Professional boundaries"
     }
    ]
-  },
-  {
-   "id": "haematology",
-   "label": "Haematology",
-   "topics": [
-    {
-     "id": "haematology.anaemia",
-     "label": "Anaemia and iron deficiency"
-    },
-    {
-     "id": "haematology.anticoagulation-thrombosis",
-     "label": "Anticoagulation and thrombosis"
-    },
-    {
-     "id": "haematology.bleeding-disorders",
-     "label": "Bleeding and platelet disorders"
-    },
-    {
-     "id": "haematology.haematological-malignancy",
-     "label": "Haematological malignancies and paraproteinaemia"
-    },
-    {
-     "id": "haematology.transfusion-iron",
-     "label": "Transfusion and haemoglobinopathies"
-    }
-   ]
   }
  ]
 }

@@ -72,23 +72,14 @@ function readiness() {
 }
 
 function citation(item, onReport) {
-  const humanReviewed = item.status !== 'draft' && Array.isArray(item.reviewers) && item.reviewers.some((r) => !String(r).startsWith('panel:'));
-  const badge = humanReviewed
-    ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
-    : Array.isArray(item.ai_reviewers) && item.ai_reviewers.length
-      ? el('span', { class: 'pill pill-warn', text: 'AI-reviewed, clinician review pending' })
-      : el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' });
-  const sourceNodes = item.sources.flatMap((s, i) => {
-    const label = `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`;
-    const node = s.url && s.url.startsWith('https://')
-      ? el('a', { href: s.url, target: '_blank', rel: 'noopener', text: label })
-      : label;
-    return i ? ['; ', node] : [node];
-  });
+  const reviewed = item.status !== 'draft' && item.reviewers && item.reviewers.length;
   return el('div', { class: 'refs' },
-    el('p', {}, el('strong', { text: 'Sources: ' }), sourceNodes),
+    el('p', {}, el('strong', { text: 'Sources: ' }),
+      item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
     el('p', { class: 'row' },
-      badge,
+      reviewed
+        ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
+        : el('span', { class: 'pill pill-warn', text: 'AI-drafted, clinician review in progress' }),
       el('span', { text: `Review by ${item.review_by}` }),
       el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' })));
 }
@@ -164,9 +155,8 @@ class Session {
   }
 
   start(resume) {
-    this.byId = Object.fromEntries(this.bank.items.map((it) => [it.id, it]));
     const saved = store.get(this.key, null);
-    if (resume && saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => this.byId[id])) {
+    if (resume && saved && !saved.finished) {
       this.state = saved;
     } else {
       const picked = pickItems(this.bank.items, this.cfg.mode, this.cfg.n, this.cfg.unit);
@@ -176,6 +166,7 @@ class Session {
         limit: per ? Math.round(per * picked.length) : 0, elapsed: 0, started: Date.now(), finished: false,
       };
     }
+    this.byId = Object.fromEntries(this.bank.items.map((it) => [it.id, it]));
     this.save();
     if (this.state.limit) this.startClock();
     this.render();
@@ -460,12 +451,9 @@ async function mount(root) {
   }
   const session = new Session(root, cfg, bank);
   const saved = store.get(`session:${mode}`, null);
-  const validIds = new Set(bank.items.map((i) => i.id));
-  const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => validIds.has(id));
-  if (saved && !saved.finished && !canResume) store.remove(`session:${mode}`);
-  if (mode !== 'taste' && canResume && root.dataset.autostart === undefined) {
+  if (mode !== 'taste' && saved && !saved.finished && root.dataset.autostart === undefined) {
     clear(root).append(el('div', { class: 'card' },
-      el('p', { text: `You have an unfinished ${cfg.title.toLowerCase()} (${Object.keys(saved.answers || {}).length} of ${saved.ids.length} answered).` }),
+      el('p', { text: `You have an unfinished ${cfg.title.toLowerCase()} (${Object.keys(saved.answers).length} of ${saved.ids.length} answered).` }),
       el('div', { class: 'row' },
         el('button', { class: 'btn', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
         el('button', { class: 'btn btn-ghost', type: 'button', text: 'Start again', onclick: () => session.start(false) }))));
@@ -480,10 +468,8 @@ async function renderHub(root) {
   const sitting = exam.sittings[0];
   const { answered, correct } = lifetimeStats();
   const days = sitting ? daysUntil(sitting.date) : null;
-  const activeIds = new Set(bank.items.map((i) => i.id));
-  const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
-  const due = active.filter(([, r]) => r && r.due <= today()).length;
-  const unseen = bank.items.length - active.length;
+  const due = Object.values(store.get('akt-history', {})).filter((r) => r.due <= today()).length;
+  const unseen = bank.items.length - Object.keys(store.get('akt-history', {})).length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
   clear(root).append(el('div', { class: 'grid' },
     el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),

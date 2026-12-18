@@ -8,7 +8,7 @@ This policy explains how **[entity name]** (ABN [ABN to be inserted]), which run
 
 - No accounts, no logins, no cookies set by us, no analytics, no advertising and no trackers.
 - Your practice progress and any StAMPS recordings stay in your browser. We never receive them.
-- The only personal information we hold is from **founding members** (email address, the exam you are preparing for, whether you asked for a results-day reminder email, and whether you want product updates) and from people who choose to **support Examlet** through Stripe.
+- The only personal information we hold is from **founding members** (email address, the exam you are preparing for, and whether you want product updates) and from people who choose to **support Examlet** through Stripe.
 - Everything else you send us is anonymous and stored as a score or as combined counts.
 - We do not use AI to process any of your information, and we do not sell it.
 
@@ -19,7 +19,7 @@ These are saved only in your browser's local storage, or kept in your browser's 
 - your practice answers, progress and accuracy band;
 - your Shadow Sitting answers;
 - StAMPS solo-mode recordings, which your browser makes only after you allow microphone access;
-- small markers, such as whether you have already sent a check-in, so the site does not ask you twice.
+- small markers, such as whether you have already sent a debrief, so the site does not ask you twice.
 
 We cannot see or recover any of this. Anyone using the same browser profile may be able to see it. Clearing your browser data deletes it. In StAMPS partner mode you use your own video call, so nothing passes through Examlet and your video provider's privacy policy applies. Do not mention real patients in a recording or session.
 
@@ -30,18 +30,16 @@ We cannot see or recover any of this. Anyone using the same browser profile may 
 - your email address;
 - the exam you are preparing for;
 - your confirmation that you are 18 or over;
-- whether you asked for a results-day reminder email (also never pre-ticked);
 - whether you ticked the box for product updates (it is never pre-ticked); and
 - when you joined, and the wording you agreed to.
 
-We use this to hold your place, tell you how to claim it when paid plans start, send a results-day reminder email if you opted in, decide which exams to build next and, only if you opted in, send product updates.
+We use this to hold your place, tell you how to claim it when paid plans start, decide which exams to build next and, only if you opted in, send product updates.
 
 **Anonymous contributions.** When you use these features we store no name, email or IP address, and nothing that links one contribution to another or to you:
 
 - **Shadow Sitting:** your percentage score, which mock it was for, and when it was sent. We use it to show how scores are spread across Examlet users.
-- **Pre-exam self-rating (12 to 14 January, RACGP AKT only):** before the sitting only, your 1–5 preparedness rating per published curriculum domain. Never asked after the exam. We add them to combined counts and do not keep your individual response.
-- **Post-exam study survey (16 to 20 January, RACGP AKT only):** after the sitting, four dropdown answers about your study process only (weeks studied, mocks done, main resource and hours per week). There are no per-domain questions and no free text after the exam. These are added to combined counts only.
-- **Outcome report (from 1 March):** pass, fail or prefer not to say, your optional RACGP score band if you choose to give it, and your frozen pre-exam readiness band. These are also added to combined counts only.
+- **Readiness debrief (RACGP AKT only):** your two ratings for each curriculum domain. We add them to combined counts and do not keep your individual response.
+- **Outcome report:** pass, fail or prefer not to say, your RACGP score band if you choose to give it, and your Examlet accuracy band. These are also added to combined counts only.
 - **Survey:** your answer, added to combined counts.
 - **Error reports:** the question's ID, the error category and your optional note of up to 280 characters. Do not include personal information or any exam content in the note. Notes that look like exam content are rejected automatically and not stored.
 
@@ -71,12 +69,12 @@ We ask Cloudflare to store our database in the Oceania region. Cloudflare cannot
 
 - We send no automatic emails during the alpha.
 - When paid plans start, each founding member gets one factual service email explaining how to claim their place.
-- Results-day reminder emails and product updates go only to founding members who opted in. Each update identifies us and has an unsubscribe link that works without logging in. We act on it straight away, and always within 5 working days.
+- Product updates go only to founding members who opted in. Each one identifies us and has an unsubscribe link that works without logging in. We act on it straight away, and always within 5 working days.
 
 ## 7. How long we keep information
 
 - **Founding-member details:** for as long as you remain a founding member. If you ask us to delete them, your founding membership ends.
-- **Product-update and reminder consent records:** while we send you updates or reminders, then 3 years.
+- **Product-update consent records:** while we send you updates, then 3 years.
 - **Contribution and refund records:** 5 years, as Australian tax law requires.
 - **Error-report notes:** until the report is resolved, and never more than 12 months. Our public error log keeps our own summary, not your note.
 - **Shadow Sitting scores and combined counts:** indefinitely. They contain no personal information.

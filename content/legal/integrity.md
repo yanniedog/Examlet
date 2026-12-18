@@ -9,10 +9,9 @@ Examlet helps candidates prepare **without touching exam content.** This policy 
 You may:
 
 - practise with our original questions and StAMPS rehearsal scenarios;
-- before an RACGP AKT sitting (12 to 14 January), rate how prepared you feel per published curriculum domain using 1–5 dropdowns;
-- after an RACGP AKT sitting (16 to 20 January), answer four dropdown questions about your study process only (weeks studied, mocks done, main resource and hours per week);
-- from 1 March, tell us your own result anonymously, with your optional RACGP band and frozen pre-exam readiness band;
-- report errors in Examlet's own questions and scenarios.
+- after an RACGP AKT sitting has closed, rate each published curriculum domain for how prepared you felt and how its emphasis compared with what you expected;
+- tell us your own result, anonymously;
+- report errors in Examlet's own questions.
 
 You may not:
 
@@ -32,11 +31,11 @@ Breaches can cost you your result and your ability to re-sit. Exposed items also
 
 ## How Examlet is built
 
-- **Original content only.** None of our questions or scenarios is taken, adapted or derived from any college exam or assessment. We draft from the published curriculum and clinical guidelines, with AI assistance, and clinicians review the drafts. Items not yet clinician-reviewed are labelled "AI-drafted, clinician review in progress" or "AI-reviewed, clinician review pending". We publish an error log.
+- **Original content only.** None of our questions or scenarios is taken, adapted or derived from any college exam or assessment. We draft from the published curriculum and clinical guidelines, with AI assistance, and clinicians review the drafts. Items not yet reviewed are labelled "AI-drafted, clinician review in progress". We publish an error log.
 - **StAMPS rehearsal.** Scenarios are original and set in our own fictional town. They are not based on ACRRM's assessment scenarios or candidate materials.
-- **Exam check-in: RACGP AKT only.** Pre-exam self-rating (12 to 14 January) opens only before the RACGP AKT sitting and asks how prepared you feel per published curriculum domain using 1–5 dropdowns; it is never asked after the exam. Post-exam study survey (16 to 20 January) runs after the sitting and asks only four dropdown questions about study process (weeks studied, mocks done, main resource and hours per week). There are no per-domain questions and no free text after the exam, and no question, case or topic fields. Responses are stored only as combined counts, and summaries are shown only once at least 10 people have contributed.
-- **No check-in or debrief for ACRRM.** ACRRM's rules bar sharing any information related to assessment content, so Examlet offers no check-in, debrief or similar feature for any ACRRM assessment.
-- **Outcome reports (from 1 March)** ask only for your anonymous pass/fail result, an optional RACGP score band and your frozen pre-exam readiness band, never about exam content.
+- **Readiness debrief: RACGP AKT only.** It opens only after the sitting has closed in every time zone. It asks two questions per published curriculum domain, using dropdowns only. There are no text boxes, and no question, case or topic fields. Responses are stored only as combined counts, and results for a sitting are shown only once at least 10 people have contributed, and no earlier than 7 days after the sitting (including any announced rescheduled sitting) has closed.
+- **No debrief for ACRRM.** ACRRM's rules bar sharing any information related to assessment content, so Examlet offers no debrief or similar feature for any ACRRM assessment.
+- **Outcome reports** ask only about your own result, never about exam content.
 - **No incentives.** We never pay for, reward or give extra access for debrief or outcome reports.
 - **Error-report notes** are checked automatically, and notes that look like exam content are rejected and not stored.
 - **We never seek, buy, accept or publish exam content.** Anything that reaches us is deleted.
