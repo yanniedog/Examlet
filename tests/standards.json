@@ -82,7 +82,7 @@
   "cost_ceiling_fraction_of_included": 0.1,
   "assumed_edge_locations_for_stats_cache": 60,
   "content": {
-    "long_key_cue_max_fraction": 0.35,
-    "$ratchet": "Drop to 0 when the reviewed bank from the question-bank thread replaces content/akt/items.json."
+    "long_key_cue_max_fraction": 0,
+    "$ratchet": "Ratcheted from 0.35 to 0 after the reviewed AKT bank (140 items, 0 long-key cues) replaced content/akt/items.json."
   }
 }
