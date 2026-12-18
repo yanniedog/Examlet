@@ -18,8 +18,11 @@ export const INCUMBENTS = [
 
 export const FOUNDING = { limit: 100, price_aud: 0, note: 'Free for life for as long as Examlet operates the service' };
 
-/** Contributor pool share of net subscription revenue, once paid plans start. */
-export const CONTRIBUTOR_POOL_SHARE = 0.25;
+/**
+ * Cash contributor pool: none. The approved model rewards contributors with a personal post-mortem,
+ * not a revenue share, so this stays 0 (kept so the margin-floor invariant reads the same).
+ */
+export const CONTRIBUTOR_POOL_SHARE = 0;
 export const CONTRIBUTOR_POOL_CAP_OF_NET = 0.30;
 
 /** Spend triggers: nothing paid is switched on before revenue covers it. */
