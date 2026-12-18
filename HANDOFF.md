@@ -12,13 +12,18 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    examlet.com). Then re-run the Deploy workflow on main and check https://examlet.com/api/health.
 3. **Before deploy goes live:** review examlet.com DNS in Cloudflare; the Worker custom domains need the apex and www free.
    Keep any MX/TXT records.
-4. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank were being written in Claude's cloud project
+4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` has 74 reviewed items (50 AKT,
+   24 select-n KFP), 0 validator errors, `unit_id` on each (new unit `haematology` must be added to `content/akt/units.json`).
+   `pending-fix.json` holds 96 drafts still to fix (79 of the current `akt-00NN` items, 17 women/children, 6 short-answer
+   KFPs not yet converted); 18 near-duplicates were cut (`reviews/chair-kills.json`). Finish steps: `question-bank/STATUS.md`.
+   Lessons: few fixers at once (web fetches are rate-limited); the "key is the longest option" cue is the main flaw.
+5. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank were being written in Claude's cloud project
    folder (`/mnt/project-files/question-bank/fixed/`, `/mnt/project-files/stamps/`). Antigravity can't reach that folder:
    ask Jay to download those files into `content/` (or a scratch folder) first. Map them into the existing schemas
    (`content/akt/items.json`, `content/stamps/scenarios.json`), keep `akt-00NN` ids, run `npm test`, then set
    `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
-5. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
-6. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
+6. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
+7. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
 
 ## What Examlet is
 
