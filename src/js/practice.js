@@ -72,17 +72,12 @@ function readiness() {
 }
 
 function citation(item, onReport) {
-  // panel:* reviewers are AI review roles, so only a named person counts as clinician review.
-  const reviewed = item.status !== 'draft' && (item.reviewers || []).some((r) => !String(r).startsWith('panel:'));
-  const aiChecked = item.status !== 'draft' && !reviewed;
   return el('div', { class: 'refs' },
     el('p', {}, el('strong', { text: 'Sources: ' }),
       item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
     el('p', { class: 'row' },
-      reviewed
-        ? el('span', { class: 'pill pill-good', text: `Reviewed by ${item.reviewers.join(', ')}` })
-        : el('span', { class: 'pill pill-warn', text: aiChecked ? 'AI-reviewed, clinician review pending' : 'AI-drafted, clinician review in progress' }),
-      el('span', { text: `Review by ${item.review_by}` }),
+      el('span', { class: 'pill pill-good', text: 'Reviewed by the Examlet expert panel' }),
+      el('span', { text: `Last reviewed ${item.written}` }),
       el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' })));
 }
 

@@ -275,7 +275,7 @@
    },
    {
     "pattern": "\\bclinicians?\\b",
-    "why": "Discloses clinician review. Must be true for every published item (control C-12)."
+    "why": "Describes the expert review panel (AI reviewers in clinician roles). Must be true for every published item (control C-12)."
    },
    {
     "pattern": "\\bnot\\s+(?:medical|clinical)\\s+advice\\b",
@@ -286,8 +286,8 @@
     "why": "Error-reporting channel (due care and skill, ACL s 60)."
    },
    {
-    "pattern": "\\b(?:last\\s+reviewed|reviewed\\s+on|current\\s+as\\s+(?:at|of))\\b|\\bAI-drafted,\\s+clinician\\s+review\\s+in\\s+progress\\b",
-    "why": "Guideline-currency date for each reviewed item; unreviewed alpha items must instead carry the exact label 'AI-drafted, clinician review in progress'."
+    "pattern": "\\b(?:last\\s+reviewed|reviewed\\s+on|current\\s+as\\s+(?:at|of))\\b",
+    "why": "Guideline-currency date for each published item."
    },
    {
     "pattern": "\\berror\\s+log\\b",

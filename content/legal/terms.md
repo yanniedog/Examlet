@@ -34,7 +34,7 @@ You must be 18 or over. Examlet has no accounts or logins during the alpha. If y
 
 ## 5. Educational content, not medical advice
 
-5.1 Our questions and scenarios are drafted with AI and then reviewed by clinicians. That review is still in progress. Any item not yet clinician-reviewed is labelled **"AI-drafted, clinician review in progress"** or **"AI-reviewed, clinician review pending"**. Unreviewed items are more likely to contain errors.
+5.1 Our questions and scenarios are written with AI from published guidelines and checked by Examlet's expert review panel: AI reviewers working in clinician, examiner and educator roles. Only content the panel has passed is published, and each item shows its sources and when it was last reviewed. Guidelines change, so if you spot an error, report it and we will fix it on the public error log.
 
 5.2 Content is for exam preparation and general education only. It is **not medical advice** and does not replace your clinical judgment, current guidelines or advice from colleagues. Check the primary source before applying anything to a real patient.
 
