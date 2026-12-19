@@ -10,7 +10,14 @@ test('the published calendar preserves the source sitting dates and Shadow windo
   assert.deepEqual(calendarProblems(site), []);
   const built = readJSON('dist/data/site.json');
   assert.deepEqual(built.exams, site.exams);
-  assert.deepEqual(built.kfp_sitting, site.kfp_sitting);
+  if (Object.hasOwn(site, 'kfp_sitting')) {
+    assert.equal(calendarDay(site.kfp_sitting.date), true);
+    assert.deepEqual(built.kfp_sitting, site.kfp_sitting);
+  } else {
+    assert.equal(Object.hasOwn(built, 'kfp_sitting'), false);
+  }
+  assert.equal(built.shadow.results, site.shadow.results);
+  assert.deepEqual(built.debrief, site.debrief);
   assert.equal(built.shadow.opens, opens);
   assert.equal(built.shadow.closes, closes);
 });

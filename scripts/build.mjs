@@ -49,6 +49,7 @@ for (const f of jsFiles) {
 // Data the browser needs. Item bank and scenarios are static and cached on device.
 const publicSite = {
   name: site.name, origin: site.origin, founding_limit: site.founding_limit, exams: site.exams,
+  kfp_sitting: site.kfp_sitting,
   shadow: site.shadow, debrief: site.debrief, pledge_url: site.pledge_url,
 };
 const data = {

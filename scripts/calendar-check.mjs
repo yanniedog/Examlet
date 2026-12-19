@@ -32,5 +32,13 @@ export function calendarProblems(site) {
   if (!orderedWindow(site.shadow?.opens, site.shadow?.closes)) {
     problems.push('Shadow opens and closes must use YYYY-MM-DDTHH:mm:ssZ with opens strictly before closes');
   }
+  if (!calendarDay(site.shadow?.results)) problems.push('shadow.results must be a real YYYY-MM-DD date');
+  // inWindow includes the entire closing day, so a single-day form is valid.
+  for (const name of ['self_rating', 'study_survey', 'outcome']) {
+    const window = site.debrief?.[name];
+    if (!calendarDay(window?.opens) || !calendarDay(window?.closes) || window.opens > window.closes) {
+      problems.push(`debrief.${name} requires real YYYY-MM-DD dates with opens on or before closes`);
+    }
+  }
   return problems;
 }
