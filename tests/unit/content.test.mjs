@@ -83,11 +83,13 @@ test('StAMPS validator catches broken scenarios and circuits', () => {
   for (const s of bad) assert.ok(problems.some((p) => p.includes(s.id) || (s.id === 'stamps-913' && p.includes('needs verification'))), `${s.id} should fail`);
   const circuits = (cs) => validateStamps({ ...st, circuits: cs });
   const c0 = st.circuits[0];
-  assert.ok(circuits([...st.circuits, { ...c0 }]).some((p) => p.includes('duplicate id')));
+  assert.ok(circuits([...st.circuits, { ...c0 }]).some((p) => p.includes('unique non-empty string')));
   assert.ok(circuits([{ ...c0, scenario_ids: c0.scenario_ids.slice(1) }]).some((p) => p.includes('needs 8 scenarios')));
   assert.ok(circuits([{ ...c0, scenario_ids: [...c0.scenario_ids.slice(1), 'stamps-999'] }]).some((p) => p.includes('unknown scenario stamps-999')));
   assert.ok(circuits([{ ...c0, scenario_ids: [...c0.scenario_ids].reverse() }]).some((p) => p.includes('expected')));
   assert.ok(circuits([c0, { ...c0, id: 'Z' }]).some((p) => p.includes('already in circuit')));
+  assert.ok(circuits([...st.circuits.slice(1), { ...c0, id: 1 }]).some((p) => p.includes('unique non-empty string')));
+  assert.ok(circuits(st.circuits.slice(1)).some((p) => p.includes('not assigned to any circuit')));
   assert.ok(validateStamps({ ...st, scenarios: [good, { ...good }] }).some((p) => p.includes('duplicate id')));
   assert.ok(validateStamps({ ...st, source_note: 'Clinician review pending.' }).some((p) => p.includes('caveat')));
 });
