@@ -17,3 +17,14 @@ test('only confident misses from the available bank enter the final review', () 
   for (const days of [3, 0, -1]) assert.deepEqual(finalReview(bank, history, days), []);
   assert.deepEqual(finalReview(bank, history, 2), [bank[0]]);
 });
+
+import { reviewState } from '../../src/js/spacing.js';
+test('confidence changes scheduling without changing marks', () => {
+  for (const [correct, confidence, box, confidentMiss] of [
+    [true, 'Guess', 0, false], [true, 'Sure', 5, false],
+    [false, 'Sure', 0, true], [false, 'Unsure', 0, false],
+  ]) {
+    const state = reviewState(4, correct, confidence, 27, 0);
+    assert.deepEqual(state, { box, confidentMiss, due: box ? 5 : 1 });
+  }
+});

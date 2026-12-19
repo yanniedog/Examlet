@@ -27,3 +27,27 @@ export function checklist() {
     ...['Check your booking, time and venue.', 'Pack the required ID.', 'Confirm travel and arrival time.'].map(text =>
       el('p', {}, el('label', {}, el('input', { type: 'checkbox' }), ' ' + text))));
 }
+
+export function confidencePicker(state, id, save) {
+  state.confidence ||= {};
+  const group = el('div', { class: 'row', role: 'group', 'aria-label': 'Confidence before answering' });
+  group.append(el('span', { class: 'muted small', text: 'Confidence (optional)' }));
+  for (const value of ['Sure', 'Unsure', 'Guess']) {
+    const button = el('button', {
+      type: 'button', class: 'btn btn-sm btn-ghost', text: value,
+      'aria-pressed': String(state.confidence[id] === value),
+      onclick: () => {
+        state.confidence[id] = state.confidence[id] === value ? null : value;
+        for (const b of group.querySelectorAll('button')) {
+          const pressed = b.textContent === state.confidence[id];
+          b.setAttribute('aria-pressed', String(pressed));
+          b.classList.toggle('btn-ghost', !pressed);
+        }
+        save();
+      },
+    });
+    button.classList.toggle('btn-ghost', state.confidence[id] !== value);
+    group.append(button);
+  }
+  return group;
+}

@@ -1,5 +1,5 @@
-import { day, daysLeft, schedule, finalReview } from './spacing.js';
-import { studyPlan, checklist } from './study-plan.js';
+import { day, daysLeft, reviewState, finalReview } from './spacing.js';
+import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
 import { selectBank } from './shadow-pool.js';
@@ -26,12 +26,12 @@ function optionNote(item, key) {
 }
 
 function getHistory() { return store.get('akt-history', {}); }
-function record(id, right, examDate) {
+function record(id, right, examDate, confidence) {
   const h = getHistory();
   const r = h[id] || { seen: 0, right: 0, box: 0, due: today() };
   r.seen += 1;
   if (right) r.right += 1;
-  Object.assign(r, schedule(r.box, right, daysLeft(examDate)));
+  Object.assign(r, reviewState(r.box, right, confidence, daysLeft(examDate)));
   r.last = Date.now();
   h[id] = r;
   store.set('akt-history', h);
@@ -178,7 +178,7 @@ class Session {
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      record(item.id, key === item.answer[0], this.cfg.examDate);
+      record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id]);
     }
     this.save();
     this.render();
@@ -238,6 +238,8 @@ class Session {
       el('h2', { class: 'sr-only', id: 'q-title', text: `Question ${s.i + 1} of ${s.ids.length}` }),
       el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
       el('p', { class: 'lead', text: item.lead_in }),
+      !revealed && this.cfg.feedback === 'instant' && this.cfg.mode !== 'taste'
+        ? confidencePicker(s, item.id, () => this.save()) : null,
       opts);
     if (revealed) {
       const right = chosen === item.answer[0];
@@ -473,7 +475,7 @@ async function mount(root) {
     const misses = finalReview(cfg.selection.items, getHistory(), daysLeft(cfg.examDate));
     if (misses.length) {
       cfg.selection = { ...cfg.selection, items: misses };
-      cfg.mode = 'tutor';
+      cfg.mode = 'misses';
       cfg.n = misses.length;
     }
   }

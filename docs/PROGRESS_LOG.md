@@ -55,3 +55,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.2]: Check dates, URL destinations and correction records before writing the build. Next: Continue editorial checks for publisher changes.
 - 2026-12-19 Codex [P0.4]: Classify constipation and intussusception under their own gastroenterology topics. Next: Keep the original clinical text, answers, stable IDs and review dates.
 - 2026-12-19 Codex [P0.5]: Schedule AKT and KFP reviews against the next exam and show tomorrow’s plan. Next: Check January rehearsal timing and study preferences before release.
+- 2026-12-19 Codex [P0.6]: Let trainees mark confidence before reveal and revisit guesses and confident misses. Next: Check the readiness card against the frozen model in P0.7.

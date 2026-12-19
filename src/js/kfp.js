@@ -1,5 +1,5 @@
-import { day, daysLeft, schedule, finalReview } from './spacing.js';
-import { studyPlan, checklist } from './study-plan.js';
+import { day, daysLeft, reviewState, finalReview } from './spacing.js';
+import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // KFP practice: select-n key feature cases with instant feedback after each case.
 // Progress stays on this device (localStorage), like the AKT.
 import { citation, reportDialog } from './item.js';
@@ -42,11 +42,11 @@ function mergeHistory(base, extra) {
   return out;
 }
 
-function record(item, score, examDate) {
+function record(item, score, examDate, confidence) {
   const latest = store.get(HISTORY, {});
   const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
   r.seen += 1;
-  Object.assign(r, schedule(r.box, score === 1, daysLeft(examDate)));
+  Object.assign(r, reviewState(r.box, score === 1, confidence, daysLeft(examDate)));
   r.last = score;
   r.best = Math.max(r.best || 0, score);
   r.at = Date.now();
@@ -75,7 +75,7 @@ class KfpSession {
       for (const id of this.state.ids) {
         if (this.state.checked[id] && !this.state.recorded[id]) {
           const item = this.byId[id];
-          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate)) this.storageFailed = true;
+          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate, this.state.confidence?.[item.id])) this.storageFailed = true;
           this.state.recorded[id] = true;
         }
       }
@@ -154,7 +154,7 @@ class KfpSession {
     this.state.recorded = this.state.recorded || {};
     this.save();
     if (!this.state.recorded[item.id]) {
-      if (!record(item, scoreKfp(item, picks), this.bank.examDate)) this.storageFailed = true;
+      if (!record(item, scoreKfp(item, picks), this.bank.examDate, this.state.confidence?.[item.id])) this.storageFailed = true;
       this.state.recorded[item.id] = true;
       this.save();
     }
@@ -212,6 +212,7 @@ class KfpSession {
       el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
       el('p', { class: 'lead', text: item.lead_in }),
       checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected. Keys A to ${item.options[item.options.length - 1].key} work too.` }),
+      checked ? null : confidencePicker(s, item.id, () => this.save()),
       opts);
     if (checked) {
       const m = marks(item, picks);

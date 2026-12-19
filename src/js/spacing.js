@@ -19,3 +19,10 @@ export function finalReview(items, history, remaining) {
   if (!(remaining > 0 && remaining <= 2)) return [];
   return items.filter(item => history[item.id]?.confidentMiss);
 }
+
+export function reviewState(box, correct, confidence, remaining, now = Date.now()) {
+  return {
+    ...schedule(box, correct && confidence !== 'Guess', remaining, now),
+    confidentMiss: !correct && confidence === 'Sure',
+  };
+}
