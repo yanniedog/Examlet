@@ -28,3 +28,15 @@ test('the Worker accepts reports for every published exam item ID', () => {
   }
   assert.equal(rejected.length, 0, rejected.join('\n'));
 });
+
+test('AKT round reporting does not extend beyond the six shipped rounds', () => {
+  const liveRoundIds = akt.items.map(({ id }) => id).filter(id => /^akt-r[1-6]-\d{2}$/.test(id));
+  assert.ok(liveRoundIds.length > 0, 'No published AKT round IDs');
+  for (const id of liveRoundIds) {
+    for (const outside of [0, 7]) {
+      const candidate = id.replace(/^akt-r[1-6]-/, `akt-r${outside}-`);
+      const result = validate({ kind: 'report', item: candidate, problem: 'typo', note: '' });
+      assert.ok(result.error && !result.report, `Unpublished round accepted for ${id}`);
+    }
+  }
+});
