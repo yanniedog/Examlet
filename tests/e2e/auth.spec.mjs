@@ -21,7 +21,7 @@ test('signed out with auth enabled: landing preview stays open, practice and sha
   await mockAuth(page, { enabled: true, user: null });
 
   await page.goto('/');
-  await expect(page.locator('.nav .auth-link')).toHaveText('Sign in');
+  await expect(page.locator('.nav .auth-link')).toHaveText('Sign in or join');
   await expect(page.locator('.nav .auth-link')).toHaveAttribute('href', /\/login\?next=/);
   for (let i = 0; i < 5; i += 1) {
     await expect(page.locator('.question .stem')).toBeVisible();
