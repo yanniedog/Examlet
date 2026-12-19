@@ -29,3 +29,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [M]: Applied approved Option A to shared headers, icons and social cards. Next: P0.2.
 - 2026-12-19 Claude [P0.2, P0.3]: Sources render as https links (new tab, noopener) on AKT, KFP and StAMPS; AKT feedback and results review show "Why each option"; footer and legal pages name EyeX Pty Ltd, ACN 669 458 306, ABN pending. StAMPS URLs left to PR 38. Next: P0.4.
 - 2026-12-20 Codex [RB-0.6]: Prepared schema-checked manual advisory CodeRabbit settings. Next: decide whether to retain the existing automatic rate-limit retry before adoption.
+- 2026-12-20 Codex [P0.1] proposed ADR-0011 for #73 and verified the configuration against the vendor schema. Review the independent automatic retry and obtain ADR verdicts before adoption.
