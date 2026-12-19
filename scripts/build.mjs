@@ -1,3 +1,4 @@
+import { referenceURL } from '../src/js/reference.js';
 // Build: src/pages + content -> dist/ (static assets, served by Cloudflare without running the Worker).
 // Zero runtime cost: templating, markdown and validation all happen here.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync } from 'node:fs';
@@ -102,7 +103,7 @@ function header(active, home) {
 function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer">
-<a href="/integrity">Exam integrity</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a>
+<a href="/subjects">Subjects</a><a href="/integrity">Exam integrity</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a>
 <a href="/errata">Errata</a><a href="/for-ai">AI builders</a><a href="mailto:${site.contact_email}?subject=Report%20a%20concern">Takedown</a>
 </nav>
 <p>Education only, not medical advice. Not affiliated with RACGP/ACRRM.</p>
@@ -206,6 +207,36 @@ const errataList = corrections.length
     corrections.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
   : '<p class="note">No corrections published yet. When a reported error is confirmed, the fix is listed here with the date.</p>';
 
+// Separate, static learning exercises. No account, GP progress or score submission.
+const subjects = readdirSync(join(ROOT, 'content/practice')).filter(f => f.endsWith('.json'))
+  .flatMap(f => readJSON('content/practice/' + f));
+const slugs = new Set();
+const links = [];
+for (const subject of subjects) {
+  const { slug, title, description, questions } = subject;
+  if (!/^[a-z]+(-[a-z]+)*$/.test(slug) || slugs.has(slug) || !title || !description || !questions?.length)
+    throw new Error('Invalid or duplicate subject ' + slug);
+  slugs.add(slug);
+  const path = '/' + slug + '-practice';
+  const meta = { title: 'Free ' + title + ' practice | Examlet', description: 'Try ' + questions.length + ' original ' + title + ' questions with instant feedback and worked explanations. Practise free without an account.', scripts: ['drill'] };
+  const cards = questions.map(({ stem, passage, options, answer, explanation, source }, i) => {
+    if (!stem || !explanation || !source?.title || !referenceURL(source.url) ||
+        !Array.isArray(options) || options.length !== (passage ? 3 : 4) || !options.every(x => typeof x === 'string' && x.trim()) ||
+        new Set(options).size !== options.length || !Number.isInteger(answer) || answer < 0 || answer >= options.length)
+      throw new Error('Invalid question ' + slug + ' ' + i);
+    return `<article class="card stack" data-answer="${answer}" data-source="${esc(source.title)}" data-url="${esc(source.url)}" data-why="${esc(explanation)}">
+      <h2 tabindex="-1">Question ${i + 1}</h2>${passage ? '<p>' + esc(passage) + '</p>' : ''}
+      <p class="lead"><strong>${esc(stem)}</strong></p><div class="stack">${options.map(o => '<button class="btn btn-ghost drill-option" type="button">' + esc(o) + '</button>').join('')}</div></article>`;
+  });
+  const body = `<div class="wrap stack"><a href="/subjects">All subjects</a><header><p class="eyebrow">Free practice · ${cards.length} questions</p>
+    <h1>${esc(title)} practice</h1><p>${esc(description)}</p></header>
+    <noscript>Enable JavaScript to check your answers.</noscript><div class="stack" data-drill>${cards.join('')}</div>
+    <p class="muted small">Independent exercises for learning only. No affiliation with exam providers. Answers stay on this page.</p></div>`;
+  writeFileSync(join(DIST, path.slice(1) + '.html'), page({ meta, body, path }));
+  sitemap.push(path);
+  links.push(`<article class="card"><p class="eyebrow">${cards.length} questions</p><h2><a href="${path}">${esc(title)}</a></h2><p>${esc(description)}</p></article>`);
+}
+
 for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
   const text = readFileSync(join(pagesDir, file), 'utf8');
   const m = text.match(/^<!--meta\s*([\s\S]*?)-->\s*/);
@@ -213,6 +244,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
   const meta = JSON.parse(m[1]);
   meta.id = file.replace(/\.html$/, '');
   let body = text.slice(m[0].length)
+    .replaceAll('{{subject_cards}}', links.join(''))
     .replaceAll('{{founding_limit}}', String(site.founding_limit))
     .replaceAll('{{pricing_cards}}', pricingRows)
     .replaceAll('{{incumbent_rows}}', incumbentRows)

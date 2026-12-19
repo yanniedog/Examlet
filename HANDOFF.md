@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Review the GP fixes and separate governance branch. 2. Review the IELTS acquisition pilot independently. 3. Resume P0.8 recovery and P0.12 launch checks. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026. Latest review branch `codex/results-and-citations`. Preserve finished results across pending writes and test publisher links against the new policy. Review cross-tab recovery on shared devices. No merge or deployment. |
+| **Updated** | 19 Dec 2026. Latest review branch `codex/ielts-reading`. Pilot free IELTS Reading practice with two original passages and a shareable retry flow. Keep the audience experiment separate from GP launch approval. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/ielts-reading` (Audience pilot). Pilot free IELTS Reading practice with two original passages and a shareable retry flow.
 
 - `codex/results-and-citations` (P0.6). Preserve finished results across pending writes and test publisher links against the new policy.
 

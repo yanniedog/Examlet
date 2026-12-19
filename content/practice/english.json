@@ -1,0 +1,159 @@
+[
+  {
+    "slug": "ielts-reading",
+    "title": "IELTS Reading",
+    "description": "Practise True, False and Not Given with two original passages. Choose True when the passage supports the whole statement, False when it contradicts it and Not Given when the evidence is missing.",
+    "questions": [
+      {
+        "passage": "A neighbourhood library tried a new timetable for six weeks. On Tuesdays and Thursdays it opened at noon instead of ten in the morning and closed at eight in the evening instead of six. No other day changed. During the trial, staff counted 420 visits after six. The door counter recorded entries, so a person who came back later was counted again. Total visits for the six weeks rose by eight per cent compared with the preceding six weeks. The library did not collect visitors’ occupations. A decision on the timetable is due in September.",
+        "stem": "The library stayed open for the same number of hours on each Tuesday as before.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 0,
+        "explanation": "Both opening and closing moved two hours later. Each Tuesday still had eight opening hours.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "A neighbourhood library tried a new timetable for six weeks. On Tuesdays and Thursdays it opened at noon instead of ten in the morning and closed at eight in the evening instead of six. No other day changed. During the trial, staff counted 420 visits after six. The door counter recorded entries, so a person who came back later was counted again. Total visits for the six weeks rose by eight per cent compared with the preceding six weeks. The library did not collect visitors’ occupations. A decision on the timetable is due in September.",
+        "stem": "The library changed its Friday closing time during the trial.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 1,
+        "explanation": "Only Tuesday and Thursday changed. The statement about every other day rules out Friday.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "A neighbourhood library tried a new timetable for six weeks. On Tuesdays and Thursdays it opened at noon instead of ten in the morning and closed at eight in the evening instead of six. No other day changed. During the trial, staff counted 420 visits after six. The door counter recorded entries, so a person who came back later was counted again. Total visits for the six weeks rose by eight per cent compared with the preceding six weeks. The library did not collect visitors’ occupations. A decision on the timetable is due in September.",
+        "stem": "Exactly 420 different people visited after six.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 2,
+        "explanation": "The counter recorded visits. Repeat visits were possible, but the passage does not say whether any occurred.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "A neighbourhood library tried a new timetable for six weeks. On Tuesdays and Thursdays it opened at noon instead of ten in the morning and closed at eight in the evening instead of six. No other day changed. During the trial, staff counted 420 visits after six. The door counter recorded entries, so a person who came back later was counted again. Total visits for the six weeks rose by eight per cent compared with the preceding six weeks. The library did not collect visitors’ occupations. A decision on the timetable is due in September.",
+        "stem": "Most evening visitors worked full time.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 2,
+        "explanation": "No occupation data was collected. A plausible reason to come later is not evidence.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "A neighbourhood library tried a new timetable for six weeks. On Tuesdays and Thursdays it opened at noon instead of ten in the morning and closed at eight in the evening instead of six. No other day changed. During the trial, staff counted 420 visits after six. The door counter recorded entries, so a person who came back later was counted again. Total visits for the six weeks rose by eight per cent compared with the preceding six weeks. The library did not collect visitors’ occupations. A decision on the timetable is due in September.",
+        "stem": "The eight per cent increase was measured against the same weeks of the previous year.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 1,
+        "explanation": "The comparison was with the six weeks immediately before the trial.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "When a city museum digitised its map collection, volunteers photographed every map made before 1900, whether or not a reader requested it. For later maps, they photographed only those requested by readers. The museum posted small preview images online at no charge. Anyone wanting a full-resolution image had to submit a form, but schools paid no fee for these files. Staff recorded 80 requests for full-resolution images in May and 60 in June. In July, the museum began asking applicants how they planned to use the images.",
+        "stem": "A reader request was necessary for a map from 1885 to be photographed.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 1,
+        "explanation": "Every map from before 1900 was photographed. The request condition applied only to later maps.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "When a city museum digitised its map collection, volunteers photographed every map made before 1900, whether or not a reader requested it. For later maps, they photographed only those requested by readers. The museum posted small preview images online at no charge. Anyone wanting a full-resolution image had to submit a form, but schools paid no fee for these files. Staff recorded 80 requests for full-resolution images in May and 60 in June. In July, the museum began asking applicants how they planned to use the images.",
+        "stem": "The museum charged schools for full-resolution files.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 1,
+        "explanation": "Schools had to submit a form, but the museum explicitly waived the fee.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "When a city museum digitised its map collection, volunteers photographed every map made before 1900, whether or not a reader requested it. For later maps, they photographed only those requested by readers. The museum posted small preview images online at no charge. Anyone wanting a full-resolution image had to submit a form, but schools paid no fee for these files. Staff recorded 80 requests for full-resolution images in May and 60 in June. In July, the museum began asking applicants how they planned to use the images.",
+        "stem": "Most requests in May came from teachers.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 2,
+        "explanation": "The total is given, but the requesters are not grouped by occupation.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "When a city museum digitised its map collection, volunteers photographed every map made before 1900, whether or not a reader requested it. For later maps, they photographed only those requested by readers. The museum posted small preview images online at no charge. Anyone wanting a full-resolution image had to submit a form, but schools paid no fee for these files. Staff recorded 80 requests for full-resolution images in May and 60 in June. In July, the museum began asking applicants how they planned to use the images.",
+        "stem": "Requests for full-resolution images fell by a quarter from May to June.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 0,
+        "explanation": "The fall was 20 out of the original 80 requests. That is 25%.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      },
+      {
+        "passage": "When a city museum digitised its map collection, volunteers photographed every map made before 1900, whether or not a reader requested it. For later maps, they photographed only those requested by readers. The museum posted small preview images online at no charge. Anyone wanting a full-resolution image had to submit a form, but schools paid no fee for these files. Staff recorded 80 requests for full-resolution images in May and 60 in June. In July, the museum began asking applicants how they planned to use the images.",
+        "stem": "Applicants in July were asked about the intended use of the files.",
+        "options": [
+          "True",
+          "False",
+          "Not Given"
+        ],
+        "answer": 0,
+        "explanation": "The final sentence says the museum began asking about intended use in July.",
+        "source": {
+          "title": "IELTS Academic Reading task format",
+          "url": "https://cdn.ielts.org/Sample-tests/ielts-academic-reading-sample-tasks-2023.pdf#page=12"
+        }
+      }
+    ]
+  }
+]

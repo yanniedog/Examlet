@@ -306,3 +306,7 @@ summary { cursor: pointer; }
   [data-akt-hub] .card p:not(.stat) { font-size: var(--fs-sm); }
   [data-akt-hub] .card > p:first-child { text-wrap: balance; line-height: 1.25; hyphens: none; }
 }
+
+[data-drill] { max-width: 48rem; }
+[data-drill] .drill-option { white-space: normal; text-align: left; justify-content: flex-start; height: auto; overflow-wrap: anywhere; }
+[data-drill] .drill-option:disabled { opacity: 1; cursor: default; }

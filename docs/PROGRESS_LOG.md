@@ -63,3 +63,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.6]: Recover interrupted reviews, preserve confidence and keep exam plans current across tabs. Next: Verify storage restrictions on shared profiles before launch.
 - 2026-12-19 Codex [P0.5]: Validate Shadow timestamps and retire stale exam dates and placeholder links. Next: Check sitting dates before the next release.
 - 2026-12-19 Codex [P0.6]: Preserve finished results across pending writes and test publisher links against the new policy. Next: Review cross-tab recovery on shared devices.
+- 2026-12-19 Codex [Audience pilot]: Pilot free IELTS Reading practice with two original passages and a shareable retry flow. Next: Keep the audience experiment separate from GP launch approval.
