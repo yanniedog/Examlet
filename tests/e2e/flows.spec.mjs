@@ -381,7 +381,7 @@ test('KFP: a stale Resume action cannot replace a completed set', async ({ page,
     await page.getByRole('button', { name: 'Check answer' }).click();
     await page.getByRole('button', { name: i + 1 === count ? 'See results' : 'Next case' }).click();
   }
-  await expect(page.getByRole('button', { name: 'Another set' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Another set', exact: true })).toBeVisible();
   await other.bringToFront();
   await resume.click();
   await expect(other.getByRole('button', { name: /^Start \d+ cases$/ })).toBeVisible();
@@ -470,7 +470,8 @@ test('KFP: results keep the last pending answer retryable', async ({ page, conte
   const { busy, retry, ids } = await reachPendingResults(page, context);
   await busy.close();
   await retry.click();
-  await expect(page.getByRole('button', { name: 'Another set' })).toBeVisible();
+  // The pending screen also offers "Start another set without saving".
+  await expect(page.getByRole('button', { name: 'Another set', exact: true })).toBeVisible();
   const history = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:kfp-history')));
   for (const id of ids) expect(history[id].seen).toBe(1);
 });
