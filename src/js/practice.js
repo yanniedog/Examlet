@@ -2,7 +2,7 @@
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate, googleButton } from './auth.js';
-import { $, el, clear, store, getData, submit, getStats, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
+import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
 
 const DAY = 86400000;
 const BOX_DAYS = [0, 1, 3, 7, 14, 30];
@@ -243,7 +243,7 @@ class Session {
         el('p', { text: item.explanation }),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
-      q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
+      q.append(el('p', { class: 'muted small', text: this.cfg.mode === 'taste' ? `A–${item.options.at(-1).key}` : `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
     }
     return q;
   }
@@ -262,7 +262,7 @@ class Session {
     root.append(
       el('div', { class: 'app-bar' },
         el('div', {}, el('p', { class: 'phase', text: this.cfg.title }),
-          el('p', { class: 'muted', text: `Question ${s.i + 1} of ${s.ids.length}` })),
+          el('p', { class: 'muted', text: this.cfg.mode === 'taste' ? `AKT ${s.i + 1}/${s.ids.length}` : `Question ${s.i + 1} of ${s.ids.length}` })),
         el('div', { class: 'row' }, timer,
           el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Lab values', onclick: labDialog }),
           this.cfg.feedback === 'end' ? flagBtn : null)),
@@ -310,7 +310,7 @@ class Session {
         el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }), el('p', { class: 'score-ring', text: `${pct}%` }),
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
         el('div', { class: 'card', 'data-readiness': '' }, el('p', { class: 'muted', text: 'Readiness score' }), el('p', { class: 'score-ring', text: '…' }),
-          el('p', { class: 'muted small', text: 'From all your answers on this device, weighted by curriculum coverage. After each sitting we publish how readiness bands compared with real results.' }))));
+          el('p', { class: 'muted small', text: 'From all your answers on this device, weighted by curriculum coverage.' }))));
     const score = await readiness();
     $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
 
@@ -371,19 +371,17 @@ class Session {
     box.append(status);
     const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
     let submitError = '';
-    if (sittingOpen && store.get('shadow-submitted', null) !== this.cfg.shadowId) {
+    let submitted = store.get('shadow-submitted', null) === this.cfg.shadowId;
+    if (sittingOpen && !submitted) {
       const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
-      if (res.ok) store.set('shadow-submitted', this.cfg.shadowId);
+      submitted = res.ok;
+      if (submitted) store.set('shadow-submitted', this.cfg.shadowId);
       else submitError = res.error || 'Could not submit your score. Please sign in and try again.';
     }
-    const stats = await getStats();
-    const dist = stats ? stats.all(`shadow:${this.cfg.shadowId}`) : [];
-    const n = dist.reduce((t, r) => t + r.n, 0);
-    const below = dist.filter((r) => Number(r.k2) < pct - (pct % 2)).reduce((t, r) => t + r.n, 0);
     if (submitError) setStatus(status, submitError, 'bad');
-    else setStatus(status, n >= this.cfg.minN
-      ? `You scored higher than ${Math.round((100 * below) / n)}% of ${n} Examlet sitters so far (updates every few minutes).`
-      : `Your score is counted anonymously. Comparisons appear once at least ${this.cfg.minN} Examlet sitters have finished${stats ? ` (${n} so far)` : ''}.`, 'good');
+    else if (submitted) {
+      setStatus(status, 'Score submitted anonymously.', 'good');
+    } else setStatus(status, 'The sitting has closed. Your score stays on this device.');
     return box;
   }
 }
@@ -415,7 +413,7 @@ async function mount(root) {
   const timing = params.get('timing') || base.timing;
   const cfg = {
     ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
-    secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes, minN: site.shadow.min_n_for_percentile,
+    secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes,
   };
   if (mode === 'shadow') {
     const now = Date.now();

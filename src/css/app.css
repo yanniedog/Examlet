@@ -106,12 +106,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { border-color
 .check { display: flex; gap: var(--s3); align-items: flex-start; font-weight: 400; min-height: 44px; cursor: pointer; }
 .check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--accent); }
 
-/* Hero and marketing */
+/* Sections */
 .eyebrow { font-size: var(--fs-sm); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--s3); }
-.hero { padding-block: var(--s6) var(--s7); }
-.hero h1 { max-width: 14ch; }
 .lede { font-size: var(--fs-md); color: var(--ink-2); max-width: 36em; }
-.hero .row { margin-top: var(--s5); }
 .card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
   padding: var(--s5); box-shadow: var(--shadow-1);
@@ -266,10 +263,10 @@ summary { cursor: pointer; }
   .split > :first-child { position: sticky; top: calc(64px + var(--s5)); }
 }
 
-/* Home: first question close to the hero */
-.hero-note { margin-top: var(--s3); }
+/* Home practice */
+.home-links { margin-block: var(--s4); justify-content: space-between; }
+.home-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .section-try { padding-top: var(--s5); }
-.section-try > h2 { margin-bottom: var(--s2); }
 [data-mode="taste"] .app-bar .phase { display: none; }
 .app-bar p { margin: 0; }
 .question .options + .small { margin: var(--s3) 0 0; }
@@ -284,11 +281,7 @@ summary { cursor: pointer; }
   main { padding-top: var(--s5); }
   .eyebrow { font-size: 0.75rem; letter-spacing: 0.06em; }
   .lede { font-size: var(--fs-base); }
-  .hero { padding-block: var(--s4) var(--s5); }
-  .hero .row { margin-top: var(--s4); display: grid; grid-template-columns: 1fr; gap: var(--s2); }
-  .hero .row .btn-ghost { min-height: 44px; font-size: var(--fs-base); }
   .section-try { padding-top: var(--s3); }
-  .section-try > h2 { font-size: var(--fs-lg); }
   .question { padding: var(--s4); }
   .option { padding: var(--s3); }
   .card { padding: var(--s4) var(--s5); }

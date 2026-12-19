@@ -35,3 +35,10 @@ test('no exclamation marks in headings or buttons', () => {
     }
   }
 });
+
+test('no promises of peer comparison or routine calibration reports before validation', () => {
+  for (const [file, copy] of [...Object.entries(pages), ['src/js', ui]]) {
+    const text = copy.replace(/\s+/g, ' ');
+    assert.doesNotMatch(text, /see how you compare|compare your score with other|comparisons appear once|you scored higher than|after each sitting[,]? we publish/i, file);
+  }
+});

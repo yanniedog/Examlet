@@ -74,15 +74,15 @@ const NAV = [
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function header(active) {
+function header(active, home) {
   const links = NAV.map(([id, href, label]) =>
     `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const menu = NAV.map(([, href, label]) => `<a href="${href}">${label}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Examlet home">${LOGO}<span>Examlet</span><span class="badge-alpha">Alpha</span></a>
-<nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a><span class="auth-slot hidden" data-auth-nav></span></nav>
-<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a><div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
+<nav class="nav" aria-label="Main">${links}${home ? '' : '<a class="btn btn-sm" href="/founding">Join free</a>'}<span class="auth-slot hidden" data-auth-nav></span></nav>
+<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}${home ? '' : '<a href="/founding">Join free</a>'}<div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
 </div></header>`;
 }
 
@@ -90,10 +90,10 @@ function footer() {
   return `<footer class="site-footer"><div class="wrap">
 <nav aria-label="Footer">
 <a href="/integrity">Exam integrity</a><a href="/terms">Terms of Use</a><a href="/privacy">Privacy Policy</a>
-<a href="/errata">Error log</a><a href="/for-ai">For AI builders</a><a href="mailto:${site.contact_email}?subject=Report%20a%20concern">Report a concern or takedown</a>
+<a href="/errata">Errata</a><a href="/for-ai">AI builders</a><a href="mailto:${site.contact_email}?subject=Report%20a%20concern">Takedown</a>
 </nav>
-<p>Examlet is an independent study tool, not affiliated with RACGP, ACRRM or any college, and no college has reviewed or approved it. Every practice question is original. We never collect exam questions, cases or answers. Education only, not medical advice.</p>
-<p>Operated from Tasmania, Australia. ABN ${esc(site.abn)}. Contact <a href="mailto:${site.contact_email}">${site.contact_email}</a>.</p>
+<p>Education only, not medical advice. Not affiliated with RACGP/ACRRM.</p>
+<p>EyeX Pty Ltd · ACN 669 458 306. ABN ${esc(site.abn)}. <a href="mailto:${site.contact_email}">${site.contact_email}</a>.</p>
 </div></footer>`;
 }
 
@@ -123,7 +123,7 @@ ${meta.indexable === false ? '<meta name="robots" content="noindex">' : `<link r
 ${scripts}
 </head>
 <body data-page="${esc(meta.id)}">
-${header(meta.nav)}
+${header(meta.nav, meta.id === 'index')}
 <main id="main" tabindex="-1">
 ${body}
 </main>
