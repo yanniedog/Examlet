@@ -40,3 +40,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.3]: Check visibility of all five option notes in tutor and results review per #31 feedback. Next: Keep the single-item fixture separate from live reservation tests.
 - 2026-12-19 Codex [P0.4]: Refresh practice counts independently of sign-in and check the full curriculum and a bank above 150 items per #34. Next: Panel review precedes pool assignment. ADR-0002 approvals are recorded on #32.
 - 2026-12-19 Codex [P0.2]: Replace homepage links and dead or redirected references in 21 items. Clarify persistent albuminuria, constipation assessment and immediate safety planning. Remove a distractor cue and log the four wording changes. Next: Check StAMPS sources and clinical corrections.
+- 2026-12-19 Codex [P0.2]: Review all 24 scenarios, add specific references and access dates, and update four scenarios and their public errata. Next: Enforce source completeness in the build.

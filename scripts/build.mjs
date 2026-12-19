@@ -193,9 +193,16 @@ const practice = selectBank(items, site.shadow, false, Date.parse(site.shadow.op
 const unitCounts = units.units.map((u) => [u.id, u.label, practice.items.filter((i) => i.unit_id === u.id).length]);
 const coverage = `<table class="table"><caption class="sr-only">Questions per curriculum area</caption><thead><tr><th scope="col">Curriculum area</th><th scope="col">Questions</th></tr></thead><tbody>${
   unitCounts.map(([id, l, n]) => `<tr><td>${esc(l)}</td><td data-unit-count="${esc(id)}">${n}</td></tr>`).join('')}</tbody></table>`;
-const errataList = errata.entries.length
+const scenarioCorrections = errata.scenarios ?? [];
+for (const entry of scenarioCorrections) {
+  if (!stamps.scenarios.some(s => s.id === entry.item_id) || !entry.date || !entry.change) {
+    throw new Error('Invalid StAMPS correction: ' + entry.item_id);
+  }
+}
+const corrections = [...errata.entries, ...scenarioCorrections];
+const errataList = corrections.length
   ? `<table class="table"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">What changed</th></tr></thead><tbody>${
-    errata.entries.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
+    corrections.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
   : '<p class="note">No corrections published yet. When a reported error is confirmed, the fix is listed here with the date.</p>';
 
 for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {

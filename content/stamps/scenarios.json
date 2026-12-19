@@ -160,7 +160,7 @@
               "tier": "essential"
             },
             {
-              "point": "Tenecteplase weight-banded single bolus (under 60 kg 30 mg, 60-69 kg 35 mg, 70-79 kg 40 mg, 80-89 kg 45 mg, 90 kg or more 50 mg): 92 kg is 50 mg (10,000 units). Knows the Australian ACS guideline (Heart Foundation and CSANZ, 2025) recommends half-dose tenecteplase from age 75 because of intracranial haemorrhage risk, which does not apply here.",
+              "point": "Tenecteplase weight-banded single bolus (under 60 kg 30 mg, 60-69 kg 35 mg, 70-79 kg 40 mg, 80-89 kg 45 mg, 90 kg or more 50 mg): 92 kg is 50 mg (10,000 units). Knows the Australian ACS guideline (Heart Foundation and CSANZ, 2025) recommends half-dose tenecteplase from age 70 in a pharmaco-invasive strategy because of intracranial haemorrhage risk, which does not apply here.",
               "tier": "essential"
             },
             {
@@ -339,7 +339,7 @@
       "at_standard_summary": "Gives weight-correct tenecteplase with appropriate adjuncts within 30 minutes of arrival after checking contraindications, manages right ventricular infarction and complete heart block with atropine and pacing, upgrades to rescue PCI transfer without re-lysing, and holds the commercial driving line while helping solve the patient's practical problems.",
       "learning_points": [
         "When primary PCI is more than 120 minutes from first medical contact, fibrinolysis is the reperfusion strategy: aim for 30 minutes from first contact (door-to-needle 30 minutes or less once in hospital), then angiography within 2 to 24 hours, or immediately (rescue PCI) if lysis fails.",
-        "Tenecteplase is weight-banded (30 to 50 mg). From age 75 use half-dose tenecteplase, no IV enoxaparin bolus (0.75 mg/kg SC, maximum 75 mg) and clopidogrel 75 mg without loading (Heart Foundation and CSANZ ACS guideline, 2025).",
+        "Tenecteplase is weight-banded (30 to 50 mg). Use half-dose tenecteplase from age 70 in a pharmaco-invasive strategy. From age 75 use no IV enoxaparin bolus (0.75 mg/kg SC, maximum 75 mg) and clopidogrel 75 mg without loading (Heart Foundation and CSANZ ACS guideline, 2025).",
         "Inferior STEMI with borderline or falling BP means right ventricular involvement until proven otherwise: record V4R, give cautious fluid, no nitrates.",
         "Failed lysis or shock means urgent rescue PCI transfer, not repeat lysis.",
         "Commercial drivers: no driving for at least 4 weeks after myocardial infarction (private 2 weeks); the licensing authority makes the conditional licence decision, and doctors' reporting duties vary by state."
@@ -350,32 +350,39 @@
           "publisher": "National Heart Foundation of Australia and Cardiac Society of Australia and New Zealand",
           "url": "https://www.heartfoundation.org.au/for-professionals/acs-guideline",
           "version": "2025",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "National Heart Foundation of Australia and Cardiac Society of Australia and New Zealand: Australian Clinical Guideline for Diagnosing and Managing Acute Coronary Syndromes 2025 (Med J Aust 2026;224(2))",
           "publisher": "Medical Journal of Australia",
           "url": "https://www.mja.com.au/journal/2026/224/2/national-heart-foundation-australia-and-cardiac-society-australia-and-new",
           "version": "2026",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Assessing Fitness to Drive for commercial and private vehicle drivers",
+          "title": "Assessing Fitness to Drive - Cardiovascular conditions",
           "publisher": "Austroads and National Transport Commission",
-          "url": "https://austroads.gov.au/drivers-and-vehicles/assessing-fitness-to-drive",
+          "url": "https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/cardiovascular-conditions/medical-standards-for-licensing-1",
           "version": "2022 edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "ANZCOR Guideline 11.9: Managing acute dysrhythmias",
           "publisher": "Australian Resuscitation Council",
-          "url": "",
+          "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-11-9-managing-acute-dysrhythmias-307.pdf",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Australian clinical guideline for diagnosing and managing acute coronary syndromes, p 42",
+          "publisher": "Heart Foundation and CSANZ",
+          "version": "2025",
+          "url": "https://www.csanz.edu.au/Common/Uploaded%20files/Smart%20Suite/Smart%20Library/27eaa826-3ee2-4eae-a5a4-1da05ca08eed/NHFA-CSANZ-Comprehensive%20Australian%20Clinical%20Guideline%20for%20Diagnosing-Managing%20Acute%20Coronary%20Syndromes%202025%20%28April%202025%29.pdf#page=42",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "NHFA/CSANZ ACS Guideline 2025",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -387,7 +394,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -654,9 +670,9 @@
       "sources": [
         {
           "title": "Invasive Meningococcal Disease: CDNA National Guidelines for Public Health Units",
-          "publisher": "Communicable Diseases Network Australia, Australian Government Department of Health",
-          "url": "https://www.health.gov.au/sites/default/files/2024-07/invasive-meningococcal-disease-cdna-national-guidelines-for-public-health-units.pdf",
-          "version": "Version 1.3, May 2024",
+          "publisher": "CDNA / Australian Centre for Disease Control",
+          "url": "https://www.cdc.gov.au/resources/publications/invasive-meningococcal-disease-cdna-national-guidelines-public-health-units",
+          "version": "Online edition",
           "accessed": "2026-12-19"
         },
         {
@@ -671,18 +687,18 @@
           "publisher": "Australian Technical Advisory Group on Immunisation",
           "url": "https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/meningococcal-disease",
           "version": "current digital edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Sepsis - Recognition and emergency management in children (Children's Health Queensland guideline)",
           "publisher": "Queensland Paediatric Sepsis Program, Children's Health Queensland",
-          "url": "",
+          "url": "https://www.childrens.health.qld.gov.au/for-health-professionals/queensland-paediatric-emergency-care-qpec/queensland-paediatric-clinical-guidelines/sepsis",
           "version": "current online version",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "CDNA IMD SoNG v1.3 (2024); RCH CPG Acute meningococcal disease (current)",
-      "review_by": "2027-06-30",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -693,7 +709,16 @@
         "panel:stamps-examiner",
         "panel:legal-integrity",
         "panel:educator-psychometrician",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -808,11 +833,11 @@
               "tier": "essential"
             },
             {
-              "point": "Self-titrates by 2 units every 3 days towards a fasting (pre-main-sleep) glucose of 4 to 6 mmol/L, reducing the dose by 10 to 20% after any reading below 4. Weekly phone or telehealth check-ins with the practice nurse.",
+              "point": "Self-titrates by 2 units every 3 days towards a fasting glucose (on waking before the first meal after the main sleep, following an overnight-equivalent fast) of 4 to 6 mmol/L, reducing the dose by 10 to 20% after any reading below 4. Weekly phone or telehealth check-ins with the practice nurse.",
               "tier": "essential"
             },
             {
-              "point": "Matches dose timing to her roster, for example the same time each day regardless of shift, or a dose before her main sleep. Considers a longer-acting basal analogue for flexibility.",
+              "point": "Agrees a consistent daily clock time for glargine across shifts and discusses how to recognise and manage hypoglycaemia.",
               "tier": "essential"
             },
             {
@@ -948,32 +973,39 @@
           "publisher": "Australian Government Department of Health and Aged Care",
           "url": "https://www.health.gov.au/resources/pregnancy-care-guidelines",
           "version": "current edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Assessing Fitness to Drive: Diabetes mellitus",
           "publisher": "Austroads and the National Transport Commission",
-          "url": "https://austroads.gov.au/drivers-and-vehicles/assessing-fitness-to-drive",
+          "url": "https://austroads.gov.au/publications/assessing-fitness-to-drive/ap-g56/diabetes-mellitus/medical-standards-for-licensing-2",
           "version": "2022 edition (amended)",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Immunisation Handbook: Vaccination for women who are planning pregnancy, pregnant or breastfeeding",
           "publisher": "Australian Technical Advisory Group on Immunisation",
-          "url": "https://immunisationhandbook.health.gov.au/",
+          "url": "https://immunisationhandbook.health.gov.au/contents/vaccination-for-special-risk-groups/vaccination-for-women-who-are-planning-pregnancy-pregnant-or-breastfeeding",
           "version": "current digital edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "SOMANZ Hypertension in Pregnancy Guideline",
           "publisher": "Society of Obstetric Medicine of Australia and New Zealand",
-          "url": "",
+          "url": "https://www.somanz.org/content/uploads/2023/06/SOMANZ_Hypertension_in_Pregnancy_Guideline_2023.pdf",
           "version": "2023",
-          "accessed": ""
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Management of type 2 diabetes: Guide to insulin initiation and titration",
+          "publisher": "RACGP",
+          "version": "Online handbook",
+          "url": "https://www.racgp.org.au/getattachment/7c05e922-ab1f-4301-aab7-f4f9b638cb66/Management-of-type-2-diabetes-A-handbook-for-general-practice.aspx#page=313",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "RACGP/Diabetes Australia T2D handbook, pregnancy chapter (2023 update); Austroads AFTD 2022",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -983,7 +1015,16 @@
         "panel:cultural-safety",
         "panel:stamps-examiner",
         "panel:legal-integrity",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -1225,36 +1266,36 @@
       ],
       "sources": [
         {
-          "title": "Life in Mind: suicide prevention resources for health professionals",
-          "publisher": "Everymind / Life in Mind",
-          "url": "https://www.lifeinmind.org.au",
-          "version": "online, current",
-          "accessed": ""
+          "title": "NSW Health suicide care pathway - A framework for clinicians",
+          "publisher": "NSW Agency for Clinical Innovation",
+          "url": "https://aci.health.nsw.gov.au/__data/assets/pdf_file/0003/734187/ACI-NSW-Health-Suicide-care-pathway-framework.pdf",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Black Dog Institute: suicide prevention and safety planning resources for clinicians",
-          "publisher": "Black Dog Institute",
-          "url": "https://www.blackdoginstitute.org.au",
-          "version": "online, current",
-          "accessed": ""
+          "title": "Lifeline suicide safety planning",
+          "publisher": "Beyond Blue",
+          "url": "https://www.beyondblue.org.au/mental-health/suicide-prevention/suicide-safety-planning",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Privacy Principles guidelines, Chapter C: permitted general situations",
           "publisher": "Office of the Australian Information Commissioner",
-          "url": "https://www.oaic.gov.au",
+          "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-c-permitted-general-situations",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Good medical practice: a code of conduct for doctors in Australia (confidentiality and privacy; doctors' health)",
           "publisher": "Medical Board of Australia",
-          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct",
+          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
           "version": "2020",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Life in Mind / Black Dog Institute online resources (current 2026); OAIC APP guidelines (current); Medical Board code 2020",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
@@ -1266,7 +1307,16 @@
         "panel:stamps-examiner",
         "panel:cultural-safety",
         "panel:redteam-clinical-2",
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -1505,34 +1555,41 @@
         {
           "title": "World guidelines for falls prevention and management for older adults: a global initiative",
           "publisher": "Age and Ageing (Montero-Odasso et al.)",
-          "url": "",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9523684/",
           "version": "2022",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "STOPP/START criteria for potentially inappropriate prescribing in older people, version 3",
           "publisher": "European Geriatric Medicine (O'Mahony et al.)",
-          "url": "",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10447584/",
           "version": "2023",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Advance Care Planning Australia",
+          "title": "Your role in advance care planning",
           "publisher": "Advance Care Planning Australia",
-          "url": "https://www.advancecareplanning.org.au",
+          "url": "https://www.advancecareplanning.org.au/professional-resources/professional-considerations/your-role-in-advance-care-planning",
           "version": "online, current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "My Aged Care",
+          "title": "Support at Home program",
           "publisher": "Australian Government",
-          "url": "https://www.myagedcare.gov.au",
+          "url": "https://www.myagedcare.gov.au/support-at-home",
           "version": "online, current",
-          "accessed": ""
+          "accessed": "2026-12-19"
+        },
+        {
+          "url": "https://www.safetyandquality.gov.au/resources/falls-guidelines-community-care",
+          "title": "Falls Guidelines for Community Care",
+          "publisher": "Australian Commission on Safety and Quality in Health Care",
+          "version": "2025",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "World Falls Guidelines 2022; STOPP/START v3 2023",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
@@ -1543,7 +1600,16 @@
         "panel:stamps-examiner",
         "panel:cultural-safety",
         "panel:educator-psychometrician",
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -1781,27 +1847,27 @@
         {
           "title": "Management of Postpartum Haemorrhage (C-Obs 43)",
           "publisher": "RANZCOG",
-          "url": "",
-          "version": "current",
-          "accessed": ""
-        },
-        {
-          "title": "Queensland Clinical Guideline: Primary postpartum haemorrhage, clinical guideline presentation (E24.1-1-V6-R29)",
-          "publisher": "Queensland Health",
-          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0017/141074/ed-pph.PDF",
-          "version": "2024 (v6); state guideline used as dose cross-check",
+          "url": "https://ranzcog.edu.au/wp-content/uploads/Management-Postpartum-Haemorrhage.pdf",
+          "version": "Online edition",
           "accessed": "2026-12-19"
         },
         {
-          "title": "ANZCOR Guideline 13: Neonatal resuscitation",
+          "title": "Primary postpartum haemorrhage (PPH)",
+          "publisher": "Queensland Health",
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0015/140136/g-pph.pdf",
+          "version": "MN24.1-V13-R29",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "ANZCOR Guideline 13.4 - Airway management and mask ventilation of the newborn",
           "publisher": "Australian and New Zealand Committee on Resuscitation",
-          "url": "",
+          "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-13-4-airway-management-and-mask-ventilation-of-the-newborn-288.pdf",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "RANZCOG C-Obs 43 (current edition)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -1813,7 +1879,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -2054,31 +2129,31 @@
       "sources": [
         {
           "title": "Syphilis: CDNA National Guidelines for Public Health Units",
-          "publisher": "Communicable Diseases Network Australia, Australian Government Department of Health",
-          "url": "https://www.health.gov.au/sites/default/files/2024-11/syphilis-cdna-national-guidelines-for-public-health-units.pdf",
-          "version": "Version 2.0, September 2024",
-          "accessed": ""
+          "publisher": "CDNA / Australian Centre for Disease Control",
+          "url": "https://www.cdc.gov.au/resources/publications/cdna-national-guidelines-syphilis",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian STI Management Guidelines for Use in Primary Care: Syphilis",
           "publisher": "ASHM",
           "url": "https://sti.guidelines.org.au/sexually-transmissible-infections/syphilis/",
           "version": "current online edition",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Syphilis testing during pregnancy",
           "publisher": "Safer Care Victoria",
           "url": "https://www.safercare.vic.gov.au/best-practice-improvement/clinical-guidance/maternity/syphilis-testing-during-pregnancy",
           "version": "2025",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Pregnancy Care Guidelines: Syphilis",
-          "publisher": "Australian Government Department of Health",
-          "url": "",
-          "version": "current online edition",
-          "accessed": ""
+          "title": "Syphilis in Pregnancy and Newborns",
+          "publisher": "NSW Health",
+          "url": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/PD2026_044.pdf",
+          "version": "PD2026_044",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "CDNA Syphilis SoNG v2.0 (2024); Australian STI Management Guidelines (current online)",
@@ -2093,7 +2168,16 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-1",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -2317,34 +2401,34 @@
         {
           "title": "Guidelines: Mandatory notifications about registered health practitioners",
           "publisher": "Ahpra and National Boards",
-          "url": "https://www.ahpra.gov.au/Notifications/mandatorynotifications/Mandatory-notifications.aspx",
+          "url": "https://www.ahpra.gov.au/documents/default.aspx?chksum=YMVsT2Py%2BC0erSWK0OqAhg%3D%3D&dbid=AP&record=WD20%2F29515",
           "version": "2020 (current)",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Mandatory reporting and managing concerns about registered health practitioners",
+          "title": "Mandatory notifications",
           "publisher": "Ahpra",
-          "url": "https://www.ahpra.gov.au/Notifications/Mandatory-reporting.aspx",
+          "url": "https://www.ahpra.gov.au/Notifications/mandatorynotifications/Mandatory-notifications.aspx",
           "version": "online, current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Good medical practice: a code of conduct for doctors in Australia (doctors' health; concerns about colleagues)",
           "publisher": "Medical Board of Australia",
-          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct",
+          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
           "version": "2020",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Open Disclosure Framework",
           "publisher": "Australian Commission on Safety and Quality in Health Care",
           "url": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Australian-Open-Disclosure-Framework.pdf",
           "version": "June 2026 (revises the 2014 framework)",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Ahpra Guidelines for mandatory notifications 2020 (current); Medical Board code 2020",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
@@ -2353,7 +2437,16 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-1",
         "panel:stamps-examiner",
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -2590,29 +2683,29 @@
       ],
       "sources": [
         {
-          "title": "Patient Blood Management Guideline for Adults with Critical Bleeding",
+          "title": "Blood management for adults with critical bleeding",
           "publisher": "National Blood Authority",
-          "url": "https://blood.gov.au/patient-blood-management-guideline-adults-critical-bleeding",
-          "version": "2023",
-          "accessed": ""
+          "version": "1.4, November 2023",
+          "url": "https://www.blood.gov.au/sites/default/files/documents/2024-06/pbm-guideline-adults-with-critical-bleeding.pdf",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Trauma clinical practice guidelines (NSW Institute of Trauma and Injury Management)",
-          "publisher": "Agency for Clinical Innovation, NSW Health",
-          "url": "",
-          "version": "current",
-          "accessed": ""
+          "title": "Traumatic haemorrhagic shock management: quick reference",
+          "publisher": "NSW Agency for Clinical Innovation",
+          "version": "Online edition",
+          "url": "https://aci.health.nsw.gov.au/networks/trauma/resources/traumatic-haemorrhagic-shock",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Patient blood management guideline for adults with critical bleeding (Med J Aust 2024;220(4))",
+          "title": "Patient blood management guideline for adults with critical bleeding",
           "publisher": "Medical Journal of Australia",
-          "url": "https://www.mja.com.au/journal/2024/220/4/patient-blood-management-guideline-adults-critical-bleeding",
           "version": "2024",
-          "accessed": ""
+          "url": "https://www.mja.com.au/journal/2024/220/4/patient-blood-management-guideline-adults-critical-bleeding",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "NBA Critical Bleeding Guideline 2023",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -2624,7 +2717,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -2863,29 +2965,29 @@
       ],
       "sources": [
         {
-          "title": "The 2020 Australian guideline for prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease (3rd edition)",
-          "publisher": "RHDAustralia (Menzies School of Health Research)",
-          "url": "https://rhdaustralia.org.au/arf-rhd-guideline",
-          "version": "3rd edition, 2020 (with later digital updates)",
-          "accessed": ""
+          "title": "Australian guideline on acute rheumatic fever and rheumatic heart disease",
+          "publisher": "RHDAustralia, Menzies School of Health Research",
+          "version": "3rd edition, August 2025 update",
+          "url": "https://rhdaustralia.org.au/arf-rhd-guidelines/",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "2020 Australian guideline for prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease (summary)",
+          "title": "Acute rheumatic fever and rheumatic heart disease: 2020 Australian guideline summary",
           "publisher": "Medical Journal of Australia",
-          "url": "https://www.mja.com.au/journal/2021/214/5/2020-australian-guideline-prevention-diagnosis-and-management-acute-rheumatic",
           "version": "2021",
-          "accessed": "2026-12-18"
+          "url": "https://www.mja.com.au/journal/2021/214/5/2020-australian-guideline-prevention-diagnosis-and-management-acute-rheumatic",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "National Healthy Skin Guideline for the prevention, treatment and public health control of impetigo, scabies, crusted scabies and tinea",
-          "publisher": "Telethon Kids Institute and partners",
-          "url": "",
-          "version": "current edition",
-          "accessed": ""
+          "title": "Healthy Skin Program: Community control of scabies, skin sores, tinea and crusted scabies",
+          "publisher": "NT Health",
+          "version": "Online guideline",
+          "url": "https://health.nt.gov.au/media/pdf/phu/healthy-skin-program-nt-health-guideline.PDF",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "RHDAustralia 2020 ARF/RHD guideline, 3rd edition",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-aboriginal-pophealth"
@@ -2895,7 +2997,16 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-1",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -3126,43 +3237,50 @@
       ],
       "sources": [
         {
-          "title": "Contraception: an Australian clinical practice handbook",
-          "publisher": "Family Planning NSW, Family Planning Queensland, Family Planning Victoria",
-          "url": "",
-          "version": "5th edition, 2023",
-          "accessed": ""
+          "title": "Emergency contraception (after sex)",
+          "publisher": "Sexual Health Victoria",
+          "version": "Online edition",
+          "url": "https://www.shvic.org.au/for-you/contraception/emergency-contraception/",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Age of consent laws in Australia (resource sheet)",
-          "publisher": "Australian Institute of Family Studies, Child Family Community Australia",
-          "url": "https://aifs.gov.au/resources/resource-sheets/age-consent-laws-australia",
-          "version": "current online version",
-          "accessed": ""
+          "title": "Age of consent laws in Australia",
+          "publisher": "Australian Institute of Family Studies",
+          "version": "Online edition",
+          "url": "https://aifs.gov.au/age-of-consent-laws",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Mandatory reporting of child abuse and neglect (resource sheet)",
-          "publisher": "Australian Institute of Family Studies, Child Family Community Australia",
-          "url": "https://aifs.gov.au/resources/resource-sheets/mandatory-reporting-child-abuse-and-neglect",
-          "version": "current online version",
-          "accessed": ""
+          "title": "Mandatory reporting of child abuse and neglect",
+          "publisher": "Australian Institute of Family Studies",
+          "version": "Online edition",
+          "url": "https://aifs.gov.au/mandatory-reporting",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Notifiable Data Breaches scheme",
+          "title": "When to report a data breach",
           "publisher": "Office of the Australian Information Commissioner",
-          "url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches",
-          "version": "current online version",
-          "accessed": ""
+          "version": "Online edition",
+          "url": "https://www.oaic.gov.au/privacy/notifiable-data-breaches/when-to-report-a-data-breach",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Medicare and My Health Record information for young people aged 14 and over",
-          "publisher": "Services Australia and Australian Digital Health Agency",
-          "url": "",
-          "version": "current online version",
-          "accessed": ""
+          "title": "Access or create a child's record",
+          "publisher": "Australian Digital Health Agency",
+          "version": "Online edition",
+          "url": "https://www.digitalhealth.gov.au/initiatives-and-programs/my-health-record/getting-started/access-or-create-a-childs-record",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Understand your Medicare statements",
+          "publisher": "Services Australia",
+          "version": "Online edition",
+          "url": "https://www.servicesaustralia.gov.au/understand-your-medicare-statements?context=60092",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Australian contraception handbook 5th edition (2023); state consent and child protection legislation as at December 2026",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -3172,7 +3290,16 @@
         "panel:educator-psychometrician",
         "panel:redteam-clinical-1",
         "panel:stamps-examiner",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -3398,29 +3525,36 @@
       ],
       "sources": [
         {
-          "title": "Snakebite in Australia: a practical approach to diagnosis and treatment (Med J Aust 2013;199(11))",
+          "title": "Snakebite in Australia: a practical approach to diagnosis and treatment",
           "publisher": "Medical Journal of Australia",
-          "url": "https://www.mja.com.au/journal/2013/199/11/snakebite-australia-practical-approach-diagnosis-and-treatment",
           "version": "2013",
-          "accessed": ""
+          "url": "https://www.mja.com.au/journal/2013/199/11/snakebite-australia-practical-approach-diagnosis-and-treatment",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "The Australian Snakebite Project, 2005-2015 (ASP-20) (Med J Aust 2017;207(3))",
+          "title": "The Australian Snakebite Project, 2005-2015 (ASP-20)",
           "publisher": "Medical Journal of Australia",
-          "url": "https://www.mja.com.au/journal/2017/207/3/australian-snakebite-project-2005-2015-asp-20",
           "version": "2017",
-          "accessed": ""
+          "url": "https://www.mja.com.au/journal/2017/207/3/australian-snakebite-project-2005-2015-asp-20",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Snake and spider bite clinical tools",
-          "publisher": "Emergency Care Institute, Agency for Clinical Innovation, NSW Health",
-          "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/clinical-tools/snake-spider-bite",
-          "version": "current",
-          "accessed": ""
+          "title": "Snake and spider bite",
+          "publisher": "Emergency Care Institute, NSW Agency for Clinical Innovation",
+          "version": "Online edition",
+          "url": "https://aci.health.nsw.gov.au/networks/eci/clinical/tools/snake-spider-bite",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Clinical Practice Guidelines: Snakebite",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "version": "Online edition",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Snakebite/",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Isbister et al. MJA 2013 with ASP-20 2017",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -3432,7 +3566,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -3663,36 +3806,36 @@
       ],
       "sources": [
         {
-          "title": "COPD-X Plan: Australian and New Zealand guidelines for the management of chronic obstructive pulmonary disease",
+          "title": "COPD-X Plan: palliative and supportive care",
           "publisher": "Lung Foundation Australia",
-          "url": "https://copdx.org.au",
-          "version": "current online version",
-          "accessed": ""
+          "version": "2.77, December 2024",
+          "url": "https://copdx.org.au/wp-content/uploads/2025/05/COPD-X-V2.77_FINAL_2025-05-09.pdf",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Advance Care Planning Australia",
+          "title": "What is advance care planning?",
           "publisher": "Advance Care Planning Australia",
-          "url": "https://www.advancecareplanning.org.au",
-          "version": "online, current",
-          "accessed": ""
+          "version": "Online edition",
+          "url": "https://www.advancecareplanning.org.au/understand-advance-care-planning/what-is-advance-care-planning",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "End of Life Law for Clinicians: voluntary assisted dying",
+          "title": "End of Life Law in Australia: voluntary assisted dying",
           "publisher": "Queensland University of Technology",
-          "url": "https://end-of-life.qut.edu.au",
-          "version": "online, current",
-          "accessed": ""
+          "version": "Online edition",
+          "url": "https://end-of-life.qut.edu.au/assisteddying",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Voluntary assisted dying: upcoming changes (Victoria)",
+          "title": "Upcoming changes to voluntary assisted dying",
           "publisher": "Department of Health, Victoria",
-          "url": "https://health.vic.gov.au/voluntary-assisted-dying/upcoming-changes",
           "version": "2026",
-          "accessed": ""
+          "url": "https://www.health.vic.gov.au/voluntary-assisted-dying/upcoming-changes",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "COPD-X Plan (current online version, 2026)",
-      "review_by": "2027-04-01",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
@@ -3701,7 +3844,16 @@
         "panel:redteam-clinical-2",
         "panel:legal-integrity",
         "panel:stamps-examiner",
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -3809,7 +3961,7 @@
           ],
           "model_answer": [
             {
-              "point": "Tells the receptionist in plain words: avoid exposure now (work away from the car park and animal areas, or from home), she cannot be vaccinated while pregnant, and any fever means same-day review. If infected in pregnancy: trimethoprim+sulfamethoxazole 160/800 mg twice daily until 32 weeks of gestation (CDNA), with folic acid, under infectious diseases and obstetric advice, then serological follow-up in pregnancy and postpartum because pregnancy is a risk factor for persistent infection.",
+              "point": "Tells the receptionist in plain words: avoid exposure now (work away from the car park and animal areas, or from home), Q fever vaccination is not routinely recommended during pregnancy, and any fever means same-day review. If infected in pregnancy: trimethoprim+sulfamethoxazole 160/800 mg twice daily until 32 weeks of gestation (CDNA), with folic acid, under infectious diseases and obstetric advice, then serological follow-up in pregnancy and postpartum because pregnancy is a risk factor for persistent infection.",
               "tier": "essential"
             },
             {
@@ -3821,7 +3973,7 @@
               "tier": "essential"
             },
             {
-              "point": "Vaccination rules: for people aged 15 or over at occupational risk; pre-vaccination history, serology and a skin test read at about 7 days by a trained provider; vaccinate only if all are negative, because vaccinating a sensitised person can cause severe reactions; non-immune workers stay out of at-risk work until at least 15 days after vaccination (CDNA); not in pregnancy; recorded on the Australian Immunisation Register.",
+              "point": "Vaccination rules: for people aged 15 or over at occupational risk; pre-vaccination history, serology and a skin test read at about 7 days by a trained provider; vaccinate only if all are negative, because vaccinating a sensitised person can cause severe reactions; non-immune workers stay out of at-risk work until at least 15 days after vaccination (CDNA); not routinely recommended during pregnancy; recorded on the Australian Immunisation Register.",
               "tier": "essential"
             },
             {
@@ -3846,9 +3998,9 @@
             }
           ],
           "rural_management_rubric": {
-            "0-2": "Vaccinates workers without pre-screening; or recommends vaccination to the pregnant receptionist; or does nothing because it is the employer's problem.",
+            "0-2": "Vaccinates workers without pre-screening; or recommends routine vaccination to the pregnant receptionist; or does nothing because it is the employer's problem.",
             "3": "Knows screening is needed and advises the receptionist safely, but has no workable local plan for screening (trained provider, vaccine supply, two visits a week apart) or no plan for the visa workers.",
-            "4-5": "Tells the receptionist to avoid exposure, that the vaccine is not used in pregnancy, and to report any fever (treated with trimethoprim+sulfamethoxazole until 32 weeks with folic acid under specialist advice); joins a public health unit-led response with the employer's duty named; screening by history, serology and a skin test read at about 7 days, vaccinating only if all are negative, with non-immune workers off at-risk work until at least 15 days after vaccination.",
+            "4-5": "Tells the receptionist to avoid exposure, that vaccination is not routinely recommended during pregnancy, and to report any fever (treated with trimethoprim+sulfamethoxazole until 32 weeks with folic acid under specialist advice); joins a public health unit-led response with the employer's duty named; screening by history, serology and a skin test read at about 7 days, vaccinating only if all are negative, with non-immune workers off at-risk work until at least 15 days after vaccination.",
             "6-7": "As for 4-5, plus warns about windborne spread to the town and gives workers a choice of where to be screened (on site, the Medical Centre or CDAHS), and proposes screening before start written into labour-hire contracts."
           }
         },
@@ -3930,28 +4082,28 @@
       "sources": [
         {
           "title": "Q fever: CDNA National Guidelines for Public Health Units",
-          "publisher": "Communicable Diseases Network Australia, Australian Government Department of Health",
-          "url": "https://www.health.gov.au/sites/default/files/documents/2020/02/q-fever-cdna-national-guidelines-for-public-health-units.pdf",
-          "version": "Version 1.0, endorsed April 2018",
-          "accessed": "2026-12-18"
+          "publisher": "Australian Centre for Disease Control",
+          "version": "November 2018",
+          "url": "https://www.cdc.gov.au/resources/publications/q-fever-cdna-national-guidelines-public-health-units?language=en",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Immunisation Handbook: Q fever",
-          "publisher": "Australian Technical Advisory Group on Immunisation, Australian Government Department of Health",
-          "url": "https://immunisationhandbook.health.gov.au/",
-          "version": "current online edition",
-          "accessed": ""
+          "publisher": "Australian Technical Advisory Group on Immunisation",
+          "version": "Online edition",
+          "url": "https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/q-fever",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Model Work Health and Safety Regulations (notifiable incidents)",
+          "title": "Model WHS Regulations",
           "publisher": "Safe Work Australia",
-          "url": "",
-          "version": "current model regulations",
-          "accessed": ""
+          "version": "Online edition",
+          "url": "https://www.safeworkaustralia.gov.au/doc/model-whs-regulations",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "CDNA Q fever SoNG v1.0 (2018); Australian Immunisation Handbook (current online)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-aboriginal-pophealth"
@@ -3962,13 +4114,22 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-2",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
       "pitfalls": [
         "Withholds doxycycline until serology returns in a clearly suspected case. [caps Q1 rural management]",
-        "Vaccinates without pre-vaccination serology and skin testing, or recommends vaccination in pregnancy. [caps Q2 rural management]",
+        "Vaccinates without pre-vaccination serology and skin testing, or recommends routine vaccination in pregnancy. [caps Q2 rural management]",
         "Gives the employer names or results without consent. [caps Q3 rural management and communication]",
         "Ignores a new murmur after Q fever or signs Brodie fit without investigating it. [caps Q3 rural management]"
       ]
@@ -4194,29 +4355,29 @@
       ],
       "sources": [
         {
-          "title": "Guideline for the prophylactic use of Rh D immunoglobulin in pregnancy care",
+          "title": "Rh D immunoglobulin prophylaxis in pregnancy care: guideline summary",
           "publisher": "National Blood Authority",
+          "version": "2024",
           "url": "https://www.blood.gov.au/sites/default/files/documents/2024-07/Guideline%20summary.pdf",
-          "version": "2021, republished 2024",
           "accessed": "2026-12-19"
         },
         {
           "title": "Queensland Clinical Guideline: Early pregnancy loss",
           "publisher": "Queensland Health",
-          "url": "https://www.health.qld.gov.au/qcg",
-          "version": "current edition",
-          "accessed": ""
+          "version": "Amended August 2025",
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0033/139947/g-epl.pdf",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Primary Clinical Care Manual",
           "publisher": "Queensland Health and Royal Flying Doctor Service",
-          "url": "",
-          "version": "current edition",
-          "accessed": ""
+          "version": "12th edition, 2025",
+          "url": "https://www.health.qld.gov.au/clinical-practice/guidelines-procedures/clinical-resources/rural-and-remote-health-clinical-resources/primary-clinical-care-manual",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "NBA Rh D immunoglobulin guideline (2021, republished 2024); QCG Early pregnancy loss (current)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -4227,7 +4388,16 @@
         "panel:educator-psychometrician",
         "panel:cultural-safety",
         "panel:stamps-examiner",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -4447,29 +4617,36 @@
       ],
       "sources": [
         {
-          "title": "Abuse and violence: working with our patients in general practice (the White Book), 5th edition",
+          "title": "Abuse and violence: working with our patients in general practice (White Book)",
           "publisher": "RACGP",
-          "url": "",
-          "version": "5th edition, 2021",
-          "accessed": ""
+          "version": "5th edition, updated April 2022",
+          "url": "https://www.racgp.org.au/getattachment/4ab6102c-67d9-4440-9398-a3ae759164ef/Abuse-and-violence-Working-with-our-consumers-in-general-practice.aspx",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "1800RESPECT: support for health professionals",
-          "publisher": "Australian Government",
-          "url": "https://www.1800respect.org.au",
-          "version": "online, current",
-          "accessed": ""
+          "title": "Professionals",
+          "publisher": "1800RESPECT",
+          "version": "Online edition",
+          "url": "https://1800respect.org.au/professionals",
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Good medical practice: a code of conduct for doctors in Australia (confidentiality; conflicts of interest)",
+          "title": "Good medical practice: a code of conduct for doctors in Australia",
           "publisher": "Medical Board of Australia",
-          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct",
           "version": "2020",
-          "accessed": ""
+          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Management of non-fatal strangulation in general practice",
+          "publisher": "RACGP, Australian Journal of General Practice",
+          "version": "2022",
+          "url": "https://www1.racgp.org.au/getattachment/d0b73b93-f576-49ee-987a-3df6142e9ea8/Management-of-non-fatal-strangulation.aspx",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "RACGP White Book 5th edition 2021",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
@@ -4480,7 +4657,16 @@
         "panel:educator-psychometrician",
         "panel:stamps-examiner",
         "panel:cultural-safety",
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -4712,7 +4898,7 @@
           "publisher": "Stroke Foundation (Australia)",
           "url": "https://informme.org.au/guidelines/living-clinical-guidelines-for-stroke-management",
           "version": "living guideline, current at December 2026",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Intravenous thrombolysis for adult patients with acute ischaemic stroke: Clinical practice guide",
@@ -4722,15 +4908,15 @@
           "accessed": "2026-12-19"
         },
         {
-          "title": "Update on the living guidelines for stroke care (Med J Aust 2022;216(9))",
+          "title": "Update to living guidelines for stroke care",
           "publisher": "Medical Journal of Australia",
           "url": "https://www.mja.com.au/journal/2022/216/9/update-living-guidelines-stroke-care",
           "version": "2022",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Stroke Foundation Living Clinical Guidelines for Stroke Management (current at December 2026)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -4742,7 +4928,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -4985,32 +5180,32 @@
           "publisher": "National Health and Medical Research Council",
           "url": "https://www.nhmrc.gov.au/about-us/publications/infant-feeding-guidelines-information-health-workers",
           "version": "2012",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Mental Health Care in the Perinatal Period: Australian Clinical Practice Guideline",
           "publisher": "Centre of Perinatal Excellence (COPE)",
-          "url": "",
+          "url": "https://www.cope.org.au/wp-content/uploads/2023/06/COPE_2023_Perinatal_Mental_Health_Practice_Guideline.pdf",
           "version": "2023",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Mandatory reporting of child abuse and neglect (resource sheet)",
           "publisher": "Australian Institute of Family Studies, Child Family Community Australia",
           "url": "https://aifs.gov.au/resources/resource-sheets/mandatory-reporting-child-abuse-and-neglect",
           "version": "current online version",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Immunisation Handbook: Catch-up vaccination",
           "publisher": "Australian Technical Advisory Group on Immunisation",
-          "url": "https://immunisationhandbook.health.gov.au/",
+          "url": "https://immunisationhandbook.health.gov.au/contents/catch-up-vaccination",
           "version": "current digital edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "COPE perinatal mental health guideline (2023); NHMRC Infant Feeding Guidelines (2012)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -5020,7 +5215,16 @@
         "panel:legal-integrity",
         "panel:educator-psychometrician",
         "panel:stamps-examiner",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -5251,25 +5455,25 @@
           "publisher": "NSW Health",
           "url": "https://www1.health.nsw.gov.au/pds/ActivePDSDocuments/GL2015_007.pdf",
           "version": "2015 (NSW guideline, active)",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Acute behavioural disturbance: guidance",
           "publisher": "Safer Care Victoria",
-          "url": "https://www.safercare.vic.gov.au/sites/default/files/2024-06/guidance-acute-behavioural-disturbance-June-2024.docx",
+          "url": "https://www.safercare.vic.gov.au/best-practice-improvement/clinical-guidance/emergency/acute-behavioural-disturbance",
           "version": "June 2024",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Privacy Principles guidelines, Chapter C: permitted general situations (private sector; state health-privacy law applies in public hospitals)",
           "publisher": "Office of the Australian Information Commissioner",
-          "url": "https://www.oaic.gov.au",
+          "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-c-permitted-general-situations",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "NSW Health GL2015_007; Safer Care Victoria ABD guidance 2024",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-emergency"
@@ -5281,7 +5485,16 @@
         "panel:educator-psychometrician",
         "panel:legal-integrity",
         "panel:cultural-safety",
-        "panel:final-clinical-emergency"
+        "panel:final-clinical-emergency",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -5319,7 +5532,7 @@
         "Dialysis options and conservative kidney management",
         "Handover to a nephrologist that keeps a way home open"
       ],
-      "candidate_info": "Saturday, 10 pm, Calder Springs Hospital ED. The Tanners Well remote area nurse has driven in with Arthur Whitby, 61, an Aboriginal man and former rail fettler who lives at Tanners Well with his wife and the three grandchildren they are raising. He has type 2 diabetes, hypertension and chronic kidney disease (eGFR 9 three weeks ago) and is followed by the Ellery renal outreach team. Three months ago the nephrologist recommended preparing for haemodialysis, which would mean moving to Ellery; he declined. He has had a week of nausea, vomiting, itch, breathlessness lying flat and swollen legs. Medicines: insulin glargine, perindopril 10 mg, amlodipine 10 mg, frusemide 40 mg daily, atorvastatin, and spironolactone 25 mg started by a locum 6 weeks ago. Heart rate 62, BP 178/96, respiratory rate 24, SpO2 92% on air, afebrile, GCS 15. Bibasal crackles, oedema to the knees. Point-of-care: K+ 6.9 mmol/L, Na+ 132, HCO3- 13, pH 7.24, glucose 14 mmol/L, Hb 86 g/L. ECG: peaked T waves, QRS 110 ms. Two nurses are on overnight. The Tanners Well road is expected to close for the wet this week.",
+      "candidate_info": "Saturday, 10 pm, Calder Springs Hospital ED. The Tanners Well remote area nurse has driven in with Arthur Whitby, 61, an Aboriginal man and former rail fettler who lives at Tanners Well with his wife and the three grandchildren they are raising. He has type 2 diabetes, hypertension and chronic kidney disease (eGFR 9 three weeks ago) and is followed by the Ellery renal outreach team. Three months ago the nephrologist recommended preparing for haemodialysis, which would mean moving to Ellery; he declined. He has had a week of nausea, vomiting, itch, breathlessness lying flat and swollen legs. Medicines: insulin glargine, perindopril 10 mg, amlodipine 10 mg, furosemide 40 mg daily, atorvastatin, and spironolactone 25 mg started by a locum 6 weeks ago. Heart rate 62, BP 178/96, respiratory rate 24, SpO2 92% on air, afebrile, GCS 15. Bibasal crackles, oedema to the knees. Point-of-care: K+ 6.9 mmol/L, Na+ 132, HCO3- 13, pH 7.24, glucose 14 mmol/L, Hb 86 g/L. ECG: peaked T waves, QRS 110 ms. Two nurses are on overnight. The Tanners Well road is expected to close for the wet this week.",
       "questions": [
         {
           "n": 1,
@@ -5332,15 +5545,15 @@
           ],
           "model_answer": [
             {
-              "point": "Life-threatening hyperkalaemia with ECG changes: resus bay, continuous monitoring, defibrillation pads on with external pacing available (QRS widening, rate 62 on amlodipine); 10% calcium gluconate 30 mL IV over 5 to 10 minutes (or 10% calcium chloride 10 mL via a large vein), repeated if the ECG stays abnormal.",
+              "point": "Treat immediately in resus with continuous ECG monitoring and defibrillation pads. Follow the local emergency protocol. For example, under WACHS give 10 mL of undiluted 10% calcium gluconate into a large vein IV over five minutes. Repeat after five minutes if ECG changes persist or recur.",
               "tier": "essential"
             },
             {
-              "point": "Shifts potassium: short-acting insulin 10 units IV with 50 mL of 50% glucose (5 units is an accepted alternative in advanced CKD), with hourly BGL for at least 4 to 6 hours because hypoglycaemia is common in advanced CKD; nebulised salbutamol 10 to 20 mg.",
+              "point": "Shift potassium under the same protocol. Check BGL before insulin. WACHS uses 10 units of short-acting insulin in 50 mL of 50% glucose IV over 15 minutes (3 to 5 minutes in emergencies) and nebulised salbutamol 10 mg over 10 minutes. Recheck glucose at 15 to 30 minutes and hourly through 12 hours given renal impairment. Provide supplemental glucose infusion for high hypoglycaemia risk unless hyperglycaemic, guided by BGL.",
               "tier": "essential"
             },
             {
-              "point": "Removes the cause and potassium: stops spironolactone and perindopril; IV frusemide 80 to 160 mg for overload and kaliuresis if he passes urine; sodium zirconium cyclosilicate 10 g orally three times daily for up to 48 hours if stocked (or a resin); knows only dialysis removes potassium definitively.",
+              "point": "Stop spironolactone and perindopril. Arrange urgent renal advice and plan for dialysis if consistent with his wishes. Discuss IV furosemide for overload if passing urine and a binder as an adjunct. Neither replaces emergency treatment.",
               "tier": "essential"
             },
             {
@@ -5378,8 +5591,8 @@
           ],
           "rural_management_rubric": {
             "0-2": "Gives no IV calcium despite ECG changes, or gives IV fluids, or leaves contact with renal and retrieval until morning.",
-            "3": "Gives calcium, insulin-glucose with hourly glucose, salbutamol, and stops spironolactone and perindopril, but waits for the repeat potassium before calling renal and retrieval, or treats without telling Arthur what is happening or asking what he wants.",
-            "4-5": "Calcium gluconate 10% 30 mL IV (repeated if the ECG stays wide); insulin 10 units IV with 50 mL of 50% glucose and hourly glucose for 4 to 6 hours, plus salbutamol 10 to 20 mg nebulised; stops spironolactone and perindopril; phones Ellery renal and retrieval tonight; asks Arthur within the first minutes what he wants and who he wants with him.",
+            "3": "Gives calcium, insulin-glucose with glucose checks, salbutamol, and stops spironolactone and perindopril, but waits for the repeat potassium before calling renal and retrieval, or treats without telling Arthur what is happening or asking what he wants.",
+            "4-5": "Gives IV calcium immediately, reassesses ECG and repeats if indicated. Uses protocol-based insulin with glucose and nebulised salbutamol. Checks glucose before treatment, early afterwards and serially for delayed hypoglycaemia in renal failure. Stops spironolactone and perindopril. Calls Ellery renal and retrieval immediately and asks Arthur what he wants and whom to involve.",
             "6-7": "As for 4-5, plus reports the spironolactone with ACE inhibitor prescribing as a no-blame medication incident, and phones his wife early with his permission so she can be part of the decision ahead."
           }
         },
@@ -5513,7 +5726,7 @@
       },
       "at_standard_summary": "Treats life-threatening hyperkalaemia correctly and calls renal and retrieval early while asking Arthur what he wants, assesses capacity and listens to why he fears Ellery, offers short-term dialysis with a real way home, and hands over to the nephrologist with PD, a wet-season plan and conservative care on the table and his wife's needs heard.",
       "learning_points": [
-        "Hyperkalaemia with ECG changes: calcium first, then insulin-glucose with hourly glucose for 4 to 6 hours in CKD, salbutamol, then remove the cause; only dialysis removes potassium definitively.",
+        "Protect the heart with IV calcium. Shift potassium with insulin and glucose plus nebulised salbutamol. WACHS checks glucose before insulin, after 15 to 30 minutes and then hourly through 12 hours in renal impairment. Seek urgent renal advice on potassium removal, including dialysis.",
         "Capacity is decision-specific and presumed; refusal is not incapacity; uraemia fluctuates, so reassess.",
         "Say plainly that going for urgent dialysis need not mean leaving Country for good.",
         "Home PD can work remotely but needs power, water, about 2 weeks of catheter healing and 1 to 2 weeks of training (so interim haemodialysis), supplies before the wet, and a peritonitis plan.",
@@ -5523,27 +5736,41 @@
         {
           "title": "Chronic Kidney Disease (CKD) Management in Primary Care",
           "publisher": "Kidney Health Australia",
-          "url": "",
-          "version": "current edition",
-          "accessed": ""
+          "url": "https://kidney.org.au/wp-content/uploads/2025/11/KHA-CKD-Handbook-5th-Ed-July2024.pdf",
+          "version": "5th edition, July 2024",
+          "accessed": "2026-12-19"
         },
         {
           "title": "KHA-CARI Guideline: Recommendations for culturally safe kidney care in First Nations Australians",
           "publisher": "KHA-CARI",
-          "url": "",
+          "url": "https://www.cariguidelines.org/wp-content/uploads/2022/12/CARI-Indigenous-guidelines-V15.pdf",
           "version": "2022",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "National Safety and Quality Health Service Standards: Partnering with Consumers",
           "publisher": "Australian Commission on Safety and Quality in Health Care",
-          "url": "",
+          "url": "https://www.safetyandquality.gov.au/national-standards/nsqhs-standards/partnering-consumers-standard",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Hyperkalaemia Guideline",
+          "publisher": "WA Country Health Service",
+          "version": "Online edition",
+          "url": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Hyperkalaemia-Guideline.pdf?thn=0",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Furosemide 20 mg/2 mL injection ampoule (ARTG 12404)",
+          "publisher": "Therapeutic Goods Administration",
+          "version": "ARTG entry",
+          "url": "https://www.tga.gov.au/resources/artg/12404",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Kidney Health Australia CKD Management in Primary Care (current edition); KHA-CARI culturally safe kidney care 2022",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-aboriginal-pophealth"
@@ -5554,12 +5781,21 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-2",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
       "pitfalls": [
-        "Omits IV calcium for hyperkalaemia with ECG changes, or omits glucose monitoring after insulin. [caps Q1 rural management]",
+        "Omits IV calcium for hyperkalaemia with ECG changes, or omits early or ongoing glucose monitoring after insulin. [caps Q1 rural management]",
         "Continues spironolactone or the ACE inhibitor. [caps Q1 rural management]",
         "Transfers him against his will without a capacity assessment, or discharges him to Tanners Well tonight with no plan. [caps Q2 rural management]",
         "Records Arthur as non-compliant or as refusing treatment without exploring his reasons, speaks over him to his family, or assumes his family or CDAHS speaks for him. [caps communication]"
@@ -5794,59 +6030,68 @@
           "publisher": "Medical Journal of Australia",
           "url": "https://www.mja.com.au/journal/2018/208/3/updated-evidence-based-clinical-practice-guidelines-diagnosis-and-management",
           "version": "2018",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Optimal care pathway for people with melanoma: quick reference guide, 2nd edition",
           "publisher": "Cancer Council Australia",
-          "url": "https://cancer.org.au/assets/pdf/melanoma-quick-reference-guide",
+          "url": "https://www.cancer.org.au/assets/pdf/ocp/melanoma-quick-reference-guide",
           "version": "2nd edition, June 2021",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Diagnosis and management of cutaneous melanoma",
           "publisher": "Australian Journal of General Practice (RACGP)",
           "url": "https://www1.racgp.org.au/ajgp/2020/november/diagnosis-and-management-of-cutaneous-melanoma",
           "version": "2020",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Open Disclosure Framework",
           "publisher": "Australian Commission on Safety and Quality in Health Care",
           "url": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/Australian-Open-Disclosure-Framework.pdf",
           "version": "June 2026 (revises the 2014 framework)",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Open disclosure fact sheet: when and how to do it",
           "publisher": "Australian Commission on Safety and Quality in Health Care",
           "url": "https://www.safetyandquality.gov.au/sites/default/files/2026-06/open-disclosure-fact-sheet-when-and-how-do-it.pdf",
           "version": "2026",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Standards for general practices: follow-up of tests, results and referrals (clinical governance criteria)",
           "publisher": "RACGP",
-          "url": "",
-          "version": "current edition",
-          "accessed": ""
+          "url": "https://www.racgp.org.au/getattachment/ece472a7-9a15-4441-b8e5-be892d4ffd77/Standards-for-general-practices-5th-edition.aspx",
+          "version": "5th edition",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Guidelines: mandatory notifications about registered health practitioners",
           "publisher": "Ahpra and National Boards",
-          "url": "https://www.ahpra.gov.au/Notifications/mandatorynotifications/Mandatory-notifications.aspx",
+          "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Guidelines-for-mandatory-notifications",
           "version": "2020 (current)",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Cancer Council Australia melanoma guidelines (MJA 2018 summary of margins and sentinel node biopsy); Optimal care pathway for melanoma 2nd ed 2021; Australian Open Disclosure Framework 2026",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-mh-medicolegal"
       ],
       "reviewers": [
-        "panel:final-clinical-medicolegal"
+        "panel:final-clinical-medicolegal",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines and the author's own clinical experience; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -6097,22 +6342,22 @@
           "accessed": "2026-12-19"
         },
         {
-          "title": "Recommendations for clinical care guidelines on the management of otitis media in Aboriginal and Torres Strait Islander populations",
+          "title": "Otitis media guidelines for Aboriginal and Torres Strait Islander children",
           "publisher": "Menzies School of Health Research / Australian Government Department of Health",
-          "url": "",
+          "url": "https://otitismediaguidelines.com/resources/Guideline/OtitisMediaGuidelinesforAboriginalchildren_2020.pdf",
           "version": "2020",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Hearing services for Aboriginal and Torres Strait Islander children",
           "publisher": "Hearing Australia",
-          "url": "https://www.hearing.com.au/",
+          "url": "https://www.hearing.com.au/first-nations-services/our-services-for-children",
           "version": "current online version",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Otitis media guidelines for Aboriginal and Torres Strait Islander children, 2020 (MJA summary 2021)",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:rg-obs-paeds"
@@ -6123,7 +6368,16 @@
         "panel:educator-psychometrician",
         "panel:cultural-safety",
         "panel:stamps-examiner",
-        "panel:final-clinical-obs-paeds"
+        "panel:final-clinical-obs-paeds",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -6355,30 +6609,30 @@
         {
           "title": "National Guidelines for Medication-Assisted Treatment of Opioid Dependence",
           "publisher": "Australian Government Department of Health",
-          "url": "",
+          "url": "https://www.health.gov.au/resources/publications/national-guidelines-for-medication-assisted-treatment-of-opioid-dependence",
           "version": "2014",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Long-acting injectable buprenorphine (LAIB) brief guide (NSW Clinical Guidelines: Treatment of Opioid Dependence)",
           "publisher": "NSW Health",
-          "url": "https://health.nsw.gov.au/aod/Publications/buprenorphine-brief-guide.pdf",
+          "url": "https://www.health.nsw.gov.au/aod/Publications/buprenorphine-brief-guide.pdf",
           "version": "2nd edition, June 2024",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Opioid Dependence Treatment (ODT) Program information for prescribers",
-          "publisher": "Pharmaceutical Benefits Scheme, Australian Government Department of Health",
-          "url": "",
-          "version": "from 1 July 2023",
-          "accessed": ""
+          "title": "Opioid Dependency Therapies: session for primary care",
+          "publisher": "Australian Government Department of Health and Aged Care",
+          "url": "https://www.health.gov.au/resources/webinars/opioid-dependency-therapies-session-for-primary-care-30-june-2023",
+          "version": "30 June 2023",
+          "accessed": "2026-12-19"
         },
         {
           "title": "Take Home Naloxone program",
           "publisher": "Australian Government Department of Health",
-          "url": "",
+          "url": "https://www.health.gov.au/our-work/take-home-naloxone-program/about-the-take-home-naloxone-program",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "National MATOD guidelines 2014; NSW buprenorphine brief guide 2024; PBS ODT program from July 2023",
@@ -6393,7 +6647,16 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-2",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
@@ -6635,28 +6898,35 @@
           "publisher": "Pharmaceutical Benefits Scheme, Australian Government Department of Health",
           "url": "https://www.pbs.gov.au/publication/factsheets/pbs-arrangements-natural-disasters-and-emergencies",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
           "title": "Australian Disaster Resilience Handbook: Health and Disaster Management",
           "publisher": "Australian Institute for Disaster Resilience",
-          "url": "",
+          "url": "https://knowledge.aidr.org.au/resources/handbook-health-and-disaster-management/",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Australian Immunisation Handbook: Tetanus; Japanese encephalitis",
+          "title": "Australian Immunisation Handbook: Tetanus",
           "publisher": "Australian Technical Advisory Group on Immunisation, Australian Government Department of Health",
-          "url": "https://immunisationhandbook.health.gov.au/",
+          "url": "https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/tetanus",
           "version": "current online edition",
-          "accessed": ""
+          "accessed": "2026-12-19"
         },
         {
-          "title": "Leptospirosis: CDNA National Guidelines for Public Health Units",
-          "publisher": "Communicable Diseases Network Australia",
-          "url": "",
+          "title": "Australian Immunisation Handbook: Japanese encephalitis",
+          "publisher": "Australian Technical Advisory Group on Immunisation, Australian Government Department of Health",
+          "url": "https://immunisationhandbook.health.gov.au/contents/vaccine-preventable-diseases/japanese-encephalitis",
+          "version": "current online edition",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Leptospirosis control guideline",
+          "publisher": "NSW Health",
+          "url": "https://www.health.nsw.gov.au/Infectious/controlguideline/Pages/leptospirosis.aspx",
           "version": "current",
-          "accessed": ""
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "PBS natural disaster arrangements (current); state emergency management arrangements (state-specific)",
@@ -6670,7 +6940,16 @@
         "panel:legal-integrity",
         "panel:redteam-clinical-2",
         "panel:stamps-examiner",
-        "panel:final-clinical-pophealth"
+        "panel:final-clinical-pophealth",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit",
+        "2026-12-19:AI:panel:examiner",
+        "2026-12-19:AI:panel:educator",
+        "2026-12-19:AI:panel:cultural-safety"
       ],
       "originality": "Written new for Examlet from cited public guidelines; not derived from any ACRRM/RACGP assessment, mock, study-group material, recall or worked example.",
       "status": "reviewed",
