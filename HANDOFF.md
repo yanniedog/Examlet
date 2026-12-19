@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in PR #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/scenario-references`. Review all 24 scenarios, add specific references and access dates, and update four scenarios and their public errata. Enforce source completeness in the build. Open for review. No merge or deployment. |
+| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/reference-gate`. Reject missing source metadata, invalid access dates and non-specific or unsafe URLs across all three banks during build. Continue periodic live link checks. Open for review. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/reference-gate` (P0.2). Reject missing source metadata, invalid access dates and non-specific or unsafe URLs across all three banks during build.
 
 - `codex/scenario-references` (P0.2). Review all 24 scenarios, add specific references and access dates, and update four scenarios and their public errata.
 
