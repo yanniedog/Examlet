@@ -21,7 +21,7 @@ test('signed out with auth enabled: landing preview stays open, practice and sha
   await mockAuth(page, { enabled: true, user: null });
 
   await page.goto('/');
-  await expect(page.locator('.nav .auth-link')).toHaveText('Sign in');
+  await expect(page.locator('.nav .auth-link')).toHaveText('Sign in or join');
   await expect(page.locator('.nav .auth-link')).toHaveAttribute('href', /\/login\?next=/);
   for (let i = 0; i < 5; i += 1) {
     await expect(page.locator('.question .stem')).toBeVisible();
@@ -81,4 +81,39 @@ test('signed in with auth enabled: practice unlocks, header shows user and sign 
   await expect.poll(() => logoutReq !== null).toBe(true);
   expect(logoutReq.method()).toBe('POST');
   expect(logoutReq.headers()['content-type']).toContain('application/json');
+});
+
+test('one mobile account link keeps the return destination and offers both options', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await mockAuth(page, { enabled: true, user: null });
+  await page.goto('/akt');
+  await page.getByLabel('Open menu').click();
+  const account = page.locator('[data-auth-menu] a');
+  await expect(account).toHaveText('Sign in or join');
+  await expect(page.locator('.menu-panel a[href="/founding"]')).toHaveCount(0);
+  await account.click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fakt$/);
+  await expect(page.locator('[data-founding-form]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeDisabled();
+  await page.locator('#login-adult').check();
+  await page.route('**/api/auth/google**', route => route.fulfill({ body: 'ok' }));
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page).toHaveURL(/google\?next=%2Fakt$/);
+});
+
+test('Google from Join free returns to the form without granting consent', async ({ page }) => {
+  const auth = { enabled: true, user: null };
+  await mockAuth(page, auth);
+  await page.route('**/api/auth/google**', route => {
+    auth.user = { email: 'member@example.com', name: 'Member' };
+    const next = new URL(route.request().url()).searchParams.get('next');
+    return route.fulfill({ status: 302, headers: { location: next } });
+  });
+  await page.goto('/founding');
+  await page.locator('#login-adult').check();
+  await page.getByRole('button', { name: 'Sign in with Google' }).click();
+  await expect(page).toHaveURL(/\/login#membership$/);
+  await expect(page.locator('#f-email')).toHaveValue('member@example.com');
+  await expect(page.locator('[data-founding-form] input:checked')).toHaveCount(0);
+  await expect(page.locator('[data-founding-form] button')).toBeEnabled();
 });
