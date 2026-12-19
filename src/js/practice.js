@@ -477,7 +477,27 @@ async function mount(root) {
 }
 
 async function renderHub(root) {
-  const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
+  const [bank, site] = await Promise.all([getData('akt-items'), getData('site')]);
+  // Local progress must not wait for the account request.
+  let auth;
+  let previous;
+  const refresh = () => {
+    previous = showProgress(root, bank, site, auth, previous);
+  };
+  refresh();
+  window.addEventListener('storage', event => {
+    if (event.key === null || event.key === 'examlet:v1:akt-history') refresh();
+  });
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+  auth = await getAuth();
+  refresh();
+}
+
+function showProgress(root, bank, site, auth, previous) {
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
   const activeIds = new Set(bank.items.map((i) => i.id));
@@ -487,7 +507,11 @@ async function renderHub(root) {
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
-  const signInCard = auth.enabled && !auth.user
+  const needsSignIn = Boolean(auth?.enabled && !auth.user);
+  const summary = [answered, correct, days, due, unseen, needsSignIn].join('|');
+  if (summary === previous) return previous;
+  const focused = root.querySelector(':focus');
+  const signInCard = needsSignIn
     ? el('div', { class: 'card auth-gate' },
       el('p', { class: 'muted', text: 'Sign in with Google to unlock full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
       el('div', { class: 'row' }, googleButton('Sign in with Google', '/akt', 'btn btn-google')))
@@ -507,6 +531,8 @@ async function renderHub(root) {
         due + unseen > 0
           ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
           : el('p', { class: 'status status-good', text: 'All caught up for today.' })))));
+  if (focused) root.querySelector(focused.tagName === 'A' ? 'a' : 'button')?.focus({ preventScroll: true });
+  return summary;
 }
 
 const root = document.querySelector('[data-practice]');

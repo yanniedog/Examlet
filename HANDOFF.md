@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+AKT practice progress (#36 and #49). The daily plan loads independently of the account check and updates after practice in another tab. Shadow reservations and release timing remain separate.
+
 Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Retry refreshes the header and account together. The newest lookup takes precedence. Joining still requires separate consent and submission. After state validation, cancelled sign-in retains the destination for retry under [ADR-0012](docs/decisions/ADR-0012-account-retry.md). The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
 
 AKT review coverage (20 Dec 2026). #74 landed as ac95baa. The exam review test checks every published option against its source after submission. This covers presentation only. The separate #35 stack remains intact.

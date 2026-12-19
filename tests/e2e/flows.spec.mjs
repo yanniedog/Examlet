@@ -169,6 +169,23 @@ test('API errors are JSON with a code and message', async ({ request }) => {
   expect(body.error.message.length).toBeGreaterThan(0);
 });
 
+test('AKT plan updates when practice is completed in another tab', async ({ page, context }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  await page.goto('/akt');
+  const hub = page.locator('[data-akt-hub]');
+  const answered = hub.locator('.card').filter({ hasText: 'Answered on this device' }).locator('.stat');
+  await expect(answered).toHaveText('0');
+  await expect(hub).toContainText(`${items.length} not yet seen`);
+  const practice = await context.newPage();
+  await practice.goto('/practice?mode=tutor&n=1');
+  await expect(practice.locator('.question .stem')).toBeVisible();
+  await practice.keyboard.press('A');
+  await expect(practice.locator('.explain')).toBeVisible();
+  await practice.getByRole('button', { name: 'Finish' }).click();
+  await expect(answered).toHaveText('1');
+  await expect(hub).toContainText(`${items.length - 1} not yet seen`);
+});
+
 test('daily plan with nothing due shows a finished state, not an error', async ({ page }) => {
   await page.goto('/akt');
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
