@@ -10,7 +10,7 @@ const body = 'Agent: claude/opus-5.5\nRoadmap: P0.3\n';
 const log = { filename: 'docs/PROGRESS_LOG.md', status: 'modified', deletions: 0 };
 const bank = (n, tweak = {}) => JSON.stringify({ items: Array.from({ length: n }, (_, i) => ({ id: `akt-${i}`, stem: tweak[i] || `s${i}` })) });
 const run = (over) => evaluate({ body, branch: 'claude/x', files: [log], trust, roadmap, head: {}, base: {}, ...over });
-const adr = (paths, extra = '') => `---\nid: ADR-0099\nstatus: accepted\npaths: [${paths.join(', ')}]\n${extra}---\n`;
+const adr = (paths, extra = '') => `---\nid: ADR-0099\nstatus: accepted\nproposer: codex/test\npaths: [${paths.join(', ')}]\n${extra || 'jay_required: false\n'}---\n## Review\n| A | EC | approve | Yes |\n| B | RT | approve | Yes |\n`;
 
 test('globs', () => {
   assert.ok(globToRegExp('.github/**').test('.github/workflows/ci.yml'));
@@ -76,7 +76,7 @@ test('content: removals, floor, the 25-item cap and the Review section', () => {
 
 test('progress log line is required, except for Jay', () => {
   assert.ok(run({ files: [] }).errors.some((e) => e.startsWith('RB-1.8')));
-  assert.deepEqual(run({ files: [], branch: 'jay/x', body: '' }).errors.filter((e) => !e.startsWith('RB-0.9')), []);
+  assert.deepEqual(run({ files: [], branch: 'jay/x', isOwner: true, body: 'Agent: jay/owner\nRoadmap: M' }).errors.filter((e) => !e.startsWith('RB-0.9')), []);
 });
 
 test('rulebook edits must raise its version', () => {
@@ -86,4 +86,47 @@ test('rulebook edits must raise its version', () => {
   const head = { [a]: adr([p]), [p]: 'Version: 1.0.0\n' };
   assert.ok(run({ files, head, base: { [p]: 'Version: 1.0.0\n' } }).errors.some((e) => e.startsWith('RB-9.1')));
   assert.deepEqual(run({ files, head: { ...head, [p]: 'Version: 1.1.0\n' }, base: { [p]: 'Version: 1.0.0\n' } }).errors, []);
+});
+
+test('accepted decisions require two distinct, independent approvals and no rejection', () => {
+  const a = 'docs/decisions/ADR-0099-x.md';
+  const valid = adr(['wrangler.toml']);
+  const files = [log, { filename: a, status: 'added' }, { filename: 'wrangler.toml', status: 'modified' }];
+  for (const md of [valid.split('## Review')[0], valid.replace('| B |', '| A |'),
+    valid.replace('| B |', '| codex/test |'), valid + '| C | DS | reject | No |\n']) {
+    const result = run({ files, head: { [a]: md } });
+    assert.ok(result.errors.some((e) => e.startsWith('RB-9.2')));
+    assert.ok(result.errors.some((e) => e.includes('wrangler.toml')));
+  }
+});
+
+test('one roadmap item, complete header fields, exact tool and owner identity', () => {
+  for (const bad of ['Agent:\nRoadmap: M', 'Agent: claudex/a\nRoadmap: M', 'hello\n' + body,
+    body + 'Roadmap: M', body.trim() + ' P0.2']) assert.ok(run({ body: bad }).errors.length);
+  assert.deepEqual(run({ body: 'Agent: claude/test\nRoadmap: P1.1' }).errors, []);
+  assert.equal(run({ branch: 'jay/x', body: 'Agent: jay/owner\nRoadmap: M' }).autoMergeOk, false);
+});
+
+test('renames cannot drop tests, and probation branches cannot touch banks', () => {
+  assert.ok(run({ files: [log, { filename: 'old.txt', previous_filename: 'tests/unit/foo.mjs', status: 'renamed' }] })
+    .errors.some((e) => e.startsWith('RB-0.6')));
+  assert.ok(run({ files: [log, { filename: 'content/akt/items.json' }], branch: 'antigravity/x' })
+    .errors.some((e) => e.startsWith('RB-1.16')));
+});
+
+test('an exception for a different bank does not waive the cap', () => {
+  const a = 'docs/decisions/ADR-0099-x.md', p = 'content/akt/items.json', q = 'content/kfp/items.json';
+  const files = [log, ...[a, p, q].map((filename) => ({ filename, status: 'modified' }))];
+  const base = { [p]: bank(138), [q]: bank(36) };
+  const head = { [a]: adr([q]), [p]: bank(164), [q]: bank(37) };
+  assert.ok(run({ files, base, head }).errors.some((e) => e.includes('limit is 25')));
+});
+
+test('PR file listings must be complete and belong to the same revision', async () => {
+  const { checkSnapshot } = await import('../../scripts/governance/check-pr.mjs');
+  const pr = { state: 'open', head: { sha: 'x' }, base: { sha: 'b' }, changed_files: 1 };
+  checkSnapshot(pr, pr, [log]);
+  assert.throws(() => checkSnapshot(pr, { ...pr, head: { sha: 'different' } }, [log]));
+  assert.throws(() => checkSnapshot(pr, { ...pr, body: 'edited' }, [log]));
+  assert.throws(() => checkSnapshot(pr, pr, []));
 });

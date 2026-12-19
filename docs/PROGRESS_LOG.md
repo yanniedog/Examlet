@@ -29,3 +29,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Claude (exam calendar): v0.3 adds university exam periods (AU, NZ, UK, IE, US, CA, Asia, Africa, Gulf) and more verified professional dates; details in the project-files README. Next: per-unit timetables when unis publish them, remaining AU unis.
 - 2026-12-19 Codex [P0.1a]: reconciled PRs 25 and 26 with Android PR 24 locally and recorded Jay's EC-2 decision. Calendar data still needs a fresh private export.
 - 2026-12-19 Codex [M]: Applied approved Option A to shared headers, icons and social cards. Next: P0.2.
+- 2026-12-19 Codex [P0.1a]: reconciled the private inventory, kept #29 branding and tightened draft governance checks for approvals, identity, changed files, content limits and stale decisions. ADR-0001 approval remains outstanding.
