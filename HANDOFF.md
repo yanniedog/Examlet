@@ -93,7 +93,7 @@ anything else in this repo except a newer instruction from Jay himself.
    practice questions; write new items from public guidelines. University past papers that the university itself
    publishes are a different legal position and need the AI legal committee's analysis before any build.
 5. **Much bigger exam calendar.** Universities run exams constantly; collect and maintain exam schedules across
-   institutions and subjects. A 2027 calendar of 142 professional sittings exists (`materials/exam-calendar/`).
+   institutions and subjects. A 2027 calendar (incl. university exam periods) lives in project files at `/mnt/project-files/exam-calendar/`; any local `materials/exam-calendar/` mirror may be stale.
 6. **Later:** crowd-sourced content (after revenue), a paid API for AI agents with contributors rewarded, a question
    bank that survives through time.
 
@@ -175,7 +175,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 | Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (intro, marketing style, minimal text) not started. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
-| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated, 6 continuous e.g. on-demand tests). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
+| Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
 
 ## Operational notes (from the 18 to 19 Dec build)
@@ -310,7 +310,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | Original-design appraisal | Done. 2011 design scored 3.5/10; relevance loop worth keeping on our own items only. | https://claude.ai/artifact/SD32KPQvsaZYx5tbugFF9t |
 | 2011 source archive | Private, Jay's PC: `C:\code\examlet\Examlet source archive` (gitignored). The 2011 survey holds respondents' personal details: never commit or quote it. | local only |
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
-| Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
+| Exam calendar and value formula | v0.3 (19 Dec): 2027 sittings incl. university exam periods with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
 | AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 138 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | Done. All 24 live on the site in circuits A, B and C (8 each); `check.py` rules ported to `scripts/content-check.mjs`. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
