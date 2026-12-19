@@ -24,14 +24,8 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    `content/kfp/items.json`, bank ids kept. Every item passes the per-item long-key rule
    (`tests/standards.json` `content.long_key_cue_margin`: key not more than 10% longer than every distractor). Site-side overrides: `akt-pop-002` sits in the Aboriginal and
    Torres Strait Islander health unit, and `kfp-hae-001`'s topic says "in a woman". Details: `question-bank/STATUS.md`.
-5. **StAMPS bank status:** 24 original scenarios in `/mnt/project-files/stamps/stamps-scenarios.json` (circuits A, B, C;
-   5 rating areas; places Calder Springs, Yellowbox Creek, Tanners Well, CDAHS, replacing the Wattle Creek preview).
-   11 are `reviewed` (shown as "Reviewed by the Examlet expert panel"); 13 are `draft` with `open_issues`:
-   don't show them. Still to revise against `bundles/`: 001, 002, 003, 006, 009, 011, 012, 015, 017, 018, 019, 022
-   (001 has a critical error: tenecteplase age cut-off must be 75+), review the new 021 (melanoma), then a
-   final AI expert-panel pass (no human sign-off step). Rulings: `RULINGS.md`; status: `STATUS.md`.
-   Live on the site since 19 Dec: the 11 reviewed ones (setting profile is split into `summary` + `profile_points`,
-   `critical_errors` shown as `pitfalls`); add more by status, never drafts.
+5. **StAMPS bank status:** ACRRM StAMPS bank: 24 original scenarios set in fictional Calder Springs (/mnt/project-files/stamps, STATUS.md). Written by 4 rural generalist author agents, attacked by 6 reviewer agents, revised under 20 chair rulings (RULINGS.md), then reviewed and fixed by a final clinician panel. 5 scoring areas, max 280, per ACRRM handbook v1.7. Refresh via FINAL.md when a review_by date falls due.
+   On the site as `content/stamps/scenarios.json`: bank `alpha` ships as `reviewed`, `critical_errors` as `pitfalls`, town profile split into `summary` + `profile_points`.
 6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are also on Jay's PC in
    `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map new bank items into the
    existing schemas, keep the bank's own ids, and run `npm test`.
@@ -150,7 +144,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
 | AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 138 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
-| StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
+| StAMPS scenario bank (24 scenarios, Calder Springs) | Done. All 24 live on the site in circuits A, B and C (8 each); `check.py` rules ported to `scripts/content-check.mjs`. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
 | Economics model and legal memo | The working files were lost in a cleanup on 18 Dec. What they decided is in this repo: prices and invariants in `src/economics/pricing.mjs`, legal pages and copy rules in `content/legal/`, quality thresholds in `tests/standards.json`. Rebuild the full model only if needed. | this repo |
 
 ## Hosting decision history
@@ -188,7 +182,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 - [x] KFP practice at `/kfp` (linked from `/akt`): the 36 reviewed select-n cases in `content/kfp/items.json` (bank ids,
       validated in `scripts/content-check.mjs`), select up to N, check, answer and explanation, progress in localStorage.
 - [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
-- [ ] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C).
+- [x] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C): all 24 live in circuits A, B and C.
 - [ ] Email delivery for founding confirmations (free tier only, after first users).
 - [ ] After results (1 Mar 2027): publish the calibration report; run the success test.
 

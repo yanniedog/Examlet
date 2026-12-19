@@ -196,6 +196,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
     .replaceAll('{{item_count}}', String(items.items.length))
     .replaceAll('{{kfp_count}}', String(kfp.items.length))
     .replaceAll('{{scenario_count}}', String(stamps.scenarios.length))
+    .replaceAll('{{circuit_count}}', String(stamps.circuits.length))
     .replaceAll('{{pledge}}', site.pledge_url ? `<a class="btn btn-ghost" data-intent="support" href="${esc(site.pledge_url)}" rel="noopener">Support Examlet</a>` : '');
   if (meta.markdown) body = `<article class="prose narrow">${md(fill(read(meta.markdown)))}</article>`;
   const path = meta.id === 'index' ? '/index' : `/${meta.id}`;

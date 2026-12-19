@@ -20,3 +20,5 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Claude: loaded the full reviewed bank (all 138 AKT, all 36 KFP; new per-item long-key rule, key > 1.10 x longest distractor fails; bank panel evened out akt-der-003 and akt-0051), key hints follow each item's option count, 30+ answers band hint, terms/integrity copy fixes, narrow-phone hub label, HANDOFF tidy. Next: remaining 13 StAMPS scenarios.
 - 2026-12-19 Grok: stopped optional UI nodes rendering as the text "null" on KFP, StAMPS and login by skipping empty children in a shared append helper. Next: ship the fix.
 - 2026-12-19 Grok: merged main into the full bank branch, kept unfinished AKT/KFP sessions when retired ids drop out, and kept hub stats and About labels aligned with the current bank. Next: remaining CI on PR 21.
+- 2026-12-19 Claude: all 24 StAMPS scenarios live in circuits A, B and C; check.py rules ported to content-check.
+- 2026-12-19 Grok: merged main into the full StAMPS branch so circuits A-C keep the shared append helper. Next: remaining CI and review on PR 22.
