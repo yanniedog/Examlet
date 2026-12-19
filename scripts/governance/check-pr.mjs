@@ -65,11 +65,6 @@ export function checkSnapshot(initial, latest, files) {
   }
 }
 
-function section(body, name) {
-  const m = (body || '').match(new RegExp(`^#+[ \\t]*${name}\\b[^\\n]*\\n([\\s\\S]*?)(?=^#+[ \\t]|$(?![\\s\\S]))`, 'mi'));
-  return m ? m[1].trim() : '';
-}
-
 function idsOf(json, list) {
   const arr = JSON.parse(json)[list];
   if (!Array.isArray(arr)) throw new Error(`no "${list}" array`);
@@ -104,14 +99,17 @@ export function evaluate(ctx) {
   const branch = source.ref;
   const body = ctx.latest.body || '';
   const prefix = (branch.split('/')[0] || '').toLowerCase();
-  const tool = Object.hasOwn(trust.tools, prefix) ? trust.tools[prefix] : undefined;
+  const agent = field(body, 'Agent');
+  const alias = prefix === 'feat' || prefix === 'fix';
+  const identity = alias ? agent.split('/')[0].toLowerCase() : prefix;
+  const tool = Object.hasOwn(trust.tools, identity) ? trust.tools[identity] : undefined;
+  const tier = alias && tool ? Math.min(tool.tier, 2) : tool?.tier;
   // Owner exemptions need both the owner's branch prefix and the owner's own GitHub account.
   const owner = prefix === trust.owner_prefix && source.repo.id === target.repo.id && (ctx.latest.user?.login || '').toLowerCase() === trust.owner_login;
   const paths = [...new Set(files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean)))];
   if (ctx.complete !== true) errors.push('RB-1.6: the PR changes more files than the API can list, so it cannot be checked. Split it.');
 
   // RB-1.4 identity fields
-  const agent = field(body, 'Agent');
   const roadmap = field(body, 'Roadmap');
   if (prefix === trust.owner_prefix && !owner) errors.push(`RB-1.4: "${prefix}/" branches are for ${trust.owner_login} only.`);
   if (!owner) {
@@ -119,8 +117,10 @@ export function evaluate(ctx) {
       errors.push('RB-1.4: start with Agent: <tool>/<model> and Roadmap: <id> on separate lines.');
     }
     if (!agent) errors.push('RB-1.4: PR body needs an "Agent: <tool>/<model>" line.');
-    else if (tool && agent.split('/')[0].trim().toLowerCase() !== prefix) errors.push(`RB-1.4: branch prefix "${prefix}/" does not match "Agent: ${agent}".`);
-    if (!tool) notes.push(`Branch prefix "${prefix}/" is not a known tool prefix, so this PR never auto-merges (RB-1.4).`);
+    else if (!alias && tool && agent.split('/')[0].trim().toLowerCase() !== prefix) errors.push(`RB-1.4: branch prefix "${prefix}/" does not match "Agent: ${agent}".`);
+    if (!tool || (alias && identity === trust.owner_prefix)) {
+      errors.push('RB-1.4: use a recognised tool prefix or identify the tool on a feat/ or fix/ branch.');
+    }
   }
 
   // ADRs added or edited in this PR. One counts only with status accepted, at least two approve verdicts and no reject
@@ -148,13 +148,13 @@ export function evaluate(ctx) {
   const banks = trust.content_banks;
   const protectedHit = paths.filter((p) => matchesAny(p, trust.protected_paths));
   for (const p of protectedHit) if (!covered(p)) errors.push(`RB-1.6: ${p} is protected. Add an accepted ADR in docs/decisions/ whose paths: cover it.`);
-  if (protectedHit.length && tool?.tier !== 3) errors.push('RB-1.11: protected paths require a tier 3 tool.');
-  if (prefix === 'antigravity' && paths.some((p) => !/^(src\/(pages|js|css)\/|tests\/|docs\/PROGRESS_LOG\.md$)/.test(p) || matchesAny(p, trust.protected_paths))) {
+  if (protectedHit.length && tier !== 3) errors.push('RB-1.11: protected paths require a tier 3 tool.');
+  if (identity === 'antigravity' && paths.some((p) => !/^(src\/(pages|js|css)\/|tests\/|docs\/PROGRESS_LOG\.md$)/.test(p) || matchesAny(p, trust.protected_paths))) {
     errors.push('RB-1.16: probation branches may only change unprotected UI, tests and the progress log.');
   }
 
   const bankHit = paths.filter((p) => banks[p]);
-  if (tool && tool.tier < 2 && (protectedHit.length || bankHit.length)) {
+  if (tool && tier < 2 && (protectedHit.length || bankHit.length)) {
     errors.push(`RB-1.16: ${prefix}/ is on probation and may not change protected paths or content banks (${[...protectedHit, ...bankHit].join(', ')}), ADR or not.`);
   }
 
@@ -206,6 +206,11 @@ export function evaluate(ctx) {
     if (removed.length) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} removes ${removed.length} item(s) (${removed.slice(0, 5).join(', ')}). Removal needs an accepted ADR covering ${path}.`); }
     if (after.size < cfg.floor) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} would hold ${after.size} items, below the floor of ${cfg.floor}.`); }
     if (byAdr && changed.length > trust.content_max_changed_per_pr) bankException = true;
+    const replaced = changed.filter(id => before.has(id)).length + removed.length;
+    if (before.size && replaced > before.size * 0.2) {
+      if (byAdr) bankException = true;
+      else errors.push(`RB-5.6: more than 20% of ${path} replaced. An accepted ADR is required.`);
+    }
     if (changed.length) notes.push(`${path}: ${changed.length} item(s) added or changed.`);
   }
   if (total > trust.content_max_changed_per_pr && coveredChanged) bankException = true;
@@ -213,13 +218,15 @@ export function evaluate(ctx) {
     errors.push(`RB-5.6: ${capped} items added or changed in banks no ADR covers; the limit is ${trust.content_max_changed_per_pr} per PR. Split it, or add an accepted ADR.`);
   }
   if (changedIds.length) {
-    const review = section(body, 'Review');
-    if (!review) errors.push('RB-5.6: content changed, so the PR body needs a "## Review" section (ids, panel roles, verdicts, sources checked).');
-    else {
-      const missing = changedIds.filter((id) => !review.includes(id));
-      if (missing.length) errors.push(`RB-5.6: the Review section must list every changed id; missing ${missing.slice(0, 8).join(', ')}${missing.length > 8 ? ' …' : ''}.`);
-      if (!/\b(pass|fail|approve|reject|accept)/i.test(review) || !/https?:\/\//.test(review)) errors.push('RB-5.6: the Review section needs a verdict per id and the sources checked (links).');
+    const records = files.filter(f => f.status === 'added' && /^docs\/reviews\/content\/RV-[^/]+\.md$/.test(f.filename));
+    const ids = new Set(records.flatMap(f => (ctx.head[f.filename] || '').match(/[a-zA-Z0-9_-]+/g) || []));
+    const missing = changedIds.filter(id => !ids.has(id));
+    if (missing.length) errors.push(`RB-5.6: missing new review records for ${missing.join(', ')}.`);
+    if (!ctx.head['content/provenance/ledger.json']) {
+      errors.push('RB-5.6: no provenance ledger supplied for the changed bank.');
     }
+    // The proposal does not know the final ledger format or attest reviewer identity.
+    errors.push('RB-5.6: independent verification required for ledger hashes, roles, verdicts and sources per item.');
   }
 
   // RB-9.3 Jay approval: from the ADR's own flag, from the paths it opens, or from a content-bank exception.

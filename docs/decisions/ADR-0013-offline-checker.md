@@ -21,6 +21,12 @@ The caller must independently verify the merge base, document contents, complete
 patches and reviewer identities. Matching text cannot authenticate an approval.
 The proposed path patterns and limits do not change live enforcement.
 
+An offline replay of #26 and #27 flagged the conditional review records.
+The #40 replay reported missing provenance. Item edits always require a
+separate ledger and review check. The proposed branch rules also flag the
+existing draft/ and review/ branch prefixes, including this proposal's own
+review branch. Resolve that policy difference before considering activation.
+
 ## Preserved work
 
 | Original | Extracted here | Remains separate |
