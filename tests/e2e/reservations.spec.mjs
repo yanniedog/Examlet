@@ -60,18 +60,25 @@ test('practice counts refresh even if the account request stalls', async ({ page
   const { items } = await (await page.request.get('/data/akt-items.json')).json();
   site.shadow.reserved_ids = items.slice(0, 50).map(i => i.id);
   await page.route('**/data/site.json*', r => r.fulfill({ json: site }));
+  let accountRequests = 0;
   let release;
   const pending = new Promise(resolve => { release = resolve; });
   await page.route('**/api/auth/me', async r => {
+    accountRequests++;
     await pending;
     await r.abort();
   });
   try {
     await page.clock.setFixedTime(new Date(site.shadow.opens));
     await page.goto('/akt');
+    await expect.poll(() => accountRequests).toBeGreaterThan(0);
+    await expect(page.locator('[data-akt-hub]')).toContainText(`${items.length - 50} not yet seen`);
     await expect(page.locator('[data-practice-count]')).toHaveText(String(items.length - 50));
     await page.clock.setFixedTime(new Date(Date.parse(site.shadow.closes) + 1));
+    const previousRequests = accountRequests;
     await page.reload();
+    await expect.poll(() => accountRequests).toBeGreaterThan(previousRequests);
+    await expect(page.locator('[data-akt-hub]')).toContainText(`${items.length} not yet seen`);
     await expect(page.locator('[data-practice-count]')).toHaveText(String(items.length));
   } finally {
     release();
