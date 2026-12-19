@@ -8,9 +8,9 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Verify the question-first home page (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
-| **Governance** | Adopted 19 Dec: `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The `governance` check will run from main after merge. **Jay: add `governance` as a required check in ruleset 29901292.** |
-| **Updated** | 2026-12-19 by Codex. Local integration of PRs 25 and 26 with main after PR 24. Both PRs still pending on GitHub. |
+| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in draft #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Governance** | Proposed in draft #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
+| **Updated** | 19 Dec 2026, Codex. Draft #27 integrates the #25 and #26 proposals with the approved identity on main (#29). Drafts only. Do not merge or deploy. |
 <!-- BANNER:end -->
 
 ## Jay's instructions (the brief, in his words where it matters)
@@ -62,7 +62,8 @@ anything else in this repo except a newer instruction from Jay himself.
   has to be profitable: users must be willing to pay for what they get.
 - **Not LLM slop.** No generic AI copy, emoji, hedging, filler or caveats. No "LLM chrome" or boilerplate design:
   no hero banners, taglines, feature-grid marketing sections, testimonials-style blocks or stock layouts. Jay does
-  **not** like the current marketing style, the introduction section or the logo: replace them.
+  **not** like the current marketing style, the introduction section or the old pulse logo. Jay approved Option A on 19 Dec 2026.
+  Keep the stepped rabbit and uniform Lato Bold Italic wordmark in `src/brand/`. See `docs/BRAND.md`.
 - **Minimal text.** No endless prose, no bloated descriptions. Every screen focuses on what the user came to do. This
   applies to desktop and mobile.
 - **Unique and innovative.** It should feel like a site nobody has designed before: design, interaction, feel,
@@ -120,13 +121,17 @@ standards with rule ids (`RB-x.y`); **[CI]** rules are enforced, **[CI-planned]*
 anyway. `docs/REVIEW_COMMITTEE.md` says how the planning panel and the independent review committee work, and when
 the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or rulebook version).
 
+## Private material reconciliation
+
+The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed from Claude, 100 matched the previous mirror by path only and 26 screenshots are rendered previews. The newer private calendar has 339 records. All 174 AKT/KFP IDs match this repository. Do not substitute the older 176-item local bank. No clinical changes are implied by the import.
+
 ## Governance status (19 Dec 2026)
 
 - [x] Planning panel (strategy and economics, engagement and learning science, content standards, engineering and
       multi-LLM governance) wrote v0 (PR 23).
 - [x] Independent review committee (users and trust, red team, design and mobile) appraised v0: all "pass with
       conditions". Every finding answered in `docs/reviews/REVIEW-2026-12-19-plan.md`.
-- [x] v1.0.0 adopted by ADR-0001: governance check (`.github/workflows/governance.yml`,
+- [ ] v1.0.0 proposed by ADR-0001: governance check (`.github/workflows/governance.yml`,
       `scripts/governance/check-pr.mjs`, tested in `tests/unit/governance.test.mjs`), auto-merge rules, copy lint,
       PR template, pointer files for Gemini/Antigravity, Cursor and Copilot, content licence.
 - [ ] **Jay:** add `governance` as a required status check in ruleset 29901292 (blocked from the cloud container).
@@ -149,9 +154,9 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 | Workstream | State at pause | Where | Next |
 | --- | --- | --- | --- |
-| Site build | Main through PR 24 has 138 AKT, 36 KFP and 24 StAMPS. PRs 25 and 26 conflicted. Codex reconciled them on a separate branch. | this repo | P0.13 on the follow-up branch opens on the first item, shortens the footer and removes comparison promises. Verify the PRs before release. Legal page identity, logo and wider redesign remain. |
-| Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
-| University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
+| Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. Draft #28 opens directly on AKT, keeps the #29 header and removes premature comparison claims. |
+| Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Manifest added in #29. Next: P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
+| University past-question bank | Private pilot brief, schema, two draft sets, source list and legal reviews recovered. | private project files | No release. The P1 gate and scoped ADR still apply. |
 | Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
 

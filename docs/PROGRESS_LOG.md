@@ -28,4 +28,7 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Claude [P0.1a]: review committee (3 seats) appraised the v0 plan; roadmap and rulebook 1.0.0 adopted by ADR-0001; governance check on pull_request_target from main (fields, protected paths need ADR, tests only grow, content delta vs main, progress log, rulebook version) now owns auto-merge; copy lint; PR template; tool pointer files; content licence. Next: Jay makes governance required; P0.4, P0.13.
 - 2026-12-19 Claude (exam calendar): v0.3 adds university exam periods (AU, NZ, UK, IE, US, CA, Asia, Africa, Gulf) and more verified professional dates; details in the project-files README. Next: per-unit timetables when unis publish them, remaining AU unis.
 - 2026-12-19 Codex [P0.1a]: reconciled PRs 25 and 26 with Android PR 24 locally and recorded Jay's EC-2 decision. Calendar data still needs a fresh private export.
+- 2026-12-19 Codex [M]: Applied approved Option A to shared headers, icons and social cards. Next: P0.2.
+- 2026-12-19 Codex [P0.1a]: reconciled the private inventory, kept #29 branding and tightened draft governance checks for approvals, identity, changed files, content limits and stale decisions. ADR-0001 approval remains outstanding.
 - 2026-12-19 Codex [P0.13]: home opens on AKT, compact footer, removed comparison and calibration promises. Local Chrome run passed 64 unit and 186 browser tests including both home copy budgets.
+- 2026-12-19 Codex [P0.13]: reconciled the question-first page with the #29 logo, icons and manifest. Next: P0.2 and P0.3.

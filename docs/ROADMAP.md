@@ -129,8 +129,8 @@ deep enough to charge for.
 
 **In.** P0.1b governance (trust tiers, CI screenshots as artifacts, main's unit tests run against the PR tree,
 maintenance budget from merged-PR history, done-claim check). P1.1 design spec `docs/DESIGN.md`, contested by the
-committee, then the redesign (minimal text, new logo and tokens; starting direction "The Sheet"). P1.2 Android: web
-manifest, service worker (offline today's set), `assetlinks.json`, Bubblewrap TWA build; Play fee needs Jay. P1.3 r2
+committee, then the redesign (minimal text, approved #29 identity and updated tokens; starting direction "The Sheet"). P1.2 Android: web
+manifest already in #29, service worker (offline today's set), `assetlinks.json`, Bubblewrap TWA build; Play fee needs Jay. P1.3 r2
 readiness snapshot (first attempts only). P1.4 after results, map a passer's AKT strengths to CCE domains with an
 opt-in CCE pilot list. P1.5 ADR on protecting paid content (RT-8) and on Play billing (DS-3), both before P2.
 Post-exam study-process dropdowns and Sean Ellis (16 to 20 Jan, as configured; nothing about the paper). Bank
@@ -222,7 +222,7 @@ peak. Decision: scale, hold, or sell or wind down.
   (P0.12 D-U-N-S, P1.2 build). Any store fee needs Jay's yes (RB-7.4). Purchases inside the Play build follow the
   P1.5 ADR.
   Committee design and build order: `docs/android/README.md`.
-- **Redesign.** P0.13 cuts the marketing copy now; P1.1 replaces the logo, tokens and layout with a distinctive,
+- **Redesign.** P0.13 cuts the marketing copy now; P1.1 keeps the #29 identity and updates tokens and layout with a distinctive,
   minimal-text design from a contested spec (RB-2.11 to 2.16, RB-3.11 to 3.16).
 - **University past-question bank.** Pilot accounting, economics and finance: original Examlet versions of publicly
   available past questions, tagged with institution, unit and year. Gates: the P1 gate passed, an accepted ADR that

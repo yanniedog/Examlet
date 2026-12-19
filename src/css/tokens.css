@@ -7,9 +7,11 @@
   --ink: #0d1422;
   --ink-2: #3d4757;
   --line: #d9dee6;
-  --accent: #0b6b70;
+  --brand-symbol: #007749;
+  --brand-name: #033928;
+  --accent: #007749;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f1f1;
+  --accent-soft: #e2f4eb;
   --good: #146c2e;
   --good-soft: #e3f3e7;
   --bad: #a3271f;
@@ -57,9 +59,11 @@
     --ink: #e9edf4;
     --ink-2: #aeb8c8;
     --line: #2a3344;
-    --accent: #5fd4c8;
+    --brand-symbol: #c4f6da;
+    --brand-name: #f7faf8;
+    --accent: #83e4b4;
     --accent-ink: #062321;
-    --accent-soft: #0f2a2b;
+    --accent-soft: #103428;
     --good: #7ad694;
     --good-soft: #10291a;
     --bad: #ff9b91;
