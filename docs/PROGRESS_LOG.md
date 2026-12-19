@@ -53,3 +53,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.14]: Version the stats request and serialize simultaneous Shadow submissions across tabs. Next: Counts represent submissions. Lost responses and separate devices can still produce repeats.
 - 2026-12-19 Codex [P0.4]: Render local progress before sign-in resolves and refresh counts on return. Next: Review the remaining validation follow-ups.
 - 2026-12-19 Codex [P0.2]: Check dates, URL destinations and correction records before writing the build. Next: Continue editorial checks for publisher changes.
+- 2026-12-19 Codex [P0.4]: Classify constipation and intussusception under their own gastroenterology topics. Next: Keep the original clinical text, answers, stable IDs and review dates.

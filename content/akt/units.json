@@ -483,6 +483,14 @@
     {
      "id": "gastroenterology.ibs-functional",
      "label": "Irritable bowel syndrome and functional gut disorders"
+    },
+    {
+     "id": "gastroenterology.constipation",
+     "label": "Constipation"
+    },
+    {
+     "id": "gastroenterology.intussusception",
+     "label": "Intussusception"
     }
    ]
   },
