@@ -150,12 +150,12 @@ export function practiceBand(correct, answered) {
   return '80+';
 }
 
-export function lifetimeStats(ids) {
+export function lifetimeStats(activeIds = null) {
   const h = store.get('akt-history', {});
   let answered = 0;
   let correct = 0;
   for (const [id, rec] of Object.entries(h)) {
-    if (ids && !ids.has(id)) continue;
+    if (activeIds && !activeIds.has(id)) continue;
     answered += rec.seen || 0;
     correct += rec.right || 0;
   }

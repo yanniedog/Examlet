@@ -149,7 +149,7 @@ function scoreSheet(data, sc, onSave) {
 function aboutScenario(sc) {
   return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this scenario' }),
     el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Written ${sc.written}. Current as of ${sc.written}.` : ''}` }));
+    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Last reviewed ${sc.written}.` : ''}` }));
 }
 
 function townDetails(setting, label = 'Full town profile') {

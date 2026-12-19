@@ -479,9 +479,9 @@ async function renderHub(root) {
   const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
-  const days = sitting ? daysUntil(sitting.date) : null;
   const activeIds = new Set(bank.items.map((i) => i.id));
   const { answered, correct } = lifetimeStats(activeIds);
+  const days = sitting ? daysUntil(sitting.date) : null;
   const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;

@@ -142,8 +142,7 @@ test('KFP: reached from /akt, select up to N, check, explanation and a full set 
       await expect(about).not.toHaveAttribute('open', '');
       await expect(about.getByText(/expert panel of AI clinician reviewers/)).toBeHidden();
       await about.locator('summary').click();
-      await expect(about.getByText(`Written ${it.written}`)).toBeVisible();
-      await expect(about.getByText(`Current as of ${it.written}`)).toBeVisible();
+      await expect(about.getByText(`Last reviewed ${it.written}`)).toBeVisible();
       await expect(about.getByText(it.sources[0].title, { exact: false })).toBeVisible();
     }
     await page.getByRole('button', { name: n === total - 1 ? 'See results' : 'Next case' }).click();

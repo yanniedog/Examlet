@@ -34,7 +34,7 @@ You must be 18 or over. Five preview questions on the home page need no sign-in.
 
 ## 5. Educational content, not medical advice
 
-5.1 Our questions and scenarios are written with AI from published guidelines and checked by Examlet's expert review panel: AI reviewers working in clinician, examiner and educator roles. Only content the panel has passed is published. Each question's sources, writing date and guideline-currency date are under "About this question", and each scenario's sources, writing date and guideline-currency date are under "About this scenario". Guidelines change, so if you spot an error, report it and we will fix it on the public error log.
+5.1 Our questions and scenarios are written with AI from published guidelines and checked by Examlet's expert review panel: AI reviewers working in clinician, examiner and educator roles. Only content the panel has passed is published. Each item's sources and last-reviewed date are under "About this question" (or "About this scenario" for StAMPS). Guidelines change, so if you spot an error, report it and we will fix it on the public error log.
 
 5.2 Content is for exam preparation and general education only. It is **not medical advice** and does not replace your clinical judgment, current guidelines or advice from colleagues. Check the primary source before applying anything to a real patient.
 
