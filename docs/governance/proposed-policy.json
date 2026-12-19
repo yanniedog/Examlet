@@ -29,6 +29,7 @@
     "tests/helpers.mjs",
     "tests/unit/cost-guard.test.mjs",
     "tests/unit/governance.test.mjs",
+    "tests/unit/governance-*.test.mjs",
     "scripts/content-check.mjs",
     "scripts/governance/**",
     "src/worker/**",

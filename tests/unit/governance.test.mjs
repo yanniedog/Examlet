@@ -29,7 +29,10 @@ test('governance protects its own files, CI, deployment and thresholds', () => {
   const paths = ['.coderabbit.yaml', 'docs/governance/proposed-policy.json', 'scripts/governance/check-pr.mjs',
     'tests/standards.json', 'tests/unit/governance.test.mjs', 'scripts/content-check.mjs', 'wrangler.toml',
     'package.json', 'package-lock.json', ...policy.jay_paths.filter(p => !p.includes('*'))];
-  for (const dir of ['.github/workflows', 'src/worker', 'migrations', 'content/legal']) {
+  for (const file of readdirSync(join(ROOT, 'tests/unit'))) {
+    if (/^governance(?:-.*)?\.test\.mjs$/.test(file)) paths.push('tests/unit/' + file);
+  }
+  for (const dir of ['.github/workflows', 'src/worker', 'migrations', 'content/legal', 'scripts/governance']) {
     for (const file of readdirSync(join(ROOT, dir))) paths.push(dir + '/' + file);
   }
   for (const path of paths) assert.ok(matchesAny(path, policy.protected_paths), path);
