@@ -36,7 +36,8 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [M]: Updated #72 lookup ordering, retry, header fragment navigation and membership submission wording. The matched callback now retains the destination on retry. Next: verify live Google sign-in before rollout.
 - 2026-12-20 Codex [P0.2]: Added tutor and exam reveal checks and compared every AKT review row against the published bank (#74). Next: verify current CI and review feedback before squash.
 - 2026-12-20 Codex [P0.2] retained full citation labels and suppressed referrers on direct links. Replace 24 homepage and 26 missing URL occurrences with verified direct references in a separate content review.
-- 2026-12-20 Codex [M]: Show AKT progress before sign-in resolves. Chrome verified the plan during a delayed account response and after an answer in another tab. Next, review Shadow reservations separately.
 - 2026-12-20 Codex [RB-0.6]: Prepared schema-checked manual advisory CodeRabbit settings. Next: decide whether to retain the existing automatic rate-limit retry before adoption.
 - 2026-12-20 Codex [P0.1] proposed ADR-0011 for #73 and verified the configuration against the vendor schema. Review the independent automatic retry and obtain ADR verdicts before adoption.
 - 2026-12-20 Codex [P0.1]: Recorded two independent ADR-0011 reviews and reconciled #74. Next: record the owner's quota decision before changing the retry workflow.
+- 2026-12-20 Codex [P0.1]: Recorded owner approval for ADR-0011 and removed only the automatic CodeRabbit retry. Next: confirm the workflow stays inactive after merge.
+- 2026-12-20 Codex [M]: Show AKT progress before sign-in resolves. Chrome verified the plan during a delayed account response and after an answer in another tab. Next, review Shadow reservations separately.

@@ -1,7 +1,7 @@
 ---
 id: ADR-0011
 title: Use CodeRabbit for advisory reviews on request
-status: proposed
+status: accepted
 date: 2026-12-20
 proposer: codex/gpt-6
 roadmap: P0.1
@@ -41,8 +41,11 @@ a reviewed PR after checking inherited settings for automatic review and quota i
 
 ## Review
 
-Pending the owner's recorded decision under RB-9.3 because this changes quota handling.
-The retry workflow remains active until its removal is reviewed and merged.
+Owner approval for Examlet only, 20 December 2026 AEDT.
+“Approve manual-only CodeRabbit and retire automatic retries.”
+
+Workflow 322456946 had zero queued, running, waiting, pending or requested runs at the
+preflight check. Recheck the same workflow before merge. No vendor request is needed.
 
 | Reviewer | Seat | Verdict | Note |
 | --- | --- | --- | --- |
