@@ -32,14 +32,14 @@ export function confidencePicker(state, id, save) {
   state.confidence ||= {};
   const group = el('div', { class: 'row', role: 'group', 'aria-label': 'Confidence before answering' });
   group.append(el('span', { class: 'muted small', text: 'Confidence (optional)' }));
-  for (const value of ['Sure', 'Unsure', 'Guess']) {
+  for (const [value, label] of [['Sure', 'Mark as sure'], ['Unsure', 'Mark as unsure'], ['Guess', 'Mark as a guess']]) {
     const button = el('button', {
-      type: 'button', class: 'btn btn-sm btn-ghost', text: value,
+      type: 'button', class: 'btn btn-sm btn-ghost', text: label, value,
       'aria-pressed': String(state.confidence[id] === value),
       onclick: () => {
         state.confidence[id] = state.confidence[id] === value ? null : value;
         for (const b of group.querySelectorAll('button')) {
-          const pressed = b.textContent === state.confidence[id];
+          const pressed = b.value === state.confidence[id];
           b.setAttribute('aria-pressed', String(pressed));
           b.classList.toggle('btn-ghost', !pressed);
         }

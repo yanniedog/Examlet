@@ -23,6 +23,7 @@ export function finalReview(items, history, remaining) {
 export function reviewState(box, correct, confidence, remaining, now = Date.now()) {
   return {
     ...schedule(box, correct && confidence !== 'Guess', remaining, now),
-    confidentMiss: !correct && confidence === 'Sure',
+    // An unrated attempt updates spacing but leaves the existing review flag alone.
+    ...(confidence ? { confidentMiss: !correct && confidence === 'Sure' } : {}),
   };
 }
