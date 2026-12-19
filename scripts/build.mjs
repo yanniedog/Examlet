@@ -84,7 +84,7 @@ function header(active) {
   const menu = NAV.map(([, href, label]) => `<a href="${href}">${label}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="Examlet home">${LOGO}<span class="badge-alpha">Alpha</span></a>
+<a class="brand" href="/" aria-label="Examlet home"><span class="brand-art">${LOGO}</span><span class="badge-alpha">Alpha</span></a>
 <nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a><span class="auth-slot hidden" data-auth-nav></span></nav>
 <details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a><div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
 </div></header>`;
@@ -131,7 +131,8 @@ ${meta.indexable === false ? '<meta name="robots" content="noindex">' : `<link r
 <link rel="mask-icon" href="/pinned-tab.svg" color="#033928">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="data-version" content="${dataHash}">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/css/${cssName}">
 ${scripts}
 </head>

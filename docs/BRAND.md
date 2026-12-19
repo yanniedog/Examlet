@@ -13,3 +13,5 @@ Keep the accessible home link name and hide decorative artwork from assistive te
 The build publishes the contents of src/brand at the site root. Update the header,
 standalone SVGs, social card, browser and app icons together. Verify light and dark
 headers at 320, 375 and 1280 px. Preview the 1200 × 630 social card before release.
+
+Use the stepped rabbit only as the approved identity mark. Keep mascots and decorative illustrations out of learning screens.

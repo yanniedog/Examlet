@@ -51,10 +51,19 @@ main { display: block; padding-block: var(--s7) var(--s8); min-height: 60vh; }
 }
 .site-header .wrap { display: flex; align-items: center; gap: var(--s4); min-height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--fs-md); letter-spacing: -0.02em; min-height: 44px; }
+.brand-art { display: flex; }
 /* Option A keeps the name together in both colour schemes. */
 .brand svg { width: clamp(110px, 34vw, 136px); height: auto; flex: none; }
-.brand svg g:first-child path { fill: var(--brand-symbol); }
-.brand svg g:last-child path { fill: var(--brand-name); }
+.brand svg > g:first-child path { fill: var(--brand-symbol); }
+.brand svg > g:last-child path { fill: var(--brand-name); }
+@media (max-width: 20rem) {
+  .site-header .wrap { flex-wrap: wrap; gap: var(--s1); }
+  .brand { min-width: 44px; }
+  .brand-art { width: 32px; display: flex; overflow: hidden; }
+  .brand svg { width: 144px; max-width: none; }
+  .brand svg > g:last-child { display: none; }
+  .menu .menu-panel { min-width: min(14rem, 85vw); }
+}
 .badge-alpha { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--r-pill); padding: 0 var(--s2); }
 .nav { margin-left: auto; display: flex; align-items: center; gap: var(--s1); }
 .nav a { color: var(--ink-2); text-decoration: none; padding: var(--s2) var(--s3); border-radius: var(--r-sm); min-height: 44px; display: inline-flex; align-items: center; font-weight: 500; }
