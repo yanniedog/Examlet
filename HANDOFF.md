@@ -123,6 +123,8 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
 
 ## Draft implementation notes
 
+At this checkpoint the combined application passed 75 unit and 193 browser tests using pinned Chromium at localhost. Only this handoff and the workflow differ from that test tree. GitHub rejected edits to governance.yml under the current credential, so the workflow remains as proposed in #27 before this session. Before enabling it, recheck draft conversion, stale auto-merge actions and failure reporting. No rule changes or deployments were made on main.
+
 The latest draft in this stack contains the cumulative handoff. Read the branch notes below together. After independent review, each stacked change needs CI against main. The local Windows browser can receive a modified CSP at 127.0.0.1. Compare the response with `src/_headers` and use the documented localhost development address for an unmodified test. Keep the console assertions enabled.
 
 ### P0.4 on `codex/shadow-reservations` (draft, not activated)
