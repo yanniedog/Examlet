@@ -1,0 +1,9 @@
+{
+  "$comment": "Anti-slop copy rules (RULEBOOK RB-2.2, RB-2.3, RB-2.4). Checked over built pages and UI strings by tests/unit/copy-lint.test.mjs; emoji also over content banks.",
+  "slop": [
+    "\\bunlock(s|ed|ing)?\\b", "\\bsupercharg\\w*", "\\bseamless(ly)?\\b", "\\bempower\\w*", "\\brevolutioni[sz]\\w*",
+    "\\bcutting[- ]edge\\b", "\\bgame[- ]?changer\\b", "\\belevate(s|d)?\\b", "\\bdelve\\w*", "\\bjourney\\b",
+    "\\bleverag\\w*", "\\bharness(es|ing)?\\b", "\\bin today's\\b", "\\bwhether you're\\b", "\\blook no further\\b",
+    "\\bdive (in|into)\\b", "\\bnext level\\b", "\\bai[- ]powered\\b", "\\bworld[- ]class\\b", "\\bbest[- ]in[- ]class\\b"
+  ]
+}

@@ -1,17 +1,20 @@
 # Examlet rulebook
 
-Version: 0.1.0 (DRAFT, 19 Dec 2026). Written from a 4-agent planning panel; not yet contested by the independent
-review committee or adopted by ADR-0001 (see HANDOFF "Governance still to finish"). Follow it as written meanwhile.
-Rules marked **[CI]** are enforced only where the check already exists in `tests/` or `scripts/`; the governance
-checker, trust file, provenance ledger and copy lint are planned, not built.
+Version: 1.0.0
+Adopted: 2026-12-19 by ADR-0001, after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`).
+Change it only through §9.
+
+**[CI]** means a test or the governance check enforces the rule today. **[CI-planned]** means the check is a roadmap
+item and not built yet: follow the rule anyway, and don't assume anything will catch you.
 
 Every tool that changes this repo follows this file: Claude, Codex, Cursor, Grok, Copilot, Google Antigravity, any
 other AI, and humans. Each rule has a permanent id (`RB-x.y`). PRs, ADRs and review findings cite rules by id.
 Rules marked **[CI]** are enforced by tests or by `scripts/governance/check-pr.mjs`. The rest are checked by the
 review bots, the review committee (`docs/REVIEW_COMMITTEE.md`) and Jay.
 
-Where this file and an older document disagree, this file wins. Where Jay's own words in a PR or project thread
-disagree with this file, Jay wins, and the next PR records his decision in an ADR.
+**Precedence** (the same list is in `AGENTS.md`): 1) Jay's latest words in a PR or project thread; 2) §0 of this
+file; 3) Jay's brief in `HANDOFF.md`; 4) the rest of this file; 5) `docs/ROADMAP.md`; 6) everything else. When Jay's
+words change a rule, the next PR records it in an ADR.
 
 ---
 
@@ -30,19 +33,20 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   robust, then ships. Never show "pending review", "needs verification", "in progress", "unverified", "AI-generated",
   badges, or claims that a named human reviewed anything. Review metadata lives only in the collapsed
   "About this question/scenario" panel. **[CI]**
-- **RB-0.4 Only reviewed content ships.** Content reaches the site only with status `reviewed`, a provenance ledger
-  entry and a review record (§5.6). **[CI]**
+- **RB-0.4 Only reviewed content ships.** Content reaches the site only with status `reviewed` **[CI]** and a review
+  summary in the PR that added or changed it (§5.6). The governance check caps and counts every content change
+  against `main` **[CI]**.
 - **RB-0.5 Privacy.** Store as little as possible. No IP addresses, fingerprinting or third-party scripts. Recordings
   never leave the device. New stored fields, tables or event kinds need an ADR. **[CI]**
 - **RB-0.6 Every change goes through a PR into `main`**, with `ci_result` green, every review conversation resolved,
   and squash merge. Never weaken, skip or delete a test to get green. **[CI]** (ruleset)
 - **RB-0.7 No lawyer referrals.** Do the legal analysis with AI expert agents and encode red lines as CI checks.
 - **RB-0.8 Public repo.** Never commit secrets, the private business plan or economics model, review transcripts,
-  the 2011 survey, or anything from `materials/`.
-- **RB-0.9 Stay on the roadmap.** Every PR advances one roadmap item in `docs/ROADMAP.md` or is a small `M`
-  (maintenance) fix. **[CI]**
+  the 2011 survey, or anything from `materials/`. Content in `content/` is not open source (`content/LICENSE.md`).
+- **RB-0.9 Stay on the roadmap.** Every PR names one roadmap item in `docs/ROADMAP.md` or `M` (maintenance) in a
+  `Roadmap:` line. **[CI]**
 - **RB-0.10 Evidence over claims.** Nothing is "done" without test output, a CI link or a screenshot that proves it.
-  **[CI]**
+  **[CI-planned]**
 
 ---
 
@@ -57,27 +61,32 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   the PR body (`.github/pull_request_template.md`).
 - **RB-1.3 One roadmap item per PR.** Out-of-scope things you notice go in the PR's "Out of scope noticed" section or
   the roadmap backlog. Do not fix them in the same PR.
-- **RB-1.4 Branch names** start with your tool's prefix from `docs/governance/trust.json`: `claude/`, `codex/`,
-  `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`. `feat/` and `fix/` are accepted only when the PR body's
-  `Agent:` line names the tool, and the PR gets the lower of that tool's tier and T2. `agent/` is retired. **[CI]**
-- **RB-1.5 Size limits** per PR (changed lines, excluding `package-lock.json` and screenshot baselines): T3 1,500 lines,
-  T2 800, T1 300. Content PRs: at most 25 items added or changed. Larger work becomes stacked PRs. **[CI]**
-- **RB-1.6 Protected paths** (list in `docs/governance/trust.json`, enforced by CI) change only with an accepted ADR in
-  `docs/decisions/` whose `paths:` cover them. Content items change with a review record instead (§5.6). **[CI]**
+- **RB-1.4 Branch names** start with your tool's prefix: `claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`,
+  `antigravity/`, `jay/` (list in `docs/governance/trust.json`). The PR body starts with `Agent: <tool>/<model>` and
+  `Roadmap: <id>` **[CI]**. Only the listed prefixes except `antigravity/` get auto-merge, and never when the diff
+  touches a protected path **[CI]**. Other prefixes (`feat/`, `fix/`, `agent/`) still run CI but never auto-merge.
+- **RB-1.5 Size limits.** Content PRs: at most 25 items added or changed, none removed without an ADR **[CI]**. Code
+  PRs: keep each to one roadmap item; Antigravity PRs at most 300 changed lines **[CI-planned]**.
+- **RB-1.6 Protected paths** (globs in `docs/governance/trust.json`, read from `main`) change only with an ADR in
+  `docs/decisions/`, added or edited in the same PR, with `status: accepted` and `paths:` that cover them. Content
+  items are the exception: they change with a review summary in the PR body and the content caps (§5.6). **[CI]**
 - **RB-1.7 Thresholds.** Any change to a value in `tests/standards.json`, looser or tighter, needs an ADR naming the
-  key and quoting the measured baseline. Never set a threshold the shipped content cannot meet. **[CI]**
+  key and quoting the measured baseline. Never set a threshold the shipped content cannot meet. **[CI]** for the ADR;
+  checking the new value against main's content is **[CI-planned]**.
 - **RB-1.8 Closeout.** Add one line to `docs/PROGRESS_LOG.md` in the PR:
-  `- YYYY-MM-DD <Tool> [<roadmap id>]: <what changed>. Next: <next roadmap id or action>.` **[CI]**
+  `- YYYY-MM-DD <Tool> [<roadmap id>]: <what changed>. Next: <next roadmap id or action>.` **[CI]** (a line is added)
   Update the HANDOFF banner only when the phase or the top three priorities change. If the log conflicts with another
   PR, merge `main` and keep both lines.
 - **RB-1.9 Done claims.** "All done", "fully complete", "production-ready", "everything works" and similar are banned
-  in PR bodies and log lines. Tick a roadmap box only in a PR whose body has an `Acceptance evidence:` line. **[CI]**
-- **RB-1.10 Maintenance budget.** At most 40% of the last 20 tagged progress-log lines may be `[M]`. Past that, a new
-  `M` PR fails unless its body says `Severity: user-facing bug`. This keeps tools on the roadmap instead of polishing.
-  **[CI]**
+  in PR bodies and log lines. Tick a roadmap box only in a PR whose body has an `Acceptance evidence:` line that
+  links an Actions run of this repo. **[CI-planned]**
+- **RB-1.10 Maintenance budget (from P1).** At most 40% of a tool's last 20 merged PRs may be `M`, counted from merged
+  PR history, not the log. Jay's own PRs and fixes for review-bot findings don't count. WIP limit: 3 open PRs per tool.
+  **[CI-planned]**
 - **RB-1.11 Trust tiers.** T3 trusted (protected paths with an ADR), T2 standard (anything not protected), T1
   probation (allowlisted paths only, no auto-merge, may add tests but not remove or change test lines), T0 suspended.
-  Tiers live in `docs/governance/trust.json` and are read from `main`, so a PR can't promote itself. **[CI]**
+  Tiers live in `docs/governance/trust.json` and are read from `main`, so a PR can't promote itself. The fences that
+  matter are path-based and apply whatever the branch says **[CI]**; per-tier path allowlists are **[CI-planned]**.
 - **RB-1.12 Promotion and demotion.** Promotion: after 5 consecutive merged PRs with no revert, no overridden check and
   no false done claim, a T3 tool may propose a promotion ADR. Jay can veto. Demotion by one tier is immediate when a
   tool's PR is reverted for a rule breach, touches a protected path without an ADR, makes a done claim a later PR
@@ -88,22 +97,30 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   commits. Never force-push a branch you did not create.
 - **RB-1.15 These guardrails stop mistakes, not sabotage.** Every commit is authored as Jay, so identity comes from the
   branch prefix and the `Agent:` line. Pretending to be another tool, or editing governance to pass your own PR, is a
-  T0 offence and a full revert.
+  T0 offence and a full revert. The governance check runs from `main` and reads the diff through the API, so a PR
+  cannot change the check that judges it.
+- **RB-1.16 Antigravity works without GitHub credentials.** It produces a local branch or patch; Claude or Codex
+  reviews it against this file and opens the PR on an `antigravity/` branch, which never auto-merges. This is the
+  one fence it can't talk past while every tool shares Jay's login.
+- **RB-1.17 Run lean.** Spend tokens only where they clearly pay off: update the handoff at sensible intervals (always
+  before a session's quota runs out), not after every step.
 
 ## §2 Voice and copy
 
-- **RB-2.1 Voice.** A senior GP colleague: direct, second person, active, present tense. Each sentence carries a fact,
-  an instruction or a number.
+- **RB-2.1 Voice.** A senior colleague in the user's own field (for GP exams, a GP supervisor): direct, second person,
+  active, present tense. Each sentence carries a fact, an instruction or a number. Domain terms come from a per-domain
+  glossary, never invented.
 - **RB-2.2 Banned slop** in pages and UI strings: unlock, supercharge, seamless, empower, revolutionise, cutting-edge,
   game-changer, elevate, delve, journey, leverage, harness, "in today's", "whether you're", "look no further",
-  "dive in", "next level", AI-powered, world-class, best-in-class. **[CI]** (`content/style/copy-lint.json`)
-- **RB-2.3 No emoji** anywhere: pages, UI, content, commits, PR titles. **[CI]** for `src/`, `content/` and `dist/`.
+  "dive in", "next level", AI-powered, world-class, best-in-class. **[CI]** (`content/legal/copy-lint.json`)
+- **RB-2.3 No emoji** anywhere: pages, UI, content, commits, PR titles. **[CI]** for built pages, UI strings and content.
 - **RB-2.4 No exclamation marks** in UI copy. No "Oops", "Great job", pep talk or loss-framed nags ("Don't lose your
   streak"). **[CI]** for headings and buttons.
 - **RB-2.5 Length.** UI sentences 20 words or fewer. Headings 6 words or fewer, sentence case, no "X: the Y you Z"
   formula. Buttons are verb plus object ("Start 5 questions"), never "Click here" or a bare "Learn more".
 - **RB-2.6 Australian English** (paediatric, haemoglobin, anaemia, organise, centre, program). Dates "15 January 2027"
   or "Fri 15 Jan", times "5 pm", a space before units ("500 mg", "37.9 °C"), numerals for doses, counts and durations.
+  "In progress" is fine as UI state text; it is banned only as a label on content.
 - **RB-2.7 Honest numbers.** Every percentage built from users shows n beside it. No percentile below n = 30. Never
   "national percentile", "full mock", volume claims ("10,000 questions"), or "pass probability" / "chance of passing"
   before the calibration success test passes (`docs/ROADMAP.md` §3). **[CI]** (guards.json)
@@ -115,6 +132,18 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 - **RB-2.11 Minimal text, no marketing chrome (Jay, 19 Dec).** No hero banners, taglines, feature-grid sections,
   testimonial-style blocks or long introductions. Each screen leads with the thing the user came to do; explanatory
   prose is cut to the minimum, on desktop and mobile alike.
+- **RB-2.12 Word budgets.** "UI words" are visible words outside item content, the About panel and legal pages,
+  counted in the rendered page at 375x667 and 1280x800. Home: at most 20 above the fold and 60 on the page. Any other
+  page: at most 120. Any app state (question, results, studio step): at most 30. **[CI-planned]** (P0.10)
+- **RB-2.13 Prose.** At most one paragraph of two or more sentences per page, 25 words or fewer. No paragraphs that
+  explain what the product is on product pages.
+- **RB-2.14 Headings.** At most 3 headings (h1 to h3) per page outside item content. The h1 is 4 words or fewer, with
+  no full stop.
+- **RB-2.15 Banned page patterns:** headings like "What you get", "Why…", "How it works", "Features", "Built to/for",
+  "Trusted", "Be one of the first", "Join"; three or more sibling cards that hold only a heading and prose; testimonial
+  or quote blocks; stats bands; FAQ accordions on product pages; a primary plus ghost button pair above the fold;
+  "not X but Y" headings; classes named `hero`, `eyebrow`, `lede`, `kicker`. **[CI-planned]** (P0.10)
+- **RB-2.16 Footer** at most 40 words: "EyeX Pty Ltd · ACN 669 458 306" (ABN once registered) and one legal line.
 - **RB-2.10 Superseded ideas that must not return:** "Reviewed by Dr X", amber "Review pending" strips, review badges,
   karma, recall debriefs, "unlock with 5 friends", named leaderboards, XP, streak freezes, confetti.
 
@@ -140,12 +169,22 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   (hover, focus-visible, disabled, error, empty, loading, long text at 320 px), and a visual baseline.
 - **RB-3.9 "Unfinished" is a bug.** Placeholder or debug text (lorem, TODO, undefined, null, NaN, `[object`), unstyled
   native controls, invented class names, off-scale spacing, missing focus rings, a data region with no empty or error
-  state, layout shift. **[CI]** grows to catch each one (roadmap P0.10).
+  state, layout shift. **[CI-planned]** (P0.10).
 - **RB-3.11 Not boilerplate (Jay, 19 Dec).** The site must not look like a stock LLM or template design. Design,
   interaction and mechanics should feel original to Examlet. The current logo, intro and marketing style are rejected
   and due for replacement.
-- **RB-3.10 Visual changes are declared.** A UI PR says `Visual change: intended` or `none`, and an intended change
-  includes before and after screenshots at 375 and 1280 px.
+- **RB-3.10 Visual changes are declared.** A UI PR says `Visual change: intended` or `none`. Screenshots at 375 and
+  1280 px come from CI artifacts of the PR build, never by hand. **[CI-planned]** (P0.1b)
+- **RB-3.12** At most one primary (accent) button visible per viewport.
+- **RB-3.13** At most 4 font sizes per page. No uppercase letter-spaced labels. Numbers, timers, ids, tags and dates
+  use the mono stack or tabular numerals.
+- **RB-3.14** Corner radius 3 px or less, except answer bubbles. No shadows outside overlays (menu, drawer, toast). No
+  gradients. (Applies from the P1 redesign; the current tokens predate it.)
+- **RB-3.15 Logo.** Comes from the product's own job (the answer-sheet bubble), one colour via `currentColor`, legible
+  at 16 px, no container tile, no generic glyphs (pulse line, brain, cap, book, sparkle, tick-in-circle, lightning),
+  no status badge beside the wordmark.
+- **RB-3.16 First screen.** A new visitor sees a question; a returning user sees their exam date and their progress.
+  Never a hero.
 
 ## §4 Code
 
@@ -186,11 +225,11 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   sources (eTG, AMH, UpToDate) may be cited as extras, never quoted, never the only source. Banned: recall or exam-tip
   sites, forums, Wikipedia, AI-generated pages, promotional pages. No more than 12 consecutive words copied from any
   source. Sources show as clickable links in the collapsed About panel.
-- **RB-5.6 Provenance.** `content/provenance/ledger.json` holds a hash of every shipped item and the review record that
-  passed it **[CI]**. A PR that adds or changes items must add a review record in `docs/reviews/content/RV-*.md` listing
-  every changed id, the panel roles, each verdict and the sources checked **[CI]**. A PR that removes ids, changes more
-  than 25 items, or replaces more than 20% of a bank needs an ADR **[CI]**. Bank sizes never fall below the floors in
-  `docs/governance/trust.json` **[CI]**.
+- **RB-5.6 Provenance.** A PR that adds or changes items says so in its body with a `Review:` section listing every
+  changed id, the panel roles, each verdict and the sources checked (full transcripts stay in the private project
+  files). The governance check compares the PR's banks with `main`: at most 25 ids added or changed, 0 removed and
+  bank sizes at or above the floors in `docs/governance/trust.json`, unless an accepted ADR covers the bank file
+  **[CI]**. A hash ledger of shipped items is **[CI-planned]** (P0.1b).
 - **RB-5.7 Review pipeline.** Author agent (examiner role) writes drafts. At least three independent reviewer agents in
   separate sessions (two hostile clinicians who each re-verify the key against a free primary source, plus a
   psychometrician and a legal and integrity reviewer; for StAMPS add examiner, educator and cultural safety) return
@@ -210,6 +249,17 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 - **RB-5.12 No real people or places in AKT and KFP stems.** No names, phone numbers, addresses or real practices.
   StAMPS uses only the fictional Calder Springs canon.
 
+- **RB-5.13 University past questions (gated).** No work before the P1 gate and an accepted ADR that scopes the
+  exception. Then, and only then: a clean-room rewrite (one agent reads the public source and writes an abstract spec
+  of topic, skill, format and difficulty; a separate author agent that never sees the source writes the item); new
+  facts, numbers, names and structure; no overlap of 8 or more consecutive words and no reused figure sets, checked
+  against private source copies that are never committed; openly accessible pages only, never logins, respecting
+  robots.txt and terms; at least 2 years between a paper's date and publication, and never current-semester
+  assessments; labels attribute the topic, not the text (`DEAKIN · BUS101 · 2015 · topics examined`); no crests or
+  logos, non-affiliation stated on the legal page only; never "real", "actual" or "true past questions" in copy.
+  Professional bodies (CPA, CA ANZ, CFA, AMC and similar) are treated like the medical colleges: no past questions.
+  Lives under its own path and nav (`/uni/`), never linked from college exam pages.
+
 ## §6 Product and engagement
 
 - **RB-6.1 Retrieval first.** Every mode is a test, never re-reading. Feedback shows the answer, why it is right, why
@@ -222,6 +272,12 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 - **RB-6.4 Never build:** a runtime AI tutor or chatbot, forums or comments, user-submitted questions, post-exam
   per-domain debriefs, free-text fields after an exam, native apps before revenue. An installable web app (PWA) or a thin Play Store
   wrapper of examlet.com (Trusted Web Activity) is not a native app; any store fee still needs Jay's yes (RB-7.4).
+- **RB-6.6 Reminders without servers.** No push notifications (they need a timed sender, which RB-0.1 forbids).
+  Use a downloadable `.ics` for the daily slot and the exam date, the Badging API for the due count, and an in-app
+  line. Revisit only by ADR if week-2 return misses its target.
+- **RB-6.7 One codebase for web and Android.** The Android app is the website (PWA, then a Trusted Web Activity), so
+  feature parity is structural. Mobile rules: primary action and answers in the lower 60% of a 360x800 screen, tap
+  to select and confirm on touch, offline today's set, safe areas respected, stem text at least 17 px.
 - **RB-6.5 Measurement** uses only bounded anonymous counters (one increment per device per event, keys from fixed
   enums) and Cloudflare's free zone analytics. No per-user rows beyond founding sign-ups and error reports.
 
@@ -243,6 +299,11 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   published handbooks. No affiliation or endorsement claims **[CI]**.
 - **RB-8.3** No pass guarantees, outcome guarantees, pass-rate claims or "no refunds" wording **[CI]**.
 - **RB-8.4** Legal pages describe the review panel truthfully: AI reviewers in clinician, examiner and educator roles.
+- **RB-8.5 Founding scope.** "Free for life" covers Examlet's GP college exam products (RACGP and ACRRM), including
+  resits, while Examlet operates them. Say so wherever the offer appears.
+- **RB-8.6 Exam dates.** Every calendar row carries `verified` and `stale_after` dates; the build hides stale rows
+  instead of showing a caveat. A wrong exam date is misleading conduct.
+- **RB-8.7 App stores.** A store build that sells access follows the store's billing rules (ADR before P2).
 
 ## §9 Changing this rulebook
 
@@ -261,4 +322,5 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 
 | Version | Date | ADR | Change |
 | --- | --- | --- | --- |
-| 0.1.0 | 2026-12-19 | none yet | Draft from the planning panel of 19 Dec 2026. |
+| 0.1.0 | 2026-12-19 | none | Draft from the planning panel. |
+| 1.0.0 | 2026-12-19 | ADR-0001 | Committee findings applied; precedence list; [CI] vs [CI-planned]; word budgets, page patterns, logo, mobile, reminders, university conditions, founding scope; governance check built. |

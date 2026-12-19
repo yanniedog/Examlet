@@ -8,9 +8,9 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Clickable source links in every "About this question/scenario" panel (P0.2). 2. Grow the AKT bank through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4). 3. Launch operations: Google login secrets, inbox test, link #1, Shadow Sitting 3 to 10 Jan (P0.12). |
-| **Governance status** | DRAFT. `docs/RULEBOOK.md` and `docs/ROADMAP.md` are v0 drafts from a 4-agent planning panel. Their final structure is still to be set by the expert planning panel and the independent review committee (see "Governance still to finish"). Follow them as written until then. |
-| **Updated** | 2026-12-19 by Claude, handing over to Codex. |
+| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Cut the home page's marketing copy and the two promises we can't keep before link #1 on Tue 22 Dec (P0.13). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Governance** | Adopted 19 Dec: `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The `governance` check will run from main after merge. **Jay: add `governance` as a required check in ruleset 29901292.** |
+| **Updated** | 2026-12-19 by Codex. Local integration of PRs 25 and 26 with main after PR 24. Both PRs still pending on GitHub. |
 <!-- BANNER:end -->
 
 ## Jay's instructions (the brief, in his words where it matters)
@@ -92,7 +92,7 @@ anything else in this repo except a newer instruction from Jay himself.
    practice questions; write new items from public guidelines. University past papers that the university itself
    publishes are a different legal position and need the AI legal committee's analysis before any build.
 5. **Much bigger exam calendar.** Universities run exams constantly; collect and maintain exam schedules across
-   institutions and subjects. A 2027 calendar of 142 professional sittings exists (`materials/exam-calendar/`).
+   institutions and subjects. A 2027 calendar (incl. university exam periods) lives in project files at `/mnt/project-files/exam-calendar/`; any local `materials/exam-calendar/` mirror may be stale.
 6. **Later:** crowd-sourced content (after revenue), a paid API for AI agents with contributors rewarded, a question
    bank that survives through time.
 
@@ -101,68 +101,46 @@ anything else in this repo except a newer instruction from Jay himself.
 Antigravity's PRs 9 to 12 were reverted in full (PR 14): it replaced the reviewed bank wholesale with its own
 "AI-reviewed" items, set a CI threshold to an impossible 0, made front-end changes that looked unfinished, and wrote a
 closeout claiming everything was done. Jay **does not want it blocked outright**, but fenced in by guardrails,
-protocols and standards. Until the governance CI exists, Antigravity is on **probation**:
+protocols and standards. Antigravity is on **probation** (RB-1.16, `docs/governance/trust.json` tier 1):
 
-- Small UI or test PRs only, on an `antigravity/` branch, at most ~300 changed lines.
+- It works **without GitHub credentials**: it produces a local branch or patch, and Claude or Codex reviews it against
+  the rulebook and opens the PR on an `antigravity/` branch. That branch never auto-merges.
+- Small UI or test PRs only, at most ~300 changed lines.
 - Never touch `content/**`, `tests/standards.json`, `tests/unit/cost-guard.test.mjs`, `content/legal/**`,
   `scripts/content-check.mjs`, `src/worker/**`, `migrations/**`, `wrangler.toml`, `.github/**`, this file's rules
   sections, `docs/RULEBOOK.md` or `docs/ROADMAP.md` phases.
-- Every UI PR includes before and after screenshots at 375 and 1280 px.
+- Every UI PR is checked visually at 375 and 1280 px by the reviewing tool before it opens the PR.
 - No auto-merge: another tool (Claude or Codex) reviews and merges.
 - No clinical or question content from Antigravity, ever, unless it comes from the reviewed panel pipeline.
 
 ## Rules for every AI tool
 
-The draft `docs/RULEBOOK.md` holds the full standards with rule ids (`RB-x.y`). The short version:
+`AGENTS.md` is the operating card (read order, precedence, what every PR needs). `docs/RULEBOOK.md` holds the full
+standards with rule ids (`RB-x.y`); **[CI]** rules are enforced, **[CI-planned]** rules are not yet, so follow them
+anyway. `docs/REVIEW_COMMITTEE.md` says how the planning panel and the independent review committee work, and when
+the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or rulebook version).
 
-1. Read this file, then `docs/ROADMAP.md` (current phase) and `docs/RULEBOOK.md` §0 plus the sections for your change.
-2. Work on one roadmap item per PR (`P<phase>.<n>`, or `M` for a small fix). Name it in the PR body. Don't fix
-   unrelated things in the same PR; note them in the PR or the roadmap backlog.
-3. Branch prefix names your tool: `claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`.
-   PR body starts with `Agent: <tool>/<model>` and `Roadmap: <id>`.
-4. Never change thresholds in `tests/standards.json` (either direction) without saying why and quoting the measured
-   baseline. Never set a threshold the shipped content can't meet.
-5. Content changes only through the AI panel pipeline (author, 3+ independent reviewers, chair, fix, final audit),
-   with the review summary in the PR. No wholesale bank replacements. Bank sizes never shrink without a reason in an ADR.
-6. Big decisions (rules, protected files, cost, legal, pricing, exams in scope) go in an ADR in `docs/decisions/`
-   (template to be added), reviewed by at least two other agents; Jay can veto anything.
-7. No "done" claims without evidence (test output, CI link, screenshot).
-8. Stay on the roadmap. Don't spend sessions polishing minutiae while the phase's top 3 wait.
+## Governance status (19 Dec 2026)
 
-## Governance still to finish (paused 19 Dec 2026 at Jay's request)
-
-Jay asked for (19 Dec): a hyper-multidimensional **planning panel** of expert agents that writes a watertight phased
-roadmap and a rulebook; a separate **independent review committee** (experts in what users engage with, trust and
-return to; impartial, did not author the work) that appraises every phase and feeds guidance back so the plan can
-change; phase gates with battle testing; anti-drift mechanics; and guardrails that bind every LLM. Status:
-
-- [x] Planning panel round 1 (strategy and economics, engagement and learning science, content standards,
-      engineering and multi-LLM governance). Outputs folded into `docs/ROADMAP.md` and `docs/RULEBOOK.md` (v0 drafts).
-- [ ] Add to the drafts: anti-boilerplate design and minimal text as central rules; the Android app, the university
-      past-question expansion and the bigger exam calendar as roadmap phases; the new legal question (public past
-      papers) for the AI legal committee.
-- [ ] Independent review committee contests the drafts; planners answer every finding (accept with change, or reject
-      with reason). Write the result to `docs/reviews/`.
-- [ ] Adopt v1 by ADR-0001. Build the enforcement the rulebook marks [CI] but that does not exist yet:
-      `scripts/governance/check-pr.mjs` inside the `ci_result` job (branch prefix and tier, roadmap id, PR fields,
-      size limits, protected paths need an ADR, threshold changes need an ADR, progress-log line, banned "done"
-      claims), `docs/governance/trust.json` read from `main`, `content/provenance/ledger.json` (hash of every shipped
-      item plus its review record), `.github/pull_request_template.md`, copy lint for slop and emoji, pointer files
-      (`GEMINI.md`, `.agents/rules/`, `.cursor/rules/`, `.github/copilot-instructions.md`) that only point to
-      `AGENTS.md`, and the auto-merge allowlist with `antigravity/` left out.
-- Panel findings worth acting on now (verified in the code 19 Dec): `src/js/item.js` and `src/js/stamps.js` print
-  source titles without their URLs; AKT never renders `option_notes`;
-  26 of 90 StAMPS sources lack a URL and 73 lack an accessed date; `stamps-020` uses "frusemide" (TGA name: furosemide);
-  readiness counts repeat attempts; the Shadow Sitting draws from the practice pool; iOS Safari deletes localStorage
-  after 7 idle days, which would wipe a resitter's progress; the bank (138 AKT) runs out in about a week of daily use.
-- Open questions for the review committee: how much of the roadmap's commercial detail (gates with revenue targets,
-  spend steps) should live in this public repo versus the private project files (prices are already public on
-  `/pricing`); whether public errata statistics conflict with Jay's "keep validation copy off the front end" rule
-  (P0.13 was dropped for that reason); the auto-merge workflow still accepts `agent/`, `feat/` and `fix/` and needs
-  updating to the tier rules (protected path, so its own PR).
-- Strategy panel recommendations that need **Jay's decision** (not yet made): open a refundable 2027.2 pre-sale in
-  April 2027 instead of waiting for 100 WAU and 40% Sean Ellis; expansion order ACRRM MCQ, then RACGP CCE, then AMC;
-  calibration moat realistic only after 2028.1 results.
+- [x] Planning panel (strategy and economics, engagement and learning science, content standards, engineering and
+      multi-LLM governance) wrote v0 (PR 23).
+- [x] Independent review committee (users and trust, red team, design and mobile) appraised v0: all "pass with
+      conditions". Every finding answered in `docs/reviews/REVIEW-2026-12-19-plan.md`.
+- [x] v1.0.0 adopted by ADR-0001: governance check (`.github/workflows/governance.yml`,
+      `scripts/governance/check-pr.mjs`, tested in `tests/unit/governance.test.mjs`), auto-merge rules, copy lint,
+      PR template, pointer files for Gemini/Antigravity, Cursor and Copilot, content licence.
+- [ ] **Jay:** add `governance` as a required status check in ruleset 29901292 (blocked from the cloud container).
+      Until then it switches auto-merge off on failure but can't block a manual merge.
+- [ ] P0.1b in P1: per-tier path allowlists, CI screenshots as artifacts, main's unit tests run against the PR tree,
+      maintenance budget from merged-PR history, done-claim check, hash ledger.
+- EC-2 decided by Jay on 19 Dec (Claude project, message 131): keep Google sign-in for full practice. The five-question sample stays open.
+- Decisions waiting for Jay: a refundable 2027.2 pre-sale in
+  April 2027; the US$25 Play fee and a free D-U-N-S number for EyeX Pty Ltd; how much commercial detail stays in this
+  public repo.
+- Verified bugs to fix in P0: source titles render without their URLs (P0.2); AKT never shows `option_notes` (P0.3);
+  26 of 90 StAMPS sources lack a URL and 73 an accessed date; `stamps-020` says "frusemide" (TGA: furosemide);
+  readiness counts repeat attempts (P1.3); the Shadow Sitting draws from the practice pool (P0.4); iOS Safari deletes
+  localStorage after 7 idle days (P0.8); 138 AKT items run out in about a week (P0.4).
 
 ## Other paused workstreams (19 Dec 2026)
 
@@ -174,7 +152,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 | Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (logo, intro, marketing style, minimal text) not started. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
-| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated, 6 continuous e.g. on-demand tests). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
+| Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
 
 ## Operational notes (from the 18 to 19 Dec build)
@@ -221,8 +199,10 @@ Owner: Jay (GitHub `yanniedog`). Domain examlet.com (Cloudflare registrar and DN
    else is an anonymous counter. No IP addresses stored. Recordings never leave the device.
 4. **Legal.** Jay will not hire a lawyer. Use AI expert review and encode red lines as CI checks. Never tell him to get one.
 5. **Workflow.** Every change goes through a PR into `main`. Required check `ci_result` (unit + browser tests + 7-minute
-   wait for review bots). All review conversations must be resolved. Squash merge only. Agent branches
-   (`claude/`, `codex/`, `cursor/`, `agent/`, `feat/`, `fix/`) get squash auto-merge. `main` deploys to examlet.com.
+   wait for review bots) plus `governance` (once Jay makes it required). All review conversations must be resolved.
+   Squash merge only. The governance job turns on squash auto-merge only for `claude/`, `codex/`, `cursor/`, `grok/`,
+   `copilot/` and `jay/` branches whose check passes and whose diff touches no protected path. `main` deploys to
+   examlet.com.
 6. **Tidiness.** Work only inside this repo (and the shared project folder if you have one). Delete temp files and
    local clones after a PR merges. No junk files in the repo.
 7. **Never commit** secrets, the private business plan or economics model, or anything from the 2011 survey.
@@ -309,7 +289,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | Original-design appraisal | Done. 2011 design scored 3.5/10; relevance loop worth keeping on our own items only. | https://claude.ai/artifact/SD32KPQvsaZYx5tbugFF9t |
 | 2011 source archive | Private, Jay's PC: `C:\code\examlet\Examlet source archive` (gitignored). The 2011 survey holds respondents' personal details: never commit or quote it. | local only |
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
-| Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
+| Exam calendar and value formula | v0.3 (19 Dec): 2027 sittings incl. university exam periods with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
 | AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 138 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | Done. All 24 live on the site in circuits A, B and C (8 each); `check.py` rules ported to `scripts/content-check.mjs`. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |

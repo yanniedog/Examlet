@@ -402,7 +402,7 @@ async function mount(root) {
           ? 'Sign-in could not be checked just now. Full practice stays closed until the check succeeds. You can still try five questions on the home page.'
           : (mode === 'shadow'
             ? 'Sign in with your Google account to sit the timed AKT Shadow Sitting. Your submitted score stays anonymous and is never linked to your email.'
-            : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, timed simulations and your daily plan. Free during alpha.'),
+            : 'You can try five questions free on the home page. Sign in with your Google account for full AKT practice, timed simulations and your daily plan. Free during alpha.'),
         next: `${location.pathname}${location.search}`,
       });
       return;
@@ -488,7 +488,7 @@ async function renderHub(root) {
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
   const signInCard = auth.enabled && !auth.user
     ? el('div', { class: 'card auth-gate' },
-      el('p', { class: 'muted', text: 'Sign in with Google to unlock full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+      el('p', { class: 'muted', text: 'Sign in with Google for full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
       el('div', { class: 'row' }, googleButton('Sign in with Google', '/akt', 'btn btn-google')))
     : null;
   clear(root).append(el('div', { class: 'stack' },
