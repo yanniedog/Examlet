@@ -111,6 +111,7 @@ class KfpSession {
       this.state.picks = picks;
       this.state.checked = checked;
       this.state.recorded = recorded;
+      if (latest.finished) this.state.finished = true;
     }
     if (!store.set(SESSION, this.state)) this.storageFailed = true;
   }
@@ -165,10 +166,19 @@ class KfpSession {
   }
 
   finish() {
+    this.save();
+    if (this.state.finished) {
+      document.removeEventListener('keydown', this.onKey);
+      this.renderResults();
+      return;
+    }
     this.state.finished = true;
     this.save();
     document.removeEventListener('keydown', this.onKey);
-    store.set('kfp-sets-completed', store.get('kfp-sets-completed', 0) + 1);
+    if (store.get('kfp-sets-completed-at', null) !== this.state.started) {
+      store.set('kfp-sets-completed', store.get('kfp-sets-completed', 0) + 1);
+      store.set('kfp-sets-completed-at', this.state.started);
+    }
     this.renderResults();
   }
 
