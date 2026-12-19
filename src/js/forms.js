@@ -1,6 +1,7 @@
 // Founding sign-up, pre-exam self-rating, post-exam study survey, results report,
 // personal post-mortem and the public calibration report.
 import { inWindow } from './windows.js';
+import { getAuth } from './auth.js';
 import { calibrationStats, READINESS_MODEL, BAND_ORDER } from './calibration.js';
 import { $, el, clear, store, getData, submit, getStats, setStatus, setWidth, getSnapshot, snapshotReadiness } from './core.js';
 
@@ -13,6 +14,11 @@ const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/
 
 function founding(form) {
   const status = $('[data-status]', form);
+  getAuth().then((auth) => {
+    if (auth.user?.email && form.elements.email && !form.elements.email.value) {
+      form.elements.email.value = auth.user.email;
+    }
+  }).catch(() => {});
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = $('button[type="submit"]', form);
@@ -24,7 +30,7 @@ function founding(form) {
     setStatus(status, 'Joining…');
     const res = await submit({
       kind: 'founding', exam: String(data.get('exam_id') || ''), email, adult: true,
-      updates: data.get('updates') === 'on', results_email: data.get('results_email') === 'on', terms: 'alpha-2026-12-18',
+      updates: data.get('updates') === 'on', results_email: data.get('results_email') === 'on', terms: 'alpha-2026-12-19',
     });
     btn.disabled = false;
     if (!res.ok) { setStatus(status, res.error || NET_ERR, 'bad'); return; }

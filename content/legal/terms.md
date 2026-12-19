@@ -1,6 +1,6 @@
 # Examlet Terms of Use (alpha)
 
-Last updated: 18 December 2026
+Last updated: 19 December 2026
 
 These terms are an agreement between you and **[entity name]** (ABN [ABN to be inserted]), which runs Examlet at examlet.com. "Examlet", "we" and "us" mean that entity. "You" means the person using Examlet. If anything is unclear, email [hello@examlet.com](mailto:hello@examlet.com).
 
@@ -14,7 +14,7 @@ These terms are an agreement between you and **[entity name]** (ABN [ABN to be i
 
 ## 2. Who can use Examlet
 
-You must be 18 or over. Examlet has no accounts or logins during the alpha. If you join as a founding member, the email address you give must be your own.
+You must be 18 or over. Five preview questions on the home page need no sign-in. When Google sign-in is enabled, full AKT practice and the Shadow Sitting require signing in with your own Google account (we keep your session in a signed `HttpOnly` cookie and do not store your Google profile in our database). If you join as a founding member, the email address you give must be your own.
 
 ## 3. What the alpha includes
 

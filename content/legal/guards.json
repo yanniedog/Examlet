@@ -458,8 +458,9 @@
   "d1_location_hint": "oc"
  },
  "alpha_scope": {
-  "note": "Applies from the free alpha (Dec 2026) until paid plans, accounts or AI processing launch. Where it conflicts with 'retention' or 'radar', this block wins during the alpha. Any feature, field or processor not listed here needs a fresh legal review and updated alpha/privacy.md before release.",
-  "accounts": false,
+  "note": "Applies from the free alpha (Dec 2026) until paid plans or AI processing launch. Updated 19 Dec 2026 to cover optional/gated Google OAuth 2.0 sign-in (stateless signed HttpOnly cookies, no database user table). Where it conflicts with 'retention' or 'radar', this block wins during the alpha. Any feature, field or processor not listed here needs a fresh legal review and updated alpha/privacy.md before release.",
+  "accounts": true,
+  "auth_provider": "Google OAuth 2.0 (server-side Authorization Code + PKCE, stateless signed HttpOnly cookie; no third-party browser scripts)",
   "payments_in_product": false,
   "support_link": {
    "provider": "Stripe Payment Link",
@@ -467,7 +468,10 @@
    "refund_on_request_within_days": 30
   },
   "ai_processing_of_user_data": false,
-  "cookies_set_by_examlet": false,
+  "cookies_set_by_examlet": [
+   "examlet_oauth (10m HttpOnly PKCE/state)",
+   "examlet_session (60d HttpOnly HMAC-signed session)"
+  ],
   "analytics_or_advertising_trackers": false,
   "ip_address_stored_with_any_submission": false,
   "automatic_emails": false,

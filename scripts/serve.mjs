@@ -28,7 +28,14 @@ const headerRules = existsSync(join(DIST, '_headers')) ? parseHeaders(readFileSy
 const headersFor = (path) => Object.assign({}, ...headerRules
   .filter((r) => new RegExp(`^${r.pattern.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`).test(path)).map((r) => r.headers));
 
-const env = { DB: createD1(ROOT), WRITES: 'on', WRITE_LIMIT: null };
+const env = {
+  DB: createD1(ROOT),
+  WRITES: 'on',
+  WRITE_LIMIT: null,
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || '',
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || '',
+  SESSION_SECRET: process.env.SESSION_SECRET || '',
+};
 const ctx = { waitUntil() {} };
 
 function resolve(pathname) {
@@ -49,7 +56,10 @@ const server = createServer(async (req, res) => {
     for await (const c of req) chunks.push(c);
     const body = ['GET', 'HEAD'].includes(req.method) ? undefined : Buffer.concat(chunks);
     const r = await worker.fetch(new Request(url, { method: req.method, headers: req.headers, body }), env, ctx);
-    res.writeHead(r.status, Object.fromEntries(r.headers));
+    const headers = Object.fromEntries([...r.headers].filter(([k]) => k.toLowerCase() !== 'set-cookie'));
+    const cookies = typeof r.headers.getSetCookie === 'function' ? r.headers.getSetCookie() : [];
+    if (cookies.length) headers['set-cookie'] = cookies;
+    res.writeHead(r.status, headers);
     res.end(Buffer.from(await r.arrayBuffer()));
     return;
   }

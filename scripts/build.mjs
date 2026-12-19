@@ -79,8 +79,8 @@ function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Examlet home">${LOGO}<span>Examlet</span><span class="badge-alpha">Alpha</span></a>
-<nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a></nav>
-<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a></nav></details>
+<nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a><span class="auth-slot hidden" data-auth-nav></span></nav>
+<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a><div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
 </div></header>`;
 }
 
@@ -97,7 +97,8 @@ function footer() {
 
 function page({ meta, body, path }) {
   const canonical = site.origin + (path === '/index' ? '/' : path);
-  const scripts = (meta.scripts || []).map((s) => `<script type="module" src="/js/${s}.js?v=${jsHash}"></script>`).join('');
+  const scriptNames = [...new Set(['auth', ...(meta.scripts || [])])];
+  const scripts = scriptNames.map((s) => `<script type="module" src="/js/${s}.js?v=${jsHash}"></script>`).join('');
   return `<!doctype html>
 <html lang="en-AU">
 <head>
@@ -140,7 +141,7 @@ function md(src) {
   const out = [];
   let list = null;
   const flush = () => { if (list) { out.push(`<ul>${list.join('')}</ul>`); list = null; } };
-  for (const raw of src.split(/\n{2,}/)) {
+  for (const raw of src.replace(/\r\n/g, '\n').split(/\n{2,}/)) {
     const block = raw.trim();
     if (!block || block === '---') { flush(); continue; }
     const lines = block.split('\n');
