@@ -6,7 +6,7 @@ name: Governance
 # Make the "governance" job a required check in the main ruleset (RB-1.6).
 on:
   pull_request_target:
-    types: [opened, reopened, synchronize, edited, ready_for_review]
+    types: [opened, reopened, synchronize, edited, ready_for_review, converted_to_draft]
     branches: [main]
 
 permissions:
@@ -42,15 +42,17 @@ jobs:
         with:
           script: |
             const { data: pr } = await github.rest.pulls.get({ ...context.repo, pull_number: context.payload.pull_request.number });
-            const want = process.env.OK === 'true';
-            try {
-              if (want && !pr.auto_merge) {
-                await github.graphql(`mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: SQUASH }) { clientMutationId } }`, { id: pr.node_id });
-                core.info('Squash auto-merge enabled');
-              } else if (!want && pr.auto_merge) {
+            const event = context.payload.pull_request;
+            const current = pr.state === 'open' && !pr.draft &&
+              pr.head.sha === event.head.sha && pr.base.sha === event.base.sha &&
+              pr.body === event.body && pr.head.repo?.full_name === context.payload.repository.full_name;
+            if (!current || process.env.OK !== 'true') {
+              if (pr.auto_merge) {
                 await github.graphql(`mutation($id: ID!) { disablePullRequestAutoMerge(input: { pullRequestId: $id }) { clientMutationId } }`, { id: pr.node_id });
-                core.info('Auto-merge turned off: governance failed, a protected path changed, or the branch prefix does not auto-merge');
               }
-            } catch (e) {
-              core.warning(`Could not change auto-merge: ${e.message}`);
+              if (!current && process.env.OK === 'true') core.setFailed('Stale governance decision. Review the latest PR revision.');
+              return;
+            }
+            if (!pr.auto_merge) {
+              await github.graphql(`mutation($id: ID!, $head: GitObjectID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, expectedHeadOid: $head, mergeMethod: SQUASH }) { clientMutationId } }`, { id: pr.node_id, head: pr.head.sha });
             }

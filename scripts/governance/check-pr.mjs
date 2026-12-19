@@ -173,6 +173,13 @@ async function gh(path, accept = 'application/vnd.github+json') {
   return accept.endsWith('raw') ? res.text() : res.json();
 }
 
+export async function comparisonBase(repo, pr, fetchJson = gh) {
+  const diff = await fetchJson(`/repos/${repo}/compare/${pr.base.sha}...${pr.head.sha}?per_page=1`);
+  const sha = diff?.merge_base_commit?.sha;
+  if (!/^[0-9a-f]{40}$/.test(sha ?? '')) throw new Error('Missing comparison base');
+  return sha;
+}
+
 async function main() {
   const repo = process.env.GITHUB_REPOSITORY;
   const num = process.env.PR_NUMBER;
@@ -187,10 +194,11 @@ async function main() {
   const raw = (path, ref) => gh(`/repos/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${ref}`, 'application/vnd.github.raw');
   const want = new Set([...files.map((f) => f.filename).filter((p) => p.startsWith('docs/decisions/') || p === 'docs/RULEBOOK.md'), ...Object.keys(trust.content_banks)]);
   const head = {}; const base = {};
+  const common = await comparisonBase(repo, pr);
   for (const p of want) {
     if (!files.some((f) => f.filename === p || f.previous_filename === p)) continue;
     head[p] = await raw(p, pr.head.sha);
-    base[p] = await raw(p, pr.base.sha);
+    base[p] = await raw(p, common);
   }
   const roadmap = readFileSync('docs/ROADMAP.md', 'utf8');
   const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')).pull_request;
