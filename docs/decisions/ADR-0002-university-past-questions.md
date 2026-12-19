@@ -1,11 +1,16 @@
 # ADR-0002: University past-question track (scoped exception to RB-0.2)
 
-- Status: accepted. Jay asked for this track in his own words on 19 Dec 2026 (quoted in the PR as `Jay-approved:`).
+- Status: proposed. Jay asked for this track in his own words on 19 Dec 2026 (quoted in the PR); it becomes accepted
+  when Jay approves the ADR itself (RB-9.3).
 - jay_required: true
 - Date: 2026-12-19
 - Review committee verdicts (independent agents, not the proposer): legal and academic-integrity reviewer
   `approve-with-changes`; learner-engagement and trust reviewer `approve-with-changes`. Every requested change is
-  applied in this ADR and in `validateUni`, except one noted under Consequences.
+  applied in this ADR and in `validateUni`, except one noted under Consequences. Neither has re-reviewed the changes.
+- Review pipeline for these items: one author agent per discipline (working from fingerprints only), then one review
+  agent per discipline briefed as subject examiner, psychometrician and originality checker together. That is lighter
+  than RB-5.7 (three or more reviewers in separate sessions, a chair, a final audit); Jay decides whether it is enough
+  for university content or whether the full pipeline must run before the UI ships.
 - Scope: university units only. RACGP, ACRRM and every other college or licensing exam stay under RB-0.2 unchanged:
   no recalls, no past papers, no retheming of practice questions.
 - ADR-0001 is reserved for adopting the rulebook v1.
