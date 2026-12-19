@@ -264,14 +264,17 @@ export function validateUni(uni, today = new Date()) {
     if (!UNI_ASSESSMENTS.has(b.assessment_type)) p.push(`${at}: only invigilated or sample exams, never take-home work`);
     if (it.mode === 'verbatim') {
       if (!UNI_VERBATIM_OK.has(b.licence) || !String(it.attribution || '').trim()) p.push(`${at}: verbatim needs CC BY/BY-SA/BY-ND or verified public domain plus attribution`);
+      if (b.licence === 'CC-BY-SA' && it.item_licence !== 'CC-BY-SA') p.push(`${at}: verbatim CC BY-SA content must itself be released as CC-BY-SA (item_licence)`);
     } else if (it.mode === 'rewrite') {
       const o = it.originality || {};
-      if (o.status !== 'pass' || !(o.max_shared_run < 8) || !(o.jaccard5 < 0.10) || !(o.shared_numbers <= 2)) p.push(`${at}: rewrite must pass the originality test`);
+      const measured = ['max_shared_run', 'jaccard5', 'shared_numbers'].every((k) => typeof o[k] === 'number' && Number.isFinite(o[k]) && o[k] >= 0);
+      if (o.status !== 'pass' || !measured || !(o.max_shared_run < 8) || !(o.jaccard5 < 0.10) || !(o.shared_numbers <= 2)) p.push(`${at}: rewrite must pass the originality test with measured scores`);
     } else p.push(`${at}: mode must be rewrite or verbatim`);
     if (it.label !== uniLabel(b)) p.push(`${at}: label must be "${uniLabel(b)}"`);
     if (!Array.isArray(it.references) || it.references.length < 1 || it.references.some((r) => !r.title || !/^https:\/\//.test(r.url || ''))) p.push(`${at}: needs a public reference with an https url`);
     if (it.status !== 'reviewed') p.push(`${at}: only panel-reviewed items ship`);
-    if (!Array.isArray(it.reviewers) || it.reviewers.length < 2 || !it.reviewers.some((r) => /originality/.test(r))) p.push(`${at}: needs a subject reviewer and an originality reviewer`);
+    const revs = Array.isArray(it.reviewers) ? it.reviewers : [];
+    if (new Set(revs).size !== revs.length || !revs.some((r) => /originality/.test(r)) || !revs.some((r) => !/originality/.test(r))) p.push(`${at}: needs distinct subject and originality reviewers`);
     const text = [it.topic, it.stem, it.lead_in, it.explanation, it.label, ...(it.options || []).map((o) => o.text), ...(it.parts || []).flatMap((x) => [x.prompt, x.answer, x.working])].join('\n');
     for (const re of UNI_BANNED) if (re.test(text)) p.push(`${at}: banned wording ${re}`);
   }

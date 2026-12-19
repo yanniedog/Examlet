@@ -154,6 +154,9 @@ test('university bank items pass and the validator enforces the ADR-0002 rules',
     { ...worked, id: 'uni-acc-x-910', parts: worked.parts.slice(0, 1) },
     withB({ ...sba, id: 'uni-acc-x-911' }, { year: new Date().getUTCFullYear() }),
     { ...sba, id: 'uni-acc-x-912', reviewers: ['panel:ifrs-accountant'] },
+    { ...sba, id: 'uni-acc-x-913', reviewers: ['panel:originality', 'panel:originality'] },
+    { ...sba, id: 'uni-acc-x-914', originality: { status: 'pass', max_shared_run: null, jaccard5: null, shared_numbers: null } },
+    withB({ ...sba, id: 'uni-acc-x-915', mode: 'verbatim', attribution: 'CC BY-SA source' }, { licence: 'CC-BY-SA' }),
   ];
   const problems = validateUni({ schema_version: 1, items: bad });
   for (const it of bad) assert.ok(problems.some((p) => p.includes(it.id)), `${it.id} should fail`);
