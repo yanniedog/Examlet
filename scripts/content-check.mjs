@@ -160,7 +160,7 @@ export function validateStamps(st) {
   const placed = new Map();
   if (!Array.isArray(st.circuits) || st.circuits.length === 0) p.push('stamps: at least one circuit required');
   for (const c of st.circuits || []) {
-    if (!c.id || circuitIds.has(c.id)) p.push(`circuit ${c.id}: missing or duplicate id`);
+    if (typeof c.id !== 'string' || !c.id || circuitIds.has(c.id)) p.push(`circuit ${c.id}: id must be a unique non-empty string`);
     circuitIds.add(c.id);
     if (!c.title) p.push(`circuit ${c.id}: title required`);
     const list = Array.isArray(c.scenario_ids) ? c.scenario_ids : [];
@@ -173,6 +173,7 @@ export function validateStamps(st) {
       if (sc && sc.slot !== `${c.id}${i + 1}`) p.push(`circuit ${c.id}: ${id} has slot ${sc.slot}, expected ${c.id}${i + 1}`);
     });
   }
+  for (const id of ids) if (!placed.has(id)) p.push(`${id}: not assigned to any circuit`);
   return p;
 }
 
