@@ -3,8 +3,8 @@
   "short_name": "Examlet",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#033928",
-  "background_color": "#F7FAF8",
+  "theme_color": "#492311",
+  "background_color": "#492311",
   "icons": [
     {
       "src": "icon-192.png",

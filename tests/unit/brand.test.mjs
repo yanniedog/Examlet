@@ -4,9 +4,15 @@ import assert from 'node:assert/strict';
 import { read, readJSON, distPages } from '../helpers.mjs';
 
 test('shared home link uses the approved artwork and static metadata on every page', () => {
-  const approved = '796d910234097f8b313a833aa4957958eea652e7bb373cbad82f974396e4a297';
+  const approved = '0621a67c72912a6e5e36beab1d00cd55cc1fe366cf495350acaa4807d72a46f5';
   assert.equal(createHash('sha256').update(read('dist/examlet.svg').replace(/\r\n/g, '\n')).digest('hex'), approved);
-  const logo = read('dist/examlet.svg').split('viewBox=')[1];
+  for (const name of ['examlet', 'examlet-dark', 'favicon', 'favicon-dark']) {
+    const svg = read('dist/' + name + '.svg');
+    assert.match(svg, /<rect [^>]*fill="#492311"/);
+    assert.match(svg, /<path [^>]*fill="#FF781F"/);
+  }
+  assert.equal(readJSON('dist/site.webmanifest').theme_color, '#492311');
+  const logo = read('dist/examlet.svg').replace(/\r\n/g, '\n').split('viewBox=')[1];
   assert.ok(logo && logo.includes('<path'));
   for (const file of distPages()) {
     const page = read('dist/' + file);
