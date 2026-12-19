@@ -78,6 +78,25 @@ function addsTestControl(patch) {
   return patch.split(/\r?\n/).some(line => line.startsWith('+') && hasTestControl(line));
 }
 
+export function exceedsLineLimit(tier, lines) {
+  const limit = { 1: 300, 2: 800, 3: 1500 }[tier];
+  return !limit || !Number.isSafeInteger(lines) || lines < 0 || lines > limit;
+}
+
+function changedLines(files) {
+  const excluded = path => path === 'package-lock.json' ||
+    /^tests\/(?:.*\/)?(?:[^/]+-snapshots|baselines|__screenshots__)\/.*\.(?:png|jpe?g|webp)$/i.test(path);
+  let total = 0;
+  for (const file of files) {
+    if (excluded(file.filename) && (!file.previous_filename || excluded(file.previous_filename))) continue;
+    for (const n of [file.additions, file.deletions]) {
+      if (!Number.isSafeInteger(n) || n < 0) return NaN;
+      total += n;
+    }
+  }
+  return total;
+}
+
 // Earlier decisions require explicit citation. Never revive a removed or
 // superseded decision from the base when the head no longer supplies it.
 export function decisionRecords(ctx, paths) {
@@ -111,6 +130,9 @@ export function evaluate(ctx) {
   const identity = alias ? agent.split('/')[0].toLowerCase() : prefix;
   const tool = Object.hasOwn(trust.tools, identity) ? trust.tools[identity] : undefined;
   const tier = alias && tool ? Math.min(tool.tier, 2) : tool?.tier;
+  if (exceedsLineLimit(tier, changedLines(files))) {
+    errors.push('RB-1.5: cannot confirm a valid tier and changed-line count within the per-PR limit.');
+  }
   // Owner exemptions need both the owner's branch prefix and the owner's own GitHub account.
   const owner = prefix === trust.owner_prefix && source.repo.id === target.repo.id && (ctx.latest.user?.login || '').toLowerCase() === trust.owner_login;
   const paths = [...new Set(files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean)))];
@@ -192,7 +214,7 @@ export function evaluate(ctx) {
   const jayPaths = paths.filter(p => matchesAny(p, trust.jay_paths || []));
   if (accepted.some(a => a.fm.jay_required === 'true') || jayPaths.length || bankException) {
     const quote = field(body, 'Jay-approved');
-    const match = /^(?:"([^"]+)"|“([^“”]+)”)$/u.exec(quote);
+    const match = /^(?:"([^"]+)"|\u201c([^\u201c\u201d]+)\u201d)$/u.exec(quote);
     if (!(match?.[1] || match?.[2])?.trim()) errors.push('RB-9.3: quote the owner decision on one Jay-approved line.');
     else notes.push('RB-9.3: verify the quoted approval and its scope independently.');
   }

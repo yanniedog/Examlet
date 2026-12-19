@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJSON, ROOT } from '../helpers.mjs';
-import { frontMatter, hasTestControl, matchesAny, reviewed } from '../../scripts/governance/check-pr.mjs';
+import { exceedsLineLimit, frontMatter, hasTestControl, matchesAny, reviewed } from '../../scripts/governance/check-pr.mjs';
 
 const policy = readJSON('docs/governance/proposed-policy.json');
 
@@ -73,4 +73,17 @@ test('an unadopted proposal supplies no accepted decision', () => {
   const fm = frontMatter(record);
   assert.equal(fm.status, 'proposed');
   assert.equal(reviewed(record, fm), false);
+});
+
+test('RB-1.5 line budgets are inclusive and a standard change can exceed probation', () => {
+  const rules = readFileSync(join(ROOT, 'docs/RULEBOOK.md'), 'utf8');
+  const section = rules.split('**RB-1.5 Size limits**')[1].split('Content PRs:')[0];
+  const limits = [...section.matchAll(/T(\d) ([\d,]+)/g)]
+    .map(([, tier, limit]) => [Number(tier), Number(limit.replaceAll(',', ''))]);
+  assert.equal(limits.length, 3);
+  for (const [tier, maximum] of limits) {
+    assert.equal(exceedsLineLimit(tier, maximum), false);
+    assert.equal(exceedsLineLimit(tier, maximum + 1), true);
+  }
+  assert.ok(exceedsLineLimit(policy.tools.antigravity.tier, limits.find(([tier]) => tier === 2)[1]));
 });
