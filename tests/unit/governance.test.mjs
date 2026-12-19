@@ -10,7 +10,7 @@ const body = 'Agent: claude/opus-5.5\nRoadmap: P0.3\n';
 const log = { filename: 'docs/PROGRESS_LOG.md', status: 'modified', deletions: 0, patch: '@@ -1 +1,2 @@\n+- 2026-12-19 Claude [P0.3]: x' };
 const bank = (n, tweak = {}) => JSON.stringify({ items: Array.from({ length: n }, (_, i) => ({ id: `akt-${i}`, stem: tweak[i] || `s${i}` })) });
 const run = (over) => evaluate({ body, branch: 'claude/x', author: 'claude-bot', files: [log], trust, roadmap, head: {}, base: {}, ...over });
-const adr = (paths, extra = '', review = '| EC | approve |\n| RT | approve |\n') => `---\nid: ADR-0099\nstatus: accepted\npaths: [${paths.join(', ')}]\n${extra}---\n${review}`;
+const adr = (paths, extra = '', review = '| EC | approve |\n| RT | approve |\n') => `---\nid: ADR-0099\nstatus: accepted\nproposer: claude/x\npaths: [${paths.join(', ')}]\n${extra}---\n${review}`;
 
 test('globs', () => {
   assert.ok(globToRegExp('.github/**').test('.github/workflows/ci.yml'));
@@ -161,4 +161,22 @@ test('threshold changes need an ADR naming the key and the baseline', () => {
 
 test('an incomplete file list fails', () => {
   assert.ok(run({ complete: false }).errors.some((e) => e.includes('more files')));
+});
+
+test('approvals must come from two distinct reviewers other than the proposer', () => {
+  const a = 'docs/decisions/ADR-0099-x.md';
+  const files = [log, { filename: 'src/css/tokens.css', status: 'modified', deletions: 1 }, { filename: a, status: 'added', deletions: 0 }];
+  assert.ok(run({ files, head: { [a]: adr(['src/css/tokens.css'], '', '| claude/x | approve |\n| claude/x | approve |\n') } }).errors.some((e) => e.startsWith('RB-9.2')));
+  assert.ok(run({ files, head: { [a]: adr(['src/css/tokens.css'], '', '| EC | approve |\n| EC | approve |\n') } }).errors.some((e) => e.startsWith('RB-9.2')));
+});
+
+test('an ADR that lifts the total cap needs Jay and blocks auto-merge', () => {
+  const akt = 'content/akt/items.json'; const kfp = 'content/kfp/items.json'; const a = 'docs/decisions/ADR-0099-x.md';
+  const kbank = (n, t = '') => JSON.stringify({ items: Array.from({ length: n }, (_, i) => ({ id: `kfp-${i}`, s: i < 20 ? t : '' })) });
+  const twenty = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [i, 'new']));
+  const files = [log, { filename: akt, status: 'modified', deletions: 1 }, { filename: kfp, status: 'modified', deletions: 1 }, { filename: a, status: 'added', deletions: 0 }];
+  const ids = [...Array.from({ length: 20 }, (_, i) => `akt-${i}`), ...Array.from({ length: 20 }, (_, i) => `kfp-${i}`)].join(' ');
+  const r = run({ files, base: { [akt]: bank(140), [kfp]: kbank(36) }, head: { [akt]: bank(140, twenty), [kfp]: kbank(36, 'x'), [a]: adr([akt]) }, body: `${body}## Review\n${ids} pass https://x.org\n` });
+  assert.ok(r.errors.some((e) => e.startsWith('RB-9.3')));
+  assert.equal(r.autoMergeOk, false);
 });

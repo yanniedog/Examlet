@@ -87,8 +87,12 @@ export function evaluate(ctx) {
   const accepted = [];
   for (const a of adrs) {
     if (a.fm.status !== 'accepted') continue;
-    const approvals = (a.text.match(/\|\s*approve\b/gi) || []).length;
-    const rejects = (a.text.match(/\|\s*reject\b/gi) || []).length;
+    // Rows of the review table: first cell is the reviewer; count distinct reviewers other than the proposer.
+    const rows = a.text.split(/\r?\n/).filter((l) => /^\s*\|/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+    const proposer = (a.fm.proposer || '').toLowerCase();
+    const others = rows.filter((c) => c[0] && c[0].toLowerCase() !== proposer);
+    const approvals = new Set(others.filter((c) => c.slice(1).some((x) => /^approve\b/i.test(x))).map((c) => c[0].toLowerCase())).size;
+    const rejects = rows.filter((c) => c.slice(1).some((x) => /^reject\b/i.test(x))).length;
     if (approvals < 2 || rejects) { errors.push(`RB-9.2: ${a.file} is marked accepted but needs at least two "approve" verdicts and no "reject" in its review table.`); continue; }
     accepted.push(a);
   }
@@ -137,6 +141,8 @@ export function evaluate(ctx) {
 
   // RB-5.6 content delta against main. An accepted ADR covering a bank lifts that bank's limits only.
   let capped = 0;
+  let total = 0;
+  let coveredChanged = false;
   const changedIds = [];
   let bankException = false;
   for (const [path, cfg] of Object.entries(banks)) {
@@ -150,12 +156,14 @@ export function evaluate(ctx) {
     const changed = [...after.keys()].filter((id) => before.get(id) !== after.get(id));
     changedIds.push(...changed);
     const byAdr = covered(path);
-    if (!byAdr) capped += changed.length;
+    total += changed.length;
+    if (!byAdr) capped += changed.length; else if (changed.length) coveredChanged = true;
     if (removed.length) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} removes ${removed.length} item(s) (${removed.slice(0, 5).join(', ')}). Removal needs an accepted ADR covering ${path}.`); }
     if (after.size < cfg.floor) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} would hold ${after.size} items, below the floor of ${cfg.floor}.`); }
     if (byAdr && changed.length > trust.content_max_changed_per_pr) bankException = true;
     if (changed.length) notes.push(`${path}: ${changed.length} item(s) added or changed.`);
   }
+  if (total > trust.content_max_changed_per_pr && coveredChanged) bankException = true;
   if (capped > trust.content_max_changed_per_pr) {
     errors.push(`RB-5.6: ${capped} items added or changed in banks no ADR covers; the limit is ${trust.content_max_changed_per_pr} per PR. Split it, or add an accepted ADR.`);
   }
@@ -214,11 +222,14 @@ async function main() {
   const trust = JSON.parse(readFileSync('docs/governance/trust.json', 'utf8'));
   const raw = (path, ref) => gh(`/repos/${repo}/contents/${encodeURI(path)}?ref=${ref}`, 'application/vnd.github.raw');
   const want = new Set([...files.map((f) => f.filename).filter((p) => p.startsWith('docs/decisions/')), 'docs/RULEBOOK.md', 'tests/standards.json', ...Object.keys(trust.content_banks)]);
+  // Compare against the merge base, so items main gained after the branch was cut don't count as this PR's removals.
+  const cmp = await gh(`/repos/${repo}/compare/${pr.base.sha}...${sha}`);
+  const baseSha = cmp?.merge_base_commit?.sha || pr.base.sha;
   const head = {}; const base = {};
   for (const p of want) {
     if (!files.some((f) => f.filename === p || f.previous_filename === p)) continue;
     head[p] = await raw(p, sha);
-    base[p] = await raw(p, pr.base.sha);
+    base[p] = await raw(p, baseSha);
   }
   const roadmap = (await raw('docs/ROADMAP.md', pr.base.sha)) || '';
   const roadmapHead = (await raw('docs/ROADMAP.md', sha)) || '';
