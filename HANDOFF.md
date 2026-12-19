@@ -17,7 +17,9 @@ Source links (20 Dec 2026). The About panels keep full citation labels. Only dir
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
 
-KFP progress (20 Dec 2026). Checking an answer and resuming an unfinished set mark a case recorded only after the history write succeeds. If the session was saved but history was not, Resume retries the write. The session and history still use separate writes.
+KFP progress (20 Dec 2026). Each history update saves the set start time with the score so replaying that case can skip a completed write. Resume and Finish retry pending answers. Results offer Retry saving if history remains pending. Web Locks serialize history updates where available. Older browsers retain single-tab saves without cross-tab serialization.
+
+Older sessions may have a recorded flag without a matching write. Aggregate history cannot distinguish a missed write from a previous attempt or a deliberate reset. Preserve ambiguous flags without reconstructing attempts.
 
 AKT practice progress (#76, extracted from #36 and #49). The daily plan loads independently of the account check and updates after practice in another tab. When the last due task disappears, keyboard focus follows the completion message. Concurrent writes to history remain a separate #67 issue. Shadow reservations and release timing remain separate.
 

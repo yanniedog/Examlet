@@ -365,6 +365,66 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   expect(await progress()).toEqual({ recorded: true, seen: 1 });
 });
 
+async function holdHistoryLock(context) {
+  // A different tab holds the real browser lock until it closes.
+  const busy = await context.newPage();
+  await busy.goto('/kfp');
+  await busy.evaluate(() => new Promise(resolve => {
+    navigator.locks.request('examlet:history', () => {
+      resolve();
+      return new Promise(() => {});
+    });
+  }));
+  return busy;
+}
+
+test('KFP: interrupted history writes recover once across two resumed tabs', async ({ page, context }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  const busy = await holdHistoryLock(context);
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(page.getByText(/History not saved yet/)).toBeVisible();
+  const progress = () => page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem('examlet:v1:session:kfp'));
+    const history = JSON.parse(localStorage.getItem('examlet:v1:kfp-history'));
+    const id = session.ids[0];
+    return [session.checked[id], session.recorded[id], history?.[id]?.seen ?? 0];
+  });
+  expect(await progress()).toEqual([true, false, 0]);
+  await busy.close();
+  const other = await context.newPage();
+  await Promise.all([page.reload(), other.goto('/kfp')]);
+  await Promise.all([page, other].map(async tab => {
+    await tab.getByRole('button', { name: 'Resume' }).click();
+    await expect(tab.getByRole('button', { name: 'Next case' })).toBeVisible();
+  }));
+  expect(await progress()).toEqual([true, true, 1]);
+});
+
+test('KFP: results keep the last pending answer retryable', async ({ page, context }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).ids);
+  for (let i = 1; i < ids.length; i++) {
+    await page.locator('.option').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'Next case' }).click();
+  }
+  const busy = await holdHistoryLock(context);
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByRole('button', { name: 'See results' }).click();
+  const retry = page.getByRole('button', { name: 'Retry saving' });
+  await expect(retry).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).finished)).toBe(false);
+  await busy.close();
+  await retry.click();
+  await expect(page.getByRole('button', { name: 'Another set' })).toBeVisible();
+  const history = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:kfp-history')));
+  for (const id of ids) expect(history[id].seen).toBe(1);
+});
+
 test('KFP: no review labels on the front end', async ({ page }) => {
   await page.goto('/kfp');
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();

@@ -31,7 +31,7 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [M]: Combined sign-in and founding membership on one account page. Next: Verify Google return and membership consent on mobile.
 - 2026-12-20 Codex [M]: Reconciled #46 against 59611ff, retaining the source-link work and separate membership consent. Release remains on hold pending live account checks.
 - 2026-12-20 Codex [M]: Replaced #72's simulated sign-in additions with offline checks of the unconfigured Worker and built consent forms. Live Google return remains unverified.
-- 2026-12-20 Codex [P0.8]: Keep failed KFP history writes eligible for retry on resume. Chrome verified one count after resume and a false recorded flag with storage disabled. Cross-tab coordination remains separate.
+- 2026-12-20 Codex [P0.8]: Serialize KFP history updates with Web Locks and save replay identity with each score. Chrome verified two-tab recovery and retry from results under lock contention. Preserve older ambiguous attempts.
 - 2026-12-20 Codex [M]: Updated #72 to follow membership navigation and bound account lookup. Four account tests passed. Chrome exercised Join free, Back and retry after a stalled local server. Live OAuth and callback failure returns remain unverified.
 - 2026-12-20 Codex [M]: Shortened the founding offer and clarified that both account links open the free membership form. Live sign-in verification remains pending.
 - 2026-12-20 Codex [M]: Updated #72 lookup ordering, retry, header fragment navigation and membership submission wording. The matched callback now retains the destination on retry. Next: verify live Google sign-in before rollout.
