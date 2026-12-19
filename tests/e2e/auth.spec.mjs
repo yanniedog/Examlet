@@ -42,6 +42,10 @@ test('signed out with auth enabled: landing preview stays open, practice and sha
   await expect(page.locator('.auth-gate')).toBeVisible();
   await expect(page.locator('.question .stem')).toHaveCount(0);
 
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
+  await expect(page.locator('main').getByText('null', { exact: true })).toHaveCount(0);
+
   await page.goto('/practice?mode=tutor');
   await expect(page.locator('.auth-gate')).toBeVisible();
   await expect(page.locator('.question .stem')).toHaveCount(0);

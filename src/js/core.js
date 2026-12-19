@@ -12,6 +12,12 @@ export function el(tag, attrs = {}, ...children) {
     else if (k === 'text') node.textContent = v;
     else node.setAttribute(k, v === true ? '' : String(v));
   }
+  append(node, ...children);
+  return node;
+}
+
+/** Append children, skipping null/false so optional nodes never become the text "null". */
+export function append(node, ...children) {
   for (const c of children.flat()) {
     if (c === null || c === undefined || c === false) continue;
     node.append(c instanceof Node ? c : document.createTextNode(String(c)));
