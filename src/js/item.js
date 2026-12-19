@@ -3,12 +3,22 @@
 import { checkNote } from './guard.js';
 import { el, submit, setStatus, dialog, store } from './core.js';
 
-// Sources as links: an https URL opens in a new tab; a source without one stays plain text.
+// Keep the citation readable when the source lacks a direct, public HTTPS path.
+function directSource(url) {
+  if (typeof url !== 'string' || !/^https:\/\/[^/\\]/i.test(url) || /[\s\\]/.test(url)) return false;
+  try {
+    const ref = new URL(url);
+    return ref.protocol === 'https:' && !ref.username && !ref.password && ref.pathname !== '/';
+  } catch {
+    return false;
+  }
+}
+
 export function sourceList(sources) {
   return sources.flatMap((s, i) => {
     const label = `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`;
-    const node = /^https:\/\//.test(s.url || '')
-      ? el('a', { href: s.url, target: '_blank', rel: 'noopener', text: label })
+    const node = directSource(s.url)
+      ? el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer', text: label })
       : label;
     return i ? ['; ', node] : [node];
   });
