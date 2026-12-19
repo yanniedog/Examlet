@@ -23,15 +23,30 @@ export function pickKfp(items, n, history = {}) {
   return shuffle(items.slice()).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 
+function mergeHistory(base, extra) {
+  const out = { ...(base || {}) };
+  for (const [id, rec] of Object.entries(extra || {})) {
+    const cur = out[id];
+    if (!cur) { out[id] = rec; continue; }
+    out[id] = {
+      seen: Math.max(cur.seen || 0, rec.seen || 0),
+      last: (rec.at || 0) >= (cur.at || 0) ? rec.last : cur.last,
+      best: Math.max(cur.best || 0, rec.best || 0),
+      at: Math.max(cur.at || 0, rec.at || 0),
+    };
+  }
+  return out;
+}
+
 function record(item, score) {
-  const h = store.get(HISTORY, {});
-  const r = h[item.id] || { seen: 0, best: 0 };
+  const latest = store.get(HISTORY, {});
+  const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
   r.seen += 1;
   r.last = score;
   r.best = Math.max(r.best || 0, score);
   r.at = Date.now();
-  h[item.id] = r;
-  store.set(HISTORY, h);
+  latest[item.id] = r;
+  return store.set(HISTORY, mergeHistory(store.get(HISTORY, {}), latest));
 }
 
 const pct = (x) => `${Math.round(100 * x)}%`;
@@ -44,14 +59,24 @@ class KfpSession {
     this.bank = bank;
     this.byId = Object.fromEntries(bank.items.map((it) => [it.id, it]));
     this.state = null;
+    this.storageFailed = false;
   }
 
   start(resume, n = SET_SIZE) {
     const saved = store.get(SESSION, null);
-    if (resume && saved && !saved.finished) this.state = saved;
-    else {
+    if (resume && saved && !saved.finished) {
+      this.state = saved;
+      this.state.recorded = this.state.recorded || {};
+      for (const id of this.state.ids) {
+        if (this.state.checked[id] && !this.state.recorded[id]) {
+          const item = this.byId[id];
+          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []))) this.storageFailed = true;
+          this.state.recorded[id] = true;
+        }
+      }
+    } else {
       const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
-      this.state = { ids, i: 0, picks: {}, checked: {}, finished: false, started: Date.now() };
+      this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
     }
     this.save();
     document.addEventListener('keydown', this.onKey);
@@ -59,7 +84,15 @@ class KfpSession {
     this.focusStem();
   }
 
-  save() { store.set(SESSION, this.state); }
+  save() {
+    const latest = store.get(SESSION, null);
+    if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
+      this.state.checked = { ...(latest.checked || {}), ...(this.state.checked || {}) };
+      this.state.recorded = { ...(latest.recorded || {}), ...(this.state.recorded || {}) };
+      this.state.picks = { ...(latest.picks || {}), ...(this.state.picks || {}) };
+    }
+    if (!store.set(SESSION, this.state)) this.storageFailed = true;
+  }
   current() { return this.byId[this.state.ids[this.state.i]]; }
   focusStem() { $('[data-stem]', this.root)?.focus(); }
 
@@ -90,8 +123,13 @@ class KfpSession {
     const picks = this.state.picks[item.id] || [];
     if (!picks.length || this.state.checked[item.id]) return;
     this.state.checked[item.id] = true;
-    record(item, scoreKfp(item, picks));
+    this.state.recorded = this.state.recorded || {};
     this.save();
+    if (!this.state.recorded[item.id]) {
+      if (!record(item, scoreKfp(item, picks))) this.storageFailed = true;
+      this.state.recorded[item.id] = true;
+      this.save();
+    }
     this.render();
     $('[data-explain]', this.root)?.focus();
   }
@@ -169,6 +207,7 @@ class KfpSession {
       el('div', { class: 'app-bar' },
         el('div', {}, el('p', { class: 'phase', text: 'KFP practice' }),
           el('p', { class: 'muted', text: `Case ${s.i + 1} of ${s.ids.length}` }))),
+      this.storageFailed ? el('p', { class: 'status status-bad', role: 'status', text: 'Progress cannot be saved on this device. You can keep practising, but a reload will lose this set.' }) : null,
       el('div', { class: 'progress', 'aria-hidden': 'true' }, bar),
       this.renderQuestion(note),
       el('div', { class: 'toolbar' },
@@ -245,9 +284,16 @@ function renderHub(root, bank) {
 }
 
 async function mount(root) {
-  const bank = await getData('kfp-items');
-  renderHub(root, bank);
+  try {
+    const bank = await getData('kfp-items');
+    renderHub(root, bank);
+  } catch {
+    clear(root).append(
+      el('p', { class: 'status status-bad', role: 'status', text: 'Could not load cases.' }),
+      el('button', { class: 'btn', type: 'button', text: 'Try again', onclick: () => { clear(root).append(el('p', { class: 'muted', text: 'Loading cases…' })); mount(root); } }),
+    );
+  }
 }
 
 const root = typeof document !== 'undefined' ? document.querySelector('[data-kfp]') : null;
-if (root) mount(root).catch(() => { root.textContent = 'Could not load cases. Please refresh.'; });
+if (root) mount(root);

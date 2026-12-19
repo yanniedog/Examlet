@@ -36,7 +36,8 @@ export const store = {
     }
   },
   set(key, value) {
-    try { localStorage.setItem(NS + key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+    try { localStorage.setItem(NS + key, JSON.stringify(value)); return true; }
+    catch { return false; }
   },
   remove(key) {
     try { localStorage.removeItem(NS + key); } catch { /* ignore */ }
@@ -48,10 +49,15 @@ const jsonCache = new Map();
 export function getData(name) {
   if (!jsonCache.has(name)) {
     const v = document.querySelector('meta[name="data-version"]')?.content || '';
-    jsonCache.set(name, fetch(`/data/${name}.json?v=${v}`).then((r) => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 10000);
+    jsonCache.set(name, fetch(`/data/${name}.json?v=${v}`, { signal: ctrl.signal }).then((r) => {
       if (!r.ok) throw new Error(`Could not load ${name}`);
       return r.json();
-    }));
+    }).catch((err) => {
+      jsonCache.delete(name);
+      throw err;
+    }).finally(() => clearTimeout(timer)));
   }
   return jsonCache.get(name);
 }

@@ -839,7 +839,7 @@
       "exam": "racgp-kfp",
       "format": "select-n",
       "unit": "Haematology",
-      "topic": "Iron deficiency anaemia in a man: work-up and treatment",
+      "topic": "Iron deficiency anaemia in a woman: work-up and treatment",
       "contexts": [],
       "stem": "A 72-year-old woman has had 4 months of fatigue. She has no gastrointestinal symptoms, takes no NSAIDs or anticoagulants, and eats a mixed diet. Haemoglobin is 98 g/L, MCV 71 fL and ferritin 5 microgram/L. Her last national bowel screening kit 18 months ago was negative. She has no cardiac symptoms, no active infection and no previous gastrointestinal surgery, and she can take oral iron.",
       "lead_in": "Select the THREE most appropriate actions.",

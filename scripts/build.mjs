@@ -9,7 +9,7 @@ import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const readJSON = (p) => JSON.parse(read(p));
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 

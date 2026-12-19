@@ -107,6 +107,7 @@ test('validation: windows, allowlists and the note screen', () => {
   assert.deepEqual(validate({ kind: 'shadow', sitting: 'akt-2027.1', pct: 71 }, new Date('2027-01-05')).counters, [['shadow:akt-2027.1', '', '070']]);
   assert.ok(validate({ kind: 'report', item: 'akt-0001', problem: 'typo', note: 'email me x@y.com' }).error);
   assert.ok(validate({ kind: 'report', item: '../etc', problem: 'typo', note: '' }).error);
+  assert.ok(!validate({ kind: 'report', item: 'kfp-hae-001', problem: 'typo', note: '' }).error);
   assert.ok(validate({ kind: 'founding', email: 'a@b.co', adult: false, exam: 'racgp-akt', terms: 't' }).error);
   assert.ok(validate({ kind: 'nope' }).error);
 });

@@ -1,7 +1,7 @@
 // Shared item furniture for AKT and KFP: the collapsed "About this question" panel
 // (sources and review note) and the "Report an error" dialog.
 import { checkNote } from './guard.js';
-import { el, submit, setStatus, dialog } from './core.js';
+import { el, submit, setStatus, dialog, store } from './core.js';
 
 export function citation(item, onReport) {
   return el('div', { class: 'refs' },
@@ -27,11 +27,20 @@ export function reportDialog(item) {
     send, status);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const problem = await checkNote(note.value);
-    if (problem) { setStatus(status, problem, 'bad'); return; }
+    if (send.disabled) return;
     send.disabled = true;
-    const res = await submit({ kind: 'report', item: item.id, problem: kind.value, note: note.value.trim() });
-    if (res.ok) { setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
+    const problem = await checkNote(note.value);
+    if (problem) { setStatus(status, problem, 'bad'); send.disabled = false; return; }
+    const noteText = note.value.trim();
+    const sentKey = `report-sent:${item.id}:${kind.value}:${noteText}`;
+    if (store.get(sentKey, false)) {
+      setStatus(status, 'Thanks. Report received.', 'good');
+      form.reset();
+      send.disabled = false;
+      return;
+    }
+    const res = await submit({ kind: 'report', item: item.id, problem: kind.value, note: noteText });
+    if (res.ok) { store.set(sentKey, true); setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
     else { setStatus(status, res.error || 'Could not send. Please check your connection and try again.', 'bad'); }
     send.disabled = false;
   });

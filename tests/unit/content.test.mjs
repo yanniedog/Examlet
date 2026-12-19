@@ -47,6 +47,10 @@ test('KFP bank: reviewed select-n cases with answers spread across positions', (
   const items = content.kfp.items;
   assert.ok(items.length >= 20, `only ${items.length} KFP items`);
   assert.ok(items.every((it) => it.status === 'reviewed' && it.reviewers.length > 0));
+  const hae = items.find((it) => it.id === 'kfp-hae-001');
+  assert.ok(hae, 'kfp-hae-001 must ship');
+  assert.match(hae.topic, /\bwoman\b/i);
+  assert.match(hae.stem, /\bwoman\b/i);
   const counts = {};
   let total = 0;
   for (const it of items) for (const k of it.answer) { counts[k] = (counts[k] || 0) + 1; total += 1; }
