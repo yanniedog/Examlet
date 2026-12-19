@@ -509,6 +509,11 @@ async function renderHub(root) {
   const bank = selectBank(all, site.shadow, false);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
+  const total = document.querySelector('[data-practice-count]');
+  if (total) total.textContent = String(bank.items.length);
+  for (const cell of document.querySelectorAll('[data-unit-count]')) {
+    cell.textContent = String(bank.items.filter(i => i.unit_id === cell.dataset.unitCount).length);
+  }
   const activeIds = new Set(bank.items.map((i) => i.id));
   const { answered, correct } = lifetimeStats(activeIds);
   const days = sitting ? daysUntil(sitting.date) : null;

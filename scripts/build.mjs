@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { selectBank } from '../src/js/shadow-pool.js';
 import { validateContent } from './content-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
@@ -187,9 +188,11 @@ const pricingRows = PLANNED_PRICES.map((p) =>
 const incumbentRows = INCUMBENTS.map((c) =>
   `<tr><td>${esc(c.name)}</td><td data-incumbent="${esc(c.id)}">AU$${c.price_aud_low}${c.price_aud_high !== c.price_aud_low ? `–${c.price_aud_high}` : ''}</td><td>${esc(c.basis)}</td><td>${esc(c.checked)}</td></tr>`).join('');
 
-const unitCounts = units.units.map((u) => [u.label, items.items.filter((i) => i.unit_id === u.id).length]);
+// Static fallback shows the minimum practice bank. The hub refreshes at page load.
+const practice = selectBank(items, site.shadow, false, Date.parse(site.shadow.opens));
+const unitCounts = units.units.map((u) => [u.id, u.label, practice.items.filter((i) => i.unit_id === u.id).length]);
 const coverage = `<table class="table"><caption class="sr-only">Questions per curriculum area</caption><thead><tr><th scope="col">Curriculum area</th><th scope="col">Questions</th></tr></thead><tbody>${
-  unitCounts.map(([l, n]) => `<tr><td>${esc(l)}</td><td>${n}</td></tr>`).join('')}</tbody></table>`;
+  unitCounts.map(([id, l, n]) => `<tr><td>${esc(l)}</td><td data-unit-count="${esc(id)}">${n}</td></tr>`).join('')}</tbody></table>`;
 const errataList = errata.entries.length
   ? `<table class="table"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">What changed</th></tr></thead><tbody>${
     errata.entries.map((e) => `<tr><td>${esc(e.date)}</td><td>${esc(e.item_id)}</td><td>${esc(e.change)}</td></tr>`).join('')}</tbody></table>`
@@ -208,7 +211,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
     .replaceAll('{{contact_email}}', site.contact_email)
     .replaceAll('{{coverage}}', coverage)
     .replaceAll('{{errata_list}}', errataList)
-    .replaceAll('{{item_count}}', String(items.items.length))
+    .replaceAll('{{item_count}}', String(practice.items.length))
     .replaceAll('{{kfp_count}}', String(kfp.items.length))
     .replaceAll('{{scenario_count}}', String(stamps.scenarios.length))
     .replaceAll('{{circuit_count}}', String(stamps.circuits.length))

@@ -8,10 +8,16 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in draft #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
-| **Governance** | Proposed in draft #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026, Codex. Draft #27 integrates the #25 and #26 proposals with the approved identity on main (#29). Drafts only. Do not merge or deploy. |
+| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in PR #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
+| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/shadow-coverage`. Exclude reserved questions from practice coverage and test full-bank release above 150 items. Validate reviewed reservations before launch. Open for review. No merge or deployment. |
 <!-- BANNER:end -->
+
+## Current review stack (19 Dec 2026)
+
+- `codex/shadow-coverage` (P0.4). Exclude reserved questions from practice coverage and test full-bank release above 150 items.
+
+Base #33 follows #27, #28, #30, #31 and #32. Read from the newest branch. Earlier counts below describe prior snapshots.
 
 ## Jay's instructions (the brief, in his words where it matters)
 
@@ -175,7 +181,7 @@ Check live branches before editing. The private archive is indexed separately un
 
 | Workstream | State at handoff | Where | Next |
 | --- | --- | --- | --- |
-| Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. Draft #28 opens directly on AKT, keeps the #29 header and removes premature comparison claims. |
+| Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. PR #28 opens directly on AKT, keeps the #29 header and removes premature comparison claims. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Manifest added in #29. Next: P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Private pilot brief, schema, two draft sets, source list and legal reviews recovered. | private project files | No release. The P1 gate and scoped ADR still apply. |
 | Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
