@@ -1,7 +1,7 @@
 ---
 id: ADR-0002
 title: Withhold Shadow cohort statistics until the sitting closes and the threshold is met
-status: proposed
+status: accepted
 date: 2026-12-19
 proposer: codex/gpt-6
 roadmap: P0.14
@@ -28,4 +28,11 @@ publication by five minutes. Client copies cached before release can persist unt
 No schema, TTL, budget or storage change. If the policy fails, suppress all Shadow rows.
 
 ## Review
-Pending independent review under RB-9.2. No approvals recorded.
+Independent AI committee review on 19 December 2026 under RB-9.2.
+
+| Reviewer | Seat | Verdict | Rationale |
+| --- | --- | --- | --- |
+| Codex psy2 | EC | approve | Immediate personal results remain available. Suppressing small cohorts through close protects trust. Count submissions without claiming unique people. |
+| Codex legal24 | RT | approve | The Worker filters by sitting, close and minimum before caching. The cache key changes and failure suppresses the cohort. |
+
+This decision covers only the two listed Worker files. Deployment and merging remain separate decisions.
