@@ -1,6 +1,7 @@
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
 import { checkNote } from './guard.js';
+import { getAuth, renderAuthGate, googleButton } from './auth.js';
 import { $, el, clear, store, getData, submit, getStats, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
 
 const DAY = 86400000;
@@ -373,9 +374,26 @@ class Session {
         el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
     });
     root.append(review);
-    const next = el('div', { class: 'row' },
-      el('a', { class: 'btn', href: '/practice?mode=tutor', text: 'Practise weak areas' }),
-      el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }));
+    const next = el('div', { class: 'row' });
+    if (this.cfg.mode === 'taste') {
+      const auth = await getAuth();
+      if (auth.enabled && !auth.user) {
+        next.append(
+          googleButton('Sign in with Google to keep practising', '/akt'),
+          el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }),
+        );
+      } else {
+        next.append(
+          el('a', { class: 'btn', href: '/practice?mode=tutor', text: 'Practise weak areas' }),
+          el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }),
+        );
+      }
+    } else {
+      next.append(
+        el('a', { class: 'btn', href: '/practice?mode=tutor', text: 'Practise weak areas' }),
+        el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }),
+      );
+    }
     root.append(next);
     pmfCard(root);
     root.querySelector('h2').setAttribute('tabindex', '-1');
@@ -405,6 +423,19 @@ async function mount(root) {
   if (!store.get('first-use', null)) store.set('first-use', Date.now());
   const params = new URLSearchParams(location.search);
   const mode = root.dataset.mode || params.get('mode') || 'tutor';
+  if (mode !== 'taste') {
+    const auth = await getAuth();
+    if (auth.enabled && !auth.user) {
+      renderAuthGate(root, {
+        title: mode === 'shadow' ? 'Sign in with Google for the Shadow Sitting' : 'Sign in with Google to practise',
+        description: mode === 'shadow'
+          ? 'Sign in with your Google account to sit the timed AKT Shadow Sitting. Your submitted score stays anonymous and is never linked to your email.'
+          : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, timed simulations and your daily plan. Free during alpha.',
+        next: `${location.pathname}${location.search}`,
+      });
+      return;
+    }
+  }
   const base = MODES[mode] || MODES.tutor;
   const [bank, site] = await Promise.all([getData('akt-items'), getData('site')]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
@@ -462,7 +493,7 @@ async function mount(root) {
 }
 
 async function renderHub(root) {
-  const [bank, site] = await Promise.all([getData('akt-items'), getData('site')]);
+  const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
   const { answered, correct } = lifetimeStats();
@@ -472,19 +503,26 @@ async function renderHub(root) {
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
-  clear(root).append(el('div', { class: 'grid' },
-    el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),
-      el('p', { class: 'stat', text: days !== null && days > 0 ? `${days} days` : 'TBC' }),
-      el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date).toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
-    el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
-      el('p', { class: 'stat', text: String(answered) }),
-      el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · band ${practiceBand(correct, answered)}` : 'Start with the readiness check' })),
-    el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
-      el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
-      el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
-      due + unseen > 0
-        ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
-        : el('p', { class: 'status status-good', text: 'All caught up for today.' }))));
+  const signInCard = auth.enabled && !auth.user
+    ? el('div', { class: 'card auth-gate' },
+      el('p', { class: 'muted', text: 'Sign in with Google to unlock full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+      el('div', { class: 'row' }, googleButton('Sign in with Google', '/akt', 'btn btn-google')))
+    : null;
+  clear(root).append(el('div', { class: 'stack' },
+    signInCard,
+    el('div', { class: 'grid' },
+      el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),
+        el('p', { class: 'stat', text: days !== null && days > 0 ? `${days} days` : 'TBC' }),
+        el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date).toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
+      el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
+        el('p', { class: 'stat', text: String(answered) }),
+        el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · band ${practiceBand(correct, answered)}` : 'Start with the readiness check' })),
+      el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
+        el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
+        el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
+        due + unseen > 0
+          ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
+          : el('p', { class: 'status status-good', text: 'All caught up for today.' })))));
 }
 
 const root = document.querySelector('[data-practice]');

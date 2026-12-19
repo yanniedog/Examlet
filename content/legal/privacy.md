@@ -1,14 +1,14 @@
 # Examlet Privacy Policy (alpha)
 
-Last updated: 18 December 2026
+Last updated: 19 December 2026
 
 This policy explains how **[entity name]** (ABN [ABN to be inserted]), which runs Examlet at examlet.com, handles personal information during the free alpha. We have chosen to be bound by the Privacy Act 1988 (Cth) and the Australian Privacy Principles, even though, as a small business, we would not otherwise have to be.
 
 ## The short version
 
-- No accounts, no logins, no cookies set by us, no analytics, no advertising and no trackers.
+- Five preview questions on the home page need no sign-in. Full AKT practice and the Shadow Sitting use **Google sign-in** (server-side OAuth 2.0 with PKCE and a strictly necessary `HttpOnly` signed session cookie). No analytics, no advertising, no trackers and no third-party browser scripts.
 - Your practice progress and any StAMPS recordings stay in your browser. We never receive them.
-- The only personal information we hold is from **founding members** (email address, the exam you are preparing for, whether you asked for a results-day reminder email, and whether you want product updates) and from people who choose to **support Examlet** through Stripe.
+- The personal information we hold is from **founding members** (email address, the exam you are preparing for, whether you asked for a results-day reminder email, and whether you want product updates) and from people who choose to **support Examlet** through Stripe. We do not store Google sign-in details in our database.
 - Everything else you send us is anonymous and stored as a score or as combined counts.
 - We do not use AI to process any of your information, and we do not sell it.
 
@@ -24,6 +24,8 @@ These are saved only in your browser's local storage, or kept in your browser's 
 We cannot see or recover any of this. Anyone using the same browser profile may be able to see it. Clearing your browser data deletes it. In StAMPS partner mode you use your own video call, so nothing passes through Examlet and your video provider's privacy policy applies. Do not mention real patients in a recording or session.
 
 ## 2. What we collect, and why
+
+**Google sign-in.** When Google sign-in is enabled and you sign in for full AKT practice or the Shadow Sitting, Google shares your verified email address, Google account identifier and given name (or display name) with our server. We store those inside a signed `HttpOnly` session cookie in your browser for up to 60 days so you stay signed in. We do not write them to our database, and we do not link them to your anonymous Shadow Sitting score, check-in ratings, survey answers, outcome reports or error reports.
 
 **Founding member sign-up.** We collect:
 
@@ -49,7 +51,7 @@ We use this to hold your place, tell you how to claim it when paid plans start, 
 
 ## 3. What we do not do
 
-- **Cookies and tracking.** Examlet itself sets no cookies and uses no analytics, advertising or cross-site tracking. Our host, Cloudflare, may set a strictly necessary security cookie to filter abusive traffic. It is not used to track you.
+- **Cookies and tracking.** Examlet sets only two strictly necessary `HttpOnly` cookies when Google sign-in is enabled: `examlet_oauth` (10 minutes, for the sign-in handshake and CSRF/PKCE protection) and `examlet_session` (up to 60 days, HMAC-signed to keep you signed in). We set no analytics, advertising or cross-site tracking cookies and load no third-party browser scripts. Our host, Cloudflare, may set a strictly necessary security cookie to filter abusive traffic. It is not used to track you.
 - **IP addresses.** Like any website, our host necessarily processes your IP address to deliver pages and block attacks. We do not store IP addresses with anything you send us, or in our database.
 - **AI.** We do not use AI to process any information you give us.
 - **Automated decisions.** We make no automated decisions that significantly affect you. The automatic check on error-report notes only stops a note being saved.
@@ -59,13 +61,14 @@ We use this to hold your place, tell you how to claim it when paid plans start, 
 ## 4. Who we share information with
 
 - **Cloudflare, Inc.** hosts Examlet and our database (Cloudflare Workers and D1) and protects the site from attacks.
+- **Google LLC** provides Google OAuth 2.0 sign-in when you choose to sign in. Google processes your sign-in under Google's own privacy policy.
 - **Stripe** processes voluntary contributions.
 - **Email service provider:** if we send product updates or the claim email, we will use an email service provider. We will name it in this policy before we send anything.
 - **Others**, only where the law requires or authorises it (for example, a court order), to professional advisers bound by confidentiality, or to a buyer of the Examlet service, who must handle the information in line with this policy.
 
 ## 5. Overseas processing
 
-We ask Cloudflare to store our database in the Oceania region. Cloudflare cannot promise that data never leaves Australia, and its global network may process information in other countries, including the United States. Stripe processes payments in Australia, the United States, Ireland and other countries where it operates. We take reasonable steps, through these providers' contractual data protection terms, to make sure they handle personal information consistently with the Australian Privacy Principles.
+We ask Cloudflare to store our database in the Oceania region. Cloudflare cannot promise that data never leaves Australia, and its global network may process information in other countries, including the United States. Google processes OAuth 2.0 sign-in requests in the United States and other countries where it operates. Stripe processes payments in Australia, the United States, Ireland and other countries where it operates. We take reasonable steps, through these providers' contractual data protection terms, to make sure they handle personal information consistently with the Australian Privacy Principles.
 
 ## 6. Emails
 
@@ -90,7 +93,7 @@ We use encryption in transit and at rest, multi-factor authentication and least-
 
 You can ask us for a copy of the personal information we hold about you, or ask us to correct or delete it, by emailing [hello@examlet.com](mailto:hello@examlet.com). There is no charge. We will reply within 30 days, and if we refuse we will explain why and how to complain. We cannot find, change or delete anonymous contributions, because nothing links them to you. You can delete what is on your device by clearing your browser data.
 
-You can use Examlet anonymously; only founding membership needs an email address.
+You can try five preview questions on the home page without signing in; full AKT practice and the Shadow Sitting require Google sign-in when enabled, and founding membership needs an email address. Signing out clears your session cookie immediately.
 
 ## 10. Children
 

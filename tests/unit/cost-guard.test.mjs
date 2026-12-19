@@ -34,7 +34,22 @@ test('Worker has no scheduled, queue or background work', () => {
   for (const [f, src] of workerSrc) {
     assert.doesNotMatch(src, /\b(scheduled|queue|tail|alarm)\s*\(/, `${f}: no scheduled/queue/alarm handlers`);
     assert.doesNotMatch(src, /setInterval|setTimeout/, `${f}: no timers`);
-    assert.doesNotMatch(src, /fetch\(\s*['"`]https?:/, `${f}: no outbound calls`);
+    if (f === 'auth.js') {
+      assert.match(src, /GOOGLE_TOKEN_URL\s*=\s*'https:\/\/oauth2\.googleapis\.com\/token'/, 'auth.js must pin Google token endpoint');
+      const fetchCalls = [...src.matchAll(/\bfetch\s*\(([^,)]+)/g)].map((m) => m[1].trim());
+      assert.deepEqual(fetchCalls, ['GOOGLE_TOKEN_URL'], 'auth.js may only fetch GOOGLE_TOKEN_URL');
+      for (const m of src.matchAll(/https?:\/\/[^\s'"`)]+/g)) {
+        assert.ok(
+          m[0].startsWith('https://accounts.google.com')
+            || m[0].startsWith('https://oauth2.googleapis.com/token')
+            || m[0].startsWith('https://examlet.com'),
+          `auth.js: unexpected external URL ${m[0]}`,
+        );
+      }
+    } else {
+      assert.doesNotMatch(src, /fetch\(\s*['"`]https?:/, `${f}: no outbound calls`);
+      assert.doesNotMatch(src, /(?<!async\s)\bfetch\s*\(/, `${f}: no outbound fetch calls`);
+    }
   }
 });
 

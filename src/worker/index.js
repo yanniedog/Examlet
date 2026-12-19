@@ -4,6 +4,7 @@
 import { SQL } from './sql.js';
 import { BUDGET } from './budget.js';
 import { validate, PUBLIC_METRICS, suppress } from './events.js';
+import { handleAuth, isAuthEnabled, getSessionUser } from './auth.js';
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const reply = (status, body, headers = {}) => new Response(JSON.stringify(body), { status, headers: { ...JSON_HEADERS, ...headers } });
@@ -16,6 +17,10 @@ export default {
     try {
       if (url.pathname === '/api/stats' && request.method === 'GET') return await stats(request, env, ctx);
       if (url.pathname === '/api/e' && request.method === 'POST') return await event(request, env);
+      if (url.pathname.startsWith('/api/auth/')) {
+        const authRes = await handleAuth(request, env);
+        if (authRes) return authRes;
+      }
       if (url.pathname === '/api/health') return reply(200, { ok: true });
       return fail(404, 'not_found', 'Not found.');
     } catch (err) {
@@ -41,6 +46,11 @@ async function event(request, env) {
   const now = new Date();
   const v = validate(body, now);
   if (v.error) return fail(400, 'invalid', v.error);
+
+  if (body.kind === 'shadow' && isAuthEnabled(env)) {
+    const user = await getSessionUser(request, env);
+    if (!user) return fail(401, 'auth_required', 'Please sign in with Google to submit a Shadow Sitting score.');
+  }
 
   // Daily site-wide write budget: one row, one write. Stops runaway writes cold.
   const admitted = await env.DB.prepare(SQL.budgetTick).bind(today(), BUDGET.DAILY_WRITE_EVENTS).first();
