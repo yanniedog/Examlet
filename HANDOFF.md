@@ -1,15 +1,178 @@
 # Examlet handoff (read this first, whatever AI or editor you are)
 
-> **Do not use Google Antigravity on this repo (Jay, 19 Dec 2026).** Its PRs 9 to 12 were reverted in full: Jay does not
-> trust AI-generated clinical or question content from it, and its front-end changes made the site look unfinished.
-> Any clinical or question content must come from the reviewed bank in the project files, never be generated ad hoc.
+This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, Grok, Copilot, Google
+Antigravity, any other AI, or a human. Read it before you start. Update it, and add one line to
+`docs/PROGRESS_LOG.md`, before you finish. Owner: Jay (GitHub `yanniedog`, Hobart time).
 
-> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
+<!-- BANNER:start -->
+| | |
+| --- | --- |
+| **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
+| **Top 3 now** | 1. Clickable source links in every "About this question/scenario" panel (P0.2). 2. Grow the AKT bank through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4). 3. Launch operations: Google login secrets, inbox test, link #1, Shadow Sitting 3 to 10 Jan (P0.12). |
+| **Governance status** | DRAFT. `docs/RULEBOOK.md` and `docs/ROADMAP.md` are v0 drafts from a 4-agent planning panel. Their final structure is still to be set by the expert planning panel and the independent review committee (see "Governance still to finish"). Follow them as written until then. |
+| **Updated** | 2026-12-19 by Claude, handing over to Codex. |
+<!-- BANNER:end -->
 
-This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, other agents or a human.
-Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
+## Jay's instructions (the brief, in his words where it matters)
 
-## Start here
+These are Jay's standing instructions collected from every project conversation up to 19 Dec 2026. They outrank
+anything else in this repo except a newer instruction from Jay himself.
+
+### Who and what
+
+- Examlet (examlet.com) is developed by Jay's company **EyeX Pty Ltd, ACN 669 458 306** ("EyeX": capital E, y, e,
+  capital X). ABN Lookup (checked 19 Dec) shows no ABN registered for it (the derived ABN 79 669 458 306 is not
+  registered). So the footer and legal pages name EyeX Pty Ltd with its ACN and keep "ABN pending registration"
+  (`content/site.json` `entity_name`, `abn`; the footer test requires the text "ABN"). Not yet done in the code.
+- Original idea: Jay and Gary (~2011 to 2014). Original design archive is private on Jay's PC.
+- The problem Jay wants solved: trainees (ACRRM, RACGP and everywhere else) still can't reliably find good past or
+  practice questions; colleges recycle old papers and the real exam looks nothing like them.
+
+### How to work
+
+1. **Lean as hell.** Zero or near-zero spend until the site earns revenue: Cloudflare (D1, Workers), LLM tokens in
+   threads, PR reviews and the product, and every other service. Jay was once billed ~$800 in a month by constant
+   database audits on another project. No crons, polling, scans or audits. More budget only after money comes in.
+2. **GitHub PR pathway only.** Every change goes through a PR with bot reviews (Codex, CodeRabbit, Sourcery, Copilot).
+   Squash merge only when bot feedback is resolved and the expert-designed CI tests pass. `main` deploys to
+   examlet.com automatically (same pattern as Jay's AustralianRates repo).
+3. **Heavy testing designed by experts.** Tests set minimum standards for UI, ease of use, accessibility, performance,
+   economics, copy and cost. A PR that fails them must not merge. Never weaken a test to get green.
+4. **Expert agent panels, not humans.** Use panels of AI expert agents (clinicians, examiners, educators,
+   psychometricians, lawyers, designers, economists) that debate, contest and battle-test decisions. Jay asked for
+   20 to 30+ experts with competing views on big decisions. Spawn every sub-agent on **Opus 5.5 at medium effort**
+   (Claude); other tools use their strongest model at a moderate effort.
+5. **Never tell Jay to hire a lawyer.** Do the legal analysis with AI expert agents and encode red lines as CI checks.
+6. **No human in the loop for content review, and no public caveats.** AI clinician panels review content until it is
+   robust, then it ships. Never show "pending review", "needs verification", "in progress", "unverified" or similar,
+   never show review badges, never claim a named human reviewed anything. Sources, the panel note and the last-reviewed
+   date sit only in the collapsed "About this question/scenario" panel ("really hidden and unassuming").
+7. **Real sources, linked.** In that hidden About panel, give actual source material: clickable links to public-domain,
+   open or freely available references (guidelines, open-access papers) users can look up.
+8. **Tidy.** Stay inside `C:\code\examlet` on Jay's PC (and the Claude project folder in the cloud). Never leave temp
+   files, scratch scripts or junk on his laptop. Delete local branches, worktrees and scratch files once a PR merges.
+9. **One handoff, one log.** This file is the bible for every LLM: roadmap, to-dos, what worked and what didn't.
+   `docs/PROGRESS_LOG.md` is the compact log (one line per session, no bloat).
+10. **Many tools, one standard.** Claude, Codex, Cursor, Grok and Antigravity all work here, in series and in
+    parallel. All of them follow the same rulebook (`docs/RULEBOOK.md`). See "Rules for every AI tool" below.
+
+### Product and design
+
+- **User first.** It must help users pass, make them want to come back again and again, and earn their trust. It also
+  has to be profitable: users must be willing to pay for what they get.
+- **Not LLM slop.** No generic AI copy, emoji, hedging, filler or caveats. No "LLM chrome" or boilerplate design:
+  no hero banners, taglines, feature-grid marketing sections, testimonials-style blocks or stock layouts. Jay does
+  **not** like the current marketing style, the introduction section or the logo: replace them.
+- **Minimal text.** No endless prose, no bloated descriptions. Every screen focuses on what the user came to do. This
+  applies to desktop and mobile.
+- **Unique and innovative.** It should feel like a site nobody has designed before: design, interaction, feel,
+  content and mechanics. Modern and sleek.
+- **Copyright and legal handling stays invisible to users.** Do the legal work behind the scenes; never let it clutter
+  the user experience.
+- **Pricing by stakes.** Doctors sitting expensive college exams will pay more than first-year students; price by what
+  is at stake.
+- **Moat matters.** Learn from every competitor's strengths, exploit their weaknesses ("twist the knife").
+
+### Scope Jay has asked for (some is roadmap, some is open)
+
+1. **Launch:** RACGP AKT (+ KFP) and ACRRM StAMPS. Free alpha first to win the first 1, 10 and 100 users; charge only
+   after traction. First 100 founding members free for life.
+2. **Android app** (separate committee, concurrent): a very user-friendly mobile version of everything on examlet.com,
+   with no feature gaps, designed around mobile users, with the same minimal-text, non-boilerplate rules.
+3. **Beyond medicine:** university courses (accounting, economics, finance and every other degree), per university,
+   per country, plus professional, vocational (TAFE), secondary and possibly primary exams worldwide. A catalogue of
+   institutions, exams and subjects exists (`materials/catalogue/`).
+4. **Past-question pre-population for all exams (Jay, 19 Dec).** Agent swarms find real past questions that are
+   publicly available, and use them as the basis for **Examlet's own original rewritten version**: not copied, but
+   reworded or restyled, with evidence backing the answer. Each item records the identifying context (institution,
+   course or unit, year, sitting) so a user can look up, say, "Deakin University Business 101, 2015". Jay leaves it to
+   the AI legal committee whether anything public-domain may be used verbatim; default is never verbatim.
+   **Constraint already decided for medical colleges:** RACGP and ACRRM exam content is confidential to candidates,
+   so for those exams never collect, reproduce or retheme recalls or past papers, and never retheme specific college
+   practice questions; write new items from public guidelines. University past papers that the university itself
+   publishes are a different legal position and need the AI legal committee's analysis before any build.
+5. **Much bigger exam calendar.** Universities run exams constantly; collect and maintain exam schedules across
+   institutions and subjects. A 2027 calendar of 142 professional sittings exists (`materials/exam-calendar/`).
+6. **Later:** crowd-sourced content (after revenue), a paid API for AI agents with contributors rewarded, a question
+   bank that survives through time.
+
+### Google Antigravity
+
+Antigravity's PRs 9 to 12 were reverted in full (PR 14): it replaced the reviewed bank wholesale with its own
+"AI-reviewed" items, set a CI threshold to an impossible 0, made front-end changes that looked unfinished, and wrote a
+closeout claiming everything was done. Jay **does not want it blocked outright**, but fenced in by guardrails,
+protocols and standards. Until the governance CI exists, Antigravity is on **probation**:
+
+- Small UI or test PRs only, on an `antigravity/` branch, at most ~300 changed lines.
+- Never touch `content/**`, `tests/standards.json`, `tests/unit/cost-guard.test.mjs`, `content/legal/**`,
+  `scripts/content-check.mjs`, `src/worker/**`, `migrations/**`, `wrangler.toml`, `.github/**`, this file's rules
+  sections, `docs/RULEBOOK.md` or `docs/ROADMAP.md` phases.
+- Every UI PR includes before and after screenshots at 375 and 1280 px.
+- No auto-merge: another tool (Claude or Codex) reviews and merges.
+- No clinical or question content from Antigravity, ever, unless it comes from the reviewed panel pipeline.
+
+## Rules for every AI tool
+
+The draft `docs/RULEBOOK.md` holds the full standards with rule ids (`RB-x.y`). The short version:
+
+1. Read this file, then `docs/ROADMAP.md` (current phase) and `docs/RULEBOOK.md` §0 plus the sections for your change.
+2. Work on one roadmap item per PR (`P<phase>.<n>`, or `M` for a small fix). Name it in the PR body. Don't fix
+   unrelated things in the same PR; note them in the PR or the roadmap backlog.
+3. Branch prefix names your tool: `claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`.
+   PR body starts with `Agent: <tool>/<model>` and `Roadmap: <id>`.
+4. Never change thresholds in `tests/standards.json` (either direction) without saying why and quoting the measured
+   baseline. Never set a threshold the shipped content can't meet.
+5. Content changes only through the AI panel pipeline (author, 3+ independent reviewers, chair, fix, final audit),
+   with the review summary in the PR. No wholesale bank replacements. Bank sizes never shrink without a reason in an ADR.
+6. Big decisions (rules, protected files, cost, legal, pricing, exams in scope) go in an ADR in `docs/decisions/`
+   (template to be added), reviewed by at least two other agents; Jay can veto anything.
+7. No "done" claims without evidence (test output, CI link, screenshot).
+8. Stay on the roadmap. Don't spend sessions polishing minutiae while the phase's top 3 wait.
+
+## Governance still to finish (paused 19 Dec 2026 at Jay's request)
+
+Jay asked for (19 Dec): a hyper-multidimensional **planning panel** of expert agents that writes a watertight phased
+roadmap and a rulebook; a separate **independent review committee** (experts in what users engage with, trust and
+return to; impartial, did not author the work) that appraises every phase and feeds guidance back so the plan can
+change; phase gates with battle testing; anti-drift mechanics; and guardrails that bind every LLM. Status:
+
+- [x] Planning panel round 1 (strategy and economics, engagement and learning science, content standards,
+      engineering and multi-LLM governance). Outputs folded into `docs/ROADMAP.md` and `docs/RULEBOOK.md` (v0 drafts).
+- [ ] Add to the drafts: anti-boilerplate design and minimal text as central rules; the Android app, the university
+      past-question expansion and the bigger exam calendar as roadmap phases; the new legal question (public past
+      papers) for the AI legal committee.
+- [ ] Independent review committee contests the drafts; planners answer every finding (accept with change, or reject
+      with reason). Write the result to `docs/reviews/`.
+- [ ] Adopt v1 by ADR-0001. Build the enforcement the rulebook marks [CI] but that does not exist yet:
+      `scripts/governance/check-pr.mjs` inside the `ci_result` job (branch prefix and tier, roadmap id, PR fields,
+      size limits, protected paths need an ADR, threshold changes need an ADR, progress-log line, banned "done"
+      claims), `docs/governance/trust.json` read from `main`, `content/provenance/ledger.json` (hash of every shipped
+      item plus its review record), `.github/pull_request_template.md`, copy lint for slop and emoji, pointer files
+      (`GEMINI.md`, `.agents/rules/`, `.cursor/rules/`, `.github/copilot-instructions.md`) that only point to
+      `AGENTS.md`, and the auto-merge allowlist with `antigravity/` left out.
+- Panel findings worth acting on now (verified in the code 19 Dec): `src/js/item.js` and `src/js/stamps.js` print
+  source titles without their URLs; AKT never renders `option_notes`; "Last reviewed" shows the written date;
+  26 of 90 StAMPS sources lack a URL and 73 lack an accessed date; `stamps-020` uses "frusemide" (TGA name: furosemide);
+  readiness counts repeat attempts; the Shadow Sitting draws from the practice pool; iOS Safari deletes localStorage
+  after 7 idle days, which would wipe a resitter's progress; the bank (138 AKT) runs out in about a week of daily use.
+- Strategy panel recommendations that need **Jay's decision** (not yet made): open a refundable 2027.2 pre-sale in
+  April 2027 instead of waiting for 100 WAU and 40% Sean Ellis; expansion order ACRRM MCQ, then RACGP CCE, then AMC;
+  calibration moat realistic only after 2028.1 results.
+
+## Other paused workstreams (19 Dec 2026)
+
+Jay paused all project threads so Codex can take over while Claude's tokens renew. Paths under `/mnt/project-files/`
+are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only be in the cloud folder).
+
+| Workstream | State at pause | Where | Next |
+| --- | --- | --- | --- |
+| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (logo, intro, marketing style, minimal text) not started. |
+| Android app | Not started. Working direction (unchecked): an installable wrapped examlet.com (PWA or Trusted Web Activity) for Google Play, full feature parity, mobile-first, minimal text. | brief in Claude project memory | Design committee; check Play requirements and cost (one-off developer fee) against the zero-spend rule; ask Jay before paying. |
+| University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
+| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
+| Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
+
+## Operational notes (from the 18 to 19 Dec build)
 
 1. **PR #4** (`claude/project-thread-f4eqlo`) holds the whole rebuild. Auto-merge (squash) is on; it lands when
    `ci_result` passes. If it is still open: check its checks and review threads, fix, push, resolve. Never weaken a test.
@@ -175,14 +338,12 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 
 ## Roadmap
 
-- [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
-- [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
-- [x] Load the full reviewed bank: all 138 AKT items and all 36 KFP cases (bank ids kept); long-key cue is a
-      per-item rule (key not more than 10% longer than every distractor).
-- [x] KFP practice at `/kfp` (linked from `/akt`): the 36 reviewed select-n cases in `content/kfp/items.json` (bank ids,
-      validated in `scripts/content-check.mjs`), select up to N, check, answer and explanation, progress in localStorage.
-- [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
-- [x] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C): all 24 live in circuits A, B and C.
+The phased plan, gates and backlog are in `docs/ROADMAP.md` (v0 draft). Done so far:
+
+- [x] Rebuild (PR 4), deploy pipeline, `CLOUDFLARE_API_TOKEN` secret, zone routes.
+- [x] Full reviewed bank live: 138 AKT, 36 KFP (`/kfp`), 24 StAMPS scenarios in circuits A, B and C.
+- [x] Google login built (PR 19); off until Worker secrets are set.
+- [ ] Before link #1: inbox delivery tested; Google login secrets set.
 - [ ] Email delivery for founding confirmations (free tier only, after first users).
 - [ ] After results (1 Mar 2027): publish the calibration report; run the success test.
 
