@@ -37,14 +37,28 @@ class KfpSession {
     this.storageFailed = false;
   }
 
-  async start(resume, n = SET_SIZE) {
+  refreshHub() {
+    document.removeEventListener('keydown', this.onKey);
+    renderHub(this.root, this.bank);
+    this.root.prepend(el('p', { class: 'status', role: 'status',
+      text: 'Your practice set changed in another tab. The latest progress is shown below.' }));
+  }
+
+  superseded() {
+    const active = store.get(SESSION, null);
+    return active && active.started !== this.state.started;
+  }
+
+  async start(resume, n = SET_SIZE, expected = this.state?.started) {
     if (this.saving) return;
     this.storageFailed = false;
     const saved = store.get(SESSION, null);
-    if (resume && saved && !saved.finished) {
+    if ((saved && saved.started !== expected) || (resume && (!saved || saved.finished))) return this.refreshHub();
+    if (resume) {
       this.state = saved;
       this.state.recorded = this.state.recorded || {};
       await this.flushAnswers();
+      if (this.superseded()) return this.refreshHub();
       if (this.state.finished) return this.renderResults();
     } else {
       const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
@@ -167,6 +181,7 @@ class KfpSession {
     this.state.recorded = this.state.recorded || {};
     this.save();
     await this.flushAnswers();
+    if (this.superseded()) return this.refreshHub();
     this.render();
     $('[data-explain]', this.root)?.focus();
   }
@@ -184,6 +199,7 @@ class KfpSession {
     if (this.saving) return;
     this.save();
     await this.flushAnswers();
+    if (this.superseded()) return this.refreshHub();
     if (this.pending().length) {
       document.removeEventListener('keydown', this.onKey);
       this.renderResults();
@@ -299,10 +315,11 @@ class KfpSession {
         el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
     });
     const pending = this.pending().length > 0;
-    if (pending) root.append(el('p', { class: 'status status-bad', role: 'status', text: 'Some answers are not saved to history. Retry before leaving this set.' }));
+    if (pending) root.append(el('p', { class: 'status status-bad', role: 'status', text: 'Some answers are not saved to history. Starting another set may lose these answers.' }));
     root.append(review, el('div', { class: 'row' },
-      pending ? el('button', { class: 'btn', type: 'button', text: 'Retry saving', onclick: () => this.finish() })
-        : el('button', { class: 'btn', type: 'button', text: 'Another set', onclick: () => this.start(false) }),
+      pending ? el('button', { class: 'btn', type: 'button', text: 'Retry saving', onclick: () => this.finish() }) : null,
+      el('button', { class: pending ? 'btn btn-ghost' : 'btn', type: 'button',
+        text: pending ? 'Start another set without saving' : 'Another set', onclick: () => this.start(false) }),
       el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' })));
     const h = $('h2', root);
     h.focus();
@@ -335,14 +352,14 @@ function renderHub(root, bank) {
       el('p', { class: 'stat', text: `${saved.ids.filter((id) => saved.checked?.[id]).length} of ${saved.ids.length}` }),
       el('p', { class: 'muted', text: 'cases checked so far' }),
       el('div', { class: 'row' },
-        el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
-        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false) })))
+        el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true, SET_SIZE, saved.started) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false, SET_SIZE, saved.started) })))
     : el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Practice set' }),
       el('p', { class: 'stat', text: `${setN} cases` }),
       el('p', { class: 'muted', text: 'New cases first, then the ones you scored lowest on.' }),
       el('div', { class: 'row' },
-        el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false) }),
-        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length) })));
+        el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false, setN, saved?.started) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length, saved?.started) })));
   clear(root).append(el('div', { class: 'grid' },
     el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Cases tried on this device' }),
       el('p', { class: 'stat', text: `${tried.length} of ${bank.items.length}` }),
