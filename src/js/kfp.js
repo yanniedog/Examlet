@@ -44,16 +44,18 @@ class KfpSession {
       text: 'Your practice set changed in another tab. The latest progress is shown below.' }));
   }
 
-  superseded() {
-    const active = store.get(SESSION, null);
-    return active && active.started !== this.state.started;
+  superseded(active = store.get(SESSION, null)) {
+    return active && active.started !== this.state.started &&
+      JSON.stringify(active) !== this.unreplacedSession;
   }
 
   async start(resume, n = SET_SIZE, expected = this.state?.started) {
     if (this.saving) return;
     this.storageFailed = false;
     const saved = store.get(SESSION, null);
-    if ((saved && saved.started !== expected) || (resume && (!saved || saved.finished))) return this.refreshHub();
+    if ((saved && saved.started !== expected && JSON.stringify(saved) !== this.unreplacedSession) ||
+        (resume && (!saved || saved.finished))) return this.refreshHub();
+    this.unreplacedSession = undefined;
     if (resume) {
       this.state = saved;
       this.state.recorded = this.state.recorded || {};
@@ -72,7 +74,7 @@ class KfpSession {
 
   save({ replace = false } = {}) {
     const latest = store.get(SESSION, null);
-    if (!replace && latest && this.state && latest.started !== this.state.started) return;
+    if (!replace && this.superseded(latest)) return;
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
       const picks = {};
       const checked = {};
@@ -99,7 +101,11 @@ class KfpSession {
       this.state.recorded = recorded;
       if (latest.finished) this.state.finished = true;
     }
-    if (!store.set(SESSION, this.state)) this.storageFailed = true;
+    this.storageFailed = !store.set(SESSION, this.state);
+    if (!this.storageFailed) this.unreplacedSession = undefined;
+    // A failed replacement leaves the previous session readable. Only retry
+    // over that exact snapshot. A change from another tab takes precedence.
+    else if (replace && latest) this.unreplacedSession = JSON.stringify(latest);
   }
   current() { return this.byId[this.state.ids[this.state.i]]; }
   focusStem() { $('[data-stem]', this.root)?.focus(); }
@@ -141,7 +147,7 @@ class KfpSession {
         const s = this.state;
         // Never replay a stale tab over a newer set. Re-read checked picks under the lock.
         const active = store.get(SESSION, null);
-        if (active && active.started !== s.started) return;
+        if (this.superseded(active)) return;
         this.save();
         const ids = this.pending();
         if (!ids.length) return;
