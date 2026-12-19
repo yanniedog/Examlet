@@ -151,10 +151,15 @@ change; phase gates with battle testing; anti-drift mechanics; and guardrails th
       (`GEMINI.md`, `.agents/rules/`, `.cursor/rules/`, `.github/copilot-instructions.md`) that only point to
       `AGENTS.md`, and the auto-merge allowlist with `antigravity/` left out.
 - Panel findings worth acting on now (verified in the code 19 Dec): `src/js/item.js` and `src/js/stamps.js` print
-  source titles without their URLs; AKT never renders `option_notes`; "Last reviewed" shows the written date;
+  source titles without their URLs; AKT never renders `option_notes`;
   26 of 90 StAMPS sources lack a URL and 73 lack an accessed date; `stamps-020` uses "frusemide" (TGA name: furosemide);
   readiness counts repeat attempts; the Shadow Sitting draws from the practice pool; iOS Safari deletes localStorage
   after 7 idle days, which would wipe a resitter's progress; the bank (138 AKT) runs out in about a week of daily use.
+- Open questions for the review committee: how much of the roadmap's commercial detail (gates with revenue targets,
+  spend steps) should live in this public repo versus the private project files (prices are already public on
+  `/pricing`); whether public errata statistics conflict with Jay's "keep validation copy off the front end" rule
+  (P0.13 was dropped for that reason); the auto-merge workflow still accepts `agent/`, `feat/` and `fix/` and needs
+  updating to the tier rules (protected path, so its own PR).
 - Strategy panel recommendations that need **Jay's decision** (not yet made): open a refundable 2027.2 pre-sale in
   April 2027 instead of waiting for 100 WAU and 40% Sean Ellis; expansion order ACRRM MCQ, then RACGP CCE, then AMC;
   calibration moat realistic only after 2028.1 results.
@@ -169,7 +174,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 | Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (logo, intro, marketing style, minimal text) not started. |
 | Android app | Not started. Working direction (unchecked): an installable wrapped examlet.com (PWA or Trusted Web Activity) for Google Play, full feature parity, mobile-first, minimal text. | brief in Claude project memory | Design committee; check Play requirements and cost (one-off developer fee) against the zero-spend rule; ask Jay before paying. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
-| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
+| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated, 6 continuous e.g. on-demand tests). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
 
 ## Operational notes (from the 18 to 19 Dec build)

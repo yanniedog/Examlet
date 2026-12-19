@@ -6,7 +6,7 @@ Then read `docs/ROADMAP.md` (current phase) and `docs/RULEBOOK.md` (draft standa
 
 Quick reference:
 - `npm ci && npm run dev` (http://localhost:8788), `npm test` before every push.
-- Branch prefix names your tool (`claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`). PR body
+- Branch prefix names your tool (`claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`; `feat/` and `fix/` only with an `Agent:` line, see RB-1.4). PR body
   starts with `Agent: <tool>/<model>` and `Roadmap: <id>`. One roadmap item per PR. Resolve every review conversation.
 - Never weaken a test to get green. Change thresholds only in `tests/standards.json`, in a PR that says why.
 - Antigravity is on probation: small UI or test PRs only, no content or protected files, screenshots, no auto-merge.

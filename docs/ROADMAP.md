@@ -31,15 +31,15 @@ Judge it at peak windows (the 6 weeks before a sitting), sitting against sitting
 | Cloudflare usage | under 10% of included quota; cash within the phase ceiling |
 | Integrity incidents (guard failures merged, college notices) | 0 |
 
-## 2. Current phase banner (copy of the HANDOFF banner)
+## 2. Current phase
 
-Phase **P0, launch window**, gate review on **Sun 17 Jan 2027**. Top three: **P0.2** clickable sources,
-**P0.4** bank growth with a sealed Shadow pool, **P0.12** launch operations.
+The current phase and top three priorities live only in the banner at the top of `HANDOFF.md`, so there is one copy.
 
 ## 3. Phases
 
 Each phase has a goal, what is in, what is out, the gate, and the decisions open at the gate. Spend ceilings are
-cumulative cash out of pocket, excluding Jay's existing Workers Paid plan. Dates for 2027.2 onward marked (est.) must
+cumulative cash out of pocket, excluding Jay's existing Workers Paid plan. Before first revenue the ceiling is A$0:
+any cost needs Jay's yes (RB-7.4). Dates for 2027.2 onward marked (est.) must
 be confirmed from the college pages before the phase starts.
 
 ### P0 Launch window: 19 Dec 2026 to 17 Jan 2027
@@ -55,7 +55,8 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
       template, governance CI, provenance ledger, pointer files for every AI tool. Acceptance: `check-pr.mjs` runs inside `ci_result`; ledger
       test fails on an unrecorded item edit.
 - [ ] **P0.2 Clickable sources and real review dates.** About panels on AKT, KFP and StAMPS render every source as an
-      https link (new tab, `rel="noopener"`), show the review date, not the written date. Fix the StAMPS sources with
+      https link (new tab, `rel="noopener"`). The date shown stays `written`, which Jay confirmed records the
+      panel's pre-release review (a separate review date appears only after a re-review). Fix the StAMPS sources with
       no URL or `accessed` date and the "frusemide" uses (review record). Acceptance: e2e test clicks a source link on
       each surface; content check fails a source without an https deep link.
 - [ ] **P0.3 "Why not the others".** Render every AKT `option_notes` entry in instant feedback and in results review.
@@ -77,7 +78,9 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
       home-screen prompt on iOS Safari (its 7-day storage purge would wipe a resitter's history). Acceptance: e2e export
       then import restores history.
 - [ ] **P0.9 North-star counters.** One `use` event kind with fixed enums (first answer, taste done, activated,
-      weekly rehearser, week-n return, export used), once per device per event, bounded keys. Needs an ADR (Worker is
+      weekly rehearser, week-n return, export used), once per device per event, bounded keys, plus a batched weekly
+      answer counter as the denominator for the error rate. A device that clears storage can count twice; accept
+      that and say so wherever the numbers are used. Needs an ADR (Worker is
       protected). Acceptance: cost guard passes; worker tests per branch.
 - [ ] **P0.10 Finish and slop checks.** Unfinished-state e2e (`RB-3.9`), unknown-class lint, CSS scale lint, visual
       baselines for the key pages. Acceptance: each check fails on a planted bad example.
@@ -86,13 +89,16 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
       Acceptance: each check fails on a planted bad item; the live bank passes or is fixed in the same PR.
 - [ ] **P0.12 Launch operations (Jay plus agents).** Google login secrets set, inbox delivery tested, link #1 to 3 to 5
       named candidates, Shadow Sitting run, domain auto-renew on, Cloudflare billing alert and `/api/*` rate limit.
-- [ ] **P0.13 Errata that shows life.** Errata page shows reports received, confirmed and fixed, and median days to fix.
 
 **Out.** Payments, new exams, redesigns, new pages beyond the above, unreviewed content, anything after the freeze
 except S1 fixes.
 
 **Gate (Sun 17 Jan).** 20+ accounts; 10+ Shadow finishers; 40%+ of finishers active in 2+ distinct weeks; 0 open
-critical errors; spend A$50 or less.
+critical errors; spend A$0.
+
+**Proceed needs every gate criterion met.** If a quality, safety or spend criterion fails, the phase extends
+until it is fixed, whatever the growth numbers say. The growth options below apply once those pass. This holds at
+every gate.
 
 **Decisions.** Proceed if 10+ finishers. Extend if 3 to 9 (2027.2 becomes the real launch, nothing else changes).
 Change channel if fewer than 3 finishers but testers rate the content well. **No kill decision on P0 data**: the
@@ -114,7 +120,7 @@ a flag (zero D1 rows: signed cookie verified against Stripe on demand). Terms an
 **Out.** ACRRM MCQ marketing, CCE, AMC, B2B, native apps.
 
 **Gate (31 Mar).** 100+ accounts; peak WR 40+; 25+ linked outcomes including 3+ fails; Sean Ellis 30%+ (n 20+);
-300 AKT items; errors under 0.5 per 1,000 answers; spend A$150 or less.
+300 AKT items; errors under 0.5 per 1,000 answers; spend A$0 (pre-revenue).
 
 **Decisions.** Proceed to the pre-sale if 100+ accounts and Sean Ellis 30%+. Extend free one more cycle if 50 to 99
 accounts. StAMPS-first pivot if StAMPS sessions per user beat AKT while AKT is flat. Maintenance-mode review if under
@@ -185,7 +191,7 @@ of revenue or less.
 **Goal.** AMC MCQ (monthly sittings) and one training-organisation pilot if calibration was published.
 
 **Gate (31 Dec 2028).** Trailing gross A$80k to 100k; 3+ product lines above A$10k each; off-peak WR at least 30% of
-peak. Decision: scale (company, paid clinician spot audits), hold, or sell or wind down.
+peak. Decision: scale, hold, or sell or wind down.
 
 ### Parallel tracks Jay added on 19 Dec (to be phased by the panel and committee)
 
@@ -208,8 +214,7 @@ for fellowed GPs.
 ## 4. Money rules
 
 - **Spend unlocks** at cumulative gross revenue: A$1k raise `budget.js` caps; A$3k transactional email (free tier
-  first); A$5k professional indemnity cover; A$10k content token budget up to about A$100 a month; A$15k paid clinician
-  spot audits at a flat fee per item (never named on the site); A$30k consider a company; A$75k GST registration.
+  first); A$5k professional indemnity cover; A$10k content token budget up to about A$100 a month; A$30k consider a company; A$75k GST registration.
   Total spend stays under 25% of trailing revenue before 2029.
 - **Pricing.** One SKU per college cycle (AKT plus KFP together). Raise prices between cycles, never mid-cycle. No A/B
   tests below n 100. 14-day full refund. Resit access rolls a paid pass to the next sitting. No pass guarantee wording.
@@ -238,7 +243,7 @@ for fellowed GPs.
 | Launch into a dead window, morale collapse | under 10 Shadow finishers by 10 Jan | No kill on P0 data; the real test is 2027.2 |
 | Distribution stalls in closed groups | under 3 of the first 10 named people use it | Named-person links, one-question share links, search pages, Mock StAMPS outreach |
 | A wrong dose screenshot circulates | confirmed errors over 0.5 per 1,000 answers | Panel pipeline, clickable sources, public errata, 48 h S1 fixes, review dates in CI |
-| "It's ChatGPT questions" stigma | Sean Ellis stuck under 25% despite use | Checkable citations, published error rate, paid spot audits at A$15k |
+| "It's ChatGPT questions" stigma | Sean Ellis stuck under 25% despite use | Checkable citations, public errata, extra AI reviewer rounds on a second model |
 | College confidentiality action | any college contact | guards.json in CI, no free text after exams, pre-exam-only domain ratings |
 | Bank too thin, users run out | users who have seen 80%+ of the bank | Bank quotas are gate metrics: 300 by Mar, 450 by Jun, 600 by Dec 2027 |
 | Solo-founder burnout | 2 weeks with no merged PR; more than 3 open PRs | One exam push per phase, out-lists, WIP limit 3, freeze before sittings |
@@ -256,4 +261,4 @@ for fellowed GPs.
 
 - Blueprint coverage map by topic; confidence calibration chart; PWA offline cache for today's set; optional signed-in
   progress backup (one capped row per user, only after revenue); study-group median view from 5 members; full 150-item
-  timed mock once two non-overlapping sets exist (600+ items); paid clinician spot audits (A$15k).
+  timed mock once two non-overlapping sets exist (600+ items).

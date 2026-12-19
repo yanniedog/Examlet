@@ -17,11 +17,14 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 
 ## §0 Hard rules (breaking one is a revert, whoever did it)
 
-- **RB-0.1 Cost.** Zero spend until revenue. No runtime LLM calls, no paid services, no crons, scheduled jobs,
+- **RB-0.1 Cost.** Zero additional spend until revenue. Jay's existing Cloudflare Workers Paid plan, shared with his
+  other projects, is the one standing exception. No runtime LLM calls, no new paid services, no crons, scheduled jobs,
   polling, table scans, audits or backfills. Examlet stays under 10% of the included Cloudflare quota. **[CI]**
   (`tests/unit/cost-guard.test.mjs`). Spend unlocks only at the revenue steps in `docs/ROADMAP.md` §4.
 - **RB-0.2 Original content only.** Every item is written new from public guidelines. Never collect, reproduce,
-  retheme, adapt or invite exam recalls, past papers, practice papers, SAPTs or college exam-report examples.
+  retheme, adapt or invite exam recalls, past papers, practice papers, SAPTs or college exam-report examples. This
+  applies to every exam until an accepted ADR, backed by the AI legal committee, scopes an exception (the proposed
+  university past-question track in `docs/ROADMAP.md` cannot start without one).
   **[CI]** (`content/legal/guards.json`).
 - **RB-0.3 No human in the loop, no public caveats.** Content is checked by panels of AI expert reviewers until it is
   robust, then ships. Never show "pending review", "needs verification", "in progress", "unverified", "AI-generated",
@@ -65,7 +68,8 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
   key and quoting the measured baseline. Never set a threshold the shipped content cannot meet. **[CI]**
 - **RB-1.8 Closeout.** Add one line to `docs/PROGRESS_LOG.md` in the PR:
   `- YYYY-MM-DD <Tool> [<roadmap id>]: <what changed>. Next: <next roadmap id or action>.` **[CI]**
-  Update the HANDOFF banner only when the phase or the top three priorities change.
+  Update the HANDOFF banner only when the phase or the top three priorities change. If the log conflicts with another
+  PR, merge `main` and keep both lines.
 - **RB-1.9 Done claims.** "All done", "fully complete", "production-ready", "everything works" and similar are banned
   in PR bodies and log lines. Tick a roadmap box only in a PR whose body has an `Acceptance evidence:` line. **[CI]**
 - **RB-1.10 Maintenance budget.** At most 40% of the last 20 tagged progress-log lines may be `[M]`. Past that, a new
@@ -216,7 +220,8 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 - **RB-6.3 Free core.** When Examlet charges, retention basics stay free: a daily interleaved set, explanations,
   sources and errata. Founding members never pay, including resits.
 - **RB-6.4 Never build:** a runtime AI tutor or chatbot, forums or comments, user-submitted questions, post-exam
-  per-domain debriefs, free-text fields after an exam, native apps before revenue.
+  per-domain debriefs, free-text fields after an exam, native apps before revenue. An installable web app (PWA) or a thin Play Store
+  wrapper of examlet.com (Trusted Web Activity) is not a native app; any store fee still needs Jay's yes (RB-7.4).
 - **RB-6.5 Measurement** uses only bounded anonymous counters (one increment per device per event, keys from fixed
   enums) and Cloudflare's free zone analytics. No per-user rows beyond founding sign-ups and error reports.
 
