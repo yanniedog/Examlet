@@ -197,7 +197,7 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
     env, ctx,
   );
   assert.equal(cancelled.status, 302);
-  assert.equal(cancelled.headers.get('location'), `${ORIGIN}/login?error=cancelled`);
+  assert.equal(cancelled.headers.get('location'), `${ORIGIN}/login?error=cancelled&next=%2Fpractice%3Fmode%3Dtutor`);
   assert.match(getCookieLine(cancelled, OAUTH_COOKIE), /Max-Age=0/);
 
   // Missing cookie / mismatched state
@@ -243,7 +243,7 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
         env, ctx,
       );
       assert.equal(res.status, 302);
-      assert.equal(res.headers.get('location'), `${ORIGIN}/login?error=oauth_failed`);
+      assert.equal(res.headers.get('location'), `${ORIGIN}/login?error=oauth_failed&next=%2Fpractice%3Fmode%3Dtutor`);
       assert.equal(getCookieValue(res, SESSION_COOKIE), null);
     }
 
@@ -261,7 +261,7 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
       env, ctx,
     );
     assert.equal(unsigned.status, 302);
-    assert.equal(unsigned.headers.get('location'), `${ORIGIN}/login?error=oauth_failed`);
+    assert.equal(unsigned.headers.get('location'), `${ORIGIN}/login?error=oauth_failed&next=%2Fpractice%3Fmode%3Dtutor`);
 
     globalThis.fetch = async (url, init) => {
       if (String(url) === GOOGLE_TOKEN_URL) seenCall = { url: String(url), method: init.method, body: init.body.toString() };
