@@ -49,3 +49,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.4]: Reserve 50 of the 55 new AKT items. Keep 143 available in practice and release the full 193 after the sitting closes. Next: Review the complete stack, governance blockers and launch checklist before any release.
 - 2026-12-19 Codex [P0.4]: Add an opt-in check of the Worker report validator for every published question ID. Next: Verify the existing compatibility fix under RB-1.6 before release.
 - 2026-12-19 Codex [P0.4]: Fix reports for existing AKT round IDs under ADR-0003. Next: reconcile the pending January stack and rerun release checks before integration.
+- 2026-12-19 Codex [P0.4]: Run the #45 report checks for all 273 IDs in regular CI. Next: Review the stacked browser changes before release.
