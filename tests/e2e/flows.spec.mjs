@@ -278,6 +278,36 @@ test('PMF question accepts one answer only', async ({ page }) => {
   await expect.poll(() => posts.filter((p) => p.kind === 'pmf').length).toBe(1);
 });
 
+test('Shadow review is usable before the comparison request completes', async ({ page, baseURL }) => {
+  // Slow the real local response without replacing the request, bank or sitting.
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditionsByRule', {
+    offline: false,
+    matchedNetworkConditions: [{
+      urlPattern: new URL('/api/stats', baseURL).href, latency: 4000, downloadThroughput: -1, uploadThroughput: -1,
+    }],
+  });
+  await page.goto('/practice?mode=shadow&preview=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
+  await page.keyboard.press('A');
+  const navigator = page.getByRole('list', { name: 'Question navigator' });
+  if (!await navigator.isVisible()) await page.getByText('All questions', { exact: true }).click();
+  await navigator.getByRole('button').last().click();
+  await page.getByRole('button', { name: 'Review and submit' }).click();
+  const request = page.waitForRequest('**/api/stats');
+  let responded = false;
+  const response = page.waitForResponse('**/api/stats').then(() => { responded = true; });
+  await page.getByRole('button', { name: 'Submit now' }).click();
+  await request;
+  await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeVisible();
+  await expect(page.locator('.bars .bar-row').first()).toBeVisible();
+  await page.locator('details.card > summary').first().click();
+  await expect(page.locator('details.card[open] .lead').first()).toBeVisible();
+  expect(responded).toBe(false);
+  await response;
+});
+
 test('Shadow Sitting result stays readable after submissions close', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-01-12T00:00:00Z'));
   await page.goto('/shadow');

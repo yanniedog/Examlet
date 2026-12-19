@@ -365,6 +365,8 @@ The phased plan, gates and backlog are in `docs/ROADMAP.md` (v0 draft). Done so 
 
 ## What worked, what didn't
 
+- Shadow Sitting (#32, personal results only). The score and question review can load while the comparison is pending.
+  Public distribution timing, caching and duplicate submissions remain separate decisions.
 - Worked: static pages + tiny counter API; tests that read thresholds from one JSON file; copy rules as regex in CI.
 - Didn't: the 2011-era karma/recall model (legal and integrity risk); Google Forms backend (Jay reverted to Cloudflare
   for one stack); GitHub Pages (no security headers).
