@@ -35,3 +35,17 @@ test('invalid reservations fail closed without mutating the source bank', () => 
 test('configured release data must resolve to the full reviewed sitting', () => {
   if (shadow.reserved_ids !== undefined) assert.equal(selectBank(bank, shadow, true, open).items.length, 50);
 });
+
+test('January releases the same reviewed pool without depriving any practice unit', () => {
+  const held = selectBank(bank, shadow, true, close).items;
+  const practice = selectBank(bank, shadow, false, close).items;
+  assert.equal(new Set(shadow.reserved_ids).size, 50);
+  assert.deepEqual(held.map(i => i.id).sort(), [...shadow.reserved_ids].sort());
+  assert.ok(held.every(i => i.status === 'reviewed' && i.written <= shadow.opens && i.review_by > shadow.closes));
+  assert.ok(practice.every(i => !shadow.reserved_ids.includes(i.id)));
+  for (const unit of readJSON('content/akt/units.json').units) {
+    assert.ok(practice.filter(i => i.unit_id === unit.id).length >= 3, unit.id);
+  }
+  assert.equal(practice.length + held.length, bank.items.length);
+  assert.deepEqual(selectBank(bank, shadow, false, close + 1).items, bank.items);
+});

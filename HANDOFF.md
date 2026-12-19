@@ -8,12 +8,20 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in PR #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Top 3 now** | 1. Review the stack and address #27 governance blockers. 2. Verify launch prerequisites (P0.12) and homepage (P0.13). 3. Recheck the configured pool, suppression and review dates before the January opening. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/kfp-expansion`. Add 20 reviewed KFP cases, including eight in the four least represented AKT units. Verify the combined banks and the January Shadow selection. Open for review. No merge or deployment. |
+| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/january-pool`. Reserve 50 of the 55 new AKT items. Keep 143 available in practice and release the full 193 after the sitting closes. Review the complete stack, governance blockers and launch checklist before any release. Open for review. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/january-pool` (P0.4). Reserve 50 of the 55 new AKT items. Keep 143 available in practice and release the full 193 after the sitting closes.
+
+All Codex PRs are for review. Do not merge or deploy. #32 now carries the two independent ADR-0002 approvals on its own branch. Preserve those when updating the stack. Main-only checks must run again on retargeting. #27 still needs workflow safeguards and a merge-base comparison before activation.
+
+**January rehearsal.** The combined branch contains 193 AKT questions, 56 KFP cases and 24 StAMPS scenarios. It holds 50 new AKT items out of normal practice and previews through 10 Jan 2027 at 13:00 UTC inclusive. The remaining 143 cover every unit with at least three questions each. Never deploy an intermediate growth branch without the reservation configuration. Static JSON, device clocks and public Git history cannot enforce secrecy. Treat this as practice separation. The case mix includes many younger patients and has no validated predictive interpretation.
+
+**Panel.** The AI panel excluded a duplicate before publication and kept three cases with related teaching points in practice. The final pool spans 18 units. Question-specific sources and verdicts appear in the PRs. Publisher restrictions can block automated retrieval. Continue direct checks and record future corrections. Keep panel transcripts private.
 
 - `codex/kfp-expansion` (P0.4b). Add 20 reviewed KFP cases, including eight in the four least represented AKT units.
 
