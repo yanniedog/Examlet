@@ -123,6 +123,8 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
 
 ## Draft implementation notes
 
+The latest draft in this stack contains the cumulative handoff. Read the branch notes below together. After independent review, each stacked change needs CI against main. The local Windows browser can receive a modified CSP at 127.0.0.1. Compare the response with `src/_headers` and use the documented localhost development address for an unmodified test. Keep the console assertions enabled.
+
 ### P0.4 on `codex/shadow-reservations` (draft, not activated)
 
 A future reviewed release can set `shadow.reserved_ids` to exactly 50 distinct reviewed IDs. Until then the product still uses the shared bank. Previews use a separate practice session. The holdout controls selection, not confidentiality of public JSON. The launch gate still needs new panel-reviewed content, at least three items per unit and a reviewed configuration. Existing public items cannot be treated as unseen.
@@ -165,12 +167,11 @@ The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed
   readiness counts repeat attempts (P1.3); the Shadow Sitting draws from the practice pool (P0.4); iOS Safari deletes
   localStorage after 7 idle days (P0.8); 138 AKT items run out in about a week (P0.4).
 
-## Other paused workstreams (19 Dec 2026)
+## Parallel workstreams (19 Dec 2026)
 
-Jay paused all project threads so Codex can take over while Claude's tokens renew. Paths under `/mnt/project-files/`
-are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only be in the cloud folder).
+Check live branches before editing. The private archive is indexed separately under `materials/claude-20261219/`.
 
-| Workstream | State at pause | Where | Next |
+| Workstream | State at handoff | Where | Next |
 | --- | --- | --- | --- |
 | Site build | Main includes #29 and its brand assets and manifest. The site bank has 138 AKT, 36 KFP and 24 StAMPS. | this repo | Keep the approved identity. Draft #28 opens directly on AKT, keeps the #29 header and removes premature comparison claims. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Manifest added in #29. Next: P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
@@ -180,11 +181,8 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 ## Operational notes (from the 18 to 19 Dec build)
 
-1. **PR #4** (`claude/project-thread-f4eqlo`) holds the whole rebuild. Auto-merge (squash) is on; it lands when
-   `ci_result` passes. If it is still open: check its checks and review threads, fix, push, resolve. Never weaken a test.
-   If it waits for an approval it doesn't need, turn off "require extra approval for unattributed changes" in ruleset 29901292.
-2. **Deploy:** Jay adds repo secret `CLOUDFLARE_API_TOKEN` (Workers Scripts edit, D1 edit, Workers Routes edit on
-   examlet.com). Then re-run the Deploy workflow on main and check https://examlet.com/api/health.
+1. The rebuild in #4 and the branding in #29 are on main. Updated roadmap work is draft-only. Preserve branch protections.
+2. No deployment or secret changes are part of this handoff. Check the latest release evidence separately before relying on production status.
 3. **DNS:** the Worker uses zone routes `examlet.com/*` and `www.examlet.com/*` over the existing proxied apex A record
    (old host 210.18.194.13) and www CNAME. Leave those records proxied; deleting or un-proxying them takes the site down.
    Keep any MX/TXT records.
@@ -196,7 +194,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 5. **StAMPS bank status:** ACRRM StAMPS bank: 24 original scenarios set in fictional Calder Springs (/mnt/project-files/stamps, STATUS.md). Written by 4 rural generalist author agents, attacked by 6 reviewer agents, revised under 20 chair rulings (RULINGS.md), then reviewed and fixed by a final clinician panel. 5 scoring areas, max 280, per ACRRM handbook v1.7. Refresh via FINAL.md when a review_by date falls due.
    On the site as `content/stamps/scenarios.json`: bank `alpha` ships as `reviewed`, `critical_errors` as `pitfalls`, town profile split into `summary` + `profile_points`.
 6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are also on Jay's PC in
-   `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map new bank items into the
+   `materials/claude-20261219/question-bank/` and `materials/claude-20261219/stamps/` (see "Local materials folder" below). Map new bank items into the
    existing schemas, keep the bank's own ids, and run `npm test`.
 7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
 8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
@@ -301,9 +299,7 @@ Exam calendar for later exams: https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK
 Private material stays out of this public repo; these links open only for Jay. Paths under `/mnt/project-files/` are
 the Claude project's shared folder (cloud).
 
-**Local materials folder:** a full copy of that folder, plus Markdown exports of the business plan, design appraisal and
-growth plan docs, is at `C:\code\examlet\materials\` on Jay's PC (copied 18 Dec 2026). Codex, Cursor and
-other local tools read it there; `materials/README.md` indexes it. Map `/mnt/project-files/X` below to `materials/X`.
+**Local materials folder.** Map Claude project files to `materials/claude-20261219/`. See its README and inventory for provenance. Older files at the parent level can differ, including the previous calendar and item bank.
 It is gitignored (`materials/`): never commit it or copy its contents into tracked files, because the repo is public.
 
 | Workstream | Status (18 Dec 2026) | Where |
