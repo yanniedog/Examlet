@@ -10389,6 +10389,1393 @@
    ],
    "originality": "Written new from the cited guideline for this question bank; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
    "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Haematology",
+   "unit_id": "haematology",
+   "topic_id": "haematology.anaemia",
+   "topic": "Isolated normocytic anaemia",
+   "contexts": [],
+   "stem": "A three-year-old boy has become pale over a fortnight after recovering from a respiratory illness. He is afebrile with no jaundice or organomegaly. His haemoglobin is 88 g/L, MCV 81 fL and reticulocytes 4 × 10⁹/L. Neutrophil and platelet counts are normal. A blood count six months ago was normal.",
+   "lead_in": "Which diagnosis best explains these findings?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Hereditary spherocytosis"
+    },
+    {
+     "key": "B",
+     "text": "Iron deficiency anaemia"
+    },
+    {
+     "key": "C",
+     "text": "Transient erythroblastopenia of childhood"
+    },
+    {
+     "key": "D",
+     "text": "Constitutional red cell aplasia of infancy"
+    },
+    {
+     "key": "E",
+     "text": "Acquired aplastic anaemia"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "The very low reticulocyte count indicates reduced red cell production. In a previously well preschool child, isolated normocytic anaemia following an illness suggests transient erythroblastopenia of childhood. Other cell lines are preserved and there is no evidence of increased red cell destruction. This is a working diagnosis requiring prompt paediatric assessment because reticulocytopenia is a red flag and serious causes of marrow suppression must be considered.",
+   "option_notes": {
+    "A": "Uncomplicated haemolysis should increase reticulocytes.",
+    "B": "Marked suppression with preserved cell size favours erythroid arrest.",
+    "C": "Acquired suppression of the erythroid lineage fits this pattern.",
+    "D": "Earlier normal haemoglobin and preschool onset favour an acquired condition.",
+    "E": "Broader marrow failure usually affects additional cell lines."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Anaemia",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guideline",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anaemia/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guideline",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Haematology",
+   "unit_id": "haematology",
+   "topic_id": "haematology.anaemia",
+   "topic": "Interpreting haemoglobin fractions",
+   "contexts": [],
+   "stem": "A seven-year-old girl has a haemoglobin of 108 g/L, MCV 62 fL and ferritin 6 micrograms/L. Her father carries beta thalassaemia trait. Haemoglobin fractionation shows HbA2 of 3.0% within the laboratory reference interval. Her mother asks whether further assessment of the carrier risk is needed. The child is clinically well.",
+   "lead_in": "Which approach best clarifies her carrier status?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat fractionation after iron repletion"
+    },
+    {
+     "key": "B",
+     "text": "Exclude the trait on the current HbA2 result"
+    },
+    {
+     "key": "C",
+     "text": "Diagnose the trait from the low MCV alone"
+    },
+    {
+     "key": "D",
+     "text": "Repeat fractionation before starting oral iron"
+    },
+    {
+     "key": "E",
+     "text": "Use the haemoglobin response to iron to exclude carriage"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Iron deficiency can lower HbA2 and obscure the elevation expected in beta thalassaemia trait. The depleted iron stores therefore limit interpretation of this initial result, especially with a first-degree relative who carries the trait. Treat the iron deficiency, confirm repletion and reassess haemoglobin fractions. Persisting unexplained microcytosis or uncertainty about the familial variant after this assessment warrants further advice from a specialist paediatric haematology service familiar with carrier testing.",
+   "option_notes": {
+    "A": "Repletion removes an important confounder of HbA2.",
+    "B": "A normal fraction may mask a carrier state during deficiency.",
+    "C": "Iron deficiency itself can produce striking microcytosis.",
+    "D": "The same confounding effect would persist.",
+    "E": "Improvement is possible in a carrier with concurrent iron deficiency."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Anaemia",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guideline",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anaemia/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guideline",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Haematology",
+   "unit_id": "haematology",
+   "topic_id": "haematology.anaemia",
+   "topic": "Red cell membrane testing",
+   "contexts": [],
+   "stem": "A ten-year-old boy has intermittent scleral icterus and a palpable spleen. His father had a splenectomy in childhood and developed gallstones at 21. Investigations show stable mild anaemia, raised reticulocytes and unconjugated bilirubin, numerous spherocytes on the blood film and a negative direct antiglobulin test. He is well today.",
+   "lead_in": "Which test best supports the suspected inherited disorder?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Haemoglobin fractionation by chromatography"
+    },
+    {
+     "key": "B",
+     "text": "Eosin-5-maleimide binding assay"
+    },
+    {
+     "key": "C",
+     "text": "Red cell G6PD activity assay"
+    },
+    {
+     "key": "D",
+     "text": "Serum haptoglobin concentration"
+    },
+    {
+     "key": "E",
+     "text": "Indirect antiglobulin testing"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Spherocytes with evidence of ongoing haemolysis and a family history of splenectomy and early gallstones suggest hereditary spherocytosis. The negative direct antiglobulin test makes immune haemolysis less likely. Eosin-5-maleimide binding assesses red cell membrane proteins and typically shows reduced fluorescence in hereditary spherocytosis. Discuss testing with paediatric haematology, who can interpret the result alongside the blood film, family history and clinical findings in the affected child.",
+   "option_notes": {
+    "A": "This identifies haemoglobin abnormalities rather than membrane loss.",
+    "B": "Reduced membrane staining supports hereditary spherocytosis.",
+    "C": "Enzyme deficiency more often produces episodic oxidative haemolysis.",
+    "D": "A low value supports haemolysis without identifying its cause.",
+    "E": "Circulating antibodies would not establish an inherited membrane defect."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Anaemia",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guideline",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anaemia/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guideline",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Haematology",
+   "unit_id": "haematology",
+   "topic_id": "haematology.anaemia",
+   "topic": "Persistent familial microcytosis",
+   "contexts": [],
+   "stem": "A 12-year-old girl has persistent microcytosis with haemoglobin 113 g/L and normal red cell distribution width. Ferritin, inflammatory markers and blood lead concentration are normal. Haemoglobin electrophoresis and chromatography are unremarkable. Her mother has genetically confirmed alpha thalassaemia trait. Following counselling, the family wishes to establish whether the girl carries the familial deletion.",
+   "lead_in": "Which investigation would establish carrier status?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat haemoglobin electrophoresis after puberty"
+    },
+    {
+     "key": "B",
+     "text": "Quantitative measurement of haemoglobin A2"
+    },
+    {
+     "key": "C",
+     "text": "Peripheral blood film for target cells"
+    },
+    {
+     "key": "D",
+     "text": "Repeat iron studies after a course of oral iron"
+    },
+    {
+     "key": "E",
+     "text": "Targeted alpha globin DNA analysis"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Alpha thalassaemia trait can produce persistent small red cells with little anaemia and normal routine haemoglobin fractions. Electrophoresis and chromatography therefore cannot reliably exclude this diagnosis. DNA testing is generally reserved for cases where common acquired causes of microcytosis have been addressed. Here, the family history identifies a specific deletion and the patient can be offered targeted testing with appropriate consent and access to specialist genetic counselling for the family.",
+   "option_notes": {
+    "A": "Routine fractions may remain normal throughout adulthood.",
+    "B": "An elevated fraction would suggest beta thalassaemia trait.",
+    "C": "Morphology cannot establish the specific genotype.",
+    "D": "Iron stores are adequate and testing cannot identify a deletion.",
+    "E": "This can directly detect the documented familial deletion."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Anaemia",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guideline",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anaemia/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guideline",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Haematology",
+   "unit_id": "haematology",
+   "topic_id": "haematology.anaemia",
+   "topic": "Acute haemolysis in childhood",
+   "contexts": [],
+   "stem": "An eight-year-old presents with new jaundice and tea-coloured urine. Haemoglobin has fallen from 124 to 96 g/L over two days, with reticulocytosis and raised unconjugated bilirubin. She is alert, drinking normally and has normal blood pressure and capillary refill. A direct antiglobulin test has been sent to an external laboratory.",
+   "lead_in": "Which management plan is most appropriate now?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat the blood count in general practice tomorrow"
+    },
+    {
+     "key": "B",
+     "text": "Review at home when the antibody result returns"
+    },
+    {
+     "key": "C",
+     "text": "Book expedited outpatient review within three days"
+    },
+    {
+     "key": "D",
+     "text": "Arrange immediate hospital assessment for admission"
+    },
+    {
+     "key": "E",
+     "text": "Start oral corticosteroids with daily community review"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "The rapid fall in haemoglobin with jaundice, dark urine and reticulocytosis suggests active haemolysis. A child can deteriorate despite a reassuring examination and a haemoglobin concentration that currently appears tolerable. Arrange urgent hospital assessment for admission, specialist discussion and monitoring of heart rate and serial haemoglobin. Testing to determine whether the haemolysis is immune or inherited should proceed alongside monitoring without delaying transfer to a paediatric service.",
+   "option_notes": {
+    "A": "A further rapid fall could occur before reassessment.",
+    "B": "The aetiology need not be known before escalation.",
+    "C": "The interval leaves an acute fall in haemoglobin unmonitored.",
+    "D": "Active haemolysis requires close observation and repeat counts.",
+    "E": "Immune haemolysis is unconfirmed and community review is insufficient."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Anaemia",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guideline",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Anaemia/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guideline",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Professional and ethical practice",
+   "unit_id": "professional-practice",
+   "topic_id": "professional-practice.medicolegal",
+   "topic": "Limits of a medical report",
+   "contexts": [],
+   "stem": "A warehouse worker requests a report for his solicitor about shoulder pain. You first examined him yesterday, three months after the workplace incident he describes. Imaging confirms a tendon tear. The solicitor asks you to confirm that the tear occurred during that incident. You have no earlier clinical records or independent evidence of the mechanism.",
+   "lead_in": "How should you respond with the worker’s consent?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Confirm causation because imaging supports the reported symptoms"
+    },
+    {
+     "key": "B",
+     "text": "Certify the injury date after obtaining a signed patient declaration"
+    },
+    {
+     "key": "C",
+     "text": "Decline any factual report until an eyewitness confirms the incident"
+    },
+    {
+     "key": "D",
+     "text": "Adopt the proposed mechanism once the solicitor verifies the claim date"
+    },
+    {
+     "key": "E",
+     "text": "Attribute the history and describe the limits of causal inference"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "A report should distinguish what the patient recalls from findings you can verify. Examination and imaging support a current injury but do not establish its precise timing or mechanism. The Medical Board expects doctors to check the accuracy of reports and acknowledge the limits of their knowledge. A factual account can assist the patient while making clear why a definitive causal opinion cannot be given.",
+   "option_notes": {
+    "A": "Imaging does not establish when this tear occurred.",
+    "B": "A declaration records the account without independently verifying it.",
+    "C": "Current clinical findings can still be reported accurately.",
+    "D": "The date of a claim does not establish the mechanism of injury.",
+    "E": "The report can present verifiable findings and identify uncertainty."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Good medical practice: a code of conduct for doctors in Australia",
+     "publisher": "Medical Board of Australia",
+     "version": "2020",
+     "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "2020",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-07",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Professional and ethical practice",
+   "unit_id": "professional-practice",
+   "topic_id": "professional-practice.medicolegal",
+   "topic": "Late clinical documentation",
+   "contexts": [],
+   "stem": "While reviewing yesterday’s consultations, you notice that your signed electronic note omits a discussion of worsening symptoms that should prompt emergency assessment. You recall the specific advice clearly. The patient has since attended hospital and the treating team has requested a clinical summary. The record system allows amendments and addenda.",
+   "lead_in": "How should you document the omitted advice?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Replace yesterday’s note using the original signing time"
+    },
+    {
+     "key": "B",
+     "text": "Include the advice in the hospital summary alone"
+    },
+    {
+     "key": "C",
+     "text": "Create a new consultation describing advice given today"
+    },
+    {
+     "key": "D",
+     "text": "Enter a dated addendum linked to yesterday’s consultation"
+    },
+    {
+     "key": "E",
+     "text": "Delay amending the record until the hospital outcome is known"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "An omission can be corrected while preserving the chronology of care. Enter a dated addendum identifying the earlier consultation and describing only what you recall communicating. This distinguishes the time of the discussion from the time you recorded it and preserves the original entry for subsequent readers. The Medical Board requires changes and additions to medical records to be dated, including those made in electronic systems.",
+   "option_notes": {
+    "A": "This misrepresents when the additional information was recorded.",
+    "B": "The practice record would remain incomplete.",
+    "C": "This would imply a further encounter that did not occur.",
+    "D": "This preserves both the original entry and the timing of correction.",
+    "E": "The outcome has no bearing on what was discussed yesterday."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Good medical practice: a code of conduct for doctors in Australia",
+     "publisher": "Medical Board of Australia",
+     "version": "2020",
+     "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "2020",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Professional and ethical practice",
+   "unit_id": "professional-practice",
+   "topic_id": "professional-practice.consent-capacity",
+   "topic": "Consent for clinical teaching",
+   "contexts": [],
+   "stem": "A patient agreed at reception to have a medical student observe her consultation. After discussing her headaches she asks to speak with you privately about a family concern. The student has signed a confidentiality agreement and needs one more observed consultation to complete a placement requirement. The patient appears reluctant to continue speaking.",
+   "lead_in": "What should you do next?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Clarify the family issue before deciding who should stay"
+    },
+    {
+     "key": "B",
+     "text": "Ask the student to leave and continue in private"
+    },
+    {
+     "key": "C",
+     "text": "Offer to omit the family details from the student’s notes"
+    },
+    {
+     "key": "D",
+     "text": "Have the student observe silently under the existing agreement"
+    },
+    {
+     "key": "E",
+     "text": "Arrange another appointment for the family issue after placement ends"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Participation in teaching is voluntary and consent can change as a consultation develops. The patient has requested privacy, so the student should leave before the discussion continues. She does not need to explain the concern in front of the student or justify withdrawing permission. A confidentiality agreement governs how information is handled and does not confer permission to remain present during a sensitive conversation with the treating doctor.",
+   "option_notes": {
+    "A": "This requires disclosure before the privacy request is respected.",
+    "B": "The patient can withdraw consent during the consultation.",
+    "C": "Presence itself is the concern, irrespective of note taking.",
+    "D": "Silence does not address withdrawal of permission.",
+    "E": "The teaching arrangement should not delay the patient’s care."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Good medical practice: a code of conduct for doctors in Australia",
+     "publisher": "Medical Board of Australia",
+     "version": "2020",
+     "url": "https://www.medicalboard.gov.au/Codes-Guidelines-Policies/Code-of-conduct.aspx",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "2020",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Professional and ethical practice",
+   "unit_id": "professional-practice",
+   "topic_id": "professional-practice.confidentiality-privacy",
+   "topic": "Access to a mixed clinical record",
+   "contexts": [],
+   "stem": "An adult requests a copy of her consultation notes at a private practice. Her identity is verified. One paragraph contains sensitive personal information about a relative. You determine that releasing it would unreasonably affect the relative’s privacy. The paragraph can be separated from the rest of the notes without affecting their meaning.",
+   "lead_in": "How should the practice respond under the Australian Privacy Principles?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Provide a redacted copy and written reasons for the withheld passage"
+    },
+    {
+     "key": "B",
+     "text": "Release the full notes because the requester is the patient"
+    },
+    {
+     "key": "C",
+     "text": "Refuse the entire request because the record contains family information"
+    },
+    {
+     "key": "D",
+     "text": "Delete the paragraph from the clinical record before copying it"
+    },
+    {
+     "key": "E",
+     "text": "Require the relative’s consent before releasing any of the notes"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "The privacy impact on another individual can justify limiting access to particular information. The practice should consider whether an alternative form of access meets the request while protecting that person. Here, removing the separable paragraph from the supplied copy allows release of the remaining notes. Explain the partial refusal in writing, including available complaint avenues, without revealing the information being protected. Preserve the original clinical record.",
+   "option_notes": {
+    "A": "Partial access meets the request while protecting the relative.",
+    "B": "The other individual’s privacy remains relevant.",
+    "C": "The remaining notes can be provided safely.",
+    "D": "Access can be managed without altering the original record.",
+    "E": "The unaffected material can be separated and released."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Guide to health privacy",
+     "publisher": "Office of the Australian Information Commissioner",
+     "version": "May 2025",
+     "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0020/251183/Guide-to-Health-Privacy-Collated-May-2025.pdf",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "May 2025",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r1-10",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Professional and ethical practice",
+   "unit_id": "professional-practice",
+   "topic_id": "professional-practice.confidentiality-privacy",
+   "topic": "Disputed health information",
+   "contexts": [],
+   "stem": "A patient at a private clinic disputes a historical assessment recorded in his file. Following reasonable checks, the practice concludes that the entry accurately reflects the clinical opinion held at that time. It provides written reasons for declining correction and explains complaint options. He asks for his written disagreement to accompany the entry.",
+   "lead_in": "What is the practice’s next obligation under the Australian Privacy Principles?",
+   "options": [
+    {
+     "key": "A",
+     "text": "File the statement separately in administrative correspondence"
+    },
+    {
+     "key": "B",
+     "text": "Ask for an independent medical opinion before linking the statement"
+    },
+    {
+     "key": "C",
+     "text": "Link the statement to the disputed entry without charge"
+    },
+    {
+     "key": "D",
+     "text": "Replace the historical assessment with the patient’s account"
+    },
+    {
+     "key": "E",
+     "text": "Charge a reasonable processing fee to attach the statement"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "When a correction is refused, the individual may request that a statement of disagreement be associated with the disputed information. The practice must take reasonable steps to link it so that anyone using the information can see the disagreement. This preserves an accurate account of the earlier clinical opinion while recording the patient’s perspective. The practice cannot charge the patient for associating the statement with the record.",
+   "option_notes": {
+    "A": "An unlinked document may be missed when the entry is accessed.",
+    "B": "The patient need not prove the original opinion was incorrect.",
+    "C": "The disagreement should be apparent to future users of the information.",
+    "D": "The original clinical opinion remains relevant to past care.",
+    "E": "Associating the statement must be free of charge."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Guide to health privacy",
+     "publisher": "Office of the Australian Information Commissioner",
+     "version": "May 2025",
+     "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0020/251183/Guide-to-Health-Privacy-Collated-May-2025.pdf",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "May 2025",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r1"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Aboriginal and Torres Strait Islander health",
+   "unit_id": "aboriginal-health",
+   "topic_id": "aboriginal-health.arf-rhd",
+   "topic": "Suspected acute rheumatic fever",
+   "contexts": [],
+   "stem": "A 12-year-old attending a community controlled health service has fever and a painful swollen right knee. Two days earlier her left ankle was swollen but it now looks normal. She had a sore throat three weeks ago. You hear a new apical systolic murmur and suspect acute rheumatic fever.",
+   "lead_in": "Which disposition is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Request outpatient echocardiography this week"
+    },
+    {
+     "key": "B",
+     "text": "Review after streptococcal serology returns"
+    },
+    {
+     "key": "C",
+     "text": "Refer to the next visiting paediatric clinic"
+    },
+    {
+     "key": "D",
+     "text": "Arrange hospital assessment for admission"
+    },
+    {
+     "key": "E",
+     "text": "Arrange daily nurse observations at home"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Suspected acute rheumatic fever warrants prompt hospital assessment and admission. Migrating joint inflammation following a sore throat raises concern for a poststreptococcal illness, and a new murmur makes assessment for carditis particularly important. Hospital evaluation allows echocardiography, serial examinations and assessment for other urgent causes of a swollen joint. Discuss transport and family support with the child and caregiver while arranging transfer, without waiting for confirmatory blood tests.",
+   "option_notes": {
+    "A": "Incorrect: An outpatient scan alone delays the broader acute evaluation.",
+    "B": "Incorrect: Serology can support diagnosis but should not delay referral.",
+    "C": "Incorrect: Waiting for an outreach appointment risks missing progressive carditis.",
+    "D": "Correct: Hospital evaluation allows urgent assessment for carditis and alternative diagnoses.",
+    "E": "Incorrect: Observations alone cannot establish the cause of the joint swelling."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian guideline for the prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease (2025)",
+     "publisher": "RHDAustralia",
+     "url": "https://www.rhdaustralia.org.au/wp-content/uploads/2025/08/Australian-ARF-RHD-Guideline-2025_August.pdf#page=81",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian guideline for the prevention, diagnosis and management of acute rheumatic fever and rheumatic heart disease (2025), accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Aboriginal and Torres Strait Islander health",
+   "unit_id": "aboriginal-health",
+   "topic_id": "aboriginal-health.cultural-safety",
+   "topic": "Language support for consent",
+   "contexts": [],
+   "stem": "At a public hospital outpatient clinic, a patient referred by an Aboriginal community controlled service speaks conversational English but struggles to describe the risks of an elective procedure. She prefers discussing medical decisions in her first language. Her adult daughter accompanies her and offers to translate.",
+   "lead_in": "Who should interpret the consent discussion?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Her bilingual adult daughter"
+    },
+    {
+     "key": "B",
+     "text": "An accredited interpreter in her language"
+    },
+    {
+     "key": "C",
+     "text": "A bilingual receptionist at the clinic"
+    },
+    {
+     "key": "D",
+     "text": "A family friend who works as a nurse"
+    },
+    {
+     "key": "E",
+     "text": "Her usual English-speaking liaison officer"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Conversational English may be insufficient for weighing procedural risks, benefits and alternatives. Arrange an accredited interpreter in the language the patient prefers and speak directly to her. Ask whether she would like her daughter present for support. Family members can help her consider her choices, but interpreting complex information requires independent language expertise and confidentiality. Defer the elective decision until the patient can participate fully.",
+   "option_notes": {
+    "A": "Incorrect: Her daughter can offer support without interpreting the consent discussion.",
+    "B": "Correct: Accreditation and language matching support accurate communication of the choices.",
+    "C": "Incorrect: Bilingual administrative work does not establish interpreting competence.",
+    "D": "Incorrect: Clinical knowledge alone does not qualify a friend to interpret.",
+    "E": "Incorrect: Liaison support cannot address the stated language barrier on its own."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Specialist outpatient appointments",
+     "publisher": "Metro South Health",
+     "url": "https://www.metrosouth.health.qld.gov.au/patients-and-visitors/going-to-hospital/specialist-outpatient-appointments",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Specialist outpatient appointments, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Aboriginal and Torres Strait Islander health",
+   "unit_id": "aboriginal-health",
+   "topic_id": "aboriginal-health.cultural-safety",
+   "topic": "Checking understanding before consent",
+   "contexts": [],
+   "stem": "A patient at an Aboriginal community controlled clinic is considering removal of a skin lesion. You have explained the procedure, the main risks and the alternatives in his preferred language. He nods and says he is ready to sign. He has previously found written health information difficult to follow.",
+   "lead_in": "Which question best checks his understanding before consent?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Would a written summary make the options clearer for you?"
+    },
+    {
+     "key": "B",
+     "text": "Are you comfortable signing the form after our discussion?"
+    },
+    {
+     "key": "C",
+     "text": "Would you like a support person to join our discussion today?"
+    },
+    {
+     "key": "D",
+     "text": "Is there anything else you would like to ask before signing?"
+    },
+    {
+     "key": "E",
+     "text": "How would you describe the options and risks in your own words?"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Teach-back gives the patient space to describe what he has understood and helps the clinician identify gaps in the explanation. Introduce the request as a check on how clearly you explained the choices. Listen for his understanding of the procedure, alternatives and material risks. If anything is unclear, explain it differently and check again before seeking consent. A signature alone gives limited information about understanding.",
+   "option_notes": {
+    "A": "Incorrect: Offering written material assesses preference without checking comprehension.",
+    "B": "Incorrect: Readiness to sign can coexist with substantial misunderstandings.",
+    "C": "Incorrect: A support person may help but this asks about preference.",
+    "D": "Incorrect: Inviting questions is helpful even when patients cannot identify gaps.",
+    "E": "Correct: His account of the options reveals where clarification is needed."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Informed consent fact sheet for clinicians",
+     "publisher": "Australian Commission on Safety and Quality in Health Care",
+     "url": "https://www.safetyandquality.gov.au/sites/default/files/2026-05/informed-consent-fact-sheet-clinicians.pdf#page=5",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Informed consent fact sheet for clinicians, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Aboriginal and Torres Strait Islander health",
+   "unit_id": "aboriginal-health",
+   "topic_id": "aboriginal-health.cultural-safety",
+   "topic": "Recording self-identification at intake",
+   "contexts": [],
+   "stem": "A regional practice reviews its registration process after several patients missed invitations for Aboriginal and Torres Strait Islander health assessments. The practice software contains many blank fields for Aboriginal and Torres Strait Islander identification. Staff collect demographic information privately at intake and ask which patients should receive the standard question about Aboriginal and Torres Strait Islander origin.",
+   "lead_in": "Which group should staff ask at registration?",
+   "options": [
+    {
+     "key": "A",
+     "text": "All patients registering with the practice"
+    },
+    {
+     "key": "B",
+     "text": "Patients referred by a community controlled service"
+    },
+    {
+     "key": "C",
+     "text": "Patients who request a specific health assessment"
+    },
+    {
+     "key": "D",
+     "text": "Patients whose previous records indicate eligibility"
+    },
+    {
+     "key": "E",
+     "text": "Patients whose family members report eligibility"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Use the standard self-identification question routinely when collecting new patient registration details. Asking everyone allows each person to self-identify and avoids assumptions based on family, appearance or referral history. Explain why the information is collected and respect a decision to decline. Recording the response accurately helps the practice offer relevant services, including health assessments, while leaving each patient free to decide whether to use them.",
+   "option_notes": {
+    "A": "Correct: Routine enquiry offers everyone the same opportunity to self-identify.",
+    "B": "Incorrect: Referral origin is an unreliable indicator of personal identification.",
+    "C": "Incorrect: Patients may be unaware that the assessment exists.",
+    "D": "Incorrect: Previous records can be incomplete or inaccurate.",
+    "E": "Incorrect: A relative’s status cannot determine another person’s response."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Asking the Indigenous status question",
+     "publisher": "Australian Institute of Health and Welfare",
+     "url": "https://www.aihw.gov.au/getcontentasset/502680f6-b179-42fa-be71-8fd5d793d8d8/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/indigenous-identification-dlbrochure.pdf.aspx#page=2",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "AIHW guidance on self-identification, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Infectious disease and immunisation",
+   "unit_id": "infectious-disease",
+   "topic_id": "infectious-disease.adult-immunisation",
+   "topic": "Tetanus prophylaxis with unknown vaccination history",
+   "contexts": [],
+   "stem": "A 34-year-old gardener presents two hours after a soil-covered nail punctured her foot. You clean and assess the wound. She cannot recall any childhood or adult vaccinations and has no accessible vaccination records. She is otherwise well and has no known allergies or immune disorder.",
+   "lead_in": "Which tetanus prophylaxis is indicated today?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Give tetanus vaccine alone and plan catch-up"
+    },
+    {
+     "key": "B",
+     "text": "Give immunoglobulin alone and review in a month"
+    },
+    {
+     "key": "C",
+     "text": "Check tetanus antibodies before deciding on injections"
+    },
+    {
+     "key": "D",
+     "text": "Defer prophylaxis while locating her previous records"
+    },
+    {
+     "key": "E",
+     "text": "Give tetanus vaccine and tetanus immunoglobulin"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "A soil-contaminated puncture is tetanus-prone. An uncertain vaccination history means adequate immunity cannot be assumed. Give both a tetanus-containing vaccine to initiate active protection and tetanus immunoglobulin for immediate passive protection. Administer them at separate anatomical injection sites and plan subsequent vaccine doses to complete the primary course if required. Cleaning the wound reduces contamination but cannot substitute for either component of prophylaxis in this situation.",
+   "option_notes": {
+    "A": "Incorrect: Initial vaccination alone cannot provide reliable immediate protection.",
+    "B": "Incorrect: Passive antibody provides temporary protection without starting active immunity.",
+    "C": "Incorrect: Waiting for laboratory evidence delays indicated prophylaxis.",
+    "D": "Incorrect: A record search should not postpone protection for this wound.",
+    "E": "Correct: Both immediate passive antibody and active vaccination are indicated."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "People with uncertain vaccination history and a tetanus-prone wound",
+     "publisher": "Australian Immunisation Handbook",
+     "url": "https://immunisationhandbook.health.gov.au/recommendations/people-with-uncertain-vaccination-history-and-a-tetanus-prone-wound-are-recommended-to-receive-tetanus-toxoid-vaccine-and-tetanus-immunoglobulin",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "People with uncertain vaccination history and a tetanus-prone wound, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Infectious disease and immunisation",
+   "unit_id": "infectious-disease",
+   "topic_id": "infectious-disease.tropical-zoonotic",
+   "topic": "First aid for a bat scratch",
+   "contexts": [],
+   "stem": "A vaccinated wildlife volunteer arrives at your surgery minutes after a flying fox scratched her forearm through a torn glove. A fine break in the skin is visible. She has covered it with a tissue but has done nothing else. A colleague is contacting the public health unit.",
+   "lead_in": "Which immediate wound care should you recommend first?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Swab with alcohol and cover with a sterile dressing"
+    },
+    {
+     "key": "B",
+     "text": "Rinse briefly with saline and apply povidone-iodine"
+    },
+    {
+     "key": "C",
+     "text": "Wash with soap and water for at least 15 minutes"
+    },
+    {
+     "key": "D",
+     "text": "Apply antiseptic cream beneath an occlusive dressing"
+    },
+    {
+     "key": "E",
+     "text": "Clean the surrounding skin and apply adhesive strips"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "A scratch that breaks the skin can expose a person to Australian bat lyssavirus. Immediate prolonged washing with soap and water reduces contamination of the wound, even after prior vaccination. Wash for at least 15 minutes and then apply a suitable antiviral antiseptic if available. Arrange urgent assessment for post-exposure prophylaxis and provide the vaccination history to the public health team to inform further management.",
+   "option_notes": {
+    "A": "Incorrect: An alcohol swab cannot replace thorough washing.",
+    "B": "Incorrect: Antiseptic is useful after a full wash, which a brief rinse omits.",
+    "C": "Correct: Thorough prolonged washing is the first step after exposure.",
+    "D": "Incorrect: Topical cream under a dressing leaves the wound inadequately cleaned.",
+    "E": "Incorrect: Cleaning only the surrounding skin misses the exposure site."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Rabies and Australian bat lyssavirus infection",
+     "publisher": "NSW Health",
+     "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Factsheets/rabies.pdf#page=3",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Rabies and Australian bat lyssavirus infection, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Infectious disease and immunisation",
+   "unit_id": "infectious-disease",
+   "topic_id": "infectious-disease.tropical-zoonotic",
+   "topic": "Febrile illness after flood clean-up",
+   "contexts": [],
+   "stem": "A 42-year-old dairy worker develops abrupt fever, chills, severe headache and marked calf pain nine days after clearing floodwater from a rodent-infested shed. He worked with uncovered abrasions on both legs. Both eyes are red without discharge. He has no cough, joint swelling or rash, and his abrasions have healed.",
+   "lead_in": "Which diagnosis best explains this presentation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Leptospirosis"
+    },
+    {
+     "key": "B",
+     "text": "Ross River virus infection"
+    },
+    {
+     "key": "C",
+     "text": "Influenza"
+    },
+    {
+     "key": "D",
+     "text": "Q fever"
+    },
+    {
+     "key": "E",
+     "text": "Cellulitis"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Contaminated floodwater can carry Leptospira shed in the urine of infected animals. Abraded skin offers a route of entry during clean-up. The interval between exposure and the sudden onset of fever, severe muscle pain, headache and red eyes supports leptospirosis. Ask specifically about contact with water or mud when assessing an acute febrile illness after flooding, as the initial symptoms can resemble other common infections.",
+   "option_notes": {
+    "A": "Correct: Floodwater exposure through abrasions fits the febrile illness with red eyes.",
+    "B": "Incorrect: Prominent joint symptoms would support this mosquito-borne illness.",
+    "C": "Incorrect: Influenza accounts less well for the exposure and ocular findings.",
+    "D": "Incorrect: Livestock exposure is relevant but water contact and ocular findings favour leptospirosis.",
+    "E": "Incorrect: There is no focal skin inflammation to explain the systemic illness."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Leptospirosis fact sheet",
+     "publisher": "NSW Health",
+     "url": "https://www.health.nsw.gov.au/Infectious/factsheets/Pages/Leptospirosis.aspx",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Leptospirosis fact sheet, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Addiction medicine and alcohol and other drugs",
+   "unit_id": "addiction",
+   "topic_id": "addiction.alcohol",
+   "topic": "Assessing suitability for naltrexone",
+   "contexts": [],
+   "stem": "A 46-year-old man has completed supervised alcohol withdrawal and asks about naltrexone to help prevent relapse. He takes several regular medicines and has normal renal and liver function. His mood is stable and he has arranged ongoing counselling. You reconcile his current prescriptions before discussing treatment.",
+   "lead_in": "Which current medicine would preclude starting naltrexone today?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Sertraline for depression"
+    },
+    {
+     "key": "B",
+     "text": "Amlodipine for hypertension"
+    },
+    {
+     "key": "C",
+     "text": "Omeprazole for reflux"
+    },
+    {
+     "key": "D",
+     "text": "Methadone for opioid dependence"
+    },
+    {
+     "key": "E",
+     "text": "Metformin for type 2 diabetes"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Naltrexone blocks opioid receptors. Giving it to someone physically dependent on methadone can precipitate abrupt and severe opioid withdrawal and interfere with maintenance treatment. Normal liver function does not remove this risk. Discuss alternative approaches to preventing alcohol relapse and coordinate care with his opioid treatment provider. An effective methadone programme should not be interrupted simply to allow a trial of naltrexone for alcohol dependence.",
+   "option_notes": {
+    "A": "Incorrect: Sertraline does not produce physiological dependence on opioid agonists.",
+    "B": "Incorrect: Amlodipine does not present the opioid antagonist interaction.",
+    "C": "Incorrect: Acid suppression does not create a risk of precipitated opioid withdrawal.",
+    "D": "Correct: Blocking methadone’s opioid effects can precipitate severe withdrawal.",
+    "E": "Incorrect: Metformin does not act as an opioid agonist."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Guidelines for the treatment of alcohol problems evidence review",
+     "publisher": "Australian Guidelines for the Treatment of Alcohol Problems",
+     "url": "https://alcoholtreatmentguidelines.com.au/pdf/guidelines-for-the-treatment-of-alcohol-problems-evidence-review.pdf#page=259",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Guidelines for the treatment of alcohol problems evidence review, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r2-10",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Addiction medicine and alcohol and other drugs",
+   "unit_id": "addiction",
+   "topic_id": "addiction.benzodiazepines",
+   "topic": "Stopping regular diazepam safely",
+   "contexts": [],
+   "stem": "A 53-year-old teacher has taken diazepam 5 mg every night for eight months after a bereavement. She feels ready to stop. She became anxious and tremulous when she missed two doses last month. She has no seizure history, uses no other sedatives and has reliable follow-up.",
+   "lead_in": "Which prescribing plan is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Stop tonight and review if symptoms recur"
+    },
+    {
+     "key": "B",
+     "text": "Take the full dose only when anxiety returns"
+    },
+    {
+     "key": "C",
+     "text": "Reduce gradually with regular clinical review"
+    },
+    {
+     "key": "D",
+     "text": "Replace diazepam with nightly temazepam indefinitely"
+    },
+    {
+     "key": "E",
+     "text": "Halve the dose tonight and stop tomorrow"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "Regular benzodiazepine use over several months can cause physical dependence even at a therapeutic dose. Symptoms after missed doses suggest withdrawal, and sudden cessation can provoke seizures even without previous epilepsy. Agree on a gradual reduction with the patient, review sleep and anxiety regularly and adjust the pace according to symptoms. Support for the original sleep difficulty can help her complete withdrawal and maintain progress.",
+   "option_notes": {
+    "A": "Incorrect: Immediate cessation carries avoidable withdrawal risk.",
+    "B": "Incorrect: Symptom-triggered full doses do not provide a predictable taper.",
+    "C": "Correct: A supervised taper allows adjustment if withdrawal symptoms emerge.",
+    "D": "Incorrect: Ongoing temazepam would maintain exposure to a benzodiazepine.",
+    "E": "Incorrect: A single reduced dose gives little time for adaptation."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Management of benzodiazepine misuse and dependence",
+     "publisher": "Australian Prescriber",
+     "url": "https://australianprescriber.tg.org.au/articles/management-of-benzodiazepine-misuse-and-dependence.html",
+     "version": "Online edition accessed 19 December 2026",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Management of benzodiazepine misuse and dependence, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r2"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette written from the cited Australian guidance.",
+   "status": "reviewed"
   }
  ]
 }
