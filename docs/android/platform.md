@@ -63,12 +63,12 @@ Web Push is out: it needs a sender, and that means a Worker on a schedule, which
 - Blocked on Jay's new logo: ship a neutral placeholder or wait, and the design committee decides.
 - Play also needs a 512 icon and a 1024×500 feature graphic.
 
-**Service worker `src/sw.js`** (built to `/sw.js`, version string = `jsHash+dataHash+cssName` injected by build, so any deploy changes its bytes):
+**Service worker `src/sw.js`** (built to `/sw.js`, version string = a hash of every file in `dist/` (HTML included) injected by build, so any deploy changes its bytes):
 - *Install:* precache the app shell only: all HTML routes in `standards.json` pages, the hashed CSS, `/js/*`, `site.json`, `/offline` fallback. Do not precache every content file. With thousands of units the bank will not fit.
 - *Fetch:*
   - `/api/*`: pass through, never cached. Auth state must never be stale.
   - `/css/*` and `/js/*`: cache-first (immutable, hashed).
-  - `/data/*.json?v=`: cache-first per version, filled on first use. A per-exam "Save for offline" action caches that exam's data files. Old versions are evicted on `activate`.
+  - `/data/*.json?v=`: cache-first per version, filled on first use. A per-exam "Save for offline" action caches that exam's data files. The default exams (AKT, KFP, StAMPS; small) are precached at install so a first launch offline works. On `activate`, copy saved exams' data into the new cache before evicting the old version.
   - Navigations: network-first with a 3 s timeout, then the cached page, then `/offline`.
 - *Update:* new SW waits. The page shows one quiet line, "Updated. Reload", in the existing `aria-live` region, and it calls `skipWaiting` on tap. Otherwise the new SW activates on the next cold start. Never auto-reload mid-sitting.
 - *Cost:* SW fetches hit the asset layer, which is free and never runs the Worker (`run_worker_first = ["/api/*"]` unchanged). The SW makes **fewer** requests than today and makes zero `/api` calls of its own. No background sync or periodic fetch.
@@ -147,7 +147,7 @@ a convenience, not a security boundary (the content is static), so this adds no 
 
 ## 5. Gaps to settle (flag to committee)
 
-- **Account deletion:** Play requires an in-app and web deletion path for apps with account creation. We store `members.email`.
+- **Account deletion:** Google sign-in creates no row (stateless cookie), so deletion = clear the session cookie and all `examlet:v1:` device data, plus removing any founding `members` row for that email.  Play requires an in-app and web deletion path for apps with account creation. We store `members.email`.
   - Option 1: a `/privacy#delete` email-request route.
   - Option 2: an anonymising `UPDATE` statement (needs an ADR; `DELETE` is cost-guard-banned).
 - **Data safety answers:**

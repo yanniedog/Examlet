@@ -7,7 +7,7 @@ Applies to web and Android alike, with the same strings. Counts are visible word
 - **Legal copy can leave the screens without failing CI.** The test (`tests/unit/site.test.mjs`) checks the `/practice` and `/kfp` sets against the page text plus every JS string. A single `about.js` sheet that holds the practice set therefore passes. The footer set has to stay in the HTML of every page. The `/checkin` debrief set and the `/pricing` alpha set have to stay on their own pages, because they are notices at the point of collection or sale. Compress those sets, but keep them on the page.
 - **"Education only, not medical advice" appears 4 times** (akt, kfp, practice, footer). RB-2.9 says once. Keep it in the footer only.
 - **Every page has an eyebrow** (10 pages). Remove the class.
-- **The uni bank uses "past questions".** That phrase passes the guards, but "past papers" and "past exam papers" fail. Item label: `Deakin · ECO101 · 2015 · Examlet version`. Say nothing more.
+- **University bank: blocked until the AI legal committee rules and a scoped guards exception is accepted** (ROADMAP gate). Copy for it is not designed here. Until then no university item, label or "past questions" wording ships.
 
 ## LLM-copy tells in the current copy
 1. **Aphorism as h1:** "Rehearse the exam before you sit it."
@@ -68,13 +68,13 @@ Applies to web and Android alike, with the same strings. Counts are visible word
 - Top bar: `Timed simulation · 12/50 · 61:20` [`Flag`] [`Labs`]
 - After answering: `Correct` / `Answer: C` + `Renal · CKD`
 - Under the explanation: [`Sources`] [`Report an error`]
-- Sources sheet (holds the whole `practice` set):
+- Sources sheet = the existing collapsed "About this question" panel (same rules: review note and date live only there). Text for AKT/KFP items; other banks need their own provenance text:
   `Original question, written from the cited guidelines; none taken from any exam. Checked by Examlet's panel of AI clinician reviewers. Last reviewed 12 Dec 2026. Fixes go on the error log.`
 - Submit dialog: `Submit? 3 unanswered, 2 flagged. Answers then lock.` [`Submit`] [`Keep going`]
 
 **Results** (≤40)
 - `38/50 · 76% · 74:10`
-- `Readiness 62` [`?`]. The sheet says: `From every answer on this device, weighted by curriculum coverage. Checked against real results each sitting.` (links to `/calibration`)
+- `Readiness 62` [`?`]. The sheet says: `From every answer on this device, weighted by curriculum coverage. `. After the calibration success test passes (HANDOFF), it may add: `Checked against real results.` (links to `/calibration`)
 - Bars heading: `Weakest first`
 - Next step (RB-2.8): `Tomorrow: 12 reviews, 8 new in Renal · about 25 min` [`Start Renal`]
 - `Review 50` (collapsed)
@@ -98,7 +98,7 @@ Applies to web and Android alike, with the same strings. Counts are visible word
 **Shadow Sitting** (≤45)
 - h1: `AKT Shadow Sitting`
 - `3–10 Jan 2027 · 50 questions · 80 min in one go`
-- Button by state: `Opens Sat 3 Jan, 1 pm` / [`Start sitting`] / `Closed. Results 11 Jan.`
+- Button by state: `Opens Sun 3 Jan, 1 pm` / [`Start sitting`] / `Closed. Results 11 Jan.`
 - `Only your score is sent, with no name or email. Comparison appears after 30 people finish.`
 - Result: `Higher than 64% of 212 sitters.` (n is always shown)
 

@@ -41,7 +41,7 @@ Interactions (each gesture has a visible tap equivalent):
 
 - **Reading**: scenario fills the screen, timer large at the bottom (5 min reading, then answer phase). Screen stays
   awake. "Record" is a single 72dp button at the bottom centre; recording shows a filled red oval plus the word
-  "Recording" and "Stays on this phone". Audio is a blob kept in memory (optionally IndexedDB on device); playback and
+  "Recording" and "Stays on this phone". Audio is a blob kept in memory only, gone when the page closes; playback and
   Delete beside it. Nothing uploads.
 - **Hand over**: "Hand to examiner" button. The next screen is a privacy curtain: "Examiner: hold to open" (press and
   hold 1 s, so the candidate cannot glance in). Examiner view: script, neutral probes, big timer with
@@ -78,7 +78,8 @@ Scaling rules:
 - First screen is the Shelf, open and full height: the search field focused at the bottom, keyboard up, and above it
   the live exams as large chips: "RACGP AKT", "RACGP KFP", "ACRRM StAMPS" (later: top units for the user's country).
   Heading: "Which exam?" (2 words). Nothing else.
-- Tapping a chip opens question 1 of the free five. One tap to answering.
+- Tapping AKT opens question 1 of the free five. One tap to answering. KFP and StAMPS need a free preview
+  route first (KFP is sign-in gated today); until one exists their chips open their hub.
 - After question 5: results line, then "Continue with Google" to keep going. Sign-in is asked for only when it unlocks
   something.
 - Every later launch: straight to the Desk, or to the paused question if a session is open (zero taps).
@@ -162,7 +163,7 @@ Scaling rules:
 | Errata (`/errata`) | You > About |
 | Privacy, terms, integrity, for AI | You > About |
 | Retention question (Sean Ellis survey) | Results screen, as now, at most once |
-| Footer "Education only, not medical advice" | Bottom of You and of each About panel |
+| Footer "Education only, not medical advice" | Footer only (RB-2.9), shown at the bottom of You |
 | 404 | Offline/error screen with Desk link |
 
 ## Open points for the committee

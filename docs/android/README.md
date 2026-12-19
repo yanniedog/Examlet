@@ -55,11 +55,20 @@ launch window stays stable.
 
 ## Needs Jay
 
-- **Approve the US$25 Play Console fee** (one-off) when the app is ready to submit. Nothing before P-A.6 needs it.
+- **Approve the US$25 Play Console fee** (one-off) before P-A.6, since internal testing needs the account. Nothing earlier needs it.
 - **Register the ABN** (free). An organisation Play account needs a free D-U-N-S number for EyeX Pty Ltd, which is
   easier with an ABN. Organisation accounts appear exempt from the 12-testers-for-14-days rule (platform.md §2).
 - **OK the package name `com.examlet.app`.** It can never change once published.
 - **React to the look and mark** (paper, ink, answer oval) before R-2 starts.
+
+## Constraints for implementers (from PR 24 review)
+
+- Sessions are keyed by exam/set and mode, not mode alone, and saves merge per item (two tabs or browser + app must not
+  overwrite each other; completion counted once per session id).
+- `/x/...` deep links need build or `_headers`/redirect handling that serves the right page; ship them with routes, not before.
+- The university bank stays out of the app until its legal gate passes; its provenance text is its own, never the AKT text.
+- Readiness copy makes no validation claim until the calibration success test passes.
+- Ask Jay to approve the US$25 Play fee before P-A.6, because internal testing needs the account.
 
 ## Open points
 
