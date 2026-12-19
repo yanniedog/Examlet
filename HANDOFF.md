@@ -15,7 +15,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 
 ## Local university hold
 
-[ADR-0010](docs/decisions/ADR-0010-university-hold.md) reconciles #70 as a proposal with synthetic checks only. RB-0.2 remains in force. No university content imported.
+[ADR-0010](docs/decisions/ADR-0010-university-hold.md) reconciles #70 as a proposal with checks against the repository and built assets. RB-0.2 remains in force. No university content imported.
 
 ## Jay's instructions (the brief, in his words where it matters)
 

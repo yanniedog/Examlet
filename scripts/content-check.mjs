@@ -198,7 +198,7 @@ export function validateContent({ site, items, kfp, units, stamps, labs, errata 
   return p;
 }
 
-// ADR-0010 proposal only. These checks exercise synthetic fixtures.
+// ADR-0010 proposal only. The build enforces the hold before reading any bank.
 // Passing them grants no source rights or authority to import a bank.
 export function assertUniversityHold(entries) {
   if (entries.some(name => name.toLowerCase() === 'uni')) {

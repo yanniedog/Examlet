@@ -14,8 +14,8 @@ Use 0010 for this narrower proposal. No earlier review verdict applies to it.
 ## Proposed scope
 
 1. Keep RB-0.2 in force. Block the university directory before the build reads any items.
-   Only synthetic tests exercise candidate metadata rules for institution-hosted open sources.
-2. Reject absent, unclear, restricted and non-commercial licences. The fixture allowlist tests
+   Candidate metadata rules for institution-hosted open sources remain dormant during the hold.
+2. Reject absent, unclear, restricted and non-commercial licences. The candidate allowlist covers
    CC BY, CC BY-SA and verified Australian public domain labels. A label cannot prove reuse rights.
    Verify the actual licence, commercial permission, third-party exclusions, authorship, attribution
    and applicable share-alike terms per item before any future consideration.
@@ -36,6 +36,8 @@ stays intact. Reconcile HANDOFF.md and docs/PROGRESS_LOG.md with entries describ
 
 ## Verification and rollback
 
-Run npm run test:unit, including [synthetic fixtures](../../tests/unit/university-hold.test.mjs).
+Run `npm run build` then `node --test tests/unit/university-hold.test.mjs`.
+The [hold checks](../../tests/unit/university-hold.test.mjs) inspect actual source paths and built data.
+They do not establish that any proposed metadata validation is sufficient to permit imports.
 A directory named content/uni must stop the build even if empty. No route, public data, Worker,
 database or dependency changes. Reverting this patch restores the previous build without authorising ingestion.
