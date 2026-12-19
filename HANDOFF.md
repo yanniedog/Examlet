@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 19 Dec 2026. Latest review branch `codex/reviewed-exercises`. Require review evidence for every exercise and keep results usable during delayed saves. Recheck main-targeted CI and approve ADR-0006 before launch. No merge or deployment. |
 <!-- BANNER:end -->
 
+KFP maintenance (#67). A set saved before the first choice or confidence rating can resume on case one. Keep this check when updating #69.
+
 ## Current review stack (19 Dec 2026)
 
 - `codex/reviewed-exercises` (Audience pilot). Require review evidence for every exercise and keep results usable during delayed saves.

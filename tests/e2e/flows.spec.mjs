@@ -154,6 +154,18 @@ test('KFP: reached from /akt, select up to N, check, explanation and a full set 
   await expect(page.getByText(`${total} of ${items.length}`)).toBeVisible();
 });
 
+test('KFP: resume the first case before any selection or confidence rating', async ({ page }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  const stem = page.locator('.question .stem');
+  await expect(stem).toBeVisible();
+  const first = await stem.textContent();
+  await page.reload();
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await expect(stem).toHaveText(first);
+  await expect(page.locator('.app-bar .muted')).toHaveText(/^Case 1 of/);
+});
+
 test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.goto('/kfp');
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
