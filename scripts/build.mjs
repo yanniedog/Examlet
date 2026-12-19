@@ -63,7 +63,8 @@ const dataHash = hash(Object.values(data).map((v) => JSON.stringify(v)).join('')
 
 // The approved outlined artwork is shared by the header and the downloadable SVG.
 for (const file of readdirSync(join(ROOT, 'src/brand'))) {
-  copyFileSync(join(ROOT, 'src/brand', file), join(DIST, file));
+  if (file.endsWith('.svg')) writeFileSync(join(DIST, file), read(`src/brand/${file}`));
+  else copyFileSync(join(ROOT, 'src/brand', file), join(DIST, file));
 }
 const LOGO = read('src/brand/examlet.svg')
   .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
