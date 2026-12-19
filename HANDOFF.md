@@ -20,10 +20,9 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    (old host 210.18.194.13) and www CNAME. Leave those records proxied; deleting or un-proxying them takes the site down.
    Keep any MX/TXT records.
 4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` is complete: 174 reviewed items
-   (138 AKT, 36 select-n KFP), 0 validator errors. Live on the site: 136 AKT in `content/akt/items.json` and all 36 KFP in
-   `content/kfp/items.json`, bank ids kept. `akt-der-003` and `akt-0051` are held back because their key is more than 10%
-   longer than every distractor (the per-item long-key rule in `tests/standards.json` `content.long_key_cue_margin`);
-   they return once the bank fixes their option lengths. Site-side overrides: `akt-pop-002` sits in the Aboriginal and
+   (138 AKT, 36 select-n KFP), 0 validator errors. Live on the site: all 138 AKT in `content/akt/items.json` and all 36 KFP in
+   `content/kfp/items.json`, bank ids kept. Every item passes the per-item long-key rule
+   (`tests/standards.json` `content.long_key_cue_margin`: key not more than 10% longer than every distractor). Site-side overrides: `akt-pop-002` sits in the Aboriginal and
    Torres Strait Islander health unit, and `kfp-hae-001`'s topic says "in a woman". Details: `question-bank/STATUS.md`.
 5. **StAMPS bank status:** 24 original scenarios in `/mnt/project-files/stamps/stamps-scenarios.json` (circuits A, B, C;
    5 rating areas; places Calder Springs, Yellowbox Creek, Tanners Well, CDAHS, replacing the Wattle Creek preview).
@@ -150,7 +149,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
 | Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
-| AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 136 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
+| AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 138 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
 | Economics model and legal memo | The working files were lost in a cleanup on 18 Dec. What they decided is in this repo: prices and invariants in `src/economics/pricing.mjs`, legal pages and copy rules in `content/legal/`, quality thresholds in `tests/standards.json`. Rebuild the full model only if needed. | this repo |
 
@@ -184,9 +183,8 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 
 - [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
 - [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
-- [x] Load the full reviewed bank: 136 of 138 AKT items and all 36 KFP cases (bank ids kept); long-key cue is a
+- [x] Load the full reviewed bank: all 138 AKT items and all 36 KFP cases (bank ids kept); long-key cue is a
       per-item rule (key not more than 10% longer than every distractor).
-- [ ] Bring back `akt-der-003` and `akt-0051` once the bank evens out their option lengths.
 - [x] KFP practice at `/kfp` (linked from `/akt`): the 36 reviewed select-n cases in `content/kfp/items.json` (bank ids,
       validated in `scripts/content-check.mjs`), select up to N, check, answer and explanation, progress in localStorage.
 - [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).

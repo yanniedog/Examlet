@@ -1580,7 +1580,7 @@
    "exam": "racgp-akt",
    "format": "sba",
    "unit": "Haematology",
-   "topic": "Iron deficiency anaemia in a man",
+   "topic": "Iron deficiency anaemia in a woman",
    "contexts": [],
    "stem": "A 58-year-old postmenopausal woman has been tired and a little breathless on exertion for 3 months. She has no abdominal pain, weight loss or change in bowel habit, and she eats a varied diet including red meat. She takes low-dose aspirin for primary prevention and no other NSAIDs or anticoagulants. Examination is normal. Haemoglobin is 104 g/L, MCV 75 fL and ferritin 9 microgram/L. Coeliac serology is negative. A national bowel screening kit completed last year was negative.",
    "lead_in": "Which ONE is the most appropriate next step in investigation?",
@@ -10129,6 +10129,155 @@
     "panel:ai-legal-reviewer"
    ],
    "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-der-003",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Dermatology",
+   "topic": "Cutaneous SCC: high-risk features and referral",
+   "contexts": [
+    "Rural and remote",
+    "Older people"
+   ],
+   "stem": "A 74-year-old retired sheep farmer attends a rural general practice, 3 hours from the nearest surgical centre. He has a 25 mm ulcerated, crusted nodule on the helix of his right ear that has grown over 4 months. A punch biopsy shows poorly differentiated squamous cell carcinoma. There are no palpable cervical lymph nodes. He takes only ramipril. You perform excisions for small lesions at your practice.",
+   "lead_in": "Which is the most appropriate management?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Refer to a surgeon for definitive treatment, using telehealth to cut travel"
+    },
+    {
+     "key": "B",
+     "text": "Excision in your practice with a 4 mm margin and clinical review in 12 months"
+    },
+    {
+     "key": "C",
+     "text": "Cryotherapy to the lesion in two freeze-thaw cycles"
+    },
+    {
+     "key": "D",
+     "text": "Topical fluorouracil 5% cream twice daily for 4 weeks"
+    },
+    {
+     "key": "E",
+     "text": "Imaging of the neck and observation until nodes appear"
+    },
+    {
+     "key": "F",
+     "text": "Curettage and cautery in the practice with wound review at 4 weeks"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Cutaneous squamous cell carcinoma carries a higher risk of recurrence and metastasis when it is thick (over 2 mm), invades fat or nerves, is larger than 20 mm, arises on the ear, lip or temple, is poorly differentiated, or occurs in an immunosuppressed person. This tumour has several of these features. Cancer Council guidance lists anatomically difficult sites such as the ear, poorly differentiated histology and lesions likely to need a graft or flap as reasons to refer. In a rural setting, telehealth can bring specialist input forward while travel is arranged.",
+   "option_notes": {
+    "A": "Size over 20 mm, ear site and poor differentiation are all high-risk features needing specialist management.",
+    "B": "A poorly differentiated, large ear lesion is outside usual GP-level management.",
+    "C": "Cryotherapy is not appropriate for invasive, high-risk SCC.",
+    "D": "Used for field change, not invasive SCC.",
+    "E": "Delays treatment of a high-risk primary tumour.",
+    "F": "Not adequate for a deep, poorly differentiated tumour."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Quick reference guide: general practice management of keratinocyte cancer",
+     "publisher": "Cancer Council Australia",
+     "url": "https://cancer.org.au/assets/pdf/quick-reference-guide-general-practice-management-of-keratinocyte-cancer",
+     "version": "based on Cancer Council keratinocyte cancer clinical practice guidelines (2019); no page date",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "guideline_version": "Cancer Council keratinocyte cancer guidelines (2019) quick reference",
+   "review_by": "2027-12-18",
+   "written": "2026-12-18",
+   "authors": [
+    "panel:gp-examiner-rural-procedural"
+   ],
+   "reviewers": [
+    "panel:hostile-clinical-reviewer-1",
+    "panel:psychometrician",
+    "panel:ai-legal-reviewer"
+   ],
+   "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+   "status": "reviewed",
+   "unit_id": "dermatology"
+  },
+  {
+   "id": "akt-0051",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Mental health",
+   "unit_id": "mental-health",
+   "topic_id": "mental-health.bipolar",
+   "topic": "Bipolar disorder",
+   "contexts": [],
+   "stem": "A 57-year-old man with bipolar I disorder has been stable on lithium for 12 years with levels of 0.6-0.8 mmol/L. Three weeks ago a locum started one new medicine for hypertension. He now has nausea, diarrhoea, a coarse tremor and unsteadiness, and his wife says he seems slowed and confused. A 12-hour lithium level is 1.9 mmol/L and creatinine has risen from 88 to 121 micromol/L. His only other regular medicine is atorvastatin.",
+   "lead_in": "Which newly started medicine is most likely to have caused this presentation?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lercanidipine 10 mg daily"
+    },
+    {
+     "key": "B",
+     "text": "Bisoprolol 2.5 mg daily"
+    },
+    {
+     "key": "C",
+     "text": "Hydrochlorothiazide 12.5 mg daily"
+    },
+    {
+     "key": "D",
+     "text": "Doxazosin 2 mg daily"
+    },
+    {
+     "key": "E",
+     "text": "Hydralazine 25 mg three times daily"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "He has lithium toxicity: gastrointestinal upset, coarse tremor, unsteadiness and confusion, a level of 1.9 mmol/L and a rising creatinine. Thiazide diuretics reduce renal lithium clearance and commonly raise levels within weeks of starting. The WA Country Health lithium guideline lists thiazides, ACE inhibitors, ARBs and NSAIDs as interacting medicines that lower clearance, and advises that outpatients with suspected toxicity go to the emergency department with lithium withheld and urgent levels and renal function checked. Lercanidipine, bisoprolol, doxazosin and hydralazine do not meaningfully alter lithium clearance. His neurological features make same-day hospital assessment essential.",
+   "option_notes": {
+    "A": "Wrong: lercanidipine does not meaningfully change lithium clearance.",
+    "B": "Wrong: bisoprolol does not meaningfully change lithium clearance.",
+    "C": "Correct: thiazide diuretics reduce lithium clearance and can precipitate toxicity.",
+    "D": "Wrong: doxazosin does not meaningfully change lithium clearance.",
+    "E": "Wrong: hydralazine does not meaningfully change lithium clearance."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Specialised Medication: Lithium Guideline",
+     "publisher": "WA Country Health Service",
+     "url": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Specialised-Medication---Lithium-Guideline.pdf",
+     "version": "Version 4.01, published 15 June 2026",
+     "accessed": "2026-12-18"
+    }
+   ],
+   "guideline_version": "WA Country Health Service lithium guideline, version 4.01 (June 2026)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-18",
+   "authors": [
+    "build-thread:ai-draft",
+    "panel:gp-editor-build-2"
+   ],
+   "reviewers": [
+    "panel:hostile-clinical-reviewer-1",
+    "panel:psychometrician",
+    "panel:ai-legal-reviewer",
+    "panel:hostile-clinical-auditor-2"
+   ],
+   "originality": "Written new from the cited guideline for this question bank; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
    "status": "reviewed"
   }
  ]
