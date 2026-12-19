@@ -27,7 +27,7 @@ function record(id, right) {
   r.due = today() + BOX_DAYS[r.box];
   r.last = Date.now();
   h[id] = r;
-  store.set('akt-history', h);
+  return store.set('akt-history', h);
 }
 
 /** Pick n items: stratified across units, favouring weak units and due reviews. */
@@ -135,7 +135,26 @@ class Session {
     document.addEventListener('keydown', this.onKey);
   }
 
-  save() { store.set(this.key, this.state); }
+  save() {
+    this.sessionFailed = !store.set(this.key, this.state);
+  }
+
+  updateSaveNotice() {
+    const message = [
+      this.sessionFailed && 'This session could not be saved. You can keep practising, but reloading may lose progress.',
+      this.historyFailed && 'Some answers were not saved to your history.',
+    ].filter(Boolean).join(' ');
+    let notice = $('[data-save-notice]', this.root);
+    if (!message) {
+      notice?.remove();
+      return;
+    }
+    if (!notice) {
+      notice = el('p', { class: 'status status-bad', role: 'status', 'data-save-notice': '' });
+      this.root.prepend(notice);
+    }
+    if (notice.textContent !== message) notice.textContent = message;
+  }
 
   startClock() {
     clearInterval(this.tick);
@@ -146,7 +165,10 @@ class Session {
       last = now;
       this.updateTimer();
       if (this.state.elapsed >= this.state.limit) this.finish();
-      else if (Math.floor(this.state.elapsed) % 5 === 0) this.save();
+      else if (Math.floor(this.state.elapsed) % 5 === 0) {
+        this.save();
+        this.updateSaveNotice();
+      }
     }, 1000);
   }
 
@@ -175,7 +197,7 @@ class Session {
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      record(item.id, key === item.answer[0]);
+      if (!record(item.id, key === item.answer[0])) this.historyFailed = true;
     }
     this.save();
     this.render();
@@ -206,7 +228,7 @@ class Session {
     if (this.cfg.feedback === 'end') {
       for (const id of this.state.ids) {
         const a = this.state.answers[id];
-        if (a) record(id, a === this.byId[id].answer[0]);
+        if (a && !record(id, a === this.byId[id].answer[0])) this.historyFailed = true;
       }
     }
     store.set('sessions-completed', store.get('sessions-completed', 0) + 1);
@@ -252,6 +274,7 @@ class Session {
   render() {
     const s = this.state;
     const root = clear(this.root);
+    this.updateSaveNotice();
     const item = this.current();
     const timer = s.limit ? el('span', { class: 'timer', role: 'timer', 'aria-label': 'Time remaining', 'data-timer': '' }) : null;
     const bar = el('span');
@@ -297,6 +320,7 @@ class Session {
   async renderResults() {
     const s = this.state;
     const root = clear(this.root);
+    this.updateSaveNotice();
     let right = 0;
     const perUnit = {};
     for (const id of s.ids) {
@@ -311,7 +335,7 @@ class Session {
         el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }), el('p', { class: 'score-ring', text: `${pct}%` }),
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
         el('div', { class: 'card', 'data-readiness': '' }, el('p', { class: 'muted', text: 'Readiness score' }), el('p', { class: 'score-ring', text: '…' }),
-          el('p', { class: 'muted small', text: 'From all your answers on this device, weighted by curriculum coverage. After each sitting we publish how readiness bands compared with real results.' }))));
+          el('p', { class: 'muted small', text: 'Based on saved answers on this device, weighted by curriculum coverage. After each sitting we publish how readiness bands compared with real results.' }))));
     const score = await readiness();
     $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
 

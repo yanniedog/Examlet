@@ -44,6 +44,7 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [P0.1]: Recorded two independent ADR-0011 reviews and reconciled #74. Next: record the owner's quota decision before changing the retry workflow.
 - 2026-12-20 Codex [P0.1]: Recorded owner approval for ADR-0011 and removed only the automatic CodeRabbit retry. Next: confirm the workflow stays inactive after merge.
 - 2026-12-20 Codex [M]: Show AKT progress before sign-in resolves. Chrome verified the plan during a delayed account response and after an answer in another tab. Next, review Shadow reservations separately.
+- 2026-12-20 Codex [P0.8]: Warn on failed AKT saves while keeping results and review available. Chrome verified tutor and exam with storage disabled. Keep replay and cross-tab writes separate.
 - 2026-12-20 Codex [M]: Separated personal Shadow results from the network status panel. Next, review cohort privacy and duplicate submissions separately.
 - 2026-12-20 Codex [M]: Restored submission ordering in #77, bounded comparison status and checked browser timestamps under network delay. Reload during submission remains a separate delivery risk.
 - 2026-12-20 Codex [M]: Applied Jaffa orange on chocolate to the header, icons and social card. Review the light and dark header captures in docs/brand/jaffa.
