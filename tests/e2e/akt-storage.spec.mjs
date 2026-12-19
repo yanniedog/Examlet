@@ -17,9 +17,13 @@ for (const mode of ['tutor', 'exam']) {
       await page.getByRole('button', { name: 'Finish' }).click();
     }
     await expect(page.getByText(/Some answers were not saved/)).toBeVisible();
+    await expect(page.locator('[data-save-notice]')).toContainText('Review them in this tab before leaving.');
     await expect(page.locator('[data-readiness]')).toContainText('saved answers');
     await page.locator('details.card > summary').click();
-    await expect(page.locator('details.card')).toContainText(stem);
+    const review = page.locator('details.card');
+    await expect(review).toHaveJSProperty('open', true);
+    await expect(review).toContainText(stem);
+    await expect(review.getByText(stem, { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Practise weak areas' })).toBeVisible();
   });
 }

@@ -142,7 +142,7 @@ class Session {
   updateSaveNotice() {
     const message = [
       this.sessionFailed && 'This session could not be saved. You can keep practising, but reloading may lose progress.',
-      this.historyFailed && 'Some answers were not saved to your history.',
+      this.historyFailed && 'Some answers were not saved to your history. Your answers are still here. Review them in this tab before leaving.',
     ].filter(Boolean).join(' ');
     let notice = $('[data-save-notice]', this.root);
     if (!message) {
