@@ -12,12 +12,20 @@ const LOGIN_ERRORS = {
 let authPromise = null;
 export function getAuth(force = false) {
   if (!authPromise || force) {
-    authPromise = fetch('/api/auth/me', { credentials: 'same-origin' })
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    authPromise = fetch('/api/auth/me', { credentials: 'same-origin', signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => (data && data.ok ? { enabled: Boolean(data.enabled), user: data.user || null, error: false } : { enabled: true, user: null, error: true }))
-      .catch(() => ({ enabled: true, user: null, error: true }));
+      .catch(() => ({ enabled: true, user: null, error: true }))
+      .finally(() => clearTimeout(timeout));
   }
   return authPromise;
+}
+
+export function accountReturnPath(url) {
+  if (url.pathname === '/founding' || url.hash === '#membership') return '/login#membership';
+  return url.searchParams.get('next') || '/akt';
 }
 
 export function googleSignInUrl(next) {
@@ -43,7 +51,7 @@ export function googleButton(label = 'Sign in with Google', next, cls = 'btn btn
   return el('button', {
     type: 'button',
     class: cls,
-    onclick: () => { location.assign(googleSignInUrl(next)); },
+    onclick: () => { location.assign(googleSignInUrl(typeof next === 'function' ? next() : next)); },
   }, googleIcon(), label);
 }
 
@@ -134,8 +142,6 @@ async function hydrateLoginPage() {
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const errCode = params.get('error') || '';
-  const joining = location.pathname === '/founding' || location.hash === '#membership';
-  const next = params.get('next') || (joining ? '/login#membership' : '/akt');
   const auth = await getAuth();
 
   if (auth.error) {
@@ -167,7 +173,8 @@ async function hydrateLoginPage() {
 
   const errMsg = LOGIN_ERRORS[errCode];
   const adult = el('input', { type: 'checkbox', id: 'login-adult' });
-  const signIn = googleButton('Sign in with Google', next);
+  // Join free and Back change the fragment without rebuilding the button.
+  const signIn = googleButton('Sign in with Google', () => accountReturnPath(new URL(location.href)));
   signIn.disabled = true;
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
   append(clear(box),

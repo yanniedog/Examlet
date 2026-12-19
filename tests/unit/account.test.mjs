@@ -2,6 +2,26 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import worker from '../../src/worker/index.js';
 import { read } from '../helpers.mjs';
+import { accountReturnPath, googleSignInUrl } from '../../src/js/auth.js';
+import { sanitizeNext } from '../../src/worker/auth.js';
+
+test('Join free takes precedence over practice until the learner goes back', () => {
+  const practice = read('dist/akt.html').match(/href="(\/practice\?mode=tutor)"/)[1];
+  const login = new URL('/login', 'http://127.0.0.1');
+  const destination = () => {
+    const url = new URL(googleSignInUrl(accountReturnPath(login)), login);
+    return sanitizeNext(url.searchParams.get('next'));
+  };
+  assert.equal(destination(), '/akt');
+  login.searchParams.set('next', practice);
+  assert.equal(destination(), practice);
+  login.hash = '#membership';
+  assert.equal(destination(), '/login#membership');
+  login.hash = '';
+  assert.equal(destination(), practice);
+  login.pathname = '/founding';
+  assert.equal(destination(), '/login#membership');
+});
 
 test('unconfigured account lookup is signed out and issues no session', async () => {
   const response = await worker.fetch(new Request('http://127.0.0.1/api/auth/me'), {});
