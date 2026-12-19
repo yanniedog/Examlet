@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in PR #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/shadow-coverage`. Exclude reserved questions from practice coverage and test full-bank release above 150 items. Validate reviewed reservations before launch. Open for review. No merge or deployment. |
+| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/option-visibility`. Check visibility of all five option notes in tutor and results review per #31 feedback. Keep the single-item fixture separate from live reservation tests. Open for review. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/option-visibility` (P0.3). Check visibility of all five option notes in tutor and results review per #31 feedback.
 
 - `codex/shadow-coverage` (P0.4). Exclude reserved questions from practice coverage and test full-bank release above 150 items.
 
@@ -127,25 +129,25 @@ standards with rule ids (`RB-x.y`); **[CI]** rules are enforced, **[CI-planned]*
 anyway. `docs/REVIEW_COMMITTEE.md` says how the planning panel and the independent review committee work, and when
 the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or rulebook version).
 
-## Draft implementation notes
+## Implementation notes
 
 At this checkpoint the combined application passed 75 unit and 193 browser tests using pinned Chromium at localhost. Only this handoff and the workflow differ from that test tree. GitHub rejected edits to governance.yml under the current credential, so the workflow remains as proposed in #27 before this session. Before enabling it, recheck draft conversion, stale auto-merge actions and failure reporting. No rule changes or deployments were made on main.
 
-The latest draft in this stack contains the cumulative handoff. Read the branch notes below together. After independent review, each stacked change needs CI against main. The local Windows browser can receive a modified CSP at 127.0.0.1. Compare the response with `src/_headers` and use the documented localhost development address for an unmodified test. Keep the console assertions enabled.
+The latest PR in this stack contains the cumulative handoff. Read the branch notes below together. After independent review, each stacked change needs CI against main. The local Windows browser can receive a modified CSP at 127.0.0.1. Compare the response with `src/_headers` and use the documented localhost development address for an unmodified test. Keep the console assertions enabled.
 
-### P0.4 on `codex/shadow-reservations` (draft, not activated)
+### P0.4 on `codex/shadow-reservations` (in review, not activated)
 
 A future reviewed release can set `shadow.reserved_ids` to exactly 50 distinct reviewed IDs. Until then the product still uses the shared bank. Previews use a separate practice session. The holdout controls selection, not confidentiality of public JSON. The launch gate still needs new panel-reviewed content, at least three items per unit and a reviewed configuration. Existing public items cannot be treated as unseen.
 
-### P0.2 on `codex/about-sources` (draft)
+### P0.2 on `codex/about-sources` (in review)
 
 Link HTTPS references with a non-root path inside the collapsed About panel across AKT, KFP and StAMPS. Review 26 missing and 24 root URLs, 73 missing access dates and the flagged wording before closing P0.2.
 
-### P0.3 on `codex/akt-option-notes` (draft)
+### P0.3 on `codex/akt-option-notes` (in review)
 
 Show existing AKT notes by option after reveal and in results review. Verify five-option coverage in CI and preserve the timed exam boundary.
 
-### P0.14 on `codex/shadow-personal-results` (draft)
+### P0.14 on `codex/shadow-personal-results` (in review)
 
 Show personal results without waiting on the network and withhold public Shadow counts through close and below 30 submissions. Review proposed ADR-0002 independently. P0.4 still needs fresh items to reserve a separate pool.
 
@@ -170,7 +172,7 @@ The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed
 - Decisions waiting for Jay: a refundable 2027.2 pre-sale in
   April 2027; the US$25 Play fee and a free D-U-N-S number for EyeX Pty Ltd; how much commercial detail stays in this
   public repo.
-- P0 gaps on main (see draft implementation notes for progress): source links and AKT option notes;
+- P0 gaps on main (see implementation notes for progress): source links and AKT option notes;
   26 of 90 StAMPS sources lack a URL and 73 an accessed date; `stamps-020` says "frusemide" (TGA: furosemide);
   readiness counts repeat attempts (P1.3); the Shadow Sitting draws from the practice pool (P0.4); iOS Safari deletes
   localStorage after 7 idle days (P0.8); 138 AKT items run out in about a week (P0.4).

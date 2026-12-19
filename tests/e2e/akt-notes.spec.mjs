@@ -2,6 +2,10 @@ import { test, expect } from '@playwright/test';
 
 for (const mode of ['tutor', 'exam']) {
   test(`AKT ${mode}: all five notes appear beside the right options only after reveal`, async ({ page }) => {
+    // This fixture serves just one item, so it needs a matching site without reservations.
+    const site = await (await page.request.get('/data/site.json')).json();
+    delete site.shadow.reserved_ids;
+    await page.route('**/data/site.json*', route => route.fulfill({ json: site }));
     const bank = await (await page.request.get('/data/akt-items.json')).json();
     const item = bank.items.find((it) => it.options.length === 5);
     const notes = item.options.map((o) => item.option_notes[o.key]);
@@ -14,6 +18,7 @@ for (const mode of ['tutor', 'exam']) {
     if (mode === 'tutor') {
       await expect(inline).toHaveText(notes);
       await expect(inline.first()).toBeVisible();
+      for (const note of (await inline.all()).slice(1)) await expect(note).toBeVisible();
       await page.getByRole('button', { name: 'Finish' }).click();
     } else {
       await expect(inline).toHaveCount(0);
@@ -26,5 +31,6 @@ for (const mode of ['tutor', 'exam']) {
     const reviewed = review.locator('ul > li > .option-note');
     await expect(reviewed).toHaveText(notes);
     await expect(reviewed.last()).toBeVisible();
+    for (const note of (await reviewed.all()).slice(0, -1)) await expect(note).toBeVisible();
   });
 }

@@ -37,3 +37,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.14]: Show personal results without waiting on the network and withhold public Shadow counts through close and below 30 submissions. Next: Review proposed ADR-0002 independently. P0.4 still needs fresh items to reserve a separate pool.
 - 2026-12-19 Codex [P0.4]: prepared optional reservation logic with separate previews and time boundaries. Next: panel-reviewed bank growth and activation.
 - 2026-12-19 Codex [P0.4]: Exclude reserved questions from practice coverage and test full-bank release above 150 items. Next: Validate reviewed reservations before launch.
+- 2026-12-19 Codex [P0.3]: Check visibility of all five option notes in tutor and results review per #31 feedback. Next: Keep the single-item fixture separate from live reservation tests.
