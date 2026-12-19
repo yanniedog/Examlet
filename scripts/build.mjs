@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectBank } from '../src/js/shadow-pool.js';
-import { correctionProblems, referenceProblems, sittingProblems } from './reference-check.mjs';
+import { correctionProblems, editorialDate, publicCalendar, referenceProblems, sittingProblems } from './reference-check.mjs';
 import { validateContent } from './content-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
@@ -25,7 +25,8 @@ const errata = readJSON('content/errata.json');
 const guards = readJSON('content/legal/guards.json');
 
 const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
-problems.push(...sittingProblems(site));
+const today = editorialDate();
+problems.push(...sittingProblems(site, today));
 problems.push(...referenceProblems([...items.items, ...kfp.items, ...stamps.scenarios]));
 const scenarioCorrections = errata.scenarios === undefined ? [] : errata.scenarios;
 problems.push(...correctionProblems(scenarioCorrections, new Set(stamps.scenarios.map(s => s.id))));
@@ -53,8 +54,8 @@ for (const f of jsFiles) {
 
 // Data the browser needs. Item bank and scenarios are static and cached on device.
 const publicSite = {
-  name: site.name, origin: site.origin, founding_limit: site.founding_limit, exams: site.exams,
-  kfp_sitting: site.kfp_sitting, shadow: site.shadow, debrief: site.debrief, pledge_url: site.pledge_url,
+  name: site.name, origin: site.origin, founding_limit: site.founding_limit, ...publicCalendar(site, today),
+  shadow: site.shadow, debrief: site.debrief, pledge_url: site.pledge_url,
 };
 const data = {
   'site.json': publicSite,

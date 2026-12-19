@@ -42,14 +42,34 @@ export function referenceProblems(entries, today = editorialDate()) {
   return problems;
 }
 
-export function sittingProblems(site) {
+function validInstant(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value)) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString() === value.replace('Z', '.000Z');
+}
+
+export function sittingProblems(site, today = editorialDate()) {
   const dates = site.exams.flatMap(exam => exam.sittings ?? []);
   const errors = [];
   for (const sitting of [...dates, site.kfp_sitting]) {
     if (!validDate(sitting?.date, '9999-12-31') ||
         (sitting?.closes !== undefined && !validDate(sitting.closes, '9999-12-31'))) {
       errors.push('Invalid sitting date');
+      continue;
+    }
+    if (!validDate(sitting.verified, today) || !validDate(sitting.stale_after, '9999-12-31') ||
+        sitting.verified > sitting.stale_after || sitting.verified > sitting.date) {
+      errors.push('Invalid sitting verified or stale_after date');
     }
   }
+  const { opens, closes } = site.shadow ?? {};
+  if (!validInstant(opens) || !validInstant(closes) || opens >= closes) errors.push('Invalid Shadow window');
   return errors;
+}
+
+// A sitting is visible through its final current day in Hobart. Keep historical data in the source.
+export function publicCalendar(site, today = editorialDate()) {
+  const current = row => row.date >= today && row.stale_after >= today;
+  const exams = site.exams.map(exam => ({ ...exam, sittings: exam.sittings.filter(current) }));
+  return current(site.kfp_sitting) ? { exams, kfp_sitting: site.kfp_sitting } : { exams };
 }
