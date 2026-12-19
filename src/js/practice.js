@@ -1,3 +1,4 @@
+import { evidence } from './readiness.js';
 import { claimSitting } from './shadow-claim.js';
 import { day, daysLeft, reviewState, finalReview } from './spacing.js';
 import { studyPlan, checklist, confidencePicker } from './study-plan.js';
@@ -6,7 +7,7 @@ import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 import { selectBank } from './shadow-pool.js';
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate, googleButton } from './auth.js';
-import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, readinessScore, snapshotReadiness } from './core.js';
+import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, readinessBand, readinessScore, snapshotReadiness } from './core.js';
 
 const DAY = 86400000;
 
@@ -316,10 +317,19 @@ class Session {
       el('div', { class: 'grid' },
         el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }), el('p', { class: 'score-ring', text: `${pct}%` }),
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
-        el('div', { class: 'card', 'data-readiness': '' }, el('p', { class: 'muted', text: 'Readiness score' }), el('p', { class: 'score-ring', text: '…' }),
-          el('p', { class: 'muted small', text: 'From all your answers on this device, weighted by curriculum coverage.' }))));
+        el('div', { class: 'card', 'data-readiness': '' })));
+    const card = $('[data-readiness]', root);
     const score = readinessScore(this.bank);
-    $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
+    const { first, attempts, covered, total, gaps } = evidence(this.bank.items, getHistory());
+    card.append(el('p', { class: 'muted', text: 'Readiness band' }),
+      el('p', { class: 'stat', text: score === null ? 'Answer 15+' : readinessBand(score) }),
+      el('p', { class: 'small', text: `${first} first attempts · ${covered} of ${total} units` }),
+      el('p', { class: 'muted small', text: `Based on all ${attempts} answers on this device and curriculum coverage.` }));
+    if (gaps.length && this.cfg.mode !== 'taste') {
+      card.append(el('h3', { text: 'Where to practise next' }), el('ul', {}, gaps.map(g =>
+        el('li', {}, el('a', { href: '/practice?mode=tutor&unit=' + encodeURIComponent(g.id), text: g.name }),
+          g.attempts ? ` · ${g.misses} missed` : ' · untried'))));
+    }
 
     if (this.cfg.mode === 'shadow' && !this.cfg.preview) {
       store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });

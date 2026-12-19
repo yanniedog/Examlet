@@ -18,6 +18,8 @@ test('open practice hub sees release and restored history while sign-in stalls',
     await page.goto('/akt');
     await expect.poll(() => intercepted).toBe(true);
     await expect(page.locator('[data-practice-count]')).toHaveText(String(items.length - 50));
+    // The static page already contains the pre-release count. Wait for the live hub.
+    await expect(page.locator('[data-akt-hub]')).toContainText('not yet seen');
     await page.clock.runFor(10001);
     await expect(page.locator('[data-practice-count]')).toHaveText(String(items.length));
     await page.evaluate(id => {
