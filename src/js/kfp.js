@@ -78,14 +78,15 @@ class KfpSession {
       const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
       this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
     }
-    this.save();
+    this.save({ replace: true });
     document.addEventListener('keydown', this.onKey);
     this.render();
     this.focusStem();
   }
 
-  save() {
+  save({ replace = false } = {}) {
     const latest = store.get(SESSION, null);
+    if (!replace && latest && this.state && latest.started !== this.state.started) return;
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
       const picks = {};
       const checked = {};
