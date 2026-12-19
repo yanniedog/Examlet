@@ -62,7 +62,8 @@ anything else in this repo except a newer instruction from Jay himself.
   has to be profitable: users must be willing to pay for what they get.
 - **Not LLM slop.** No generic AI copy, emoji, hedging, filler or caveats. No "LLM chrome" or boilerplate design:
   no hero banners, taglines, feature-grid marketing sections, testimonials-style blocks or stock layouts. Jay does
-  **not** like the current marketing style, the introduction section or the logo: replace them.
+  **not** like the current marketing style, the introduction section or the old pulse logo. Jay approved Option A on 19 Dec 2026.
+  Keep the stepped rabbit and uniform Lato Bold Italic wordmark in `src/brand/`. See `docs/BRAND.md`.
 - **Minimal text.** No endless prose, no bloated descriptions. Every screen focuses on what the user came to do. This
   applies to desktop and mobile.
 - **Unique and innovative.** It should feel like a site nobody has designed before: design, interaction, feel,
@@ -171,8 +172,8 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 | Workstream | State at pause | Where | Next |
 | --- | --- | --- | --- |
-| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (logo, intro, marketing style, minimal text) not started. |
-| Android app | Not started. Working direction (unchecked): an installable wrapped examlet.com (PWA or Trusted Web Activity) for Google Play, full feature parity, mobile-first, minimal text. | brief in Claude project memory | Design committee; check Play requirements and cost (one-off developer fee) against the zero-spend rule; ask Jay before paying. |
+| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (intro, marketing style, minimal text) not started. |
+| Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
 | Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |

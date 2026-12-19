@@ -197,7 +197,7 @@ peak. Decision: scale, hold, or sell or wind down.
 
 - **Android app.** A mobile-first version of everything on examlet.com with no feature gaps and minimal text. Cheapest
   route first (installable PWA, then a Trusted Web Activity wrapper for Google Play). Candidate start: P1, so it is in
-  stores before the 2027.2 cycle. Any store fee needs Jay's yes (RB-7.4).
+  stores before the 2027.2 cycle. Any store fee needs Jay's yes (RB-7.4). Committee design and build order: `docs/android/README.md`.
 - **Redesign.** Replace the logo, intro and marketing-style sections with a distinctive, minimal-text design (RB-2.11,
   RB-3.11). Candidate: P1, after the 15 Jan sitting, so nothing breaks during the launch window.
 - **University past-question bank.** Pilot accounting, economics and finance: original Examlet versions of publicly
