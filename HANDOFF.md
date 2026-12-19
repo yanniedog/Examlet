@@ -121,6 +121,12 @@ standards with rule ids (`RB-x.y`); **[CI]** rules are enforced, **[CI-planned]*
 anyway. `docs/REVIEW_COMMITTEE.md` says how the planning panel and the independent review committee work, and when
 the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or rulebook version).
 
+## Draft implementation notes
+
+### P0.2 on `codex/about-sources` (draft)
+
+Link HTTPS references with a non-root path inside the collapsed About panel across AKT, KFP and StAMPS. Review 26 missing and 24 root URLs, 73 missing access dates and the flagged wording before closing P0.2.
+
 ## Private material reconciliation
 
 The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed from Claude, 100 matched the previous mirror by path only and 26 screenshots are rendered previews. The newer private calendar has 339 records. All 174 AKT/KFP IDs match this repository. Do not substitute the older 176-item local bank. No clinical changes are implied by the import.
@@ -142,7 +148,7 @@ The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed
 - Decisions waiting for Jay: a refundable 2027.2 pre-sale in
   April 2027; the US$25 Play fee and a free D-U-N-S number for EyeX Pty Ltd; how much commercial detail stays in this
   public repo.
-- Verified bugs to fix in P0: source titles render without their URLs (P0.2); AKT never shows `option_notes` (P0.3);
+- P0 gaps on main (see draft implementation notes for progress): source links and AKT option notes;
   26 of 90 StAMPS sources lack a URL and 73 an accessed date; `stamps-020` says "frusemide" (TGA: furosemide);
   readiness counts repeat attempts (P1.3); the Shadow Sitting draws from the practice pool (P0.4); iOS Safari deletes
   localStorage after 7 idle days (P0.8); 138 AKT items run out in about a week (P0.4).

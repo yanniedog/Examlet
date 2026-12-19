@@ -25,6 +25,20 @@ export function append(node, ...children) {
   return node;
 }
 
+// Keep incomplete legacy citations readable without linking to a homepage or unsafe URL.
+export function sourceList(sources) {
+  return el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }),
+    sources.flatMap(({ title, publisher, version, url }, i) => {
+      let ref;
+      try { ref = new URL(url); } catch { /* Keep the source as text. */ }
+      const linkable = ref?.protocol === 'https:' && !ref.username && !ref.password && ref.pathname !== '/';
+      const label = linkable
+        ? el('a', { href: ref.href, target: '_blank', rel: 'noopener noreferrer', text: title })
+        : title;
+      return [i ? '; ' : '', label, ` (${publisher}${version ? `, ${version}` : ''})`];
+    }));
+}
+
 export function clear(node) {
   while (node.firstChild) node.removeChild(node.firstChild);
   return node;
