@@ -24,32 +24,6 @@ export function pickKfp(items, n, history = {}) {
   return shuffle(items.slice()).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 
-function mergeHistory(base, extra) {
-  const out = { ...(base || {}) };
-  for (const [id, rec] of Object.entries(extra || {})) {
-    const cur = out[id];
-    if (!cur) { out[id] = rec; continue; }
-    out[id] = {
-      seen: Math.max(cur.seen || 0, rec.seen || 0),
-      last: (rec.at || 0) >= (cur.at || 0) ? rec.last : cur.last,
-      best: Math.max(cur.best || 0, rec.best || 0),
-      at: Math.max(cur.at || 0, rec.at || 0),
-    };
-  }
-  return out;
-}
-
-function record(item, score) {
-  const latest = store.get(HISTORY, {});
-  const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
-  r.seen += 1;
-  r.last = score;
-  r.best = Math.max(r.best || 0, score);
-  r.at = Date.now();
-  latest[item.id] = r;
-  return store.set(HISTORY, mergeHistory(store.get(HISTORY, {}), latest));
-}
-
 const pct = (x) => `${Math.round(100 * x)}%`;
 const marks = (item, picks) => Math.round(scoreKfp(item, picks) * item.select_count);
 const pillClass = (m, n) => (m === n ? 'pill-good' : m > 0 ? 'pill-warn' : 'pill-bad');
@@ -63,23 +37,36 @@ class KfpSession {
     this.storageFailed = false;
   }
 
-  start(resume, n = SET_SIZE) {
+  refreshHub() {
+    document.removeEventListener('keydown', this.onKey);
+    renderHub(this.root, this.bank);
+    this.root.prepend(el('p', { class: 'status', role: 'status',
+      text: 'Your practice set changed in another tab. The latest progress is shown below.' }));
+  }
+
+  superseded(active = store.get(SESSION, null)) {
+    return active && active.started !== this.state.started &&
+      JSON.stringify(active) !== this.unreplacedSession;
+  }
+
+  async start(resume, n = SET_SIZE, expected = this.state?.started) {
+    if (this.saving) return;
+    this.storageFailed = false;
     const saved = store.get(SESSION, null);
-    if (resume && saved && !saved.finished) {
+    if ((saved && saved.started !== expected && JSON.stringify(saved) !== this.unreplacedSession) ||
+        (resume && (!saved || saved.finished))) return this.refreshHub();
+    this.unreplacedSession = undefined;
+    if (resume) {
       this.state = saved;
       this.state.recorded = this.state.recorded || {};
-      for (const id of this.state.ids) {
-        if (this.state.checked[id] && !this.state.recorded[id]) {
-          const item = this.byId[id];
-          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []))) this.storageFailed = true;
-          this.state.recorded[id] = true;
-        }
-      }
+      await this.flushAnswers();
+      if (this.superseded()) return this.refreshHub();
+      if (this.state.finished) return this.renderResults();
     } else {
       const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
       this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
     }
-    this.save({ replace: true });
+    this.save({ replace: !resume });
     document.addEventListener('keydown', this.onKey);
     this.render();
     this.focusStem();
@@ -87,7 +74,7 @@ class KfpSession {
 
   save({ replace = false } = {}) {
     const latest = store.get(SESSION, null);
-    if (!replace && latest && this.state && latest.started !== this.state.started) return;
+    if (!replace && this.superseded(latest)) return;
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
       const picks = {};
       const checked = {};
@@ -114,13 +101,17 @@ class KfpSession {
       this.state.recorded = recorded;
       if (latest.finished) this.state.finished = true;
     }
-    if (!store.set(SESSION, this.state)) this.storageFailed = true;
+    this.storageFailed = !store.set(SESSION, this.state);
+    if (!this.storageFailed) this.unreplacedSession = undefined;
+    // A failed replacement leaves the previous session readable. Only retry
+    // over that exact snapshot. A change from another tab takes precedence.
+    else if (replace && latest) this.unreplacedSession = JSON.stringify(latest);
   }
   current() { return this.byId[this.state.ids[this.state.i]]; }
   focusStem() { $('[data-stem]', this.root)?.focus(); }
 
   onKey = (e) => {
-    if (!this.state || this.state.finished || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (this.saving || !this.state || this.state.finished || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.target.closest('input, textarea, select, dialog')) return;
     const item = this.current();
     const k = e.key.toUpperCase();
@@ -130,6 +121,7 @@ class KfpSession {
   };
 
   toggle(key) {
+    if (this.saving) return;
     const item = this.current();
     if (this.state.checked[item.id]) return;
     const picks = this.state.picks[item.id] || [];
@@ -141,7 +133,52 @@ class KfpSession {
     $(`[data-key="${key}"]`, this.root)?.focus();
   }
 
-  check() {
+  pending() {
+    return this.state.ids.filter(id => this.state.checked[id] && !this.state.recorded[id]);
+  }
+
+  async flushAnswers() {
+    if (!this.pending().length) return;
+    this.saving = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2000);
+    try {
+      const write = () => {
+        const s = this.state;
+        // Never replay a stale tab over a newer set. Re-read checked picks under the lock.
+        const active = store.get(SESSION, null);
+        if (this.superseded(active)) return;
+        this.save();
+        const ids = this.pending();
+        if (!ids.length) return;
+        const history = store.get(HISTORY, {});
+        let changed = false;
+        for (const id of ids) {
+          const previous = history[id] || { seen: 0, best: 0 };
+          // The receipt and score share one write, even if the later session save fails.
+          if (previous.lastAttempt === s.started) continue;
+          const score = scoreKfp(this.byId[id], s.picks[id] || []);
+          history[id] = { ...previous, seen: previous.seen + 1, last: score,
+            best: Math.max(previous.best || 0, score), at: Date.now(), lastAttempt: s.started };
+          changed = true;
+        }
+        if (changed && !store.set(HISTORY, history)) return;
+        for (const id of ids) s.recorded[id] = true;
+        this.save();
+      };
+      // Older browsers retain single-tab saves, without cross-tab serialization.
+      if (navigator.locks?.request) await navigator.locks.request('examlet:history', { signal: controller.signal }, write);
+      else write();
+    } catch {
+      // A blocked or unavailable lock leaves the checked answers pending.
+    } finally {
+      clearTimeout(timer);
+      this.saving = false;
+    }
+  }
+
+  async check() {
+    if (this.saving) return;
     this.save();
     const item = this.current();
     const picks = this.state.picks[item.id] || [];
@@ -149,16 +186,14 @@ class KfpSession {
     this.state.checked[item.id] = true;
     this.state.recorded = this.state.recorded || {};
     this.save();
-    if (!this.state.recorded[item.id]) {
-      if (!record(item, scoreKfp(item, picks))) this.storageFailed = true;
-      this.state.recorded[item.id] = true;
-      this.save();
-    }
+    await this.flushAnswers();
+    if (this.superseded()) return this.refreshHub();
     this.render();
     $('[data-explain]', this.root)?.focus();
   }
 
   go(i) {
+    if (this.saving) return;
     if (i < 0 || i >= this.state.ids.length) return;
     this.state.i = i;
     this.save();
@@ -166,8 +201,16 @@ class KfpSession {
     this.focusStem();
   }
 
-  finish() {
+  async finish() {
+    if (this.saving) return;
     this.save();
+    await this.flushAnswers();
+    if (this.superseded()) return this.refreshHub();
+    if (this.pending().length) {
+      document.removeEventListener('keydown', this.onKey);
+      this.renderResults();
+      return;
+    }
     if (this.state.finished) {
       document.removeEventListener('keydown', this.onKey);
       this.renderResults();
@@ -238,7 +281,8 @@ class KfpSession {
       el('div', { class: 'app-bar' },
         el('div', {}, el('p', { class: 'phase', text: 'KFP practice' }),
           el('p', { class: 'muted', text: `Case ${s.i + 1} of ${s.ids.length}` }))),
-      this.storageFailed ? el('p', { class: 'status status-bad', role: 'status', text: 'Progress cannot be saved on this device. You can keep practising, but a reload will lose this set.' }) : null,
+      this.storageFailed ? el('p', { class: 'status status-bad', role: 'status', text: 'Progress cannot be saved on this device. You can keep practising, but a reload may lose this set.' }) : null,
+      this.pending().length ? el('p', { class: 'status status-bad', role: 'status', text: 'History not saved yet. We will retry when you resume or finish.' }) : null,
       el('div', { class: 'progress', 'aria-hidden': 'true' }, bar),
       this.renderQuestion(note),
       el('div', { class: 'toolbar' },
@@ -276,8 +320,12 @@ class KfpSession {
         }))),
         el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
     });
+    const pending = this.pending().length > 0;
+    if (pending) root.append(el('p', { class: 'status status-bad', role: 'status', text: 'Some answers are not saved to history. Starting another set may lose these answers.' }));
     root.append(review, el('div', { class: 'row' },
-      el('button', { class: 'btn', type: 'button', text: 'Another set', onclick: () => this.start(false) }),
+      pending ? el('button', { class: 'btn', type: 'button', text: 'Retry saving', onclick: () => this.finish() }) : null,
+      el('button', { class: pending ? 'btn btn-ghost' : 'btn', type: 'button',
+        text: pending ? 'Start another set without saving' : 'Another set', onclick: () => this.start(false) }),
       el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' })));
     const h = $('h2', root);
     h.focus();
@@ -310,14 +358,14 @@ function renderHub(root, bank) {
       el('p', { class: 'stat', text: `${saved.ids.filter((id) => saved.checked?.[id]).length} of ${saved.ids.length}` }),
       el('p', { class: 'muted', text: 'cases checked so far' }),
       el('div', { class: 'row' },
-        el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
-        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false) })))
+        el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true, SET_SIZE, saved.started) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false, SET_SIZE, saved.started) })))
     : el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Practice set' }),
       el('p', { class: 'stat', text: `${setN} cases` }),
       el('p', { class: 'muted', text: 'New cases first, then the ones you scored lowest on.' }),
       el('div', { class: 'row' },
-        el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false) }),
-        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length) })));
+        el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false, setN, saved?.started) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length, saved?.started) })));
   clear(root).append(el('div', { class: 'grid' },
     el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Cases tried on this device' }),
       el('p', { class: 'stat', text: `${tried.length} of ${bank.items.length}` }),

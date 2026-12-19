@@ -411,6 +411,15 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
   await page.locator('.option').first().click();
   await page.getByRole('button', { name: 'Check answer' }).click();
+  // The history lock is asynchronous. Wait for check() to finish rendering.
+  await expect(page.getByRole('button', { name: 'Next case' })).toBeVisible();
+  const progress = () => page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem('examlet:v1:session:kfp'));
+    const history = JSON.parse(localStorage.getItem('examlet:v1:kfp-history'));
+    const id = session.ids[0];
+    return { recorded: session.recorded[id], seen: history[id].seen };
+  });
+  expect(await progress()).toEqual({ recorded: true, seen: 1 });
   await page.getByRole('button', { name: 'Next case' }).click();
   const stem = await page.locator('.question .stem').textContent();
   await page.reload();
@@ -418,6 +427,116 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.getByRole('button', { name: 'Resume' }).click();
   await expect(page.locator('.question .stem')).toHaveText(stem);
   await expect(page.locator('.app-bar .muted')).toHaveText(/^Case 2 of/);
+  expect(await progress()).toEqual({ recorded: true, seen: 1 });
+});
+
+test('KFP: a stale Resume action cannot replace a completed set', async ({ page, context }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  const other = await context.newPage();
+  await other.goto('/kfp');
+  const resume = other.getByRole('button', { name: 'Resume' });
+  await expect(resume).toBeVisible();
+  await page.bringToFront();
+  const count = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).ids.length);
+  for (let i = 0; i < count; i++) {
+    await page.locator('.option').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: i + 1 === count ? 'See results' : 'Next case' }).click();
+  }
+  await expect(page.getByRole('button', { name: 'Another set', exact: true })).toBeVisible();
+  await other.bringToFront();
+  await resume.click();
+  await expect(other.getByRole('button', { name: /^Start \d+ cases$/ })).toBeVisible();
+  expect(await other.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).finished)).toBe(true);
+});
+
+test('KFP: a superseded tab leaves the newer set intact', async ({ page, context }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  const other = await context.newPage();
+  await other.goto('/kfp');
+  await other.getByRole('button', { name: 'Start again' }).click();
+  const current = () => other.evaluate(() => localStorage.getItem('examlet:v1:session:kfp'));
+  const saved = await current();
+  await page.bringToFront();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(page.getByRole('button', { name: 'Resume', exact: true })).toBeVisible();
+  expect(await current()).toBe(saved);
+});
+
+async function holdHistoryLock(context) {
+  // A different tab holds the real browser lock until it closes.
+  const busy = await context.newPage();
+  await busy.goto('/kfp');
+  await busy.evaluate(() => new Promise(resolve => {
+    navigator.locks.request('examlet:history', () => {
+      resolve();
+      return new Promise(() => {});
+    });
+  }));
+  return busy;
+}
+
+test('KFP: interrupted history writes recover once across two resumed tabs', async ({ page, context }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await page.locator('.option').first().click();
+  const busy = await holdHistoryLock(context);
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await expect(page.getByText(/History not saved yet/)).toBeVisible();
+  const progress = () => page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem('examlet:v1:session:kfp'));
+    const history = JSON.parse(localStorage.getItem('examlet:v1:kfp-history'));
+    const id = session.ids[0];
+    return [session.checked[id], session.recorded[id], history?.[id]?.seen ?? 0];
+  });
+  expect(await progress()).toEqual([true, false, 0]);
+  await busy.close();
+  const other = await context.newPage();
+  await Promise.all([page.reload(), other.goto('/kfp')]);
+  await Promise.all([page, other].map(async tab => {
+    await tab.getByRole('button', { name: 'Resume' }).click();
+    await expect(tab.getByRole('button', { name: 'Next case' })).toBeVisible();
+  }));
+  expect(await progress()).toEqual([true, true, 1]);
+});
+
+async function reachPendingResults(page, context) {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  const ids = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).ids);
+  for (let i = 1; i < ids.length; i++) {
+    await page.locator('.option').first().click();
+    await page.getByRole('button', { name: 'Check answer' }).click();
+    await page.getByRole('button', { name: 'Next case' }).click();
+  }
+  const busy = await holdHistoryLock(context);
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Check answer' }).click();
+  await page.getByRole('button', { name: 'See results' }).click();
+  const retry = page.getByRole('button', { name: 'Retry saving' });
+  await expect(retry).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:kfp')).finished)).toBe(false);
+  return { busy, retry, ids };
+}
+
+test('KFP: practice can continue while history is still unavailable', async ({ page, context }) => {
+  const { busy } = await reachPendingResults(page, context);
+  await page.getByRole('button', { name: 'Start another set without saving' }).click();
+  await expect(page.getByRole('button', { name: 'Check answer' })).toBeVisible();
+  await busy.close();
+});
+
+test('KFP: results keep the last pending answer retryable', async ({ page, context }) => {
+  const { busy, retry, ids } = await reachPendingResults(page, context);
+  await busy.close();
+  await retry.click();
+  // The pending screen also offers "Start another set without saving".
+  await expect(page.getByRole('button', { name: 'Another set', exact: true })).toBeVisible();
+  const history = await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:kfp-history')));
+  for (const id of ids) expect(history[id].seen).toBe(1);
 });
 
 test('KFP: no review labels on the front end', async ({ page }) => {

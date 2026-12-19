@@ -17,6 +17,12 @@ Source links (20 Dec 2026). The About panels keep full citation labels. Only dir
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
 
+KFP progress (20 Dec 2026). Each history update saves the set start time with the score so replaying that case can skip a completed write. Resume and Finish retry pending answers. Results offer Retry saving if history remains pending. Web Locks serialize history updates where available. Older browsers retain single-tab saves without cross-tab serialization.
+
+Older sessions may have a recorded flag without a matching write. Aggregate history cannot distinguish a missed write from a previous attempt or a deliberate reset. Preserve ambiguous flags without reconstructing attempts.
+
+KFP recovery checks (20 Dec 2026). A failed replacement keeps the exact previous session in memory for comparison. If another tab changes that session, return to the current hub. Chrome under quota pressure verified continued practice with a real session from 83c1e00 and recovery after space became available. A separate run saved the session while history failed, then confirmed one history entry after two resumes.
+
 AKT practice progress (#76, extracted from #36 and #49). The daily plan loads independently of the account check and updates after practice in another tab. When the last due task disappears, keyboard focus follows the completion message. Concurrent writes to history remain a separate #67 issue. Shadow reservations and release timing remain separate.
 
 Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Retry refreshes the header and account together. The newest lookup takes precedence. Joining still requires separate consent and submission. After state validation, cancelled sign-in retains the destination for retry under [ADR-0012](docs/decisions/ADR-0012-account-retry.md). The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
