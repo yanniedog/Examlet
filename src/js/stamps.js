@@ -2,6 +2,7 @@
 // partner mode (examiner script / candidate view over your own video call) and
 // a full timed circuit. Recordings never leave the device.
 import { $, el, clear, append, store, getData, fmtTime } from './core.js';
+import { sourceList } from './item.js';
 
 let READ_S = 300;
 let ANSWER_S = 600;
@@ -148,7 +149,7 @@ function scoreSheet(data, sc, onSave) {
 
 function aboutScenario(sc) {
   return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this scenario' }),
-    el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
+    el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sourceList(sc.sources)),
     el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Last reviewed ${sc.written}.` : ''}` }));
 }
 

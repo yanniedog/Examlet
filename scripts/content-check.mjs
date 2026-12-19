@@ -35,6 +35,7 @@ export function validateItems(items, units) {
     if (it.select_count !== 1 || !Array.isArray(it.answer) || it.answer.length !== 1) p.push(`${at}: SBA needs exactly one answer`);
     else if (!opts.some((o) => o.key === it.answer[0])) p.push(`${at}: answer key not among options`);
     if (words(it.explanation) < 40) p.push(`${at}: explanation too short`);
+    if (opts.some((o) => !String((it.option_notes || {})[o.key] || '').trim())) p.push(`${at}: option_notes needs a note for every option`);
     if (!Array.isArray(it.sources) || it.sources.length < 1 || it.sources.some((s) => !s.title || !s.publisher)) p.push(`${at}: needs at least one source with title and publisher`);
     for (const f of ['review_by', 'written']) if (!DATE.test(it[f] || '')) p.push(`${at}: ${f} must be YYYY-MM-DD`);
     if (!it.guideline_version) p.push(`${at}: guideline_version required`);
