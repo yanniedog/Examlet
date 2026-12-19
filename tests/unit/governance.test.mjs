@@ -1,0 +1,65 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { readJSON, ROOT } from '../helpers.mjs';
+import { frontMatter, matchesAny, reviewed } from '../../scripts/governance/check-pr.mjs';
+
+const policy = readJSON('docs/governance/proposed-policy.json');
+
+test('the account retry ADR records independent committee approvals', () => {
+  const record = readFileSync(join(ROOT, 'docs/decisions/ADR-0012-account-retry.md'), 'utf8');
+  assert.equal(reviewed(record, frontMatter(record)), true);
+});
+
+test('the manual review decision records explicit review verdicts', () => {
+  const record = readFileSync(join(ROOT, 'docs/decisions/ADR-0011-coderabbit-advisory.md'), 'utf8');
+  assert.equal(reviewed(record, frontMatter(record)), true);
+});
+
+test('governance protects its own files, CI, deployment and thresholds', () => {
+  const paths = ['.coderabbit.yaml', 'docs/governance/proposed-policy.json', 'scripts/governance/check-pr.mjs',
+    'tests/standards.json', 'tests/unit/governance.test.mjs', 'scripts/content-check.mjs', 'wrangler.toml',
+    'package.json', 'package-lock.json', ...policy.jay_paths.filter(p => !p.includes('*'))];
+  for (const dir of ['.github/workflows', 'src/worker', 'migrations', 'content/legal']) {
+    for (const file of readdirSync(join(ROOT, dir))) paths.push(dir + '/' + file);
+  }
+  for (const path of paths) assert.ok(matchesAny(path, policy.protected_paths), path);
+});
+
+test('all current unit and browser suites are guarded against removal', () => {
+  for (const dir of ['tests/unit', 'tests/e2e']) {
+    for (const file of readdirSync(join(ROOT, dir))) {
+      assert.ok(matchesAny(dir + '/' + file, policy.no_removed_lines), file);
+    }
+  }
+});
+
+test('the actual banks meet their policy floors and change ceiling remains bounded', () => {
+  assert.equal(policy.content_max_changed_per_pr, 25);
+  const floors = {
+    'content/akt/items.json': 138,
+    'content/kfp/items.json': 36,
+    'content/stamps/scenarios.json': 24,
+  };
+  for (const [path, min] of Object.entries(floors)) {
+    const { list, floor } = policy.content_banks[path];
+    const items = readJSON(path)[list];
+    assert.ok(floor >= min && items.length >= floor, path);
+    assert.equal(new Set(items.map(item => item.id)).size, items.length, path);
+  }
+});
+
+test('the offline proposal grants no automatic merging', () => {
+  assert.equal(policy.tools.antigravity.tier, 1);
+  for (const tool of Object.values(policy.tools)) {
+    assert.equal(Object.hasOwn(tool, 'auto_merge'), false);
+  }
+});
+
+test('an unadopted proposal supplies no accepted decision', () => {
+  const record = readFileSync(join(ROOT, 'docs/decisions/ADR-0013-offline-checker.md'), 'utf8');
+  const fm = frontMatter(record);
+  assert.equal(fm.status, 'proposed');
+  assert.equal(reviewed(record, fm), false);
+});

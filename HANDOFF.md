@@ -157,6 +157,12 @@ The draft `docs/RULEBOOK.md` holds the full standards with rule ids (`RB-x.y`). 
 7. No "done" claims without evidence (test output, CI link, screenshot).
 8. Stay on the roadmap. Don't spend sessions polishing minutiae while the phase's top 3 wait.
 
+## Offline governance proposal, 20 December 2026
+
+[ADR-0013](docs/decisions/ADR-0013-offline-checker.md) proposes an offline checker.
+It has no workflow, token access or merge output. The proposed policy has no authority.
+Keep #26, #27, #51, #58 and #65 open for their outstanding decisions and dependencies.
+
 ## Governance still to finish (paused 19 Dec 2026 at Jay's request)
 
 Jay asked for (19 Dec): a hyper-multidimensional **planning panel** of expert agents that writes a watertight phased

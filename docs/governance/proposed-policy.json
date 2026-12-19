@@ -1,0 +1,82 @@
+{
+  "tools": {
+    "claude": {
+      "tier": 3
+    },
+    "codex": {
+      "tier": 3
+    },
+    "cursor": {
+      "tier": 2
+    },
+    "grok": {
+      "tier": 2
+    },
+    "copilot": {
+      "tier": 2
+    },
+    "jay": {
+      "tier": 3
+    },
+    "antigravity": {
+      "tier": 1
+    }
+  },
+  "protected_paths": [
+    ".coderabbit.yaml",
+    ".github/**",
+    "tests/standards.json",
+    "tests/helpers.mjs",
+    "tests/unit/cost-guard.test.mjs",
+    "tests/unit/governance.test.mjs",
+    "scripts/content-check.mjs",
+    "scripts/governance/**",
+    "src/worker/**",
+    "src/_headers",
+    "src/economics/**",
+    "src/css/tokens.css",
+    "migrations/**",
+    "wrangler.toml",
+    "package.json",
+    "package-lock.json",
+    "content/legal/**",
+    "content/LICENSE.md",
+    "docs/RULEBOOK.md",
+    "docs/governance/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".agents/**",
+    ".agent/**",
+    ".cursor/**"
+  ],
+  "content_banks": {
+    "content/akt/items.json": {
+      "list": "items",
+      "floor": 138
+    },
+    "content/kfp/items.json": {
+      "list": "items",
+      "floor": 36
+    },
+    "content/stamps/scenarios.json": {
+      "list": "scenarios",
+      "floor": 24
+    }
+  },
+  "content_max_changed_per_pr": 25,
+  "no_removed_lines": [
+    "tests/**"
+  ],
+  "owner_prefix": "jay",
+  "owner_login": "yanniedog",
+  "jay_paths": [
+    "docs/governance/**",
+    "content/legal/**",
+    "content/LICENSE.md",
+    "src/economics/**",
+    "src/worker/**",
+    "migrations/**",
+    "wrangler.toml"
+  ]
+}
