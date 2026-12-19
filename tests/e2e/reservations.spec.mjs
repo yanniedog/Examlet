@@ -1,0 +1,29 @@
+import { test, expect } from '@playwright/test';
+
+test('reserved AKT items are separate from previews and practice until after close', async ({ page }) => {
+  const site = await (await page.request.get('/data/site.json')).json();
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  const ids = items.slice(0, 50).map(i => i.id);
+  site.shadow.reserved_ids = ids;
+  await page.route('**/data/site.json*', r => r.fulfill({ json: site }));
+  await page.clock.setFixedTime(new Date(site.shadow.opens));
+  const read = mode => page.evaluate(m => JSON.parse(localStorage.getItem('examlet:v1:session:' + m)).ids, mode);
+  await page.goto('/practice?mode=exam&n=150');
+  await expect(page.locator('.stem')).toBeVisible();
+  const practice = await read('exam');
+  expect(practice).toHaveLength(items.length - ids.length);
+  expect(practice.some(id => ids.includes(id))).toBe(false);
+  await page.goto('/shadow?unit=invalid&timing=untimed');
+  await expect(page.locator('.stem')).toBeVisible();
+  const live = await read('shadow');
+  expect([...live].sort()).toEqual([...ids].sort());
+  await expect(page.getByRole('timer')).toBeVisible();
+  await page.goto('/shadow?preview');
+  await expect(page.locator('.stem')).toBeVisible();
+  expect((await read('shadow-preview:' + site.shadow.id)).some(id => ids.includes(id))).toBe(false);
+  expect(await read('shadow')).toEqual(live);
+  await page.clock.setFixedTime(new Date(Date.parse(site.shadow.closes) + 1));
+  await page.goto('/practice?mode=check&n=150');
+  await expect(page.locator('.stem')).toBeVisible();
+  expect(await read('check')).toHaveLength(items.length);
+});

@@ -1,5 +1,6 @@
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
+import { selectBank } from './shadow-pool.js';
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate, googleButton } from './auth.js';
 import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
@@ -112,18 +113,18 @@ class Session {
     this.root = root;
     this.cfg = cfg;
     this.bank = bank;
-    this.key = `session:${cfg.mode}`;
+    this.key = cfg.preview ? `session:shadow-preview:${cfg.shadowId}` : `session:${cfg.mode}`;
     this.state = null;
     this.tick = null;
   }
 
   start(resume) {
-    this.byId = Object.fromEntries(this.bank.items.map((it) => [it.id, it]));
+    this.byId = Object.fromEntries(this.cfg.selection.items.map((it) => [it.id, it]));
     const saved = store.get(this.key, null);
     if (resume && saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => this.byId[id])) {
       this.state = saved;
     } else {
-      const picked = pickItems(this.bank.items, this.cfg.mode, this.cfg.n, this.cfg.unit);
+      const picked = pickItems(this.cfg.selection.items, this.cfg.mode, this.cfg.n, this.cfg.unit);
       const per = this.cfg.timing === 'exam' ? this.cfg.secondsPerItem : this.cfg.timing === 'extended' ? this.cfg.secondsPerItem * 1.5 : 0;
       this.state = {
         ids: picked.map((i) => i.id), i: 0, answers: {}, flags: {}, revealed: {},
@@ -316,7 +317,7 @@ class Session {
     const score = readinessScore(this.bank);
     $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
 
-    if (this.cfg.mode === 'shadow') {
+    if (this.cfg.mode === 'shadow' && !this.cfg.preview) {
       store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });
       // The timed sitting counts unanswered questions as misses, just like the score.
       const band = practiceBand(right, s.ids.length);
@@ -440,21 +441,30 @@ async function mount(root) {
         el('p', { class: 'score-ring', text: `${mine.pct}%` }), session.shadowPanel(mine.pct));
       return;
     }
-    if (now < Date.parse(site.shadow.opens) || now > Date.parse(site.shadow.closes)) {
-      if (!params.has('preview')) {
-        const fmt = (iso) => new Date(iso).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
-        const text = now > Date.parse(site.shadow.closes)
-          ? `The Shadow Sitting closed on ${fmt(site.shadow.closes)}. You can still sit a timed simulation.`
-          : `The Shadow Sitting is open from ${fmt(site.shadow.opens)} to ${fmt(site.shadow.closes)}. Until then, try an exam simulation.`;
-        clear(root).append(el('div', { class: 'note' }, el('p', { text }),
-          el('a', { class: 'btn', href: '/practice?mode=exam&n=50', text: 'Start a simulation' })));
-        return;
-      }
-      cfg.shadowId = `${site.shadow.id}-preview`;
+    cfg.preview = params.has('preview');
+    cfg.unit = '';
+    cfg.timing = 'exam';
+    if (cfg.preview) {
+      cfg.title = 'Shadow preview';
+    } else if (now < Date.parse(site.shadow.opens) || now > Date.parse(site.shadow.closes)) {
+      const fmt = (iso) => new Date(iso).toLocaleString('en-AU', { dateStyle: 'medium', timeStyle: 'short' });
+      const text = now > Date.parse(site.shadow.closes)
+        ? `The Shadow Sitting closed on ${fmt(site.shadow.closes)}. You can still sit a timed simulation.`
+        : `The Shadow Sitting is open from ${fmt(site.shadow.opens)} to ${fmt(site.shadow.closes)}. Until then, try an exam simulation.`;
+      clear(root).append(el('div', { class: 'note' }, el('p', { text }),
+        el('a', { class: 'btn', href: '/practice?mode=exam&n=50', text: 'Start a simulation' })));
+      return;
     }
     cfg.n = Math.min(site.shadow.items, bank.items.length);
   }
-  if (mode === 'daily' && !pickItems(bank.items, 'daily', cfg.n, cfg.unit).length) {
+  const sitting = mode === 'shadow' && !cfg.preview;
+  cfg.selection = selectBank(bank, site.shadow, sitting);
+  const available = cfg.selection.items;
+  if (!available.length || (cfg.unit && !available.some(it => it.unit_id === cfg.unit))) {
+    clear(root).append(el('p', { text: 'No questions available for this selection.' }), el('a', { href: '/akt', text: 'Back to AKT' }));
+    return;
+  }
+  if (mode === 'daily' && !pickItems(available, 'daily', cfg.n, cfg.unit).length) {
     clear(root).append(el('div', { class: 'card' },
       el('h2', { text: "You're up to date" }),
       el('p', { text: 'Nothing is due for review today and you have seen every question. Come back tomorrow, or try a timed simulation.' }),
@@ -462,21 +472,27 @@ async function mount(root) {
     return;
   }
   const session = new Session(root, cfg, bank);
-  let saved = store.get(`session:${mode}`, null);
-  const validIds = new Set(bank.items.map((i) => i.id));
+  let saved = store.get(session.key, null);
+  const validIds = new Set(available.map((i) => i.id));
+  // Never resume a shortened, stale or practice-only sitting.
+  if (sitting && saved && !saved.finished && (!Array.isArray(saved.ids) || saved.ids.length !== cfg.n ||
+      new Set(saved.ids).size !== cfg.n || !saved.ids.every(id => validIds.has(id)))) {
+    store.remove(session.key);
+    saved = null;
+  }
   if (saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length) {
     const ids = saved.ids.filter((id) => validIds.has(id));
     if (!ids.length) {
-      store.remove(`session:${mode}`);
+      store.remove(session.key);
       saved = null;
     } else if (ids.length !== saved.ids.length) {
       const keep = (obj) => Object.fromEntries(ids.filter((id) => obj && obj[id] !== undefined).map((id) => [id, obj[id]]));
       saved = { ...saved, ids, i: Math.min(saved.i || 0, ids.length - 1), answers: keep(saved.answers), flags: keep(saved.flags), revealed: keep(saved.revealed) };
-      store.set(`session:${mode}`, saved);
+      store.set(session.key, saved);
     }
   }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => validIds.has(id));
-  if (saved && !saved.finished && !canResume) store.remove(`session:${mode}`);
+  if (saved && !saved.finished && !canResume) store.remove(session.key);
   if (mode !== 'taste' && canResume && root.dataset.autostart === undefined) {
     clear(root).append(el('div', { class: 'card' },
       el('p', { text: `You have an unfinished ${cfg.title.toLowerCase()} (${Object.keys(saved.answers || {}).length} of ${saved.ids.length} answered).` }),
@@ -489,7 +505,8 @@ async function mount(root) {
 }
 
 async function renderHub(root) {
-  const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
+  const [all, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
+  const bank = selectBank(all, site.shadow, false);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
   const activeIds = new Set(bank.items.map((i) => i.id));

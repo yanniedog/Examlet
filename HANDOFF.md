@@ -123,6 +123,10 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
 
 ## Draft implementation notes
 
+### P0.4 on `codex/shadow-reservations` (draft, not activated)
+
+A future reviewed release can set `shadow.reserved_ids` to exactly 50 distinct reviewed IDs. Until then the product still uses the shared bank. Previews use a separate practice session. The holdout controls selection, not confidentiality of public JSON. The launch gate still needs new panel-reviewed content, at least three items per unit and a reviewed configuration. Existing public items cannot be treated as unseen.
+
 ### P0.2 on `codex/about-sources` (draft)
 
 Link HTTPS references with a non-root path inside the collapsed About panel across AKT, KFP and StAMPS. Review 26 missing and 24 root URLs, 73 missing access dates and the flagged wording before closing P0.2.
