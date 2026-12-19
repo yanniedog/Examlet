@@ -14,11 +14,14 @@ export function getAuth(force = false) {
   if (!authPromise || force) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 10000);
-    authPromise = fetch('/api/auth/me', { credentials: 'same-origin', signal: controller.signal })
+    const lookup = fetch('/api/auth/me', { credentials: 'same-origin', signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => (data && data.ok ? { enabled: Boolean(data.enabled), user: data.user || null, error: false } : { enabled: true, user: null, error: true }))
       .catch(() => ({ enabled: true, user: null, error: true }))
-      .finally(() => clearTimeout(timeout));
+      .finally(() => clearTimeout(timeout))
+      // A newer focus, storage or retry lookup owns the session for every caller.
+      .then(result => authPromise === lookup ? result : getAuth());
+    authPromise = lookup;
   }
   return authPromise;
 }
@@ -91,7 +94,7 @@ export function renderAuthGate(root, { title, description, next } = {}) {
 }
 
 function loginHref() {
-  if ($('[data-login-box]')) return location.pathname + location.search;
+  if ($('[data-login-box]')) return location.pathname + location.search + location.hash;
   const next = `${location.pathname}${location.search}`;
   return `/login?next=${encodeURIComponent(next)}`;
 }
@@ -147,7 +150,7 @@ async function hydrateLoginPage() {
   if (auth.error) {
     clear(box).append(
       el('p', { class: 'status status-bad', role: 'status', text: 'Could not check sign-in. Please try again.' }),
-      el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { getAuth(true).then(() => hydrateLoginPage()); } }));
+      el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: refreshAuthUi }));
     return;
   }
 
@@ -201,6 +204,9 @@ function refreshAuthUi() {
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   window.addEventListener('focus', refreshAuthUi);
+  if ($('[data-login-box]')) {
+    window.addEventListener('hashchange', () => { hydrateHeader().catch(() => {}); });
+  }
   window.addEventListener('storage', (e) => { if (e.key === 'examlet:v1:auth-ping') refreshAuthUi(); });
   hydrateHeader().catch(() => { /* header degrades gracefully */ });
   hydrateLoginPage().catch(() => { /* login box degrades gracefully */ });

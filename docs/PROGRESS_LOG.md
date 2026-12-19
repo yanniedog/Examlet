@@ -33,3 +33,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [M]: Replaced #72's simulated sign-in additions with offline checks of the unconfigured Worker and built consent forms. Live Google return remains unverified.
 - 2026-12-20 Codex [M]: Updated #72 to follow membership navigation and bound account lookup. Four account tests passed. Chrome exercised Join free, Back and retry after a stalled local server. Live OAuth and callback failure returns remain unverified.
 - 2026-12-20 Codex [M]: Shortened the founding offer and clarified that both account links open the free membership form. Live sign-in verification remains pending.
+- 2026-12-20 Codex [M]: Updated #72 lookup ordering, retry, header fragment navigation and membership submission wording. The matched callback now retains the destination on retry. Next: verify live Google sign-in before rollout.

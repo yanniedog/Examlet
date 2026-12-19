@@ -13,7 +13,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
-Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Joining still requires separate consent and submission. The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
+Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Retry refreshes the header and account together. The newest lookup takes precedence. Joining still requires separate consent and submission. After state validation, cancelled sign-in retains the destination for retry under [ADR-0012](docs/decisions/ADR-0012-account-retry.md). The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
 
 ## Jay's instructions (the brief, in his words where it matters)
 
