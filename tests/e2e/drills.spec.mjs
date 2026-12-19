@@ -24,6 +24,7 @@ test('English reading works without registration and retries just the misses', a
 });
 
 test('subject directory opens each exercise on narrow screens with accessible choices', async ({ page }) => {
+  test.slow(); // One full navigation and accessibility scan per subject.
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/subjects');
   const routes = await page.locator('main article a').evaluateAll(links => links.map(a => a.href));

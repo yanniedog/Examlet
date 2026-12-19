@@ -180,7 +180,7 @@ export function validateStamps(st) {
 export function validateSite(site) {
   const p = [];
   for (const e of site.exams) {
-    for (const s of e.sittings) if (!DATE.test(s.date)) p.push(`site: sitting ${e.id} ${s.id} needs a date`);
+    for (const s of e.sittings ?? []) if (!DATE.test(s.date)) p.push(`site: sitting ${e.id} ${s.id} needs a date`);
     if (e.id.startsWith('acrrm') && e.debrief_enabled) p.push('site: ACRRM debrief must stay disabled (handbook bars sharing assessment information)');
   }
   if (site.debrief.k_threshold < 10) p.push('site: debrief k_threshold must be at least 10');

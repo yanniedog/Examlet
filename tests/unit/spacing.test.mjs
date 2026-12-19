@@ -30,6 +30,15 @@ test('confidence changes scheduling without changing marks', () => {
 });
 
 import { dueDay } from '../../src/js/spacing.js';
+test('without an exam date reviews keep the normal interval and skip exam prompts', () => {
+  const now = new Date(2027, 0, 15, 12).getTime();
+  const remaining = daysLeft(undefined, now);
+  assert.equal(remaining, null);
+  assert.equal(schedule(4, true, remaining, now).due, day(now) + 30);
+  assert.equal(dueDay({ last: now, box: 5 }), day(now) + 30);
+  assert.deepEqual(finalReview([{ id: 'a' }], { a: { confidentMiss: true } }, remaining), []);
+});
+
 test('legacy review intervals shorten without postponing earlier reviews', () => {
   const last = new Date(2027, 0, 10, 23).getTime();
   const date = '2027-01-15';

@@ -33,6 +33,7 @@ test('corrections require a known ID, real date and explanation', () => {
 });
 
 import { publicCalendar, sittingProblems } from '../../scripts/reference-check.mjs';
+import { currentSitting, nextSitting, nextCalendarDelay } from '../../src/js/calendar.js';
 import { referenceURL } from '../../src/js/reference.js';
 
 const row = { date: '2027-01-15', verified: '2026-12-19', stale_after: '2027-01-15' };
@@ -83,4 +84,22 @@ test('calendar expires after the Hobart boundary without breaking later builds',
   assert.deepEqual(publicCalendar(site, after), { exams: [{ sittings: [] }] });
   const early = { ...site.kfp_sitting, stale_after: '2027-01-10' };
   assert.equal('kfp_sitting' in publicCalendar({ ...site, kfp_sitting: early }, row.date), false);
+});
+
+test('cached rows expire separately at Hobart midnight even when the exam is still ahead', () => {
+  const early = { ...site.kfp_sitting, stale_after: '2027-01-10' };
+  const cached = publicCalendar({ ...site, kfp_sitting: early }, '2027-01-09');
+  const now = Date.parse('2027-01-10T12:59:59.999Z');
+  assert.equal(nextCalendarDelay(now), 1);
+  assert.equal(currentSitting(cached.kfp_sitting, editorialDate(now)), early);
+  assert.equal(currentSitting(cached.kfp_sitting, editorialDate(now + 1)), undefined);
+  assert.equal(nextSitting(cached.exams[0], editorialDate(now + 1)), row);
+  assert.equal(nextSitting({ sittings: [early, row] }, editorialDate(now + 1)), row);
+  assert.equal(currentSitting({ ...early, stale_after: '2027-02-01' }, '2027-01-17'), undefined);
+});
+
+test('missing calendars give empty lists and no runtime sitting', () => {
+  assert.deepEqual(publicCalendar({ exams: [{}] }, row.date), { exams: [{ sittings: [] }] });
+  assert.equal(nextSitting({}), undefined);
+  assert.equal(currentSitting(undefined), undefined);
 });

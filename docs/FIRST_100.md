@@ -16,3 +16,5 @@ These populations use different denominators. None measures reachable traffic. L
 2. With separate outreach approval, recruit ten English tutors or study groups willing to offer a two-passage classroom exercise to twenty learners each. Ask them for aggregate starts and completions, and one common difficulty. Do not collect class lists. Use distinct cohorts and report potential overlap.
 3. A planning scenario of 200 starts and 50% finishing produces 100 completions. These are assumptions. Count actual unique new users separately using existing authorised account totals where available. Never equate attempts, clicks or anonymous completions with distinct users. There is no individual acquisition attribution in this build.
 4. After 50 starts, if fewer than 25 finish, investigate the first passage and mobile friction before adding sets. If starts are scarce, test a second distribution channel before increasing question volume. Prioritise a second English set only after repeat demand. Compare against a SAT maths pilot if distribution stalls.
+
+Use the [12-minute teacher guide](READING_LESSON.md) for the first classroom trial.

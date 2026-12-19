@@ -1,3 +1,4 @@
+import { selectBank } from './shadow-pool.js';
 // Founding sign-up, pre-exam self-rating, post-exam study survey, results report,
 // personal post-mortem and the public calibration report.
 import { inWindow } from './windows.js';
@@ -237,7 +238,7 @@ async function init() {
   const need = $('[data-self-rating], [data-study], [data-outcome], [data-calibration]');
   if (!need) return;
   const [site, units, bank] = await Promise.all([getData('site'), getData('akt-units'), getData('akt-items')]);
-  snapshotReadiness(bank, site);
+  snapshotReadiness(selectBank(bank, site.shadow, false), site);
   const sr = $('[data-self-rating]');
   if (sr) selfRating(sr, site, units);
   const st = $('[data-study]');

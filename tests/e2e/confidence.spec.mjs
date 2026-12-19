@@ -39,7 +39,9 @@ test('AKT checklist survives hub refresh and reload', async ({ page }) => {
   await page.goto('/akt');
   const box = page.getByRole('checkbox', { name: /Pack the required ID/ });
   await box.check();
+  const original = await box.elementHandle();
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  expect(await original.evaluate(node => node.isConnected)).toBe(false);
   await expect(box).toBeChecked();
   await page.reload();
   await expect(box).toBeChecked();

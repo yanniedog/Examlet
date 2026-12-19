@@ -1,8 +1,7 @@
 import { referenceURL } from '../src/js/reference.js';
 
-export function editorialDate(now = new Date()) {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Hobart' }).format(now);
-}
+import { currentSitting, editorialDate } from '../src/js/calendar.js';
+export { editorialDate };
 
 function validDate(value, today) {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > today) return false;
@@ -69,7 +68,8 @@ export function sittingProblems(site, today = editorialDate()) {
 
 // A sitting is visible through its final current day in Hobart. Keep historical data in the source.
 export function publicCalendar(site, today = editorialDate()) {
-  const current = row => row.date >= today && row.stale_after >= today;
-  const exams = site.exams.map(exam => ({ ...exam, sittings: exam.sittings.filter(current) }));
-  return current(site.kfp_sitting) ? { exams, kfp_sitting: site.kfp_sitting } : { exams };
+  const exams = site.exams.map(exam => ({
+    ...exam, sittings: (exam.sittings ?? []).filter(row => currentSitting(row, today)),
+  }));
+  return currentSitting(site.kfp_sitting, today) ? { exams, kfp_sitting: site.kfp_sitting } : { exams };
 }

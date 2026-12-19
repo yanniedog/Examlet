@@ -230,7 +230,7 @@ for (const subject of subjects) {
   });
   const body = `<div class="wrap stack"><a href="/subjects">All subjects</a><header><p class="eyebrow">Free practice · ${cards.length} questions</p>
     <h1>${esc(title)} practice</h1><p>${esc(description)}</p></header>
-    <noscript>Enable JavaScript to check your answers.</noscript><div class="stack" data-drill>${cards.join('')}</div>
+    <noscript>Enable JavaScript to check your answers.</noscript><div class="stack" data-drill><template>${cards.join('')}</template></div>
     <p class="muted small">Independent exercises for learning only. No affiliation with exam providers. Answers stay on this page.</p></div>`;
   writeFileSync(join(DIST, path.slice(1) + '.html'), page({ meta, body, path }));
   sitemap.push(path);

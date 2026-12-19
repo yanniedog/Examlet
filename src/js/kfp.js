@@ -1,3 +1,4 @@
+import { currentSitting } from './calendar.js';
 import { dueDay, withHistoryLock, day, daysLeft, reviewState, finalReview } from './spacing.js';
 import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // KFP practice: select-n key feature cases with instant feedback after each case.
@@ -78,7 +79,7 @@ class KfpSession {
         if (this.state.checked[id] && !this.state.recorded[id]) {
           const item = this.byId[id];
           if (item && !await withHistoryLock(() => record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate, this.state.confidence?.[item.id], this.state.started))) this.storageFailed = true;
-          this.state.recorded[id] = true;
+          else if (item) this.state.recorded[id] = true;
         }
       }
     } else {
@@ -91,7 +92,7 @@ class KfpSession {
     this.focusStem();
   }
 
-  save({ replace = false } = {}) {
+  save({ replace = false, picked, rated } = {}) {
     const latest = store.get(SESSION, null);
     if (!replace && latest && this.state && latest.started !== this.state.started) return;
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
@@ -102,7 +103,7 @@ class KfpSession {
       for (const id of this.state.ids) {
         const latestChecked = !!(latest.checked && latest.checked[id]);
         const localChecked = !!(this.state.checked && this.state.checked[id]);
-        confidence[id] = latestChecked || !Object.hasOwn(this.state.confidence || {}, id)
+        confidence[id] = latestChecked || (rated !== id && Object.hasOwn(latest.confidence || {}, id))
           ? latest.confidence?.[id] : this.state.confidence[id];
         if (latestChecked) {
           checked[id] = true;
@@ -112,6 +113,8 @@ class KfpSession {
           checked[id] = true;
           recorded[id] = !!(this.state.recorded && this.state.recorded[id]);
           picks[id] = (this.state.picks && this.state.picks[id]) || [];
+        } else if (picked !== id && latest.picks?.[id]) {
+          picks[id] = latest.picks[id];
         } else if (this.state.picks && this.state.picks[id]) {
           picks[id] = this.state.picks[id];
         } else if (latest.picks && latest.picks[id]) {
@@ -140,13 +143,14 @@ class KfpSession {
   };
 
   toggle(key) {
+    this.save();
     const item = this.current();
     if (this.state.checked[item.id]) return;
     const picks = this.state.picks[item.id] || [];
     if (picks.includes(key)) this.state.picks[item.id] = picks.filter((k) => k !== key);
     else if (picks.length < item.select_count) this.state.picks[item.id] = [...picks, key];
     else { this.render(`You have chosen ${WORDS[item.select_count]}. Unselect one to change your answer.`); return; }
-    this.save();
+    this.save({ picked: item.id });
     this.render();
     $(`[data-key="${key}"]`, this.root)?.focus();
   }
@@ -161,7 +165,7 @@ class KfpSession {
     this.save();
     if (!this.state.recorded[item.id]) {
       if (!await withHistoryLock(() => record(item, scoreKfp(item, picks), this.bank.examDate, this.state.confidence?.[item.id], this.state.started))) this.storageFailed = true;
-      this.state.recorded[item.id] = true;
+      else this.state.recorded[item.id] = true;
       this.save();
     }
     this.render();
@@ -218,7 +222,7 @@ class KfpSession {
       el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
       el('p', { class: 'lead', text: item.lead_in }),
       checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected. Keys A to ${item.options[item.options.length - 1].key} work too.` }),
-      checked ? null : confidencePicker(s, item.id, () => this.save()),
+      checked ? null : confidencePicker(s, item.id, () => this.save({ rated: item.id })),
       opts);
     if (checked) {
       const m = marks(item, picks);
@@ -361,7 +365,7 @@ async function mount(root) {
       return;
     }
     const [bank, site] = await Promise.all([getData('kfp-items'), getData('site').catch(() => ({}))]);
-    renderHub(root, { ...bank, examDate: site.kfp_sitting?.date });
+    renderHub(root, { ...bank, get examDate() { return currentSitting(site.kfp_sitting)?.date; } });
   } catch {
     clear(root).append(
       el('p', { class: 'status status-bad', role: 'status', text: 'Could not load cases.' }),

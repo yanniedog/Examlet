@@ -2,7 +2,7 @@ import { el, shuffle } from './core.js';
 import { referenceURL } from './reference.js';
 
 const root = document.querySelector('[data-drill]');
-const questions = [...root.querySelectorAll('article')];
+const questions = [...root.querySelector('template').content.querySelectorAll('article')];
 let correct = 0;
 const missed = [];
 

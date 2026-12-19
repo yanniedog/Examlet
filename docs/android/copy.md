@@ -74,7 +74,7 @@ Applies to web and Android alike, with the same strings. Counts are visible word
 
 **Results** (≤40)
 - `38/50 · 76% · 74:10`
-- `Readiness 62` [`?`]. The sheet says: `From every answer on this device, weighted by curriculum coverage. `. After the calibration success test passes (HANDOFF), it may add: `Checked against real results.` (links to `/calibration`)
+- `Readiness band 60-69` [`?`]. Show first attempts, units covered out of available units, total answers on this device and up to three linked practice gaps. Use the available practice bank, excluding reserved questions until release. Below 15 answers show `Answer 15+`. The sheet explains how coverage affects the band. Only after calibration succeeds may it link to `/calibration` with `Checked against real results.`
 - Bars heading: `Weakest first`
 - Next step (RB-2.8): `Tomorrow: 12 reviews, 8 new in Renal · about 25 min` [`Start Renal`]
 - `Review 50` (collapsed)

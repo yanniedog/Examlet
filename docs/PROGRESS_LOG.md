@@ -66,3 +66,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [Audience pilot]: Pilot free IELTS Reading practice with two original passages and a shareable retry flow. Next: Keep the audience experiment separate from GP launch approval.
 - 2026-12-19 Codex [Audience pilot]: Add fifteen original chemistry, physics and biology exercises with worked explanations. Next: Keep IELTS Reading as the primary acquisition experiment.
 - 2026-12-19 Codex [Audience pilot]: Add twenty foundations exercises across law, accounting, pathology and radiology. Next: Review the pilot separately and measure demand before increasing breadth.
+- 2026-12-19 Codex [P0.6]: Recover saved answers, refresh expired dates and exclude held items from readiness. Next: Keep the audience pilot and governance workflow subject to separate approval.

@@ -1,4 +1,5 @@
 import { referenceURL } from './reference.js';
+import { currentSitting, editorialDate } from './calendar.js';
 // Shared helpers. No innerHTML anywhere: the CSP enforces Trusted Types.
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -86,7 +87,7 @@ export function getData(name) {
  * fields: {kind, exam, sitting, a, b, c, d, e, note}. Returns {ok, queued}.
  * With no form configured, records are kept on this device only.
  */
-/** Send one event to the API. Returns { ok, error? }. Never throws. */
+/** Send one event to the API. Returns { ok, error?, rejected? }. Only explicit pre-write failures are retryable. Never throws. */
 export async function submit(record) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 10000);
@@ -95,7 +96,8 @@ export async function submit(record) {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(record), signal: ctrl.signal,
     });
     const data = await res.json().catch(() => ({}));
-    return { rejected: [400, 401, 403, 422, 429].includes(res.status) && data?.ok === false, ok: res.ok && data.ok === true, error: data.error?.message || '' };
+    return { rejected: data?.ok === false && ([400, 401, 403, 422, 429].includes(res.status) ||
+      (res.status === 503 && ['paused', 'budget'].includes(data.error?.code))), ok: res.ok && data.ok === true, error: data.error?.message || '' };
   } catch {
     return { ok: false, error: '' };
   } finally {
@@ -226,7 +228,9 @@ export function readinessBand(score) {
  */
 export function snapshotReadiness(bank, site, now = Date.now()) {
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
-  for (const s of exam.sittings) {
+  const today = editorialDate(now);
+  for (const s of exam?.sittings ?? []) {
+    if (!currentSitting(s, today)) continue;
     if (now < Date.parse(`${s.date}T09:00:00+11:00`)) {
       const score = readinessScore(bank);
       store.set(`readiness-snapshot:${exam.id}:${s.id}`, { score, band: readinessBand(score), at: new Date(now).toISOString(), model: 'r1' });

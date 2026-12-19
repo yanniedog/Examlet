@@ -1,7 +1,7 @@
 import { el, store } from './core.js';
 
 export function studyPlan(minutes, remaining) {
-  if (remaining <= 0) return el('p', { text: 'Your results are available for review.' });
+  if (remaining !== null && remaining <= 0) return el('p', { text: 'Your results are available for review.' });
   const warning = el('p', { role: 'status' });
   const date = new Date();
   date.setDate(date.getDate() + 1);
@@ -33,7 +33,7 @@ export function checklist(mode, date) {
   const previous = store.get(key, {});
   const flags = previous?.date === date ? previous.flags || {} : {};
   const warning = el('p', { role: 'status' });
-  return el('div', { class: 'card' }, el('h3', { text: 'Before the exam' }),
+  return el('div', { class: 'card', 'data-checklist': key, 'data-date': date }, el('h3', { text: 'Before the exam' }),
     ...['Check your booking, time and venue.', 'Pack the required ID.', 'Confirm travel and arrival time.'].map((text, i) => {
       const input = el('input', { type: 'checkbox' });
       input.checked = !!flags[i];
@@ -69,3 +69,13 @@ export function confidencePicker(state, id, save) {
   }
   return group;
 }
+
+globalThis.window?.addEventListener('storage', event => {
+  for (const list of document.querySelectorAll('[data-checklist]')) {
+    if (event.key && !event.key.endsWith(list.dataset.checklist)) continue;
+    const current = store.get(list.dataset.checklist, {});
+    list.querySelectorAll('input').forEach((input, i) => {
+      input.checked = current?.date === list.dataset.date && !!current?.flags?.[i];
+    });
+  }
+});

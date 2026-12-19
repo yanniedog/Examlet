@@ -1,3 +1,4 @@
+import { nextSitting, nextCalendarDelay } from './calendar.js';
 import { evidence } from './readiness.js';
 import { claimSitting } from './shadow-claim.js';
 import { dueDay, withHistoryLock, day, daysLeft, reviewState, finalReview } from './spacing.js';
@@ -38,7 +39,7 @@ function record(id, right, examDate, confidence, attempt) {
   Object.assign(r, reviewState(r.box, right, confidence, daysLeft(examDate)));
   r.last = Date.now();
   h[id] = r;
-  store.set('akt-history', h);
+  return store.set('akt-history', h);
 }
 
 /** Pick n items: stratified across units, favouring weak units and due reviews. */
@@ -128,6 +129,14 @@ class Session {
     const saved = store.get(this.key, null);
     if (resume && saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => this.byId[id])) {
       this.state = saved;
+      if (this.cfg.feedback === 'instant') {
+        const item = this.current();
+        if (saved.revealed?.[item.id] && saved.answers[item.id] && getHistory()[item.id]?.last < saved.started) {
+          this.lastWrite = this.track(item, saved.answers[item.id]);
+        } else if (saved.revealed?.[item.id] && saved.answers[item.id] && !getHistory()[item.id]) {
+          this.lastWrite = this.track(item, saved.answers[item.id]);
+        }
+      }
     } else {
       const picked = pickItems(this.cfg.selection.items, this.cfg.mode, this.cfg.n, this.cfg.unit, this.cfg.examDate);
       const per = this.cfg.timing === 'exam' ? this.cfg.secondsPerItem : this.cfg.timing === 'extended' ? this.cfg.secondsPerItem * 1.5 : 0;
@@ -176,6 +185,14 @@ class Session {
 
   current() { return this.byId[this.state.ids[this.state.i]]; }
 
+  track(item, key) {
+    const confidence = this.state.confidence?.[item.id];
+    const attempt = this.key + this.state.started;
+    return withHistoryLock(() => {
+      if (!record(item.id, key === item.answer[0], this.cfg.examDate, confidence, attempt)) this.historyFailed = true;
+    });
+  }
+
   async choose(key) {
     if (this.state.finished) return;
     const item = this.current();
@@ -183,7 +200,9 @@ class Session {
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      const write = withHistoryLock(() => record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id], this.key + this.state.started));
+      // Persist the selected answer before history so a restart cannot substitute another answer.
+      this.save();
+      const write = this.track(item, key);
       this.lastWrite = write;
       await write;
       if (this.state.finished) return;
@@ -219,12 +238,12 @@ class Session {
       await withHistoryLock(() => {
         for (const id of this.state.ids) {
           const a = this.state.answers[id];
-          if (a) record(id, a === this.byId[id].answer[0], this.cfg.examDate, null, this.key + this.state.started);
+          if (a && !record(id, a === this.byId[id].answer[0], this.cfg.examDate, null, this.key + this.state.started)) this.historyFailed = true;
         }
       });
     }
     store.set('sessions-completed', store.get('sessions-completed', 0) + 1);
-    Promise.all([getData('akt-items'), getData('site')]).then(([b, st]) => snapshotReadiness(b, st)).catch(() => {});
+    Promise.all([getData('akt-items'), getData('site')]).then(([b, st]) => snapshotReadiness(selectBank(b, st.shadow, false), st)).catch(() => {});
     this.save();
     document.removeEventListener('keydown', this.onKey);
     this.renderResults();
@@ -328,14 +347,16 @@ class Session {
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
         el('div', { class: 'card', 'data-readiness': '' })));
     const card = $('[data-readiness]', root);
-    const score = readinessScore(this.bank);
-    const { first, attempts, covered, total, gaps } = evidence(this.bank.items, getHistory());
+    if (this.historyFailed) card.append(el('p', { role: 'status', text: 'Some answers could not be saved. Readiness only includes saved answers.' }));
+    const active = selectBank(this.bank, this.cfg.shadow, false);
+    const score = readinessScore(active);
+    const { first, attempts, covered, total, gaps } = evidence(active.items, getHistory());
     card.append(el('p', { class: 'muted', text: 'Readiness band' }),
       el('p', { class: 'stat', text: score === null ? 'Answer 15+' : readinessBand(score) }),
       el('p', { class: 'small', text: `${first} first attempts · ${covered} of ${total} units` }),
-      el('p', { class: 'muted small', text: `Based on all ${attempts} answers on this device and curriculum coverage.` }));
-    if (gaps.length && this.cfg.mode !== 'taste') {
-      card.append(el('h3', { text: 'Where to practise next' }), el('ul', {}, gaps.map(g =>
+      el('p', { class: 'muted small', text: `Based on ${attempts} answers in the available practice bank on this device.` }));
+    if (gaps.length) {
+      card.append(el('strong', { text: 'Where to practise next' }), el('ul', {}, gaps.map(g =>
         el('li', {}, el('a', { href: '/practice?mode=tutor&unit=' + encodeURIComponent(g.id), text: g.name }),
           g.attempts ? ` · ${g.misses} missed` : ' · untried'))));
     }
@@ -441,7 +462,10 @@ class Session {
         if (res.rejected) {
           store.remove('shadow-submitted');
           store.remove('shadow-claim');
-          await claimSitting(id, 'release').catch(() => {});
+          try { await claimSitting(id, 'release'); }
+          catch {
+            return setStatus(status, 'Score rejected. Could not clear the submission lock on this device.', 'bad');
+          }
         }
         submitError = res.error || 'Could not submit your score. Delivery is unconfirmed.';
       }
@@ -479,8 +503,9 @@ async function mount(root) {
   const n = isPreview ? 5 : Math.min(Number(root.dataset.n || params.get('n') || base.n) || base.n, bank.items.length);
   const timing = params.get('timing') || base.timing;
   const cfg = {
+    shadow: site.shadow,
     ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
-    examDate: exam.sittings[0]?.date, secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes,
+    get examDate() { return nextSitting(exam)?.date; }, secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes,
   };
   if (mode === 'shadow') {
     const now = Date.now();
@@ -573,7 +598,7 @@ async function renderHub(root) {
     if (focused) [...root.querySelectorAll('a')].find(a => a.getAttribute('href') === focused)?.focus({ preventScroll: true });
     clearTimeout(timer);
     const delay = Date.parse(site.shadow.closes) + 1 - Date.now();
-    if (delay > 0) timer = setTimeout(refresh, Math.min(delay, 2147483647));
+    timer = setTimeout(refresh, Math.min(delay > 0 ? delay : Infinity, nextCalendarDelay()));
   }
   window.addEventListener('storage', refresh);
   let generation = 0;
@@ -594,7 +619,7 @@ async function renderHub(root) {
 function showProgress(root, all, site, auth) {
   const bank = selectBank(all, site.shadow, false);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
-  const sitting = exam.sittings[0];
+  const sitting = nextSitting(exam);
   const total = document.querySelector('[data-practice-count]');
   if (total) total.textContent = String(bank.items.length);
   for (const cell of document.querySelectorAll('[data-unit-count]')) {
