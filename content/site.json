@@ -179,5 +179,11 @@
   },
   "calibration_k": 20
  },
- "founding_limit": 100
+ "founding_limit": 100,
+ "kfp_sitting": {
+  "date": "2027-01-16",
+  "verified": "2026-12-19",
+  "stale_after": "2027-01-16",
+  "source": "https://www.racgp.org.au/education/fracgp-exams/sitting-your-exams/exam-dates-and-enrolments"
+ }
 }

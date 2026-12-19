@@ -1,0 +1,29 @@
+import { el, store } from './core.js';
+
+export function studyPlan(minutes, remaining) {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  const tomorrow = date.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
+  const message = el('p');
+  const toggle = el('input', { type: 'checkbox' });
+  const key = date.toDateString();
+  toggle.checked = store.get('rest-date', '') === key;
+  function refresh() {
+    const plan = remaining === 1 ? 'Check your booking and ID before the exam.' :
+      remaining === 2 ? 'Review confident misses and confirm travel plans.' : 'Review due items, then practise weak areas.';
+    message.textContent = toggle.checked ? `Tomorrow (${tomorrow}): rest day.` :
+      `Tomorrow (${tomorrow}), ${remaining === 1 ? 5 : minutes} minutes. ${plan}`;
+  }
+  toggle.addEventListener('change', () => {
+    store.set('rest-date', toggle.checked ? key : '');
+    refresh();
+  });
+  refresh();
+  return el('div', { class: 'card' }, message, el('label', {}, toggle, ' Take tomorrow off practice'));
+}
+
+export function checklist() {
+  return el('div', { class: 'card' }, el('h3', { text: 'Before the exam' }),
+    ...['Check your booking, time and venue.', 'Pack the required ID.', 'Confirm travel and arrival time.'].map(text =>
+      el('p', {}, el('label', {}, el('input', { type: 'checkbox' }), ' ' + text))));
+}

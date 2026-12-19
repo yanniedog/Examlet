@@ -1,13 +1,15 @@
+import { day, daysLeft, schedule, finalReview } from './spacing.js';
+import { studyPlan, checklist } from './study-plan.js';
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
 import { selectBank } from './shadow-pool.js';
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate, googleButton } from './auth.js';
-import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
+import { $, el, clear, store, getData, submit, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, readinessScore, snapshotReadiness } from './core.js';
 
 const DAY = 86400000;
-const BOX_DAYS = [0, 1, 3, 7, 14, 30];
-const today = () => Math.floor(Date.now() / DAY);
+
+const today = day;
 
 const MODES = {
   taste: { title: 'Try five questions', n: 5, feedback: 'instant', timing: 'untimed' },
@@ -24,13 +26,12 @@ function optionNote(item, key) {
 }
 
 function getHistory() { return store.get('akt-history', {}); }
-function record(id, right) {
+function record(id, right, examDate) {
   const h = getHistory();
   const r = h[id] || { seen: 0, right: 0, box: 0, due: today() };
   r.seen += 1;
   if (right) r.right += 1;
-  r.box = right ? Math.min(BOX_DAYS.length - 1, r.box + 1) : 0;
-  r.due = today() + BOX_DAYS[r.box];
+  Object.assign(r, schedule(r.box, right, daysLeft(examDate)));
   r.last = Date.now();
   h[id] = r;
   store.set('akt-history', h);
@@ -177,7 +178,7 @@ class Session {
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      record(item.id, key === item.answer[0]);
+      record(item.id, key === item.answer[0], this.cfg.examDate);
     }
     this.save();
     this.render();
@@ -208,7 +209,7 @@ class Session {
     if (this.cfg.feedback === 'end') {
       for (const id of this.state.ids) {
         const a = this.state.answers[id];
-        if (a) record(id, a === this.byId[id].answer[0]);
+        if (a) record(id, a === this.byId[id].answer[0], this.cfg.examDate);
       }
     }
     store.set('sessions-completed', store.get('sessions-completed', 0) + 1);
@@ -369,7 +370,7 @@ class Session {
         el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' }),
       );
     }
-    root.append(next);
+    root.append(next, studyPlan(20, daysLeft(this.cfg.examDate)));
     pmfCard(root);
     root.querySelector('h2').setAttribute('tabindex', '-1');
     root.querySelector('h2').focus();
@@ -438,7 +439,7 @@ async function mount(root) {
   const timing = params.get('timing') || base.timing;
   const cfg = {
     ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
-    secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes,
+    examDate: exam.sittings[0]?.date, secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes,
   };
   if (mode === 'shadow') {
     const now = Date.now();
@@ -468,12 +469,20 @@ async function mount(root) {
   }
   const sitting = mode === 'shadow' && !cfg.preview;
   cfg.selection = selectBank(bank, site.shadow, sitting);
+  if (mode === 'daily' && params.has('misses')) {
+    const misses = finalReview(cfg.selection.items, getHistory(), daysLeft(cfg.examDate));
+    if (misses.length) {
+      cfg.selection = { ...cfg.selection, items: misses };
+      cfg.mode = 'tutor';
+      cfg.n = misses.length;
+    }
+  }
   const available = cfg.selection.items;
   if (!available.length || (cfg.unit && !available.some(it => it.unit_id === cfg.unit))) {
     clear(root).append(el('p', { text: 'No questions available for this selection.' }), el('a', { href: '/akt', text: 'Back to AKT' }));
     return;
   }
-  if (mode === 'daily' && !pickItems(available, 'daily', cfg.n, cfg.unit).length) {
+  if (cfg.mode === 'daily' && !pickItems(available, 'daily', cfg.n, cfg.unit).length) {
     clear(root).append(el('div', { class: 'card' },
       el('h2', { text: "You're up to date" }),
       el('p', { text: 'Nothing is due for review today and you have seen every question. Come back tomorrow, or try a timed simulation.' }),
@@ -535,11 +544,13 @@ function showProgress(root, all, site, auth) {
   }
   const activeIds = new Set(bank.items.map((i) => i.id));
   const { answered, correct } = lifetimeStats(activeIds);
-  const days = sitting ? daysUntil(sitting.date) : null;
+  const days = sitting ? daysLeft(sitting.date) : null;
   const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
+  const resting = store.get('rest-date', '') === new Date().toDateString();
+  const misses = finalReview(bank.items, getHistory(), days);
   const signInCard = auth.enabled && !auth.user
     ? el('div', { class: 'card auth-gate' },
       el('p', { class: 'muted', text: 'Sign in with Google for full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
@@ -547,6 +558,7 @@ function showProgress(root, all, site, auth) {
     : null;
   clear(root).append(el('div', { class: 'stack' },
     signInCard,
+    days > 0 && days <= 2 ? checklist() : null,
     el('div', { class: 'grid' },
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),
         el('p', { class: 'stat', text: days !== null && days > 0 ? `${days} days` : 'TBC' }),
@@ -554,9 +566,10 @@ function showProgress(root, all, site, auth) {
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
         el('p', { class: 'stat', text: String(answered) }),
         el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · ${practiceBand(correct, answered) === 'insufficient' ? 'answer 30+ questions for a band' : `band ${practiceBand(correct, answered)}`}` : 'Start with the readiness check' })),
-      el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
-        el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
+      el('div', { class: 'card' }, el('p', { class: 'muted', text: resting ? 'Rest day' : "Today's plan" }),
+        el('p', { class: 'stat', text: resting ? "Practice is optional" : misses.length ? `${misses.length} confident misses` : `${Math.min(perDay, due + unseen)} questions` }),
         el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
+        misses.length ? el('a', { class: 'btn btn-sm', href: '/practice?mode=daily&misses=1', text: 'Review confident misses' }) :
         due + unseen > 0
           ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
           : el('p', { class: 'status status-good', text: 'All caught up for today.' })))));

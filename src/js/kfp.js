@@ -1,3 +1,5 @@
+import { day, daysLeft, schedule, finalReview } from './spacing.js';
+import { studyPlan, checklist } from './study-plan.js';
 // KFP practice: select-n key feature cases with instant feedback after each case.
 // Progress stays on this device (localStorage), like the AKT.
 import { citation, reportDialog } from './item.js';
@@ -18,9 +20,9 @@ export function scoreKfp(item, picks) {
   return right / item.select_count;
 }
 
-/** Pick n cases: ones not yet tried first, then the lowest last scores. */
+/** Pick n cases: due reviews first, then new cases and weaker scores. */
 export function pickKfp(items, n, history = {}) {
-  const rank = (it) => (history[it.id] ? history[it.id].last : -1);
+  const rank = (it) => (history[it.id]?.due <= day() ? -2 : history[it.id] ? history[it.id].last : -1);
   return shuffle(items.slice()).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 
@@ -30,6 +32,7 @@ function mergeHistory(base, extra) {
     const cur = out[id];
     if (!cur) { out[id] = rec; continue; }
     out[id] = {
+      ...((rec.at || 0) >= (cur.at || 0) ? rec : cur),
       seen: Math.max(cur.seen || 0, rec.seen || 0),
       last: (rec.at || 0) >= (cur.at || 0) ? rec.last : cur.last,
       best: Math.max(cur.best || 0, rec.best || 0),
@@ -39,10 +42,11 @@ function mergeHistory(base, extra) {
   return out;
 }
 
-function record(item, score) {
+function record(item, score, examDate) {
   const latest = store.get(HISTORY, {});
   const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
   r.seen += 1;
+  Object.assign(r, schedule(r.box, score === 1, daysLeft(examDate)));
   r.last = score;
   r.best = Math.max(r.best || 0, score);
   r.at = Date.now();
@@ -63,7 +67,7 @@ class KfpSession {
     this.storageFailed = false;
   }
 
-  start(resume, n = SET_SIZE) {
+  start(resume, n = SET_SIZE, pool = this.bank.items) {
     const saved = store.get(SESSION, null);
     if (resume && saved && !saved.finished) {
       this.state = saved;
@@ -71,12 +75,12 @@ class KfpSession {
       for (const id of this.state.ids) {
         if (this.state.checked[id] && !this.state.recorded[id]) {
           const item = this.byId[id];
-          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []))) this.storageFailed = true;
+          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate)) this.storageFailed = true;
           this.state.recorded[id] = true;
         }
       }
     } else {
-      const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
+      const ids = pickKfp(pool, Math.min(n, pool.length), store.get(HISTORY, {})).map((i) => i.id);
       this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
     }
     this.save({ replace: true });
@@ -150,7 +154,7 @@ class KfpSession {
     this.state.recorded = this.state.recorded || {};
     this.save();
     if (!this.state.recorded[item.id]) {
-      if (!record(item, scoreKfp(item, picks))) this.storageFailed = true;
+      if (!record(item, scoreKfp(item, picks), this.bank.examDate)) this.storageFailed = true;
       this.state.recorded[item.id] = true;
       this.save();
     }
@@ -281,6 +285,7 @@ class KfpSession {
     root.append(review, el('div', { class: 'row' },
       el('button', { class: 'btn', type: 'button', text: 'Another set', onclick: () => this.start(false) }),
       el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' })));
+    root.append(studyPlan(25, daysLeft(this.bank.examDate)));
     const h = $('h2', root);
     h.focus();
   }
@@ -306,6 +311,9 @@ function renderHub(root, bank) {
   }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => ids.has(id));
   if (saved && !saved.finished && !canResume) store.remove(SESSION);
+  const remaining = daysLeft(bank.examDate);
+  const misses = finalReview(bank.items, h, remaining);
+  const resting = store.get('rest-date', '') === new Date().toDateString();
   const setN = Math.min(SET_SIZE, bank.items.length);
   const startCard = canResume
     ? el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Unfinished set' }),
@@ -314,9 +322,9 @@ function renderHub(root, bank) {
       el('div', { class: 'row' },
         el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
         el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false) })))
-    : el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Practice set' }),
+    : el('div', { class: 'card' }, el('p', { class: 'muted', text: resting ? 'Rest day. Practice is optional.' : 'Practice set' }),
       el('p', { class: 'stat', text: `${setN} cases` }),
-      el('p', { class: 'muted', text: 'New cases first, then the ones you scored lowest on.' }),
+      el('p', { class: 'muted', text: 'Due cases first, then new cases and lower scores.' }),
       el('div', { class: 'row' },
         el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false) }),
         el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length) })));
@@ -325,6 +333,11 @@ function renderHub(root, bank) {
       el('p', { class: 'stat', text: `${tried.length} of ${bank.items.length}` }),
       el('p', { class: 'muted', text: tried.length ? `Average score ${pct(avg)} on your latest attempts` : 'Your scores stay on this device.' })),
     startCard));
+  if (remaining > 0 && remaining <= 2) root.prepend(checklist());
+  if (misses.length && !canResume) {
+    root.prepend(el('button', { class: 'btn', type: 'button', text: 'Review confident misses',
+      onclick: () => session.start(false, misses.length, misses) }));
+  }
 }
 
 async function mount(root) {
@@ -340,8 +353,8 @@ async function mount(root) {
       });
       return;
     }
-    const bank = await getData('kfp-items');
-    renderHub(root, bank);
+    const [bank, site] = await Promise.all([getData('kfp-items'), getData('site')]);
+    renderHub(root, { ...bank, examDate: site.kfp_sitting?.date });
   } catch {
     clear(root).append(
       el('p', { class: 'status status-bad', role: 'status', text: 'Could not load cases.' }),
