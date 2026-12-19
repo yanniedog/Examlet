@@ -31,6 +31,8 @@ Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.ht
 
 AKT review coverage (20 Dec 2026). #74 landed as ac95baa. The exam review test checks every published option against its source after submission. This covers presentation only. The separate #35 stack remains intact.
 
+AKT storage (20 Dec 2026). When a session or history write fails, practice and review remain available with a visible warning. Readiness reflects saved answers. This isolates the warning from #69. Automatic replay, cross-tab write coordination and evidence policy remain separate.
+
 ## CodeRabbit advisory reviews, 20 December 2026
 
 [ADR-0011](docs/decisions/ADR-0011-coderabbit-advisory.md) records the owner decision for Examlet only.
