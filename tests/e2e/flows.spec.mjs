@@ -348,6 +348,13 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
   await page.locator('.option').first().click();
   await page.getByRole('button', { name: 'Check answer' }).click();
+  const progress = () => page.evaluate(() => {
+    const session = JSON.parse(localStorage.getItem('examlet:v1:session:kfp'));
+    const history = JSON.parse(localStorage.getItem('examlet:v1:kfp-history'));
+    const id = session.ids[0];
+    return { recorded: session.recorded[id], seen: history[id].seen };
+  });
+  expect(await progress()).toEqual({ recorded: true, seen: 1 });
   await page.getByRole('button', { name: 'Next case' }).click();
   const stem = await page.locator('.question .stem').textContent();
   await page.reload();
@@ -355,6 +362,7 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.getByRole('button', { name: 'Resume' }).click();
   await expect(page.locator('.question .stem')).toHaveText(stem);
   await expect(page.locator('.app-bar .muted')).toHaveText(/^Case 2 of/);
+  expect(await progress()).toEqual({ recorded: true, seen: 1 });
 });
 
 test('KFP: no review labels on the front end', async ({ page }) => {

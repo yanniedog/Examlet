@@ -71,8 +71,7 @@ class KfpSession {
       for (const id of this.state.ids) {
         if (this.state.checked[id] && !this.state.recorded[id]) {
           const item = this.byId[id];
-          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []))) this.storageFailed = true;
-          this.state.recorded[id] = true;
+          if (item) this.recordAnswer(item);
         }
       }
     } else {
@@ -141,6 +140,13 @@ class KfpSession {
     $(`[data-key="${key}"]`, this.root)?.focus();
   }
 
+  recordAnswer(item) {
+    const score = scoreKfp(item, this.state.picks[item.id] || []);
+    const saved = record(item, score);
+    this.state.recorded[item.id] = saved;
+    if (!saved) this.storageFailed = true;
+  }
+
   check() {
     this.save();
     const item = this.current();
@@ -150,8 +156,7 @@ class KfpSession {
     this.state.recorded = this.state.recorded || {};
     this.save();
     if (!this.state.recorded[item.id]) {
-      if (!record(item, scoreKfp(item, picks))) this.storageFailed = true;
-      this.state.recorded[item.id] = true;
+      this.recordAnswer(item);
       this.save();
     }
     this.render();

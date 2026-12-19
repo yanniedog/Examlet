@@ -17,6 +17,8 @@ Source links (20 Dec 2026). The About panels keep full citation labels. Only dir
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
 
+KFP progress (20 Dec 2026). Checking an answer and resuming an unfinished set mark a case recorded only after the history write succeeds. If the session was saved but history was not, Resume retries the write. The session and history still use separate writes.
+
 AKT practice progress (#76, extracted from #36 and #49). The daily plan loads independently of the account check and updates after practice in another tab. When the last due task disappears, keyboard focus follows the completion message. Concurrent writes to history remain a separate #67 issue. Shadow reservations and release timing remain separate.
 
 Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Retry refreshes the header and account together. The newest lookup takes precedence. Joining still requires separate consent and submission. After state validation, cancelled sign-in retains the destination for retry under [ADR-0012](docs/decisions/ADR-0012-account-retry.md). The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
