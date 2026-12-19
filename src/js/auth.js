@@ -70,7 +70,7 @@ export async function signOut() {
 export function renderAuthGate(root, { title, description, next } = {}) {
   clear(root).append(el('section', { class: 'card auth-gate', 'aria-labelledby': 'auth-gate-title' },
     el('h2', { id: 'auth-gate-title', text: title || 'Sign in with Google to continue' }),
-    el('p', { text: description || 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+    el('p', { text: description || 'You can try five questions free on the home page. Sign in with your Google account for full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
     el('div', { class: 'row' },
       googleButton('Sign in with Google', next),
       el('a', { class: 'btn btn-ghost', href: '/#try', text: 'Try 5 free questions' })),
@@ -171,7 +171,7 @@ async function hydrateLoginPage() {
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
   append(clear(box),
     errMsg ? el('p', { class: 'status status-bad', role: 'status', text: errMsg }) : null,
-    el('p', { text: 'Use your Google account to unlock full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+    el('p', { text: 'Use your Google account for full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
     el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),
     el('div', { class: 'row' },
       signIn,

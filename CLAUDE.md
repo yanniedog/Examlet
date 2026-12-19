@@ -1,3 +1,5 @@
 # CLAUDE.md
 
-See `AGENTS.md` and `HANDOFF.md`. They apply to every tool, including Claude Code.
+@AGENTS.md
+
+`AGENTS.md`, `HANDOFF.md` and `docs/RULEBOOK.md` apply to every tool, including Claude Code.

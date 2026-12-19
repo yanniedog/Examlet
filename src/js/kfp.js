@@ -335,7 +335,7 @@ async function mount(root) {
         title: auth.error ? 'Could not check sign-in' : 'Sign in with Google to practise',
         description: auth.error
           ? 'Sign-in could not be checked just now. Full practice stays closed until the check succeeds. You can still try five questions on the home page.'
-          : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, KFP cases, timed simulations and your daily plan. Free during alpha.',
+          : 'You can try five questions free on the home page. Sign in with your Google account for full AKT practice, KFP cases, timed simulations and your daily plan. Free during alpha.',
         next: '/kfp',
       });
       return;

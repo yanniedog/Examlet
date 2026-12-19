@@ -1,13 +1,15 @@
 # Examlet master roadmap
 
-Version: 0.1.0 (DRAFT, 19 Dec 2026, from the planning panel; still to be contested by the review committee and
-adopted by ADR). Once adopted, phases and gates change only by ADR after a gate review (§5).
-Items inside a phase can be added, split or reordered by any T2+ tool in a normal PR.
+Version: 1.0.0 (19 Dec 2026, ADR-0001). Drafted by the planning panel, contested by the review committee
+(`docs/reviews/REVIEW-2026-12-19-plan.md`). Phases and gates change only by ADR after a gate review (§5).
+Items inside a phase can be added, split or reordered by any tool in a normal PR.
 
 ## 1. Where we are going
 
-**Mission.** Australian GP registrars rehearse for their college exams with original, guideline-cited material that
-is right, current and worth coming back to, and Examlet earns enough to keep it that way.
+**Mission.** People facing high-stakes exams rehearse with original, sourced material that is right, current and
+worth coming back to, and Examlet earns enough to keep it that way. First market: Australian GP registrars (RACGP
+AKT and KFP, ACRRM StAMPS). Named later tracks: the Android app, university courses and a far bigger exam calendar
+(§3, parallel tracks).
 
 **Strategy in one paragraph.** Win the RACGP AKT and ACRRM StAMPS niche on trust (every item cited, errors fixed in
 public) and on return pull (spaced review tuned to the exam date, honest readiness feedback, a free national Shadow
@@ -49,51 +51,65 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
 
 **Goal.** Named real candidates finish a timed sitting, come back, and find no critical errors.
 
-**In.**
+**In** (in priority order; the HANDOFF banner names the top three).
 
-- [ ] **P0.1 Governance.** Review committee contests these drafts; adopt v1 by ADR-0001; build trust tiers, PR
-      template, governance CI, provenance ledger, pointer files for every AI tool. Acceptance: `check-pr.mjs` runs inside `ci_result`; ledger
-      test fails on an unrecorded item edit.
-- [ ] **P0.2 Clickable sources and real review dates.** About panels on AKT, KFP and StAMPS render every source as an
-      https link (new tab, `rel="noopener"`). The date shown stays `written`, which Jay confirmed records the
-      panel's pre-release review (a separate review date appears only after a re-review). Fix the StAMPS sources with
-      no URL or `accessed` date and the "frusemide" uses (review record). Acceptance: e2e test clicks a source link on
-      each surface; content check fails a source without an https deep link.
-- [ ] **P0.3 "Why not the others".** Render every AKT `option_notes` entry in instant feedback and in results review.
-      Acceptance: e2e test sees five notes on a five-option item.
-- [ ] **P0.4 Bank growth and a sealed Shadow pool.** Author 60 or more new AKT items through the full panel pipeline
-      (`RB-5.7`), filling the thinnest units first (haematology, professional practice, Aboriginal and Torres Strait
-      Islander health, infectious disease). 50 of them are held out of practice as the Shadow pool until 11 Jan.
-      Acceptance: every unit has 3 or more items; Shadow draws only from the sealed pool; review records in the PRs.
-- [ ] **P0.5 Exam-date spacing.** Review intervals capped at 20% of days to the exam; rest days 25 Dec and 1 Jan; final
-      48 hours shows only confident misses and a logistics checklist; every results screen ends with tomorrow's plan
-      and its time. Acceptance: unit tests for the scheduler at 27, 7 and 1 days out.
-- [ ] **P0.6 Confidence tap.** Sure, unsure or guess before the reveal. Confident misses come back the next day; correct
+- [ ] **P0.4 Bank growth and a sealed Shadow pool.** 45 to 60 new AKT items through the full panel pipeline
+      (`RB-5.7`), thinnest units first (haematology, professional practice, Aboriginal and Torres Strait Islander
+      health, infectious disease). 50 are held out of practice as the Shadow pool until 11 Jan. Acceptance: every unit
+      has 3 or more items; Shadow draws only from the sealed pool; review summaries in the PRs.
+- [ ] **P0.4b KFP growth.** 20 new KFP cases through the same pipeline, at least 6 in the AKT's thinnest units. If
+      tokens force a choice, cut AKT items to 45 rather than drop this.
+- [ ] **P0.13 Copy cut before link #1 (Tue 22 Dec).** Home opens on the five-question taste. Remove the hero, the
+      "What you get" and "Built to be trusted" grids and the founding card; Shadow date and founding offer become one
+      line each. Remove the two promises the product can't keep yet ("see how you compare…", "after each sitting we
+      publish how readiness bands compared…") and add a CI guard against them until the calibration test passes.
+      Acceptance: e2e asserts no `h2` before the first item on `/`; RB-2.12 word count passes on `/`.
+- [ ] **P0.2 Clickable sources.** About panels on AKT, KFP and StAMPS render every source as an https link (new tab,
+      `rel="noopener"`). The date shown stays `written`, which Jay confirmed records the panel's pre-release review.
+      Fix the StAMPS sources with no URL or `accessed` date and the "frusemide" uses (content PR with review
+      summary). Acceptance: e2e clicks a source link on each surface; content check fails a source without an https
+      deep link.
+- [ ] **P0.3 "Why not the others".** Show every AKT `option_notes` entry under its own option after reveal and in
+      results review. Acceptance: e2e sees five notes on a five-option item.
+- [ ] **P0.14 Shadow results on submit.** Score, band, unit gaps and full explanations show as soon as a sitter
+      submits; only cohort numbers wait for close, and only at n >= 30. The pool stays out of practice until 11 Jan.
+- [ ] **P0.12 Launch operations (Jay plus agents).** Inbox delivery tested, link #1 to 3 to 5 named candidates, Shadow
+      Sitting run, domain auto-renew on, Cloudflare billing alert and `/api/*` rate limit. Add `governance` as a
+      required check in the ruleset. Apply for a free D-U-N-S number for EyeX Pty Ltd (Play organisation account).
+      Footer shows "EyeX Pty Ltd · ACN 669 458 306". Sign-in scope per Jay's decision on EC-2.
+- [ ] **P0.5 Exam-date spacing for AKT and KFP.** Intervals capped at 20% of days to the exam; KFP cases join the
+      same scheduler (a missed key feature is due next day). Rest days are an opt-in toggle, off by default. In the
+      last 48 hours the default set is confident misses plus a logistics checklist; every other mode stays one tap
+      away. Every results screen ends with tomorrow's plan and its time. Acceptance: scheduler unit tests at 27, 7
+      and 1 days out.
+- [ ] **P0.6 Confidence tap.** Sure, unsure or guess before the reveal. Confident misses come back next day; correct
       guesses count as misses for scheduling. Acceptance: e2e flow.
 - [ ] **P0.7 Readiness card that means something.** Band (not a bare integer), what it rests on ("142 first attempts,
-      18 of 21 units") and the three gaps that would move it most. Model `r1` stays frozen; a parallel local `r2`
-      (first attempts only, blueprint weighted) is snapshotted for later comparison. Acceptance: unit tests; r1 output
-      unchanged on fixtures.
-- [ ] **P0.8 Progress that survives.** `navigator.storage.persist()`, export and import of progress as a file, a
-      home-screen prompt on iOS Safari (its 7-day storage purge would wipe a resitter's history). Acceptance: e2e export
-      then import restores history.
+      18 of 21 units") and the three gaps that would move it most. Model `r1` stays frozen. Acceptance: unit tests;
+      r1 output unchanged on fixtures.
+- [ ] **P0.8 Progress that survives.** `navigator.storage.persist()`, a "save my progress" link on every results screen
+      (compressed history in the URL fragment, never sent to the server), export file as fallback, home-screen prompt
+      on iOS Safari. Acceptance: e2e restores history from the link.
+- [ ] **P0.15 Guideline changes 2026.** A tagged 10-item practice set on guideline changes in the past year (items via
+      the panel pipeline). No marketing page.
+- [ ] **P0.1a Fences (this PR and follow-ups).** Governance check on `pull_request_target` from main's code
+      (protected paths need an ADR, threshold changes need an ADR, content delta caps against main, PR fields),
+      auto-merge limited to known tool prefixes and never on protected paths, PR template, pointer files for every AI
+      tool, copy lint for slop and emoji, content licence. Acceptance: each check fails on a planted bad PR.
 - [ ] **P0.9 North-star counters.** One `use` event kind with fixed enums (first answer, taste done, activated,
-      weekly rehearser, week-n return, export used), once per device per event, bounded keys, plus a batched weekly
-      answer counter as the denominator for the error rate. A device that clears storage can count twice; accept
-      that and say so wherever the numbers are used. Needs an ADR (Worker is
-      protected). Acceptance: cost guard passes; worker tests per branch.
-- [ ] **P0.10 Finish and slop checks.** Unfinished-state e2e (`RB-3.9`), unknown-class lint, CSS scale lint, visual
-      baselines for the key pages. Acceptance: each check fails on a planted bad example.
+      weekly rehearser, week-n return, save-link used), once per device per event, bounded keys, plus a batched weekly
+      answer counter as the error-rate denominator. A device that clears storage can count twice; say so wherever the
+      numbers are used. Needs an ADR (Worker is protected). Acceptance: cost guard passes; worker tests per branch.
+- [ ] **P0.10 Finish and word-count checks.** Unfinished-state e2e (`RB-3.9`), unknown-class lint, CSS scale lint,
+      Playwright word counts and structure lint for RB-2.12 to RB-2.16. Visual baselines wait for the redesign.
 - [ ] **P0.11 Content checks, batch 1.** Sources (https deep link, free primary source, accessed date), approved drug
       names, US spellings, SI units, caveat strings in content fields, option notes, KFP consecutive keys.
       Acceptance: each check fails on a planted bad item; the live bank passes or is fixed in the same PR.
-- [ ] **P0.12 Launch operations (Jay plus agents).** Google login secrets set, inbox delivery tested, link #1 to 3 to 5
-      named candidates, Shadow Sitting run, domain auto-renew on, Cloudflare billing alert and `/api/*` rate limit.
 
 **Out.** Payments, new exams, redesigns, new pages beyond the above, unreviewed content, anything after the freeze
 except S1 fixes.
 
-**Gate (Sun 17 Jan).** 20+ accounts; 10+ Shadow finishers; 40%+ of finishers active in 2+ distinct weeks; 0 open
+**Gate (Sun 17 Jan).** 20+ devices completing a rehearsal unit; 10+ Shadow finishers; 40%+ of finishers active in 2+ distinct weeks; 0 open
 critical errors; spend A$0.
 
 **Proceed needs every gate criterion met.** If a quality, safety or spend criterion fails, the phase extends
@@ -111,7 +127,13 @@ Anchors: ACRRM MCQ 17 Feb (results 4 Mar), Mock StAMPS 6 to 7 Mar, AKT results e
 **Goal.** Turn the March fail cohort (about 230 resitters) and the Mock StAMPS cohort into users, and make the bank
 deep enough to charge for.
 
-**In.** Post-exam study-process dropdowns and Sean Ellis (16 to 20 Jan, as configured; nothing about the paper). Bank
+**In.** P0.1b governance (trust tiers, CI screenshots as artifacts, main's unit tests run against the PR tree,
+maintenance budget from merged-PR history, done-claim check). P1.1 design spec `docs/DESIGN.md`, contested by the
+committee, then the redesign (minimal text, new logo and tokens; starting direction "The Sheet"). P1.2 Android: web
+manifest, service worker (offline today's set), `assetlinks.json`, Bubblewrap TWA build; Play fee needs Jay. P1.3 r2
+readiness snapshot (first attempts only). P1.4 after results, map a passer's AKT strengths to CCE domains with an
+opt-in CCE pilot list. P1.5 ADR on protecting paid content (RT-8) and on Play billing (DS-3), both before P2.
+Post-exam study-process dropdowns and Sean Ellis (16 to 20 Jan, as configured; nothing about the paper). Bank
 to 300 AKT, 80 KFP, 36 StAMPS. Outcome reports from 1 Mar (banded, opt-in) and an instant resit plan. Long-horizon
 scheduler for resitters. Five plain search pages (AKT format, published pass rates with the RACGP report cited,
 guideline changes this year, StAMPS format, KFP format). StAMPS partner-mode share link. Stripe entitlement built behind
@@ -119,12 +141,12 @@ a flag (zero D1 rows: signed cookie verified against Stripe on demand). Terms an
 
 **Out.** ACRRM MCQ marketing, CCE, AMC, B2B, native apps.
 
-**Gate (31 Mar).** 100+ accounts; peak WR 40+; 25+ linked outcomes including 3+ fails; Sean Ellis 30%+ (n 20+);
+**Gate (31 Mar).** 100+ devices completing a rehearsal unit; peak WR 40+; 25+ linked outcomes including 3+ fails; Sean Ellis 30%+ (n 20+);
 300 AKT items; errors under 0.5 per 1,000 answers; spend A$0 (pre-revenue).
 
-**Decisions.** Proceed to the pre-sale if 100+ accounts and Sean Ellis 30%+. Extend free one more cycle if 50 to 99
-accounts. StAMPS-first pivot if StAMPS sessions per user beat AKT while AKT is flat. Maintenance-mode review if under
-30 accounts and peak WR under 10.
+**Decisions.** Proceed to the pre-sale if 100+ such devices and Sean Ellis 30%+ (the pre-sale itself needs Jay's yes). Extend free
+one more cycle if 50 to 99. StAMPS-first pivot if StAMPS sessions per user beat AKT while AKT is flat. Maintenance-mode review if under
+30 such devices and peak WR under 10.
 
 ### P2 First revenue: 1 Apr to 21 Jun 2027
 
@@ -195,16 +217,20 @@ peak. Decision: scale, hold, or sell or wind down.
 
 ### Parallel tracks Jay added on 19 Dec (to be phased by the panel and committee)
 
-- **Android app.** A mobile-first version of everything on examlet.com with no feature gaps and minimal text. Cheapest
-  route first (installable PWA, then a Trusted Web Activity wrapper for Google Play). Candidate start: P1, so it is in
-  stores before the 2027.2 cycle. Any store fee needs Jay's yes (RB-7.4).
-- **Redesign.** Replace the logo, intro and marketing-style sections with a distinctive, minimal-text design (RB-2.11,
-  RB-3.11). Candidate: P1, after the 15 Jan sitting, so nothing breaks during the launch window.
+- **Android app.** Everything on examlet.com with no feature gaps, designed for one-handed mobile use. One codebase:
+  installable PWA, then a Trusted Web Activity (Bubblewrap) on Google Play under an EyeX Pty Ltd organisation account
+  (P0.12 D-U-N-S, P1.2 build). Any store fee needs Jay's yes (RB-7.4). Purchases inside the Play build follow the
+  P1.5 ADR.
+- **Redesign.** P0.13 cuts the marketing copy now; P1.1 replaces the logo, tokens and layout with a distinctive,
+  minimal-text design from a contested spec (RB-2.11 to 2.16, RB-3.11 to 3.16).
 - **University past-question bank.** Pilot accounting, economics and finance: original Examlet versions of publicly
-  available past questions, tagged with institution, unit and year. Gate: AI legal committee ruling and a scoped
-  exception to the "past papers" copy ban for university content only. Candidate: P2 pilot, scaled in P4 to P6.
+  available past questions, tagged with institution, unit and year. Gates: the P1 gate passed, an accepted ADR that
+  scopes a `uni/` exception to the past-paper copy ban, and the RB-5.13 conditions built into the pipeline. Pilot: 1
+  university x 3 units, a fixed token budget per batch, and a success gate (users, return) before scaling. Own path
+  and nav (`/uni/…`), never cross-linked from college pages. Candidate: P2 pilot, scaled in P4 to P6.
 - **Exam calendar at scale.** University exam periods and timetables, more colleges (RANZCP, RCPA, RNZCGP, UK
-  royal colleges). Candidate: alongside the university pilot.
+  royal colleges). Every row carries `verified` and `stale_after` dates; the build hides stale rows. Candidate:
+  alongside the university pilot.
 
 ### Later (2029+, not planned in detail)
 
@@ -214,14 +240,14 @@ for fellowed GPs.
 ## 4. Money rules
 
 - **Spend unlocks** at cumulative gross revenue: A$1k raise `budget.js` caps; A$3k transactional email (free tier
-  first); A$5k professional indemnity cover; A$10k content token budget up to about A$100 a month; A$30k consider a company; A$75k GST registration.
+  first); A$5k professional indemnity cover; A$10k content token budget up to about A$100 a month; A$30k consider staff or contractors (the company, EyeX Pty Ltd, already exists); A$75k GST registration.
   Total spend stays under 25% of trailing revenue before 2029.
 - **Pricing.** One SKU per college cycle (AKT plus KFP together). Raise prices between cycles, never mid-cycle. No A/B
   tests below n 100. 14-day full refund. Resit access rolls a paid pass to the next sitting. No pass guarantee wording.
 - **Payments.** Stripe Checkout, no fixed fees, entitlement in a signed cookie with no D1 rows. Prices quoted "incl. GST
   if applicable". Check Stripe's live AU fees before launch.
-- **Never:** monthly subscriptions before P5, data sales or licensing, author marketplaces or revenue share, school or
-  university products, GAMSAT, B2B before a published calibration report, more than one new exam per phase.
+- **Never:** monthly subscriptions before P5, data sales or licensing, author marketplaces or revenue share, school
+  products, GAMSAT, B2B before a published calibration report, more than one new exam per phase (the university pilot counts as one).
 
 ## 5. How the roadmap changes
 

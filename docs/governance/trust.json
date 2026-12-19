@@ -1,0 +1,79 @@
+{
+  "$comment": "Read from main by .github/workflows/governance.yml and pr-auto-merge.yml. Changing this file needs an ADR (RB-1.6). Rules: docs/RULEBOOK.md.",
+  "tools": {
+    "claude": {
+      "tier": 3,
+      "auto_merge": true
+    },
+    "codex": {
+      "tier": 3,
+      "auto_merge": true
+    },
+    "cursor": {
+      "tier": 2,
+      "auto_merge": true
+    },
+    "grok": {
+      "tier": 2,
+      "auto_merge": true
+    },
+    "copilot": {
+      "tier": 2,
+      "auto_merge": true
+    },
+    "jay": {
+      "tier": 3,
+      "auto_merge": true
+    },
+    "antigravity": {
+      "tier": 1,
+      "auto_merge": false,
+      "note": "Probation (RB-1.16): no GitHub credentials; another tool opens its PRs; never auto-merges."
+    }
+  },
+  "protected_paths": [
+    ".github/**",
+    "tests/standards.json",
+    "tests/helpers.mjs",
+    "tests/unit/cost-guard.test.mjs",
+    "scripts/content-check.mjs",
+    "scripts/governance/**",
+    "src/worker/**",
+    "src/_headers",
+    "src/economics/**",
+    "src/css/tokens.css",
+    "migrations/**",
+    "wrangler.toml",
+    "package.json",
+    "package-lock.json",
+    "content/legal/**",
+    "content/LICENSE.md",
+    "docs/RULEBOOK.md",
+    "docs/governance/**",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".agents/**",
+    ".agent/**",
+    ".cursor/**"
+  ],
+  "content_banks": {
+    "content/akt/items.json": {
+      "list": "items",
+      "floor": 138
+    },
+    "content/kfp/items.json": {
+      "list": "items",
+      "floor": 36
+    },
+    "content/stamps/scenarios.json": {
+      "list": "scenarios",
+      "floor": 24
+    }
+  },
+  "content_max_changed_per_pr": 25,
+  "no_removed_lines": [
+    "tests/**"
+  ],
+  "owner_prefix": "jay"
+}
