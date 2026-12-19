@@ -10,7 +10,7 @@ jay_required: false
 ---
 
 ## Context
-The integrated candidate at #44 has 273 question IDs. The existing report validator rejected 55 live-bank AKT IDs from rounds 1–6; all other IDs already matched. The release check calls the real validator without submitting reports or allocating live storage.
+The integrated candidate at #44 has 273 question IDs. The existing report validator rejected 55 live-bank AKT IDs from rounds 1–6; all other IDs already matched. The [release coverage check](../../tests/report-id-coverage.mjs) calls the real validator without submitting reports or allocating live storage. Run `node --test tests/report-id-coverage.mjs` from the repository root.
 
 ## Decision
 Add only the anchored AKT round format for rounds 1–6 and a two-digit suffix to the existing report ID alternatives. Keep all existing ID formats, report reasons, note screening, storage contracts, and report caps unchanged. Keep the release on hold; this decision is not launch or integration authority.
