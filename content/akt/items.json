@@ -11776,6 +11776,1320 @@
    ],
    "originality": "Original vignette written from the cited Australian guidance.",
    "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Endocrine and metabolic",
+   "unit_id": "endocrine",
+   "topic_id": "endocrine.thyroid",
+   "topic": "Thyroid nodule with suppressed TSH",
+   "contexts": [],
+   "stem": "A 54-year-old man attends your practice with palpitations and a painless lump in his neck. His pulse is 98 beats per minute and regular. Ultrasound shows a solitary 24 mm right thyroid nodule without suspicious lymph nodes. His TSH is undetectable and free T4 is elevated. He takes no medication.",
+   "lead_in": "Which investigation best determines whether the nodule is producing excess thyroid hormone?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Thyroid peroxidase antibody assay"
+    },
+    {
+     "key": "B",
+     "text": "Ultrasound-guided fine needle aspiration"
+    },
+    {
+     "key": "C",
+     "text": "Non-contrast CT of the neck"
+    },
+    {
+     "key": "D",
+     "text": "Radionuclide thyroid scan"
+    },
+    {
+     "key": "E",
+     "text": "Colour Doppler thyroid ultrasound"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "The suppressed TSH and raised free T4 indicate thyrotoxicosis. The key question is whether the nodule functions independently or is incidental to disease elsewhere in the gland. A radionuclide scan maps uptake across the thyroid. Focal uptake in the nodule with suppression of uptake in the surrounding tissue supports an autonomous nodule. Ultrasound describes the structure of the nodule but cannot establish that pattern of activity.",
+   "option_notes": {
+    "A": "Incorrect: These antibodies indicate thyroid autoimmunity without localising hormone production.",
+    "B": "Incorrect: Cytology assesses cellular features and malignancy risk.",
+    "C": "Incorrect: CT defines anatomy and compression of adjacent structures.",
+    "D": "Correct: The distribution of tracer uptake identifies an autonomous focus.",
+    "E": "Incorrect: Blood flow is an indirect finding and cannot confirm autonomous function."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Goitre – causes, investigation and management",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2012/august/goitre/",
+     "version": "2012",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Goitre – causes, investigation and management 2012",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Endocrine and metabolic",
+   "unit_id": "endocrine",
+   "topic_id": "endocrine.type-1-diabetes",
+   "topic": "Hyperglycaemia and acidosis in a child",
+   "contexts": [],
+   "stem": "A 10-year-old girl presents to your rural emergency department after two weeks of thirst, bedwetting and weight loss. She began vomiting overnight. She is alert with deep rapid breathing and dry mucous membranes. Blood glucose is 22 mmol/L, blood ketones 5 mmol/L, venous pH 7.15 and bicarbonate 8 mmol/L.",
+   "lead_in": "How should her metabolic presentation be classified?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Mild diabetic ketoacidosis"
+    },
+    {
+     "key": "B",
+     "text": "Severe diabetic ketoacidosis"
+    },
+    {
+     "key": "C",
+     "text": "Moderate diabetic ketoacidosis"
+    },
+    {
+     "key": "D",
+     "text": "Hyperosmolar hyperglycaemic state"
+    },
+    {
+     "key": "E",
+     "text": "Isolated starvation ketosis"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "Hyperglycaemia, ketonaemia and metabolic acidosis establish diabetic ketoacidosis. In children the degree of acidosis determines severity. A venous pH below 7.2 or bicarbonate below 10 mmol/L meets the moderate threshold. Severe disease requires a pH below 7.1 or bicarbonate below 5 mmol/L. Both results here fall in the moderate range. Being alert does not exclude significant metabolic disturbance or reduce the need for urgent treatment.",
+   "option_notes": {
+    "A": "Incorrect: Both measurements of acidosis exceed the mild category in severity.",
+    "B": "Incorrect: Neither measurement reaches the severe threshold.",
+    "C": "Correct: The pH and bicarbonate each meet the moderate criteria.",
+    "D": "Incorrect: Prominent ketosis and acidosis argue against an isolated hyperosmolar state.",
+    "E": "Incorrect: Brief fasting does not explain the marked hyperglycaemia and preceding polyuria."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines – Diabetic ketoacidosis",
+     "publisher": "Royal Children’s Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetic_ketoacidosis/",
+     "version": "Current page retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines – Diabetic ketoacidosis Current page retrieved 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Endocrine and metabolic",
+   "unit_id": "endocrine",
+   "topic_id": "endocrine.adrenal-pituitary",
+   "topic": "Water access in suspected central diabetes insipidus",
+   "contexts": [],
+   "stem": "A 12-year-old boy presents to your district hospital with intense thirst and frequent large voids after pituitary surgery. He is alert, haemodynamically stable and able to drink safely. Sodium is 148 mmol/L, glucose 5 mmol/L, serum osmolality 305 mOsm/kg and urine osmolality 95 mOsm/kg. You arrange urgent paediatric endocrine review and close monitoring.",
+   "lead_in": "What oral fluid advice is most appropriate while awaiting specialist assessment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Allow free access to water and drinking to thirst"
+    },
+    {
+     "key": "B",
+     "text": "Limit water to small sips before repeat testing"
+    },
+    {
+     "key": "C",
+     "text": "Match intake to a standard maintenance schedule"
+    },
+    {
+     "key": "D",
+     "text": "Encourage twice the preceding hourly urine volume"
+    },
+    {
+     "key": "E",
+     "text": "Replace water with scheduled oral electrolyte solution"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "After pituitary surgery, very dilute urine despite concentrated plasma suggests impaired antidiuretic hormone release. The kidneys are losing free water. In an alert child with an intact thirst response, ready access to drinking water helps compensate for those losses. Restriction risks worsening hypernatraemia. Record intake and urine output and monitor sodium closely while obtaining specialist guidance. A child unable to drink independently needs a supervised fluid plan.",
+   "option_notes": {
+    "A": "Correct: Intact thirst can guide replacement of free water while closely monitored.",
+    "B": "Incorrect: Water restriction may rapidly worsen hypernatraemia.",
+    "C": "Incorrect: Standard maintenance volumes may underestimate ongoing urinary losses.",
+    "D": "Incorrect: Forced excess intake can overcorrect the water deficit.",
+    "E": "Incorrect: A fixed electrolyte schedule fails to respond to changing free water losses."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines – Diabetes insipidus",
+     "publisher": "Royal Children’s Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Diabetes_insipidus/",
+     "version": "Current page retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines – Diabetes insipidus Current page retrieved 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Renal and urology",
+   "unit_id": "renal-urology",
+   "topic_id": "renal-urology.incontinence",
+   "topic": "Stress leakage after prostatectomy",
+   "contexts": [],
+   "stem": "A 66-year-old man sees you six weeks after radical prostatectomy. Since catheter removal he has leaked small amounts of urine when coughing, lifting shopping or rising from a chair. He stays dry overnight and reports no urgency. Urinalysis is normal and postvoid residual volume is 25 mL. He has received no continence therapy.",
+   "lead_in": "Which treatment should you recommend first to improve continence?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Timed voiding with bladder retraining"
+    },
+    {
+     "key": "B",
+     "text": "An oral antimuscarinic medicine"
+    },
+    {
+     "key": "C",
+     "text": "Insertion of a male urethral sling"
+    },
+    {
+     "key": "D",
+     "text": "Implantation of an artificial urinary sphincter"
+    },
+    {
+     "key": "E",
+     "text": "Supervised pelvic floor muscle training"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Leakage during activities that raise abdominal pressure, without preceding urgency, suggests stress incontinence following prostate surgery. The low residual volume makes overflow unlikely. Pelvic floor muscle training is an appropriate early conservative treatment. A continence physiotherapist can check technique and help him practise contraction before coughing or lifting. Recovery may continue over the coming months. Persistent troublesome leakage despite conservative measures warrants further urological assessment.",
+   "option_notes": {
+    "A": "Incorrect: Bladder retraining primarily addresses urgency and frequency.",
+    "B": "Incorrect: Antimuscarinic therapy targets detrusor overactivity.",
+    "C": "Incorrect: A sling is an option for selected men with persistent leakage after conservative therapy.",
+    "D": "Incorrect: An artificial sphincter is reserved for established troublesome incontinence after assessment.",
+    "E": "Correct: Training improves muscular support for urethral closure during effort."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Adult male stress and urge urinary incontinence",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2017/september/adult-male-stress-and-urge-urinary-incontinence/",
+     "version": "2017",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Adult male stress and urge urinary incontinence 2017",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Renal and urology",
+   "unit_id": "renal-urology",
+   "topic_id": "renal-urology.kidney-stones",
+   "topic": "Infection complicating ureteric obstruction",
+   "contexts": [],
+   "stem": "A 37-year-old woman returns to your regional practice with right flank pain. CT yesterday showed a 4 mm distal ureteric stone and moderate hydronephrosis. Today her temperature is 38.6°C, pulse 105 beats per minute and blood pressure 118/72 mmHg. Urine dipstick shows nitrites and leucocytes. Her pain settles with analgesia.",
+   "lead_in": "Alongside initial treatment for suspected infection, which plan is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arrange a repeat renal ultrasound tomorrow"
+    },
+    {
+     "key": "B",
+     "text": "Transfer urgently for possible decompression"
+    },
+    {
+     "key": "C",
+     "text": "Book outpatient ureteroscopy within a week"
+    },
+    {
+     "key": "D",
+     "text": "Review in the practice after urine culture"
+    },
+    {
+     "key": "E",
+     "text": "Trial medical expulsive therapy at home"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Fever and pyuria in a patient with a stone obstructing the urinary tract suggest an infected obstructed system. This is a urological emergency because infection can progress rapidly to sepsis. Arrange immediate hospital transfer for urgent urological assessment and possible decompression while commencing appropriate initial treatment. A small distal stone might otherwise pass spontaneously, but neither its size nor relief of pain makes outpatient observation safe here.",
+   "option_notes": {
+    "A": "Incorrect: The obstruction is already documented and reassessment tomorrow delays care.",
+    "B": "Correct: Emergency assessment allows timely drainage of the obstructed system.",
+    "C": "Incorrect: An elective procedure leaves the infected system obstructed in the interim.",
+    "D": "Incorrect: Culture may guide antibiotics but waiting for the result delays source control.",
+    "E": "Incorrect: Expulsive therapy cannot reliably relieve an infected obstruction in time."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Urolithiasis – ten things every general practitioner should know",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2017/september/urolithiasis/",
+     "version": "2017",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Urolithiasis – ten things every general practitioner should know 2017",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Renal and urology",
+   "unit_id": "renal-urology",
+   "topic_id": "renal-urology.luts-bph",
+   "topic": "Assessing nocturnal urine production",
+   "contexts": [],
+   "stem": "A 69-year-old man attends your clinic because he wakes four times each night to pass urine. He sometimes has daytime urgency but describes a good stream. Examination shows a mildly enlarged smooth prostate. Urinalysis, blood glucose and kidney function are normal. His postvoid bladder scan shows 30 mL of residual urine.",
+   "lead_in": "Which investigation best distinguishes excess nocturnal urine production from frequent small voids?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A single 24-hour urine collection"
+    },
+    {
+     "key": "B",
+     "text": "A three-day frequency–volume chart"
+    },
+    {
+     "key": "C",
+     "text": "A formal pressure–flow assessment"
+    },
+    {
+     "key": "D",
+     "text": "A repeat postvoid bladder scan"
+    },
+    {
+     "key": "E",
+     "text": "A urinary flow rate measurement"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Nocturia can result from producing a large proportion of daily urine overnight or from passing small volumes frequently. Recording the time and volume of each void over three representative days allows comparison of overnight production with total daily output and usual void size. Recording sleep times helps interpret the pattern. A mildly enlarged prostate alone cannot establish that obstruction is responsible for his disturbed sleep.",
+   "option_notes": {
+    "A": "Incorrect: A pooled daily specimen loses the distinction between daytime and night-time output.",
+    "B": "Correct: The chart captures both the timing and volume of individual voids.",
+    "C": "Incorrect: Pressure and flow measurements investigate obstruction and bladder contractility.",
+    "D": "Incorrect: Residual volume measures emptying at one point in time.",
+    "E": "Incorrect: Flow rate describes the urinary stream during a void."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Adult male stress and urge urinary incontinence",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/afp/2017/september/adult-male-stress-and-urge-urinary-incontinence/",
+     "version": "2017",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Adult male stress and urge urinary incontinence 2017",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-07",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Gastroenterology and hepatology",
+   "unit_id": "gastroenterology",
+   "topic_id": "gastroenterology.ibs-functional",
+   "topic": "Dietary reintroduction in irritable bowel syndrome",
+   "contexts": [],
+   "stem": "A 29-year-old woman attends your practice for review of irritable bowel syndrome. A dietitian has helped her follow a low FODMAP diet for five weeks. Her abdominal pain and bloating have almost resolved. Her weight is stable and she reports no bleeding or nocturnal symptoms. She finds the diet restrictive.",
+   "lead_in": "What is the most appropriate next dietary step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Reintroduce FODMAP groups one at a time"
+    },
+    {
+     "key": "B",
+     "text": "Continue strict restriction for another six months"
+    },
+    {
+     "key": "C",
+     "text": "Resume all previously excluded foods together"
+    },
+    {
+     "key": "D",
+     "text": "Switch to a strict gluten-free diet indefinitely"
+    },
+    {
+     "key": "E",
+     "text": "Remove dairy products before testing other foods"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "The initial restriction phase is a short trial to establish whether symptoms respond. After a clear response, the next step is gradual reintroduction with dietitian support. Testing one group at a time and recording symptoms helps identify which carbohydrates cause problems and what amounts she can tolerate. She can then broaden her diet while limiting specific triggers, reducing unnecessary long-term restriction and improving dietary variety.",
+   "option_notes": {
+    "A": "Correct: Separate challenges help identify individual triggers and tolerable amounts.",
+    "B": "Incorrect: Prolonged strict restriction delays identification of foods she can tolerate.",
+    "C": "Incorrect: Simultaneous challenges make recurrent symptoms difficult to attribute.",
+    "D": "Incorrect: Response to this diet does not establish gluten as the trigger.",
+    "E": "Incorrect: Some dairy foods contain little lactose and broad exclusion is unnecessary."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Low FODMAP diets for irritable bowel syndrome (IBS)",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Clinical%20Resources/HANDI/Low-FODMAP-diets-irritable-bowel-syndrome-%28IBS%29.pdf#page=1",
+     "version": "Current page retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Low FODMAP diets for irritable bowel syndrome (IBS) Current page retrieved 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Gastroenterology and hepatology",
+   "unit_id": "gastroenterology",
+   "topic_id": "gastroenterology.ibs-functional",
+   "topic": "Maintenance after childhood faecal impaction",
+   "contexts": [],
+   "stem": "A 5-year-old boy attends your clinic after successful oral disimpaction for functional constipation. He has passed several large stools and is now comfortable. His abdomen is soft without palpable stool. He is growing normally. His parents describe months of stool withholding after a painful bowel motion and ask how to prevent recurrence.",
+   "lead_in": "Which medication plan is most appropriate now?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Restart high-dose disimpaction every weekend"
+    },
+    {
+     "key": "B",
+     "text": "Withhold laxatives until another painful stool"
+    },
+    {
+     "key": "C",
+     "text": "Titrate daily macrogol to soft stools"
+    },
+    {
+     "key": "D",
+     "text": "Use a rectal suppository after each missed day"
+    },
+    {
+     "key": "E",
+     "text": "Continue the full disimpaction dose for three months"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "Maintenance laxative treatment should begin as soon as disimpaction is complete. Adjust oral macrogol to achieve a soft, easy stool each day. Consistently painless bowel motions help break the cycle of withholding, stool retention and painful defaecation. Treatment often continues for months before gradual reduction. Encourage regular relaxed toilet sitting after meals and review progress so the family can adjust treatment before significant retention recurs.",
+   "option_notes": {
+    "A": "Incorrect: Repeated clearance courses leave gaps in prevention between doses.",
+    "B": "Incorrect: Waiting for pain allows withholding to become established again.",
+    "C": "Correct: Daily maintenance treatment keeps stools soft while withholding resolves.",
+    "D": "Incorrect: Routine rectal treatment can increase distress and is generally avoided.",
+    "E": "Incorrect: The clearance dose is excessive for routine maintenance and may cause diarrhoea."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines – Constipation",
+     "publisher": "Royal Children’s Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/constipation/",
+     "version": "Current page retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines – Constipation Current page retrieved 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r3-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Gastroenterology and hepatology",
+   "unit_id": "gastroenterology",
+   "topic_id": "gastroenterology.rectal-bleeding",
+   "topic": "Imaging suspected intussusception",
+   "contexts": [],
+   "stem": "A 9-month-old boy presents to your rural emergency department with episodes of screaming and pallor separated by comfortable intervals. He has vomited twice and passed a small amount of bloody mucus. He is well perfused with a soft, non-distended abdomen and no guarding. You establish intravenous access, provide analgesia and contact the surgical team.",
+   "lead_in": "Which initial imaging test is most appropriate where paediatric radiology is available?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Supine abdominal radiography"
+    },
+    {
+     "key": "B",
+     "text": "Upper gastrointestinal contrast series"
+    },
+    {
+     "key": "C",
+     "text": "Contrast-enhanced abdominal CT"
+    },
+    {
+     "key": "D",
+     "text": "Formal abdominal ultrasound"
+    },
+    {
+     "key": "E",
+     "text": "Fluoroscopic air enema"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Intermittent distress with pallor, vomiting and bloody mucus is strongly suggestive of intussusception. Children may appear well between episodes and a palpable mass is often absent. Ultrasound performed by an experienced paediatric operator is highly accurate and avoids ionising radiation. Plain radiographs are mainly useful when obstruction or perforation is suspected. If ultrasound confirms intussusception, the surgical and radiology teams can assess suitability for enema reduction.",
+   "option_notes": {
+    "A": "Incorrect: A normal plain film cannot reliably exclude intussusception.",
+    "B": "Incorrect: An upper contrast study is more useful when investigating malrotation.",
+    "C": "Incorrect: CT adds radiation when an accurate ultrasound examination is available.",
+    "D": "Correct: Ultrasound can demonstrate telescoped bowel without radiation.",
+    "E": "Incorrect: An air enema can reduce intussusception but ultrasound is the preferred first investigation."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines – Intussusception",
+     "publisher": "Royal Children’s Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/intussusception_guideline/",
+     "version": "Current page retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines – Intussusception Current page retrieved 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r3"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Written new from the cited Australian guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Neurology",
+   "unit_id": "neurology",
+   "topic_id": "neurology.parkinsonism-movement",
+   "topic": "Parkinson disease and movement disorders",
+   "contexts": [],
+   "stem": "A 69-year-old man visits his GP because his right hand shakes while he watches television. Over ten months his writing has become smaller. He takes no regular medicines. The tremor settles when he reaches for a pen. Repeated right finger taps progressively shrink and slow, and his right wrist is rigid.",
+   "lead_in": "What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Essential tremor"
+    },
+    {
+     "key": "B",
+     "text": "Parkinson disease"
+    },
+    {
+     "key": "C",
+     "text": "Cerebellar tremor"
+    },
+    {
+     "key": "D",
+     "text": "Vascular parkinsonism"
+    },
+    {
+     "key": "E",
+     "text": "Enhanced physiological tremor"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "The progressive reduction in finger tap amplitude and speed demonstrates bradykinesia. Combined with rigidity and a tremor at rest, this establishes parkinsonism. The RACGP clinical review describes the characteristic asymmetric onset of Parkinson disease. The gradually shrinking handwriting provides further evidence of impaired movement scaling. Essential tremor can complicate writing too, but a tremor that settles with purposeful movement and accompanying rigidity point away from that diagnosis.",
+   "option_notes": {
+    "A": "Incorrect: Typically most obvious during posture or action.",
+    "B": "Correct: Unilateral rest tremor accompanies bradykinesia and rigidity.",
+    "C": "Incorrect: Targeted movement would usually accentuate the shaking.",
+    "D": "Incorrect: Gait difficulty and lower limb features are more typical.",
+    "E": "Incorrect: Usually bilateral and postural without rigidity."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Diagnosis and management of Parkinson's disease",
+     "publisher": "RACGP",
+     "url": "https://www1.racgp.org.au/getattachment/426ff8ff-ed84-48e0-aff2-86eabb99a910/Diagnosis-and-management-of-Parkinsons.aspx#page=2",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Diagnosis and management of Parkinson's disease, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Neurology",
+   "unit_id": "neurology",
+   "topic_id": "neurology.peripheral-neuropathy",
+   "topic": "Peripheral neuropathy and nerve entrapment",
+   "contexts": [],
+   "stem": "A 44-year-old woman attends general practice with three months of tingling in her right thumb, index and middle fingers. She wakes at night and shakes her hand for relief. Sensation is reduced over the index fingertip but preserved over the thenar eminence and little finger. Wrist flexion reproduces her symptoms.",
+   "lead_in": "Which nerve lesion best explains these findings?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Ulnar compression at the elbow"
+    },
+    {
+     "key": "B",
+     "text": "Radial compression in the spiral groove"
+    },
+    {
+     "key": "C",
+     "text": "Median compression in the proximal forearm"
+    },
+    {
+     "key": "D",
+     "text": "Ulnar compression at the wrist"
+    },
+    {
+     "key": "E",
+     "text": "Median compression at the wrist"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Tingling in the first three digits with sparing of the little finger localises the problem to the median nerve. The Victorian Better Health Channel describes this pattern in carpal tunnel syndrome. Flexing the wrist brings on the symptoms. Preserved skin sensation over the thenar eminence further supports compression within the tunnel because the palmar cutaneous branch leaves the nerve before it enters that confined space.",
+   "option_notes": {
+    "A": "Incorrect: Little finger sensation is preserved.",
+    "B": "Incorrect: Wrist extension weakness would be more typical.",
+    "C": "Incorrect: This could also affect sensation over the thenar eminence.",
+    "D": "Incorrect: The symptomatic fingers lie outside the usual ulnar territory.",
+    "E": "Correct: The sensory distribution and nocturnal symptoms fit carpal tunnel syndrome."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Carpal tunnel syndrome",
+     "publisher": "Better Health Channel, Victorian Government",
+     "url": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/carpal-tunnel-syndrome",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Carpal tunnel syndrome, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Neurology",
+   "unit_id": "neurology",
+   "topic_id": "neurology.head-injury",
+   "topic": "Head injury and concussion",
+   "contexts": [],
+   "stem": "A 7-year-old boy presents to a rural emergency department after falling from standing onto a concrete edge. He cried immediately and has had no vomiting or loss of consciousness. His Glasgow Coma Scale score is 15 and neurological examination is normal. There is a palpable depression in his right parietal bone.",
+   "lead_in": "What is the most appropriate next step?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Observe for four hours before deciding on imaging"
+    },
+    {
+     "key": "B",
+     "text": "Obtain plain skull radiographs to guide discharge"
+    },
+    {
+     "key": "C",
+     "text": "Arrange urgent CT of the head"
+    },
+    {
+     "key": "D",
+     "text": "Perform ultrasound of the scalp and underlying bone"
+    },
+    {
+     "key": "E",
+     "text": "Discharge with written head injury precautions"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "A palpable bony depression suggests a skull fracture even when the child is alert and behaving normally. The Royal Children's Hospital head injury guideline lists a clinically palpable fracture as a definite indication for neuroimaging. Arrange urgent imaging and specialist assessment, with transfer if local resources are insufficient. A low fall height and absence of vomiting might otherwise be reassuring but cannot outweigh this physical finding.",
+   "option_notes": {
+    "A": "Incorrect: Observation alone is insufficient with suspected skull fracture.",
+    "B": "Incorrect: Radiographs cannot exclude intracranial injury.",
+    "C": "Correct: The abnormal skull contour warrants urgent imaging.",
+    "D": "Incorrect: This cannot reliably exclude intracranial injury.",
+    "E": "Incorrect: A suspected depressed fracture precludes simple discharge."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Head injury",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Head_injury/",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Head injury, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Eyes and ENT",
+   "unit_id": "eyes-ent",
+   "topic_id": "eyes-ent.epistaxis",
+   "topic": "Epistaxis",
+   "contexts": [],
+   "stem": "An 11-year-old boy attends his GP with a nosebleed that began five minutes ago after he picked his nose. He has no bleeding history and takes no medicines. He is alert with normal observations. A small stream of blood comes from the left nostril. His father has been intermittently squeezing the nasal bridge.",
+   "lead_in": "What is the most appropriate initial treatment?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Lean forward and compress the soft nose continuously for ten minutes"
+    },
+    {
+     "key": "B",
+     "text": "Lean forward and compress the bony nasal bridge continuously for ten minutes"
+    },
+    {
+     "key": "C",
+     "text": "Tilt the head back and pinch the nostrils for ten minutes"
+    },
+    {
+     "key": "D",
+     "text": "Insert an anterior nasal pack into the bleeding nostril"
+    },
+    {
+     "key": "E",
+     "text": "Apply silver nitrate immediately to the left nasal septum"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Intermittent pressure on the bridge misses the likely bleeding point on the anterior septum. The Royal Children's Hospital recommends sitting upright, leaning forward and squeezing the soft lower part of the nose against the septum for ten uninterrupted minutes. Ask him to breathe through his mouth and spit out blood. If bleeding continues, repeat compression for another ten minutes and reassess the need for further treatment.",
+   "option_notes": {
+    "A": "Correct: Sustained pressure compresses the anterior bleeding site.",
+    "B": "Incorrect: Bridge pressure misses the anterior septal vessels.",
+    "C": "Incorrect: Blood may run into the throat.",
+    "D": "Incorrect: Effective first aid has yet to be tried.",
+    "E": "Incorrect: Cautery requires a visible target and appropriate preparation."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Epistaxis",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Epistaxis/",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Epistaxis, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Eyes and ENT",
+   "unit_id": "eyes-ent",
+   "topic_id": "eyes-ent.otitis-media",
+   "topic": "Otitis media",
+   "contexts": [],
+   "stem": "A 4-year-old girl returns to general practice with increasing fever and left ear pain three days after a diagnosis of acute otitis media. She is miserable and her temperature is 39.1 °C. A tender red swelling behind her left ear pushes the pinna outwards. The left tympanic membrane remains bulging and opaque.",
+   "lead_in": "What is the most likely complication?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Acute otitis externa"
+    },
+    {
+     "key": "B",
+     "text": "Otitis media with effusion"
+    },
+    {
+     "key": "C",
+     "text": "Tympanic membrane perforation"
+    },
+    {
+     "key": "D",
+     "text": "Acute mastoiditis"
+    },
+    {
+     "key": "E",
+     "text": "Auricular perichondritis"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Tender swelling behind the ear with displacement of the pinna in a child with acute middle ear infection suggests mastoiditis. The Royal Children's Hospital describes this combination as a clinical basis for diagnosis. This serious complication warrants immediate hospital referral for intravenous antibiotics and ENT assessment because surgery may be needed. Persistent middle ear fluid after uncomplicated infection would not account for the new external swelling and systemic illness.",
+   "option_notes": {
+    "A": "Incorrect: Canal inflammation would predominate.",
+    "B": "Incorrect: Residual fluid does not explain the febrile postauricular swelling.",
+    "C": "Incorrect: Drainage and a visible defect would be expected.",
+    "D": "Correct: Postauricular inflammation displaces the pinna.",
+    "E": "Incorrect: Inflammation primarily involves the cartilaginous pinna."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Acute otitis media",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_otitis_media/",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Acute otitis media, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Eyes and ENT",
+   "unit_id": "eyes-ent",
+   "topic_id": "eyes-ent.eye-trauma",
+   "topic": "Eye injuries",
+   "contexts": [],
+   "stem": "A 15-year-old boy arrives at a rural clinic minutes after splashing alkaline oven cleaner into his left eye. His friend briefly rinsed it with tap water. He reports burning pain and blurred vision. The conjunctiva is injected. After topical anaesthetic he can open the eye. The conjunctival pH is 10.",
+   "lead_in": "What should the GP do next?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Complete slit lamp examination before further rinsing"
+    },
+    {
+     "key": "B",
+     "text": "Irrigate copiously with saline until the pH normalises"
+    },
+    {
+     "key": "C",
+     "text": "Instil dilute acid drops to neutralise the residual alkali"
+    },
+    {
+     "key": "D",
+     "text": "Apply antibiotic ointment and cover with a sterile pad"
+    },
+    {
+     "key": "E",
+     "text": "Measure visual acuity and arrange transfer before further irrigation"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "A conjunctival pH of 10 shows that alkali remains despite the brief rinse. Alkali can penetrate deeply and continue damaging ocular tissues. The Royal Children's Hospital recommends immediate copious irrigation, including beneath the upper lid, with repeat testing of pH in the conjunctival fornix until normal. Arrange urgent ophthalmology input while irrigation proceeds. Detailed assessment of visual acuity and corneal damage should not delay decontamination.",
+   "option_notes": {
+    "A": "Incorrect: Detailed examination would prolong chemical exposure.",
+    "B": "Correct: The persistently alkaline surface needs immediate irrigation.",
+    "C": "Incorrect: Direct chemical neutralisation risks further damage.",
+    "D": "Incorrect: Ointment does not remove retained alkali.",
+    "E": "Incorrect: Delaying irrigation risks continuing tissue injury."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Acute eye injury",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Acute_eye_injury/",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Acute eye injury, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-07",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Older person's health and palliative care",
+   "unit_id": "older-palliative",
+   "topic_id": "older-palliative.delirium",
+   "topic": "Delirium",
+   "contexts": [],
+   "stem": "An 82-year-old man with delirium during treatment for pneumonia in a rural hospital becomes frightened at dusk. He asks repeatedly where he is but settles when his daughter speaks to him. Observations are stable and he poses no immediate danger. His hearing aids are in a bedside drawer. Staff ask the visiting GP for advice.",
+   "lead_in": "Which intervention is most appropriate for his distress now?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Start regular low-dose oral risperidone"
+    },
+    {
+     "key": "B",
+     "text": "Give oral diazepam before nightfall"
+    },
+    {
+     "key": "C",
+     "text": "Restrict family visits to reduce evening stimulation"
+    },
+    {
+     "key": "D",
+     "text": "Refit hearing aids and involve his daughter in reorientation"
+    },
+    {
+     "key": "E",
+     "text": "Prescribe a single dose of haloperidol before the next nursing shift"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "His distress responds to familiar reassurance, and hearing impairment may be contributing to disorientation. The Australian Delirium Clinical Care Standard recommends managing distress with supportive measures while assessing and treating underlying causes. Help him hear, explain where he is and encourage his daughter to stay if she wishes. Antipsychotics have significant adverse effects and are generally inappropriate when reassurance works and there is no immediate danger.",
+   "option_notes": {
+    "A": "Incorrect: Routine antipsychotic treatment is discouraged.",
+    "B": "Incorrect: Sedation can worsen confusion and falls risk.",
+    "C": "Incorrect: His daughter is already helping him settle.",
+    "D": "Correct: Improved communication and familiar reassurance address his fear.",
+    "E": "Incorrect: There is no imminent threat requiring emergency sedation."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Delirium Clinical Care Standard",
+     "publisher": "Australian Commission on Safety and Quality in Health Care",
+     "url": "https://www.safetyandquality.gov.au/clinical-care-standards/delirium",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Delirium Clinical Care Standard, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Older person's health and palliative care",
+   "unit_id": "older-palliative",
+   "topic_id": "older-palliative.falls-frailty",
+   "topic": "Falls and frailty",
+   "contexts": [],
+   "stem": "A 76-year-old woman attending general practice lives independently and has had two trips without injury this year. Her falls assessment identifies poor balance on turning and reduced leg strength. She walks regularly without dizziness or chest pain. She wants a structured exercise plan to reduce her risk of falling at home.",
+   "lead_in": "Which exercise programme best addresses her falls risk?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Progressively longer walks on level paths"
+    },
+    {
+     "key": "B",
+     "text": "Daily seated leg stretches and ankle circles"
+    },
+    {
+     "key": "C",
+     "text": "Tailored balance, functional mobility and strength exercises"
+    },
+    {
+     "key": "D",
+     "text": "Regular stationary cycling with increasing resistance and duration"
+    },
+    {
+     "key": "E",
+     "text": "Supervised seated resistance training for the lower limbs"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "Difficulty turning and reduced leg strength call for exercise that trains balance during everyday movement as well as strength. Australian community falls guidelines recommend ongoing exercise for two to three hours each week, emphasising balance and mobility with strength training. A physiotherapist can tailor supported reaching, stepping and repeated chair rises to her ability and progress the challenge safely. Walking can continue alongside this specific programme.",
+   "option_notes": {
+    "A": "Incorrect: Walking alone provides limited targeted balance practice.",
+    "B": "Incorrect: Flexibility work alone provides little strengthening or balance challenge.",
+    "C": "Correct: These target the deficits identified during assessment.",
+    "D": "Incorrect: Seated cycling offers little standing balance challenge.",
+    "E": "Incorrect: Strength work alone misses her difficulty turning."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Falls guidelines for community care",
+     "publisher": "Australian Commission on Safety and Quality in Health Care",
+     "url": "https://www.safetyandquality.gov.au/sites/default/files/resources/attachments/falls-guidelines-for-community-care.pdf#page=13",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Falls guidelines for community care, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r4-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Older person's health and palliative care",
+   "unit_id": "older-palliative",
+   "topic_id": "older-palliative.elder-abuse",
+   "topic": "Elder abuse",
+   "contexts": [],
+   "stem": "An 80-year-old woman living at home attends her GP with her son. She has missed several appointments and looks towards him before answering questions about unpaid bills. He interrupts her and says he manages her pension. She appears to have decision-making capacity. There is no evidence of immediate danger.",
+   "lead_in": "How should the GP first explore possible financial abuse?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arrange private time with her and ask about access to her money"
+    },
+    {
+     "key": "B",
+     "text": "Ask her son to explain the unpaid bills while she listens"
+    },
+    {
+     "key": "C",
+     "text": "Request a family meeting to review her financial arrangements"
+    },
+    {
+     "key": "D",
+     "text": "Ask both of them to complete a financial abuse questionnaire together"
+    },
+    {
+     "key": "E",
+     "text": "Contact another relative to corroborate concerns before discussing them with her"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Her son's interruptions and her hesitation raise concern about possible coercion but do not establish abuse. RACGP guidance advises exploring suspected abuse privately with an older person who has decision-making capacity. Make individual consultation time routine, explain confidentiality and ask sensitively who controls her money and whether she feels safe. Check her preferences for assistance and assess any risk of retaliation before involving others in a plan.",
+   "option_notes": {
+    "A": "Correct: Privacy allows her to describe concerns without pressure.",
+    "B": "Incorrect: His presence may inhibit disclosure.",
+    "C": "Incorrect: This risks disclosure before her wishes are known.",
+    "D": "Incorrect: Joint screening may conceal coercion.",
+    "E": "Incorrect: This risks compromising confidentiality."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Abuse and violence: Working with our patients in general practice",
+     "publisher": "RACGP",
+     "url": "https://www.racgp.org.au/getattachment/4ab6102c-67d9-4440-9398-a3ae759164ef/Abuse-and-violence-Working-with-our-patients-in-general-practice.aspx#page=261",
+     "version": "Online edition retrieved 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Abuse and violence: Working with our patients in general practice, accessed 2026-12-19",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:gp-examiner-r4"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
+   "status": "reviewed"
   }
  ]
 }
