@@ -21,6 +21,15 @@ async function expectSourceLinks(scope, sources) {
   for (const src of linked) await expectSourceLink(scope, src);
 }
 
+test('the local practice server is not a named publisher', async ({ page }) => {
+  await page.goto('/data/site.json');
+  const accepted = await page.evaluate(async () => {
+    const { publisherHost } = await import('/js/item.js');
+    return publisherHost(location.hostname);
+  });
+  expect(accepted).toBe(false);
+});
+
 test('citation labels and link privacy across all three published banks', async ({ page }) => {
   await page.goto('/data/site.json');
   const results = await page.evaluate(async () => {
