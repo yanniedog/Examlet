@@ -87,7 +87,7 @@
   "cost_ceiling_fraction_of_included": 0.1,
   "assumed_edge_locations_for_stats_cache": 60,
   "content": {
-    "long_key_cue_max_fraction": 0,
-    "$ratchet": "Set to 0 when the 50 reviewed SBA items replaced the drafts (19 Dec 2026)."
+    "long_key_cue_margin": 0.1,
+    "$long_key_cue": "Per-item rule (19 Dec 2026, full reviewed bank): an AKT item fails if its key is more than this fraction longer than every distractor. Replaces long_key_cue_max_fraction = 0, which no real exam meets."
   }
 }

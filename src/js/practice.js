@@ -243,7 +243,7 @@ class Session {
         el('p', { text: item.explanation }),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
-      q.append(el('p', { class: 'muted small', text: 'Choose an option to see the answer and explanation. Keys A to E work too.' }));
+      q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
     }
     return q;
   }
@@ -449,8 +449,19 @@ async function mount(root) {
     return;
   }
   const session = new Session(root, cfg, bank);
-  const saved = store.get(`session:${mode}`, null);
+  let saved = store.get(`session:${mode}`, null);
   const validIds = new Set(bank.items.map((i) => i.id));
+  if (saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length) {
+    const ids = saved.ids.filter((id) => validIds.has(id));
+    if (!ids.length) {
+      store.remove(`session:${mode}`);
+      saved = null;
+    } else if (ids.length !== saved.ids.length) {
+      const keep = (obj) => Object.fromEntries(ids.filter((id) => obj && obj[id] !== undefined).map((id) => [id, obj[id]]));
+      saved = { ...saved, ids, i: Math.min(saved.i || 0, ids.length - 1), answers: keep(saved.answers), flags: keep(saved.flags), revealed: keep(saved.revealed) };
+      store.set(`session:${mode}`, saved);
+    }
+  }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => validIds.has(id));
   if (saved && !saved.finished && !canResume) store.remove(`session:${mode}`);
   if (mode !== 'taste' && canResume && root.dataset.autostart === undefined) {
@@ -468,9 +479,9 @@ async function renderHub(root) {
   const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
-  const { answered, correct } = lifetimeStats();
-  const days = sitting ? daysUntil(sitting.date) : null;
   const activeIds = new Set(bank.items.map((i) => i.id));
+  const { answered, correct } = lifetimeStats(activeIds);
+  const days = sitting ? daysUntil(sitting.date) : null;
   const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;
@@ -488,7 +499,7 @@ async function renderHub(root) {
         el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date).toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
         el('p', { class: 'stat', text: String(answered) }),
-        el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · band ${practiceBand(correct, answered)}` : 'Start with the readiness check' })),
+        el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · ${practiceBand(correct, answered) === 'insufficient' ? 'answer 30+ questions for a band' : `band ${practiceBand(correct, answered)}`}` : 'Start with the readiness check' })),
       el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
         el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
         el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),

@@ -102,17 +102,18 @@ test('StAMPS bank: every scenario sits in exactly one full circuit', () => {
   assert.ok(st.scenarios.every((s) => s.status === 'reviewed' && s.pitfalls.length > 0));
 });
 
-test('long-key cue: the key is rarely the clear longest option', () => {
-  // Rule from the item-writing brief: the key must not be the longest option unless a distractor is within 10% of its length.
-  const items = content.items.items;
-  const cued = items.filter((it) => {
+test('long-key cue: no key is clearly longer than every distractor', () => {
+  // Per item: fail only if the key is longer than EVERY distractor by more than the allowed margin
+  // (key length > (1 + margin) x the longest distractor). Being the longest option alone is fine.
+  const margin = standards.content.long_key_cue_margin;
+  assert.ok(typeof margin === 'number' && margin > 0, 'standards.content.long_key_cue_margin must be a positive number');
+  const cued = content.items.items.filter((it) => {
     const keyIdx = it.options.findIndex((o) => o.key === it.answer[0]);
     const keyLen = it.options[keyIdx].text.length;
-    const others = it.options.filter((_, i) => i !== keyIdx).map((o) => o.text.length);
-    return keyLen > Math.max(...others) && Math.max(...others) < 0.9 * keyLen;
+    const longestOther = Math.max(...it.options.filter((_, i) => i !== keyIdx).map((o) => o.text.length));
+    return keyLen > (1 + margin) * longestOther;
   }).map((it) => it.id);
-  const max = standards.content.long_key_cue_max_fraction;
-  assert.ok(cued.length / items.length <= max, `${cued.length}/${items.length} items cue the key by length (max ${max}): ${cued.slice(0, 10).join(', ')}`);
+  assert.deepEqual(cued, [], `items whose key is more than ${margin * 100}% longer than every distractor: ${cued.join(', ')}`);
 });
 
 test('answer keys are spread across positions', () => {

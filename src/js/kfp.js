@@ -207,7 +207,7 @@ class KfpSession {
       el('h2', { class: 'sr-only', id: 'q-title', text: `Case ${s.i + 1} of ${s.ids.length}` }),
       el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
       el('p', { class: 'lead', text: item.lead_in }),
-      checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected.` }),
+      checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected. Keys A to ${item.options[item.options.length - 1].key} work too.` }),
       opts);
     if (checked) {
       const m = marks(item, picks);
@@ -291,8 +291,19 @@ function renderHub(root, bank) {
   const tried = bank.items.filter((it) => h[it.id]);
   const avg = tried.length ? tried.reduce((t, it) => t + h[it.id].last, 0) / tried.length : 0;
   const session = new KfpSession(root, bank);
-  const saved = store.get(SESSION, null);
+  let saved = store.get(SESSION, null);
   const ids = new Set(bank.items.map((i) => i.id));
+  if (saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length) {
+    const kept = saved.ids.filter((id) => ids.has(id));
+    if (!kept.length) {
+      store.remove(SESSION);
+      saved = null;
+    } else if (kept.length !== saved.ids.length) {
+      const keep = (obj) => Object.fromEntries(kept.filter((id) => obj && obj[id] !== undefined).map((id) => [id, obj[id]]));
+      saved = { ...saved, ids: kept, i: Math.min(saved.i || 0, kept.length - 1), picks: keep(saved.picks), checked: keep(saved.checked), recorded: keep(saved.recorded) };
+      store.set(SESSION, saved);
+    }
+  }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => ids.has(id));
   if (saved && !saved.finished && !canResume) store.remove(SESSION);
   const setN = Math.min(SET_SIZE, bank.items.length);

@@ -17,6 +17,8 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Grok: merged main into Google login and fixed review findings: verify Google ID tokens, keep the five-question preview fixed, fail closed on auth errors, and handle www cookies, logout, rate limits and Shadow submit errors. Next: Jay configures Google Cloud OAuth client and Worker secrets.
 - 2026-12-19 Grok: merged main after PR 19 so KFP practice keeps Google sign-in gating. Next: remaining CI on PR 17.
 - 2026-12-19 Grok: finished merging Google login into KFP practice, gated /kfp the same way as full AKT practice, kept Node imports of auth.js safe, and made the tampered session-cookie test flip a real signature bit. Next: remaining CI on PR 17.
-- 2026-12-19 Claude: all 24 StAMPS scenarios live in circuits A, B and C; check.py rules ported to content-check.
+- 2026-12-19 Claude: loaded the full reviewed bank (all 138 AKT, all 36 KFP; new per-item long-key rule, key > 1.10 x longest distractor fails; bank panel evened out akt-der-003 and akt-0051), key hints follow each item's option count, 30+ answers band hint, terms/integrity copy fixes, narrow-phone hub label, HANDOFF tidy. Next: remaining 13 StAMPS scenarios.
 - 2026-12-19 Grok: stopped optional UI nodes rendering as the text "null" on KFP, StAMPS and login by skipping empty children in a shared append helper. Next: ship the fix.
+- 2026-12-19 Grok: merged main into the full bank branch, kept unfinished AKT/KFP sessions when retired ids drop out, and kept hub stats and About labels aligned with the current bank. Next: remaining CI on PR 21.
+- 2026-12-19 Claude: all 24 StAMPS scenarios live in circuits A, B and C; check.py rules ported to content-check.
 - 2026-12-19 Grok: merged main into the full StAMPS branch so circuits A-C keep the shared append helper. Next: remaining CI and review on PR 22.
