@@ -124,11 +124,19 @@ Web Push is out: it needs a sender, and that means a Worker on a schedule, which
   5. Delete the keystore with `if: always()`.
 - Actions are pinned by SHA. Upload to Play is manual at first. Automating it later would need a Play API service account (free) and another ADR.
 
+**Offline sign-in (part of P-A.2).** Today `getAuth()` in `src/js/auth.js` turns a failed `/api/auth/me` into
+`auth.error`, and `practice.js` and `kfp.js` then show the sign-in gate, so cached questions would never load offline.
+Fix: on a successful `/api/auth/me` with a user, store `examlet:v1:signed-in` (a flag and the date, no personal data);
+clear it on logout or a signed-out answer. When `/api/auth/me` fails with a network error and the flag is set, treat the
+user as signed in for practice and KFP from cached content (Shadow submissions still need the network and queue
+nothing). With no flag, offline users get the free five and a "Sign in when you're back online" line. The gate is
+a convenience, not a security boundary (the content is static), so this adds no risk.
+
 **Playwright tests (`tests/e2e/pwa.spec.mjs`):**
 1. The manifest parses. Required fields are present. Every icon URL returns 200 with matching `sizes`. There is a maskable and a monochrome icon.
 2. On `/` and `/akt`, the SW registers and controls the page with **zero** `securitypolicyviolation` events and no console errors (Trusted Types).
-3. Offline: load `/akt`, answer one item, `context.setOffline(true)`, reload. The question renders and progress persists. Offline `/stamps` timer works.
-4. `/api/auth/me` offline returns the visible sign-in fallback, not a cached user. Assert that no Cache Storage entry matches `/api/`.
+3. Offline: sign in (stubbed `/api/auth/me`), load `/akt`, answer one item, `context.setOffline(true)`, reload. The question renders and progress persists. Offline `/stamps` timer works.
+4. Offline with no signed-in flag shows the free five and the sign-in line, not a cached user. Assert that no Cache Storage entry matches `/api/`.
 5. `/sw.js` has `Cache-Control: no-cache`. Its embedded version equals the page `data-version`.
 6. `/.well-known/assetlinks.json` returns JSON with `package_name: com.examlet.app` and fingerprints matching `/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/`.
 7. The install item is hidden when display-mode is standalone (emulated) and visible after a synthetic `beforeinstallprompt`.

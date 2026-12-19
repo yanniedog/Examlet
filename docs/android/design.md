@@ -45,7 +45,7 @@ Interactions (each gesture has a visible tap equivalent):
   Delete beside it. Nothing uploads.
 - **Hand over**: "Hand to examiner" button. The next screen is a privacy curtain: "Examiner: hold to open" (press and
   hold 1 s, so the candidate cannot glance in). Examiner view: script, neutral probes, big timer with
-  Reading/Answer toggle, then score each domain with 1 to 5 bubbles at the bottom; anchors expand under each domain.
+  Reading/Answer toggle, then score each domain on the bank's 0 to 7 scale (eight bubbles, built from `scale.min` to `scale.max` in `content/stamps/scenarios.json`) at the bottom; anchors expand under each domain.
   "Hand back" shows the candidate their scores against the anchors.
 - **Remote examiner**: "Send to examiner" opens the share sheet (Web Share API) with the examiner link; you talk
   over your own call.

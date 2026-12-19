@@ -30,7 +30,8 @@ under the same review as `docs/RULEBOOK.md` and `docs/ROADMAP.md`.
 7. **Reminders without a server:** downloadable `.ics` files with alarms per sitting plus a Google Calendar link; the
    phone's calendar does the reminding. No push, no cron (cost guard).
 8. **Offline:** a service worker caches pages, assets and content JSON, never `/api/*`. Needs one named Trusted Types
-   policy and `worker-src 'self'` (platform.md §4).
+   policy and `worker-src 'self'`, plus an on-device "signed in" flag so the sign-in gate lets cached practice
+   run offline (platform.md §4).
 
 ## Build order
 
