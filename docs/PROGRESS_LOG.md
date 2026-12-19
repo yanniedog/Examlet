@@ -44,3 +44,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.2]: Reject missing source metadata, invalid access dates and non-specific or unsafe URLs across all three banks during build. Next: Continue periodic live link checks.
 - 2026-12-19 Codex [P0.4]: Add 19 reviewed AKT questions in haematology, professional practice, Aboriginal and Torres Strait Islander health, infectious disease and addiction. Next: Keep the growth stack together until the reservation list is in place.
 - 2026-12-19 Codex [P0.4]: Add 18 reviewed AKT questions on renal, gastrointestinal, endocrine, neurological, eye and ear, and older adult care. Next: Continue the reviewed AKT batch.
+- 2026-12-19 Codex [P0.4]: Bring the AKT bank to 193 with 18 reviewed items spanning acute care, musculoskeletal and respiratory presentations, cardiovascular care, child and mental health and women’s health. Next: Reserve 50 new questions before deploying any growth branch.

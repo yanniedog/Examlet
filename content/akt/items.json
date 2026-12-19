@@ -13090,6 +13090,1320 @@
    ],
    "originality": "Original fictional scenario written from public Australian guidance without use of exam materials or recalls.",
    "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Respiratory",
+   "unit_id": "respiratory",
+   "topic_id": "respiratory.chronic-cough",
+   "topic": "Persistent wet cough",
+   "contexts": [],
+   "stem": "A four-year-old girl attends general practice with a daily wet cough for six weeks following a cold. She is thriving and has no fever, choking history, feeding difficulty or previous prolonged cough. Her chest examination is normal and a chest radiograph shows mild perihilar thickening without consolidation.",
+   "lead_in": "What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Bronchial asthma"
+    },
+    {
+     "key": "B",
+     "text": "Protracted bacterial bronchitis"
+    },
+    {
+     "key": "C",
+     "text": "Postviral upper airway irritation"
+    },
+    {
+     "key": "D",
+     "text": "Community-acquired pneumonia"
+    },
+    {
+     "key": "E",
+     "text": "Tic disorder with habitual cough"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Daily wet cough beyond four weeks in an otherwise well child suggests protracted bacterial bronchitis. The Royal Children’s Hospital cough guideline allows minor perihilar changes on the radiograph and recommends an initial two weeks of appropriate antibiotics with review. Persistent symptoms despite four weeks of appropriate treatment or frequent recurrences should prompt investigation for underlying suppurative lung disease rather than repeated short courses of treatment.",
+   "option_notes": {
+    "A": "No variable wheeze or characteristic triggers are described.",
+    "B": "Isolated chronic wet cough in a well child fits this diagnosis.",
+    "C": "An uncomplicated residual cough is more often dry.",
+    "D": "There is no fever, respiratory compromise or focal opacity.",
+    "E": "A tic usually produces a stereotyped dry sound."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Cough",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Cough/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Respiratory",
+   "unit_id": "respiratory",
+   "topic_id": "respiratory.chronic-cough",
+   "topic": "Focal wheeze",
+   "contexts": [],
+   "stem": "A three-year-old boy returns to a country practice after five weeks of cough and intermittent wheeze. His grandmother recalls abrupt coughing during a snack of chopped nuts on the first day. He is comfortable and afebrile. There is persistent right-sided wheeze despite salbutamol. His chest radiograph is normal.",
+   "lead_in": "What is the most likely cause of these symptoms?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Preschool asthma"
+    },
+    {
+     "key": "B",
+     "text": "Protracted bacterial bronchitis"
+    },
+    {
+     "key": "C",
+     "text": "Postinfectious airway reactivity"
+    },
+    {
+     "key": "D",
+     "text": "Retained bronchial foreign body"
+    },
+    {
+     "key": "E",
+     "text": "Recurrent aspiration from dysphagia"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Abrupt onset while eating followed by persistent focal wheeze points to a retained airway foreign body. A nut can obstruct a bronchus without showing up on a plain film. The Royal Children’s Hospital guideline cautions that even normal chest examination and radiography cannot exclude aspiration. This child needs urgent hospital assessment with airway monitoring and specialist review for bronchoscopy despite appearing comfortable at this visit.",
+   "option_notes": {
+    "A": "Persistent focal wheeze is atypical for asthma.",
+    "B": "A discrete choking event suggests mechanical obstruction.",
+    "C": "Symptoms started during eating rather than after an infection.",
+    "D": "Sudden onset with persistent unilateral findings suggests impaction.",
+    "E": "No recurrent feeding difficulty is described."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Foreign body inhalation",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Foreign_bodies_inhaled.aspx",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Emergency medicine and rural procedural practice",
+   "unit_id": "emergency-rural",
+   "topic_id": "emergency-rural.resuscitation",
+   "topic": "Acute unilateral chest pain",
+   "contexts": [],
+   "stem": "A previously healthy 17-year-old boy develops abrupt chest pain and severe breathlessness at rest. In a rural emergency department his pulse is 148/min, blood pressure 76/42 mmHg and oxygen saturation 84% despite oxygen. The left chest is hyperresonant with absent breath sounds. The resuscitation team has arrived.",
+   "lead_in": "Which intervention is the immediate priority?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Left needle thoracocentesis"
+    },
+    {
+     "key": "B",
+     "text": "Portable chest radiography"
+    },
+    {
+     "key": "C",
+     "text": "Intravenous crystalloid bolus"
+    },
+    {
+     "key": "D",
+     "text": "Nebulised bronchodilator therapy"
+    },
+    {
+     "key": "E",
+     "text": "Urgent bedside echocardiography"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Shock with unilateral hyperresonance and absent breath sounds indicates tension pneumothorax. Rising pleural pressure compromises both ventilation and venous return. The Royal Children’s Hospital guideline on primary spontaneous pneumothorax recommends urgent needle thoracocentesis when tension develops. Waiting to estimate the size on a chest film could lead to cardiac arrest. Continue resuscitation and arrange definitive intercostal drainage and appropriate specialist care after immediate emergency decompression.",
+   "option_notes": {
+    "A": "Decompression relieves the pressure obstructing venous return.",
+    "B": "Imaging would delay treatment of clinical tension physiology.",
+    "C": "Fluids cannot remove the intrapleural pressure.",
+    "D": "Unilateral hyperresonance with shock suggests a pleural emergency.",
+    "E": "Cardiac imaging would delay essential decompression."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Primary spontaneous pneumothorax",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Primary_Spontaneous_Pneumothorax/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Emergency medicine and rural procedural practice",
+   "unit_id": "emergency-rural",
+   "topic_id": "emergency-rural.envenomation",
+   "topic": "Regional sweating after a bite",
+   "contexts": [],
+   "stem": "A 15-year-old girl felt a slight prick on her ankle while putting on shoes stored outdoors. At a rural clinic two hours later she has intense pain spreading up the leg. There is a small red patch with conspicuous local sweating. Her respiratory examination, muscle strength and oral secretions are normal.",
+   "lead_in": "Which exposure best explains this pattern?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Honeybee sting"
+    },
+    {
+     "key": "B",
+     "text": "Brown snake bite"
+    },
+    {
+     "key": "C",
+     "text": "Funnel-web spider bite"
+    },
+    {
+     "key": "D",
+     "text": "Bull ant sting"
+    },
+    {
+     "key": "E",
+     "text": "Redback spider bite"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Escalating pain spreading from a subtle bite with sweating confined to the affected area strongly suggests redback envenoming. The Royal Children’s Hospital redback guideline describes this unusual distribution of sweating and prioritises adequate analgesia. Reassess for systemic features and seek toxicology advice if symptoms progress or pain remains severe. A history of putting on outdoor shoes alone cannot identify the species responsible for a bite.",
+   "option_notes": {
+    "A": "A local sting reaction usually causes immediate pain and swelling.",
+    "B": "Brown snake envenoming typically causes little local pain.",
+    "C": "Progressive generalised autonomic and neurological signs would raise concern.",
+    "D": "Local sting pain is usually immediate rather than progressively radiating.",
+    "E": "Delayed severe spreading pain with regional sweating is characteristic."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Spider Bite – Redback Spider",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Spider_Bite_%E2%80%93_Redback_Spider/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Emergency medicine and rural procedural practice",
+   "unit_id": "emergency-rural",
+   "topic_id": "emergency-rural.burns-environmental",
+   "topic": "Observation after submersion",
+   "contexts": [],
+   "stem": "A seven-year-old boy briefly struggled underwater at a supervised swimming lesson. He coughed and was breathless on rescue but recovered quickly. He arrived at a rural hospital an hour later. Now three hours after rescue he is asymptomatic with a normal chest examination and room air oxygen saturation of 99%.",
+   "lead_in": "Under Royal Children’s Hospital guidance, when is discharge first appropriate if he remains well and safety checks are satisfactory?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Three hours after rescue"
+    },
+    {
+     "key": "B",
+     "text": "Four hours after rescue"
+    },
+    {
+     "key": "C",
+     "text": "Eight hours after rescue"
+    },
+    {
+     "key": "D",
+     "text": "Eight hours after arrival"
+    },
+    {
+     "key": "E",
+     "text": "Twelve hours after arrival"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "The observation clock starts at the drowning event, which occurred three hours ago. The Royal Children’s Hospital drowning guideline recommends eight hours of observation from that event before considering discharge, so about five further hours are required here. He should remain asymptomatic with normal respiratory examination and oxygen saturation of at least 95%. Review supervision, water safety and any concerns about the circumstances before discharge.",
+   "option_notes": {
+    "A": "A normal examination now does not complete observation.",
+    "B": "This is shorter than the recommended observation period.",
+    "C": "Count eight hours from the drowning event.",
+    "D": "Arrival is an hour later than the event.",
+    "E": "This exceeds the recommended period for an uncomplicated recovery."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Drowning",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Drowning/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Respiratory",
+   "unit_id": "respiratory",
+   "topic_id": "respiratory.pneumonia",
+   "topic": "Chemical lung injury",
+   "contexts": [],
+   "stem": "A two-year-old boy is brought to a rural emergency department after swallowing kerosene from an unlabelled bottle. He spluttered and coughed immediately. Two hours later he is tachypnoeic with bilateral crackles, oxygen saturation 90% on room air and patchy pulmonary opacities. Oxygen and monitoring have commenced.",
+   "lead_in": "Which diagnosis best accounts for his respiratory deterioration?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Acute viral bronchiolitis"
+    },
+    {
+     "key": "B",
+     "text": "Hydrocarbon pneumonitis"
+    },
+    {
+     "key": "C",
+     "text": "Pneumococcal lobar pneumonia"
+    },
+    {
+     "key": "D",
+     "text": "Cardiogenic pulmonary oedema"
+    },
+    {
+     "key": "E",
+     "text": "Acute allergic bronchospasm"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Coughing during kerosene ingestion followed within hours by hypoxaemia strongly suggests aspiration with chemical pneumonitis. The Royal Children’s Hospital hydrocarbon poisoning guideline warns that respiratory injury may emerge over six hours. Treatment is supportive with respiratory support escalated as needed and toxicology advice. Activated charcoal is contraindicated because of aspiration risk. Early inflammatory changes on imaging do not by themselves justify antibiotics for bacterial infection.",
+   "option_notes": {
+    "A": "The immediate exposure explains the timing better than viral illness.",
+    "B": "Coughing at ingestion followed by hypoxaemia suggests aspiration injury.",
+    "C": "Bacterial consolidation is unlikely to develop in this interval.",
+    "D": "There are no preceding cardiac features to explain the sudden illness.",
+    "E": "The exposure, crackles and opacities favour chemical injury."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Hydrocarbon poisoning",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Hydrocarbon_poisoning/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-07",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Musculoskeletal",
+   "unit_id": "musculoskeletal",
+   "topic_id": "musculoskeletal.paediatric-msk",
+   "topic": "Sudden refusal to use an arm",
+   "contexts": [],
+   "stem": "A two-year-old girl stops using her right arm after her father catches her by the hand as she stumbles. At a general practice she holds the elbow extended and forearm pronated. There is no swelling, deformity, bruising or focal bony tenderness. Attempted supination causes distress. Distal perfusion is normal.",
+   "lead_in": "What is the most appropriate initial intervention by a GP experienced in managing this injury?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Apply an above-elbow backslab"
+    },
+    {
+     "key": "B",
+     "text": "Arrange urgent elbow radiographs"
+    },
+    {
+     "key": "C",
+     "text": "Fit a sling for two days"
+    },
+    {
+     "key": "D",
+     "text": "Perform a pulled elbow reduction"
+    },
+    {
+     "key": "E",
+     "text": "Arrange urgent wrist radiographs"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Traction on the hand followed by refusal to use a pronated forearm without swelling or focal tenderness suggests pulled elbow. The Royal Children’s Hospital guideline recommends prompt reduction on clinical grounds in this typical presentation. Check that the child resumes using the arm after reduction. If reduction fails or examination suggests fracture, reconsider the diagnosis and obtain appropriate imaging rather than repeatedly manipulating the limb.",
+   "option_notes": {
+    "A": "Immobilisation leaves the radial head subluxation untreated.",
+    "B": "Imaging is reserved for atypical features or failed reduction.",
+    "C": "A sling delays restoration of normal movement.",
+    "D": "The mechanism and posture support clinical reduction.",
+    "E": "Nothing localises the pain to the wrist."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Pulled elbow",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Pulled_elbow/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Musculoskeletal",
+   "unit_id": "musculoskeletal",
+   "topic_id": "musculoskeletal.paediatric-msk",
+   "topic": "Acute painful joint",
+   "contexts": [],
+   "stem": "A six-year-old boy presents to a rural hospital with fever and refusal to walk since yesterday. His temperature is 39.1 degrees Celsius. His right knee is hot and swollen with marked pain on small passive movements. Ultrasound shows an effusion. Blood cultures have been collected and intravenous antibiotics started.",
+   "lead_in": "Which additional step is most urgent?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Arrange orthopaedic assessment for joint aspiration"
+    },
+    {
+     "key": "B",
+     "text": "Request magnetic resonance imaging before referral"
+    },
+    {
+     "key": "C",
+     "text": "Arrange outpatient paediatric rheumatology assessment"
+    },
+    {
+     "key": "D",
+     "text": "Repeat ultrasound after a day of antibiotic therapy"
+    },
+    {
+     "key": "E",
+     "text": "Request serum testing for poststreptococcal arthritis"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Fever, an effusion and severe pain with minimal passive movement suggest septic arthritis. The Royal Children’s Hospital bone and joint infection guideline calls for urgent aspiration with possible operative washout. Antibiotics alone do not remove the need for prompt orthopaedic input. Contact the receiving service and arrange urgent transfer if definitive care is unavailable locally, while continuing close clinical observation and treatment for possible sepsis.",
+   "option_notes": {
+    "A": "Suspected septic arthritis needs urgent drainage assessment.",
+    "B": "Imaging should not delay urgent joint assessment.",
+    "C": "Routine inflammatory evaluation risks preventable joint damage.",
+    "D": "Observation delays source control.",
+    "E": "Serology cannot exclude bacterial infection of the joint."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Bone and joint infection",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Bone_and_joint_infection/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r5-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Musculoskeletal",
+   "unit_id": "musculoskeletal",
+   "topic_id": "musculoskeletal.knee",
+   "topic": "Anterior knee pain during growth",
+   "contexts": [],
+   "stem": "A 13-year-old girl attending general practice reports six weeks of anterior knee pain during netball training, especially when jumping or kneeling. There was no injury. She has grown rapidly this year. Examination shows focal tenderness and prominence at the tibial tubercle, full knee movement, no effusion and normal hip movement.",
+   "lead_in": "What is the most likely diagnosis?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Patellofemoral pain syndrome"
+    },
+    {
+     "key": "B",
+     "text": "Osteochondritis dissecans"
+    },
+    {
+     "key": "C",
+     "text": "Acute tibial tubercle avulsion"
+    },
+    {
+     "key": "D",
+     "text": "Sinding-Larsen-Johansson syndrome"
+    },
+    {
+     "key": "E",
+     "text": "Osgood-Schlatter disease"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Tenderness directly over a prominent tibial tubercle in a growing adolescent with activity-related pain supports Osgood-Schlatter disease. The Royal Children’s Hospital orthopaedic guidance identifies this local finding as characteristic. Repeated loading through the patellar tendon irritates its attachment during growth. Pain at the lower pole of the patella would localise the problem elsewhere. Sudden severe pain after jumping with loss of active extension warrants urgent assessment for avulsion.",
+   "option_notes": {
+    "A": "Pain is more commonly around or behind the patella.",
+    "B": "Deep joint pain and mechanical symptoms are more suggestive.",
+    "C": "Avulsion typically follows sudden force with acute pain.",
+    "D": "Tenderness would be at the inferior patellar pole.",
+    "E": "Traction at the growing tibial tubercle fits the focal findings."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Orthopaedics: Osgood-Schlatter disease",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "version": "Online clinical guidance",
+     "url": "https://www.rch.org.au/ortho/for_health_professionals/Osgood-Schlatter_disease/",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Online clinical guidance",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:examiner-r5"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original fictional consultation written for Examlet from the cited guidance.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-01",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Cardiovascular",
+   "unit_id": "cardiovascular",
+   "topic_id": "cardiovascular.chest-pain-acs",
+   "topic": "Chest pain and acute coronary syndromes",
+   "contexts": [],
+   "stem": "A 58-year-old woman presents to a rural emergency department with central chest pressure radiating to her jaw. She has diabetes. Her pulse is 92 beats per minute and blood pressure is 136/82 mmHg. Her first standard ECG is inconclusive and the pain persists despite initial management. Monitoring is in place and troponin is pending.",
+   "lead_in": "Which ECG strategy is most appropriate now?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Repeat standard leads after troponin results"
+    },
+    {
+     "key": "B",
+     "text": "Arrange ambulatory monitoring after discharge"
+    },
+    {
+     "key": "C",
+     "text": "Record exercise ECG after pain settles"
+    },
+    {
+     "key": "D",
+     "text": "Record additional right and posterior leads"
+    },
+    {
+     "key": "E",
+     "text": "Repeat standard leads at morning review"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "Persistent ischaemic symptoms despite an inconclusive tracing warrant additional views now. The Australian acute coronary syndromes guideline recommends further ECGs with right-sided or posterior leads in this setting. Standard views can miss an acute occlusion. Continue monitoring and urgent assessment while obtaining these recordings. A pending troponin should not delay further ECG assessment, and even reassuring additional views would not independently exclude an acute coronary syndrome.",
+   "option_notes": {
+    "A": "Incorrect: waiting risks delaying recognition of occlusion.",
+    "B": "Incorrect: ambulatory monitoring targets intermittent rhythm problems.",
+    "C": "Incorrect: exercise testing is inappropriate during suspected acute ischaemia.",
+    "D": "Correct: extra leads assess areas poorly represented on standard views.",
+    "E": "Incorrect: ongoing symptoms warrant prompt reassessment."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025: initial assessment",
+     "publisher": "Heart Foundation",
+     "url": "https://www.heartfoundation.org.au/for-professionals/acs-guideline?tab=0",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025: initial assessment (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-02",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Cardiovascular",
+   "unit_id": "cardiovascular",
+   "topic_id": "cardiovascular.chest-pain-acs",
+   "topic": "Chest pain and acute coronary syndromes",
+   "contexts": [],
+   "stem": "A 67-year-old man with prior coronary stenting attends general practice with severe chest pressure and sweating at rest. An ambulance is on its way. His respiratory rate is 16 breaths per minute, oxygen saturation is 97% on room air, blood pressure is 142/86 mmHg and his chest is clear.",
+   "lead_in": "Which oxygen prescription is most appropriate while awaiting transfer?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Nasal oxygen at 2 L/min"
+    },
+    {
+     "key": "B",
+     "text": "Room air with pulse oximetry"
+    },
+    {
+     "key": "C",
+     "text": "Simple face mask at 6 L/min"
+    },
+    {
+     "key": "D",
+     "text": "Reservoir mask at 15 L/min"
+    },
+    {
+     "key": "E",
+     "text": "Nasal oxygen titrated to 100%"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Oxygen saturation is normal despite severe pain. The Australian acute coronary syndromes guideline advises that patients with suspected acute coronary syndrome and saturation of 90% or higher do not require supplemental oxygen for this indication. Monitor saturation and reassess if his condition changes. Pain severity does not determine oxygen flow. Continue urgent cardiac assessment and transfer because normal oxygenation does not exclude an acute coronary event.",
+   "option_notes": {
+    "A": "Incorrect: even low flow oxygen is unnecessary here.",
+    "B": "Correct: he is adequately oxygenated and can be reassessed.",
+    "C": "Incorrect: there is no hypoxaemia requiring a mask.",
+    "D": "Incorrect: high concentration oxygen is unwarranted.",
+    "E": "Incorrect: a saturation of 100% is not the treatment goal."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025: early management",
+     "publisher": "Heart Foundation",
+     "url": "https://www.heartfoundation.org.au/for-professionals/acs-guideline?tab=2",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian clinical guideline for diagnosing and managing acute coronary syndromes 2025: early management (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-03",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Cardiovascular",
+   "unit_id": "cardiovascular",
+   "topic_id": "cardiovascular.palpitations-syncope",
+   "topic": "Palpitations and syncope",
+   "contexts": [],
+   "stem": "A 15-year-old boy attends a general practice after collapsing midway through a sprint. He lost consciousness for ten seconds without warning, had two brief limb jerks and was immediately oriented on waking. His uncle died suddenly aged 27 years. The boy has a normal pulse and no cardiac murmur.",
+   "lead_in": "Which cause of the collapse is most concerning given these features?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Vasovagal syncope from exhaustion"
+    },
+    {
+     "key": "B",
+     "text": "Orthostatic hypotension from dehydration"
+    },
+    {
+     "key": "C",
+     "text": "Generalised epileptic seizure"
+    },
+    {
+     "key": "D",
+     "text": "Reflex syncope from anxiety"
+    },
+    {
+     "key": "E",
+     "text": "Exercise-induced cardiac arrhythmia"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "E"
+   ],
+   "explanation": "Sudden collapse during exertion with a family history of early sudden death raises concern for cardiac syncope. The Royal Children’s Hospital guideline highlights these features even if examination is unremarkable. Brief jerks may accompany syncope, and immediate orientation makes a generalised seizure less likely. An arrhythmia needs urgent assessment including an ECG and urgent paediatric or cardiology input. A normal examination between events cannot exclude it.",
+   "option_notes": {
+    "A": "Incorrect: collapse occurred during exertion without prodrome.",
+    "B": "Incorrect: there was no postural trigger.",
+    "C": "Incorrect: immediate recovery argues against a generalised seizure.",
+    "D": "Incorrect: there was no emotional trigger or warning.",
+    "E": "Correct: exertional collapse and early sudden death suggest cardiac risk."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Syncope",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Syncope/",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines: Syncope (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-04",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Paediatrics and child health",
+   "unit_id": "paediatrics",
+   "topic_id": "paediatrics.febrile-seizures",
+   "topic": "Seizures in childhood",
+   "contexts": [],
+   "stem": "A fully immunised 22-month-old girl is observed in a rural emergency department after a single generalised seizure lasting three minutes during a febrile respiratory illness. She was alert within fifteen minutes and is playing normally. Temperature is 38.5 °C. Examination shows rhinorrhoea without meningism, focal signs or features of sepsis.",
+   "lead_in": "Which investigation plan is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Investigate as indicated by the fever assessment"
+    },
+    {
+     "key": "B",
+     "text": "Arrange outpatient electroencephalography"
+    },
+    {
+     "key": "C",
+     "text": "Perform lumbar puncture during observation"
+    },
+    {
+     "key": "D",
+     "text": "Request urgent magnetic resonance brain imaging"
+    },
+    {
+     "key": "E",
+     "text": "Measure serum electrolytes for the seizure"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "A brief generalised event with rapid complete recovery and no recurrence fits a simple febrile seizure in this well child. The Royal Children’s Hospital guideline recommends directing investigation towards the cause of fever. The seizure itself adds no routine testing requirement. Persistent altered consciousness, focal findings or features of serious infection would change the assessment. Explain seizure first aid and when the family should seek emergency care.",
+   "option_notes": {
+    "A": "Correct: the simple febrile seizure adds no testing requirement.",
+    "B": "Incorrect: the uncomplicated event does not suggest epilepsy.",
+    "C": "Incorrect: there are no clinical pointers to meningitis.",
+    "D": "Incorrect: there are no focal or persistent neurological signs.",
+    "E": "Incorrect: there is no history suggesting electrolyte disturbance."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Febrile seizure",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Febrile_seizure/",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines: Febrile seizure (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-05",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Paediatrics and child health",
+   "unit_id": "paediatrics",
+   "topic_id": "paediatrics.growth-nutrition",
+   "topic": "Growth, feeding and nutrition",
+   "contexts": [],
+   "stem": "A 2-year-old boy attends a suburban practice for a growth check. His weight has tracked just below the third centile since infancy. Height and head circumference follow stable centiles. Both parents are small. He eats a varied diet, has normal stools and meets developmental milestones. Examination is normal.",
+   "lead_in": "Which initial approach is most appropriate?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Screen for coeliac disease and iron deficiency"
+    },
+    {
+     "key": "B",
+     "text": "Request thyroid function and growth hormone studies"
+    },
+    {
+     "key": "C",
+     "text": "Review dietary intake and monitor growth"
+    },
+    {
+     "key": "D",
+     "text": "Arrange assessment for intestinal malabsorption"
+    },
+    {
+     "key": "E",
+     "text": "Begin high energy oral supplements"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "His stable trajectory, normal development and reassuring examination matter more than the isolated low centile. The Royal Children’s Hospital guideline supports initial observation without routine tests when there are no clinical pointers to disease. Confirm measurement accuracy, review food intake and continue plotting growth over time. A falling trajectory, new symptoms or developmental concerns would warrant renewed assessment and targeted investigation rather than automatic supplementation.",
+   "option_notes": {
+    "A": "Incorrect: there is no suggestive history or downward trend.",
+    "B": "Incorrect: linear growth is tracking consistently.",
+    "C": "Correct: stable growth and normal development support surveillance.",
+    "D": "Incorrect: there are no stool changes or other suggestive features.",
+    "E": "Incorrect: inadequate energy intake has not been demonstrated."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Clinical Practice Guidelines: Slow weight gain",
+     "publisher": "Royal Children's Hospital Melbourne",
+     "url": "https://www.rch.org.au/clinicalguide/guideline_index/Slow_weight_gain/",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Clinical Practice Guidelines: Slow weight gain (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-06",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Mental health",
+   "unit_id": "mental-health",
+   "topic_id": "mental-health.trauma-ptsd",
+   "topic": "Trauma and stress-related disorders",
+   "contexts": [],
+   "stem": "A 34-year-old woman attends her GP eight months after surviving a bushfire. She has diagnosed post-traumatic stress disorder with recurrent nightmares, avoidance of driving and persistent hypervigilance. She has stable housing and no immediate safety concerns. She wants structured psychological treatment and is willing to work with traumatic memories.",
+   "lead_in": "Which psychological intervention is most appropriate for her core symptoms?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Supportive counselling about daily stress"
+    },
+    {
+     "key": "B",
+     "text": "Trauma-focused cognitive behavioural therapy"
+    },
+    {
+     "key": "C",
+     "text": "Sleep restriction therapy for nightmares"
+    },
+    {
+     "key": "D",
+     "text": "Single session critical incident debriefing"
+    },
+    {
+     "key": "E",
+     "text": "Relaxation training for physical tension"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "B"
+   ],
+   "explanation": "Persistent symptoms months after trauma call for treatment of established PTSD. Phoenix Australia recommends trauma-focused psychological therapies for adults, including trauma-focused cognitive behavioural therapy. Working with memories and avoidance in a structured way addresses the disorder beyond sleep or tension symptoms. Discuss preferences and access to a trained therapist. Psychological debriefing immediately after an event is a different intervention and is not recommended as routine care.",
+   "option_notes": {
+    "A": "Incorrect: support may assist functioning but is less targeted.",
+    "B": "Correct: this directly addresses traumatic memories and avoidance.",
+    "C": "Incorrect: sleep treatment misses broader PTSD symptoms.",
+    "D": "Incorrect: routine psychological debriefing is discouraged.",
+    "E": "Incorrect: relaxation can help arousal but is less comprehensive."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian PTSD guidelines: plain language statement",
+     "publisher": "Phoenix Australia",
+     "url": "https://training.phoenixaustralia.org/wp-content/uploads/2022/07/2.-Plain-Language-Statement.pdf#page=1",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian PTSD guidelines: plain language statement (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-07",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Mental health",
+   "unit_id": "mental-health",
+   "topic_id": "mental-health.adhd-neurodevelopmental",
+   "topic": "ADHD and neurodevelopmental conditions in adults",
+   "contexts": [],
+   "stem": "A 30-year-old woman with attention deficit hyperactivity disorder attends her GP before starting stimulant treatment with her psychiatrist. Her height and weight have been recorded. She has no exertional symptoms or family history of early sudden death. Heart sounds are normal. The psychiatrist requests routine baseline cardiovascular measurements.",
+   "lead_in": "Which measurements should the GP provide?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Resting ECG intervals and rhythm"
+    },
+    {
+     "key": "B",
+     "text": "Exercise heart rate and recovery time"
+    },
+    {
+     "key": "C",
+     "text": "Ambulatory rhythm and ectopic burden"
+    },
+    {
+     "key": "D",
+     "text": "Resting pulse and blood pressure"
+    },
+    {
+     "key": "E",
+     "text": "Ejection fraction and chamber dimensions"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "D"
+   ],
+   "explanation": "The absence of cardiac red flags does not remove the need for baseline vital signs. The Australian ADHD guideline includes heart rate and blood pressure in the cardiovascular assessment before medication. Use a cuff appropriate to the patient and measure blood pressure after a period of rest. Record these alongside height and weight so changes can be assessed during treatment. Further cardiac investigations would depend on specific clinical concerns.",
+   "option_notes": {
+    "A": "Incorrect: ECG data do not replace routine vital signs.",
+    "B": "Incorrect: there is no indication for exercise testing.",
+    "C": "Incorrect: there are no episodic symptoms suggesting arrhythmia.",
+    "D": "Correct: both are recommended baseline measurements.",
+    "E": "Incorrect: structural imaging is not routine in this setting."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian evidence-based clinical practice guideline for ADHD, recommendation 5.1.2",
+     "publisher": "AADPA",
+     "url": "https://adhdguideline.aadpa.com.au/wp-content/uploads/2024/02/ADHD-Clinical-Practice-Guideline-updated.pdf#page=25",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian evidence-based clinical practice guideline for ADHD, recommendation 5.1.2 (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-08",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Women's health and obstetrics",
+   "unit_id": "womens-health",
+   "topic_id": "womens-health.early-pregnancy",
+   "topic": "Early pregnancy complications",
+   "contexts": [],
+   "stem": "A 27-year-old woman attends an early pregnancy clinic with light spotting and uncertain dates. Her pregnancy test is positive and serum hCG is 480 IU/L. She is pain free, with normal observations and a soft abdomen. Transvaginal ultrasound shows an empty uterus, no adnexal mass and no free fluid.",
+   "lead_in": "Which classification best describes her pregnancy at this visit?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Completed spontaneous miscarriage"
+    },
+    {
+     "key": "B",
+     "text": "Confirmed tubal pregnancy"
+    },
+    {
+     "key": "C",
+     "text": "Pregnancy of unknown location"
+    },
+    {
+     "key": "D",
+     "text": "Viable intrauterine pregnancy"
+    },
+    {
+     "key": "E",
+     "text": "Incomplete spontaneous miscarriage"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "C"
+   ],
+   "explanation": "The positive test establishes pregnancy hormone production but the scan has not located the pregnancy. Australian Pregnancy, Birth and Baby guidance describes this as pregnancy of unknown location. A very early intrauterine pregnancy, pregnancy loss and ectopic pregnancy remain possible. Arrange serial serum hCG, typically starting with a repeat in about 48 hours, and further imaging as indicated. Advise urgent assessment for pain, faintness or heavy bleeding.",
+   "option_notes": {
+    "A": "Incorrect: a prior intrauterine pregnancy was not confirmed.",
+    "B": "Incorrect: no tubal gestation is demonstrated.",
+    "C": "Correct: the test is positive but imaging has not located the pregnancy.",
+    "D": "Incorrect: neither location nor viability is established.",
+    "E": "Incorrect: there is no evidence of retained pregnancy tissue."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Pregnancy, Birth and Baby: Types of miscarriage",
+     "publisher": "Healthdirect Australia",
+     "url": "https://www.pregnancybirthbaby.org.au/pregnancy-and-infant-loss/pregnancy-loss-and-miscarriage/types-of-miscarriage",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Pregnancy, Birth and Baby: Types of miscarriage (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
+  },
+  {
+   "id": "akt-r6-09",
+   "exam": "racgp-akt",
+   "format": "sba",
+   "unit": "Women's health and obstetrics",
+   "unit_id": "womens-health",
+   "topic_id": "womens-health.pelvic-pain",
+   "topic": "Pelvic pain and endometriosis",
+   "contexts": [],
+   "stem": "A 24-year-old woman attends general practice with mild bilateral pelvic pain and new vaginal discharge. Examination shows cervical motion tenderness without guarding. She is afebrile, tolerates oral medicines and has a negative pregnancy test. You provisionally diagnose mild pelvic inflammatory disease. Swabs have been collected and follow-up is reliable.",
+   "lead_in": "When should antimicrobial treatment begin?",
+   "options": [
+    {
+     "key": "A",
+     "text": "At this consultation"
+    },
+    {
+     "key": "B",
+     "text": "After pelvic ultrasound"
+    },
+    {
+     "key": "C",
+     "text": "Once swab results return"
+    },
+    {
+     "key": "D",
+     "text": "At review in two days"
+    },
+    {
+     "key": "E",
+     "text": "After partner testing"
+    }
+   ],
+   "select_count": 1,
+   "answer": [
+    "A"
+   ],
+   "explanation": "Cervical motion tenderness and pelvic pain support the provisional diagnosis despite the absence of fever. The Australian STI Management Guidelines advise starting empirical antibiotics as soon as pelvic inflammatory disease is suspected. Do not delay treatment for laboratory confirmation. Arrange early follow-up to check clinical response, review test results and address partner management. Escalate promptly if symptoms worsen or she becomes unable to tolerate oral treatment.",
+   "option_notes": {
+    "A": "Correct: a provisional clinical diagnosis warrants immediate therapy.",
+    "B": "Incorrect: imaging is not a prerequisite here.",
+    "C": "Incorrect: testing guides subsequent care but should not delay treatment.",
+    "D": "Incorrect: early review assesses treatment response.",
+    "E": "Incorrect: partner assessment can proceed separately."
+   },
+   "difficulty": "moderate",
+   "cognitive_level": "application",
+   "sources": [
+    {
+     "title": "Australian STI Management Guidelines: Pelvic inflammatory diseases",
+     "publisher": "ASHM",
+     "url": "https://sti.guidelines.org.au/syndromes/pelvic-inflammatory-diseases-pid/",
+     "version": "Online edition, 2026-12-19",
+     "accessed": "2026-12-19"
+    }
+   ],
+   "guideline_version": "Australian STI Management Guidelines: Pelvic inflammatory diseases (accessed 2026-12-19)",
+   "review_by": "2027-06-18",
+   "written": "2026-12-19",
+   "authors": [
+    "codex:ai-gp-examiner"
+   ],
+   "reviewers": [
+    "2026-12-19:AI:panel:clinical-1",
+    "2026-12-19:AI:panel:clinical-2",
+    "2026-12-19:AI:panel:psychometrics",
+    "2026-12-19:AI:panel:integrity",
+    "2026-12-19:AI:panel:clinical-audit",
+    "2026-12-19:AI:panel:psychometric-audit"
+   ],
+   "originality": "Original vignette based on public Australian guidance. No exam material or recalls used.",
+   "status": "reviewed"
   }
  ]
 }

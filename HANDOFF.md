@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Check the question-first home page in PR #28 (P0.13) and launch prerequisites (P0.12). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/akt-clinical`. Add 18 reviewed AKT questions on renal, gastrointestinal, endocrine, neurological, eye and ear, and older adult care. Continue the reviewed AKT batch. Open for review. No merge or deployment. |
+| **Updated** | 19 Dec 2026, Codex. Latest review branch `codex/akt-general`. Bring the AKT bank to 193 with 18 reviewed items spanning acute care, musculoskeletal and respiratory presentations, cardiovascular care, child and mental health and women’s health. Reserve 50 new questions before deploying any growth branch. Open for review. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/akt-general` (P0.4). Bring the AKT bank to 193 with 18 reviewed items spanning acute care, musculoskeletal and respiratory presentations, cardiovascular care, child and mental health and women’s health.
 
 - `codex/akt-clinical` (P0.4). Add 18 reviewed AKT questions on renal, gastrointestinal, endocrine, neurological, eye and ear, and older adult care.
 
