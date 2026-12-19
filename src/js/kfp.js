@@ -1,0 +1,343 @@
+// KFP practice: select-n key feature cases with instant feedback after each case.
+// Progress stays on this device (localStorage), like the AKT.
+import { citation, reportDialog } from './item.js';
+import { getAuth, renderAuthGate } from './auth.js';
+import { $, el, clear, store, getData, shuffle, setWidth } from './core.js';
+
+export const SET_SIZE = 8;
+const WORDS = { 1: 'one', 2: 'two', 3: 'three', 4: 'four' };
+const SESSION = 'session:kfp';
+const HISTORY = 'kfp-history';
+
+/** Select-n score: correct picks / select_count, and 0 if more were picked than asked. */
+export function scoreKfp(item, picks) {
+  const chosen = new Set(picks || []);
+  if (chosen.size > item.select_count) return 0;
+  let right = 0;
+  for (const k of chosen) if (item.answer.includes(k)) right += 1;
+  return right / item.select_count;
+}
+
+/** Pick n cases: ones not yet tried first, then the lowest last scores. */
+export function pickKfp(items, n, history = {}) {
+  const rank = (it) => (history[it.id] ? history[it.id].last : -1);
+  return shuffle(items.slice()).sort((a, b) => rank(a) - rank(b)).slice(0, n);
+}
+
+function mergeHistory(base, extra) {
+  const out = { ...(base || {}) };
+  for (const [id, rec] of Object.entries(extra || {})) {
+    const cur = out[id];
+    if (!cur) { out[id] = rec; continue; }
+    out[id] = {
+      seen: Math.max(cur.seen || 0, rec.seen || 0),
+      last: (rec.at || 0) >= (cur.at || 0) ? rec.last : cur.last,
+      best: Math.max(cur.best || 0, rec.best || 0),
+      at: Math.max(cur.at || 0, rec.at || 0),
+    };
+  }
+  return out;
+}
+
+function record(item, score) {
+  const latest = store.get(HISTORY, {});
+  const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
+  r.seen += 1;
+  r.last = score;
+  r.best = Math.max(r.best || 0, score);
+  r.at = Date.now();
+  latest[item.id] = r;
+  return store.set(HISTORY, mergeHistory(store.get(HISTORY, {}), latest));
+}
+
+const pct = (x) => `${Math.round(100 * x)}%`;
+const marks = (item, picks) => Math.round(scoreKfp(item, picks) * item.select_count);
+const pillClass = (m, n) => (m === n ? 'pill-good' : m > 0 ? 'pill-warn' : 'pill-bad');
+
+class KfpSession {
+  constructor(root, bank) {
+    this.root = root;
+    this.bank = bank;
+    this.byId = Object.fromEntries(bank.items.map((it) => [it.id, it]));
+    this.state = null;
+    this.storageFailed = false;
+  }
+
+  start(resume, n = SET_SIZE) {
+    const saved = store.get(SESSION, null);
+    if (resume && saved && !saved.finished) {
+      this.state = saved;
+      this.state.recorded = this.state.recorded || {};
+      for (const id of this.state.ids) {
+        if (this.state.checked[id] && !this.state.recorded[id]) {
+          const item = this.byId[id];
+          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []))) this.storageFailed = true;
+          this.state.recorded[id] = true;
+        }
+      }
+    } else {
+      const ids = pickKfp(this.bank.items, Math.min(n, this.bank.items.length), store.get(HISTORY, {})).map((i) => i.id);
+      this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
+    }
+    this.save({ replace: true });
+    document.addEventListener('keydown', this.onKey);
+    this.render();
+    this.focusStem();
+  }
+
+  save({ replace = false } = {}) {
+    const latest = store.get(SESSION, null);
+    if (!replace && latest && this.state && latest.started !== this.state.started) return;
+    if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
+      const picks = {};
+      const checked = {};
+      const recorded = {};
+      for (const id of this.state.ids) {
+        const latestChecked = !!(latest.checked && latest.checked[id]);
+        const localChecked = !!(this.state.checked && this.state.checked[id]);
+        if (latestChecked) {
+          checked[id] = true;
+          recorded[id] = !!(latest.recorded && latest.recorded[id]) || !!(this.state.recorded && this.state.recorded[id]);
+          picks[id] = (latest.picks && latest.picks[id]) || (this.state.picks && this.state.picks[id]) || [];
+        } else if (localChecked) {
+          checked[id] = true;
+          recorded[id] = !!(this.state.recorded && this.state.recorded[id]);
+          picks[id] = (this.state.picks && this.state.picks[id]) || [];
+        } else if (this.state.picks && this.state.picks[id]) {
+          picks[id] = this.state.picks[id];
+        } else if (latest.picks && latest.picks[id]) {
+          picks[id] = latest.picks[id];
+        }
+      }
+      this.state.picks = picks;
+      this.state.checked = checked;
+      this.state.recorded = recorded;
+      if (latest.finished) this.state.finished = true;
+    }
+    if (!store.set(SESSION, this.state)) this.storageFailed = true;
+  }
+  current() { return this.byId[this.state.ids[this.state.i]]; }
+  focusStem() { $('[data-stem]', this.root)?.focus(); }
+
+  onKey = (e) => {
+    if (!this.state || this.state.finished || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target.closest('input, textarea, select, dialog')) return;
+    const item = this.current();
+    const k = e.key.toUpperCase();
+    if (item.options.some((o) => o.key === k)) this.toggle(k);
+    else if (e.key === 'ArrowRight' && this.state.checked[item.id]) this.go(this.state.i + 1);
+    else if (e.key === 'ArrowLeft') this.go(this.state.i - 1);
+  };
+
+  toggle(key) {
+    const item = this.current();
+    if (this.state.checked[item.id]) return;
+    const picks = this.state.picks[item.id] || [];
+    if (picks.includes(key)) this.state.picks[item.id] = picks.filter((k) => k !== key);
+    else if (picks.length < item.select_count) this.state.picks[item.id] = [...picks, key];
+    else { this.render(`You have chosen ${WORDS[item.select_count]}. Unselect one to change your answer.`); return; }
+    this.save();
+    this.render();
+    $(`[data-key="${key}"]`, this.root)?.focus();
+  }
+
+  check() {
+    this.save();
+    const item = this.current();
+    const picks = this.state.picks[item.id] || [];
+    if (!picks.length || this.state.checked[item.id]) { this.render(); return; }
+    this.state.checked[item.id] = true;
+    this.state.recorded = this.state.recorded || {};
+    this.save();
+    if (!this.state.recorded[item.id]) {
+      if (!record(item, scoreKfp(item, picks))) this.storageFailed = true;
+      this.state.recorded[item.id] = true;
+      this.save();
+    }
+    this.render();
+    $('[data-explain]', this.root)?.focus();
+  }
+
+  go(i) {
+    if (i < 0 || i >= this.state.ids.length) return;
+    this.state.i = i;
+    this.save();
+    this.render();
+    this.focusStem();
+  }
+
+  finish() {
+    this.save();
+    if (this.state.finished) {
+      document.removeEventListener('keydown', this.onKey);
+      this.renderResults();
+      return;
+    }
+    this.state.finished = true;
+    this.save();
+    document.removeEventListener('keydown', this.onKey);
+    if (store.get('kfp-sets-completed-at', null) !== this.state.started) {
+      store.set('kfp-sets-completed', store.get('kfp-sets-completed', 0) + 1);
+      store.set('kfp-sets-completed-at', this.state.started);
+    }
+    this.renderResults();
+  }
+
+  renderQuestion(note) {
+    const item = this.current();
+    const s = this.state;
+    const n = item.select_count;
+    const picks = s.picks[item.id] || [];
+    const checked = !!s.checked[item.id];
+    const opts = el('ol', { class: 'options', 'aria-label': 'Options' }, item.options.map((o) => {
+      const chosen = picks.includes(o.key);
+      const right = item.answer.includes(o.key);
+      const cls = ['option'];
+      if (checked && chosen) cls.push(right ? 'is-correct' : 'is-wrong');
+      if (checked && !chosen && right) cls.push('is-missed');
+      const tag = checked && (chosen || right)
+        ? el('span', { class: 'sr-only', text: chosen ? (right ? ' (your choice, correct)' : ' (your choice, incorrect)') : ' (correct, not chosen)' })
+        : null;
+      return el('li', {}, el('button', {
+        class: cls.join(' '), type: 'button', 'aria-pressed': String(chosen), 'data-key': o.key,
+        disabled: checked || false, onclick: () => this.toggle(o.key),
+      }, el('span', { class: 'key', 'aria-hidden': 'true', text: o.key }), el('span', { text: o.text }), tag));
+    }));
+    const q = el('section', { class: 'question', 'aria-labelledby': 'q-title' },
+      el('h2', { class: 'sr-only', id: 'q-title', text: `Case ${s.i + 1} of ${s.ids.length}` }),
+      el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
+      el('p', { class: 'lead', text: item.lead_in }),
+      checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected.` }),
+      opts);
+    if (checked) {
+      const m = marks(item, picks);
+      q.append(el('div', { class: 'explain', tabindex: '-1', 'data-explain': '' },
+        el('p', {}, el('span', { class: `pill ${pillClass(m, n)}`, text: `${m} of ${n} correct` }), ' ',
+          el('span', { class: 'muted', text: `${item.unit} · ${item.topic}` })),
+        el('p', {}, el('strong', { text: 'Answer: ' }), item.answer.join(', ')),
+        el('p', { text: item.explanation }),
+        el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'Why each option' }),
+          el('ul', { class: 'option-notes small' }, item.options.map((o) =>
+            el('li', {}, el('strong', { text: `${o.key}. ${o.text}: ` }), item.option_notes[o.key])))),
+        citation(item, () => reportDialog(item))));
+    }
+    return q;
+  }
+
+  render(note) {
+    const s = this.state;
+    const root = clear(this.root);
+    const item = this.current();
+    const checked = !!s.checked[item.id];
+    const done = s.ids.filter((id) => s.checked[id]).length;
+    const bar = el('span');
+    setWidth(bar, (100 * done) / s.ids.length);
+    const last = s.i === s.ids.length - 1;
+    const primary = checked
+      ? el('button', { class: 'btn', type: 'button', text: last ? 'See results' : 'Next case', onclick: () => (last ? this.finish() : this.go(s.i + 1)) })
+      : el('button', { class: 'btn', type: 'button', text: 'Check answer', disabled: !(s.picks[item.id] || []).length, onclick: () => this.check() });
+    root.append(
+      el('div', { class: 'app-bar' },
+        el('div', {}, el('p', { class: 'phase', text: 'KFP practice' }),
+          el('p', { class: 'muted', text: `Case ${s.i + 1} of ${s.ids.length}` }))),
+      this.storageFailed ? el('p', { class: 'status status-bad', role: 'status', text: 'Progress cannot be saved on this device. You can keep practising, but a reload will lose this set.' }) : null,
+      el('div', { class: 'progress', 'aria-hidden': 'true' }, bar),
+      this.renderQuestion(note),
+      el('div', { class: 'toolbar' },
+        el('button', { class: 'btn btn-ghost', type: 'button', text: 'Previous', disabled: s.i === 0, onclick: () => this.go(s.i - 1) }),
+        primary));
+  }
+
+  renderResults() {
+    const s = this.state;
+    const root = clear(this.root);
+    let got = 0;
+    let total = 0;
+    let full = 0;
+    for (const id of s.ids) {
+      const it = this.byId[id];
+      const m = marks(it, s.picks[id]);
+      got += m;
+      total += it.select_count;
+      if (m === it.select_count) full += 1;
+    }
+    root.append(el('h2', { tabindex: '-1', text: 'KFP practice: results' }),
+      el('div', { class: 'grid' },
+        el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }), el('p', { class: 'score-ring', text: pct(total ? got / total : 0) }),
+          el('p', { class: 'muted', text: `${got} of ${total} marks · ${full} of ${s.ids.length} cases fully correct` }))));
+    const review = el('section', { class: 'section' }, el('h3', { text: 'Review' }));
+    s.ids.forEach((id, n) => {
+      const it = this.byId[id];
+      const picks = s.picks[id] || [];
+      const m = marks(it, picks);
+      review.append(el('details', { class: 'card' },
+        el('summary', {}, `${n + 1}. `, el('span', { class: `pill ${pillClass(m, it.select_count)}`, text: `${m} of ${it.select_count}` }), ` ${it.topic}`),
+        el('p', { text: it.stem }), el('p', { class: 'lead', text: it.lead_in }),
+        el('ul', {}, it.options.map((o) => el('li', {
+          text: `${o.key}. ${o.text}${it.answer.includes(o.key) ? '  (answer)' : ''}${picks.includes(o.key) && !it.answer.includes(o.key) ? '  (your choice)' : ''}`,
+        }))),
+        el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
+    });
+    root.append(review, el('div', { class: 'row' },
+      el('button', { class: 'btn', type: 'button', text: 'Another set', onclick: () => this.start(false) }),
+      el('a', { class: 'btn btn-ghost', href: '/akt', text: 'Back to AKT' })));
+    const h = $('h2', root);
+    h.focus();
+  }
+}
+
+function renderHub(root, bank) {
+  const h = store.get(HISTORY, {});
+  const tried = bank.items.filter((it) => h[it.id]);
+  const avg = tried.length ? tried.reduce((t, it) => t + h[it.id].last, 0) / tried.length : 0;
+  const session = new KfpSession(root, bank);
+  const saved = store.get(SESSION, null);
+  const ids = new Set(bank.items.map((i) => i.id));
+  const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => ids.has(id));
+  if (saved && !saved.finished && !canResume) store.remove(SESSION);
+  const setN = Math.min(SET_SIZE, bank.items.length);
+  const startCard = canResume
+    ? el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Unfinished set' }),
+      el('p', { class: 'stat', text: `${saved.ids.filter((id) => saved.checked?.[id]).length} of ${saved.ids.length}` }),
+      el('p', { class: 'muted', text: 'cases checked so far' }),
+      el('div', { class: 'row' },
+        el('button', { class: 'btn btn-sm', type: 'button', text: 'Resume', onclick: () => session.start(true) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Start again', onclick: () => session.start(false) })))
+    : el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Practice set' }),
+      el('p', { class: 'stat', text: `${setN} cases` }),
+      el('p', { class: 'muted', text: 'New cases first, then the ones you scored lowest on.' }),
+      el('div', { class: 'row' },
+        el('button', { class: 'btn btn-sm', type: 'button', text: `Start ${setN} cases`, onclick: () => session.start(false) }),
+        el('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: `All ${bank.items.length}`, onclick: () => session.start(false, bank.items.length) })));
+  clear(root).append(el('div', { class: 'grid' },
+    el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Cases tried on this device' }),
+      el('p', { class: 'stat', text: `${tried.length} of ${bank.items.length}` }),
+      el('p', { class: 'muted', text: tried.length ? `Average score ${pct(avg)} on your latest attempts` : 'Your scores stay on this device.' })),
+    startCard));
+}
+
+async function mount(root) {
+  try {
+    const auth = await getAuth();
+    if (auth.error || (auth.enabled && !auth.user)) {
+      renderAuthGate(root, {
+        title: auth.error ? 'Could not check sign-in' : 'Sign in with Google to practise',
+        description: auth.error
+          ? 'Sign-in could not be checked just now. Full practice stays closed until the check succeeds. You can still try five questions on the home page.'
+          : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, KFP cases, timed simulations and your daily plan. Free during alpha.',
+        next: '/kfp',
+      });
+      return;
+    }
+    const bank = await getData('kfp-items');
+    renderHub(root, bank);
+  } catch {
+    clear(root).append(
+      el('p', { class: 'status status-bad', role: 'status', text: 'Could not load cases.' }),
+      el('button', { class: 'btn', type: 'button', text: 'Try again', onclick: () => { clear(root).append(el('p', { class: 'muted', text: 'Loading cases…' })); mount(root); } }),
+    );
+  }
+}
+
+const root = typeof document !== 'undefined' ? document.querySelector('[data-kfp]') : null;
+if (root) mount(root);

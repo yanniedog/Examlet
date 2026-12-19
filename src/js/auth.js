@@ -191,8 +191,9 @@ function refreshAuthUi() {
   }).catch(() => {});
 }
 
-window.addEventListener('focus', refreshAuthUi);
-window.addEventListener('storage', (e) => { if (e.key === 'examlet:v1:auth-ping') refreshAuthUi(); });
-
-hydrateHeader().catch(() => { /* header degrades gracefully */ });
-hydrateLoginPage().catch(() => { /* login box degrades gracefully */ });
+if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+  window.addEventListener('focus', refreshAuthUi);
+  window.addEventListener('storage', (e) => { if (e.key === 'examlet:v1:auth-ping') refreshAuthUi(); });
+  hydrateHeader().catch(() => { /* header degrades gracefully */ });
+  hydrateLoginPage().catch(() => { /* login box degrades gracefully */ });
+}

@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContent, validateItems } from '../../scripts/content-check.mjs';
+import { validateContent, validateItems, validateKfp } from '../../scripts/content-check.mjs';
 import { readJSON, standards } from '../helpers.mjs';
 
 const content = {
-  site: readJSON('content/site.json'), items: readJSON('content/akt/items.json'), units: readJSON('content/akt/units.json'),
+  site: readJSON('content/site.json'), items: readJSON('content/akt/items.json'), kfp: readJSON('content/kfp/items.json'), units: readJSON('content/akt/units.json'),
   stamps: readJSON('content/stamps/scenarios.json'), labs: readJSON('content/akt/lab-values.json'), errata: readJSON('content/errata.json'),
 };
 
@@ -22,6 +22,39 @@ test('validator catches broken items', () => {
   ];
   const problems = validateItems({ ...content.items, items: bad }, content.units);
   for (const id of ['akt-9999', 'akt-9998', 'akt-9997', 'akt-9996']) assert.ok(problems.some((p) => p.includes(id)), `${id} should fail`);
+});
+
+test('KFP validator catches broken items', () => {
+  const good = content.kfp.items[0];
+  const bad = [
+    { ...good, id: 'kfp-xx-901', status: 'draft' },
+    { ...good, id: 'kfp-xx-902', reviewers: [] },
+    { ...good, id: 'kfp-xx-903', answer: good.answer.slice(1) },
+    { ...good, id: 'kfp-xx-904', answer: [...good.answer.slice(1), 'Z'] },
+    { ...good, id: 'kfp-xx-905', options: good.options.slice(0, 5) },
+    { ...good, id: 'kfp-xx-906', lead_in: 'Select the most appropriate actions.' },
+    { ...good, id: 'kfp-xx-907', option_notes: {} },
+    { ...good, id: 'kfp-xx-908', sources: [] },
+    { ...good, id: 'kfp-xx-909', exam: 'racgp-akt', format: 'sba' },
+    { ...good, id: 'kfp-xx-910', options: good.options.map((o, i) => (i === 0 ? { ...o, text: 'None of the above' } : o)) },
+  ];
+  const problems = validateKfp({ ...content.kfp, items: bad }, content.units);
+  for (const it of bad) assert.ok(problems.some((p) => p.startsWith(`kfp ${it.id}:`)), `${it.id} should fail`);
+  assert.ok(validateKfp({ ...content.kfp, items: [good, { ...good }] }, content.units).some((p) => p.includes('duplicate id')));
+});
+
+test('KFP bank: reviewed select-n cases with answers spread across positions', () => {
+  const items = content.kfp.items;
+  assert.ok(items.length >= 20, `only ${items.length} KFP items`);
+  assert.ok(items.every((it) => it.status === 'reviewed' && it.reviewers.length > 0));
+  const hae = items.find((it) => it.id === 'kfp-hae-001');
+  assert.ok(hae, 'kfp-hae-001 must ship');
+  assert.match(hae.topic, /\bwoman\b/i);
+  assert.match(hae.stem, /\bwoman\b/i);
+  const counts = {};
+  let total = 0;
+  for (const it of items) for (const k of it.answer) { counts[k] = (counts[k] || 0) + 1; total += 1; }
+  for (const [k, n] of Object.entries(counts)) assert.ok(n / total <= 0.35, `KFP key ${k} used ${n} of ${total} times`);
 });
 
 test('long-key cue: the key is rarely the clear longest option', () => {

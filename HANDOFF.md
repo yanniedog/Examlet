@@ -187,6 +187,9 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 - [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
 - [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep the bank's own ids),
       then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
+- [x] KFP practice at `/kfp` (linked from `/akt`): the 24 reviewed select-n cases in `content/kfp/items.json` (bank ids,
+      validated in `scripts/content-check.mjs`), select up to N, check, answer and explanation, progress in localStorage.
+- [ ] Add the 12 newer reviewed KFP cases now in the bank (`kfp-wom-001` ... `kfp-eme-101`).
 - [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
 - [ ] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C).
 - [ ] Email delivery for founding confirmations (free tier only, after first users).

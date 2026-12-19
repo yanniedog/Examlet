@@ -306,7 +306,8 @@ test('tampered/expired session cookie is rejected and logout enforces origin + J
   const env = makeEnv();
   const nowSec = Math.floor(Date.now() / 1000);
   const valid = await signToken({ v: 1, sub: 's1', email: 'a@b.co', name: 'A', iat: nowSec, exp: nowSec + 60 }, SESSION_SECRET);
-  const tampered = `${valid.slice(0, -1)}${valid.endsWith('a') ? 'b' : 'a'}`;
+  const sigAt = valid.lastIndexOf('.') + 1;
+  const tampered = `${valid.slice(0, sigAt)}${valid[sigAt] === 'A' ? 'B' : 'A'}${valid.slice(sigAt + 1)}`;
   const expired = await signToken({ v: 1, sub: 's1', email: 'a@b.co', name: 'A', iat: nowSec - 120, exp: nowSec - 10 }, SESSION_SECRET);
 
   for (const tok of [tampered, expired]) {

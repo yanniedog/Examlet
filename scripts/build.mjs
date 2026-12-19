@@ -15,13 +15,14 @@ const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 
 const site = readJSON('content/site.json');
 const items = readJSON('content/akt/items.json');
+const kfp = readJSON('content/kfp/items.json');
 const units = readJSON('content/akt/units.json');
 const stamps = readJSON('content/stamps/scenarios.json');
 const labs = readJSON('content/akt/lab-values.json');
 const errata = readJSON('content/errata.json');
 const guards = readJSON('content/legal/guards.json');
 
-const problems = validateContent({ site, items, units, stamps, labs, errata });
+const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
 if (problems.length) {
   console.error('Content validation failed:\n- ' + problems.join('\n- '));
   process.exit(1);
@@ -51,6 +52,7 @@ const publicSite = {
 const data = {
   'site.json': publicSite,
   'akt-items.json': items,
+  'kfp-items.json': kfp,
   'akt-units.json': units,
   'stamps.json': stamps,
   'lab-values.json': labs,
@@ -192,6 +194,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
     .replaceAll('{{coverage}}', coverage)
     .replaceAll('{{errata_list}}', errataList)
     .replaceAll('{{item_count}}', String(items.items.length))
+    .replaceAll('{{kfp_count}}', String(kfp.items.length))
     .replaceAll('{{scenario_count}}', String(stamps.scenarios.length))
     .replaceAll('{{pledge}}', site.pledge_url ? `<a class="btn btn-ghost" data-intent="support" href="${esc(site.pledge_url)}" rel="noopener">Support Examlet</a>` : '');
   if (meta.markdown) body = `<article class="prose narrow">${md(fill(read(meta.markdown)))}</article>`;
@@ -207,4 +210,4 @@ ${sitemap.sort().map((p) => `  <url><loc>${site.origin}${p}</loc></url>`).join('
 `);
 writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: ${site.origin}/sitemap.xml\n`);
 copyFileSync(join(ROOT, 'src/_headers'), join(DIST, '_headers'));
-console.log(`Built ${sitemap.length} indexable pages, ${items.items.length} AKT items, ${stamps.scenarios.length} StAMPS scenarios -> dist/`);
+console.log(`Built ${sitemap.length} indexable pages, ${items.items.length} AKT items, ${kfp.items.length} KFP cases, ${stamps.scenarios.length} StAMPS scenarios -> dist/`);
