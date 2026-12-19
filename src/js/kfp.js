@@ -104,7 +104,7 @@ class KfpSession {
         const latestChecked = !!(latest.checked && latest.checked[id]);
         const localChecked = !!(this.state.checked && this.state.checked[id]);
         confidence[id] = latestChecked || (rated !== id && Object.hasOwn(latest.confidence || {}, id))
-          ? latest.confidence?.[id] : this.state.confidence[id];
+          ? latest.confidence?.[id] : this.state.confidence?.[id];
         if (latestChecked) {
           checked[id] = true;
           recorded[id] = !!(latest.recorded && latest.recorded[id]) || !!(this.state.recorded && this.state.recorded[id]);

@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 19 Dec 2026. Latest review branch `codex/review-history`. Recover saved answers, refresh expired dates and exclude held items from readiness. Keep the audience pilot and governance workflow subject to separate approval. No merge or deployment. |
 <!-- BANNER:end -->
 
+KFP maintenance (#67). A set saved before the first choice or confidence rating can resume on case one. Keep this check when updating #69.
+
 ## Current review stack (19 Dec 2026)
 
 - #62 fixes the pending finish and the three reserved-domain test fixtures from #61. The independent audience pilot is #63 (IELTS Reading), #64 (science), #66 (professions and specialties). See [teacher guide](docs/READING_LESSON.md) for a proposed first lesson. The site and links are not live. No outreach or payment collection.

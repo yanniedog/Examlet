@@ -67,3 +67,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [Audience pilot]: Add fifteen original chemistry, physics and biology exercises with worked explanations. Next: Keep IELTS Reading as the primary acquisition experiment.
 - 2026-12-19 Codex [Audience pilot]: Add twenty foundations exercises across law, accounting, pathology and radiology. Next: Review the pilot separately and measure demand before increasing breadth.
 - 2026-12-19 Codex [P0.6]: Recover saved answers, refresh expired dates and exclude held items from readiness. Next: Keep the audience pilot and governance workflow subject to separate approval.
+- 2026-12-20 Codex [P0.6]: Guarded unrated KFP saves on resume and added a reload check before the first answer. Next, retain both resume paths in #69.
