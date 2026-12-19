@@ -203,6 +203,51 @@ test('API errors are JSON with a code and message', async ({ request }) => {
   expect(body.error.message.length).toBeGreaterThan(0);
 });
 
+test('AKT plan updates when practice is completed in another tab', async ({ page, context }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  await page.goto('/akt');
+  const hub = page.locator('[data-akt-hub]');
+  const answered = hub.locator('.card').filter({ hasText: 'Answered on this device' }).locator('.stat');
+  await expect(answered).toHaveText('0');
+  await expect(hub).toContainText(`${items.length} not yet seen`);
+  // Wait for the hub's own cached lookup so a late account refresh cannot pass this test.
+  const account = await page.evaluate(async () => {
+    const { getAuth } = await import(document.querySelector('script[src^="/js/auth.js"]').src);
+    return getAuth();
+  });
+  expect(account.error).toBe(false);
+  const practice = await context.newPage();
+  await practice.goto('/practice?mode=tutor&n=1');
+  await expect(practice.locator('.question .stem')).toBeVisible();
+  await practice.keyboard.press('A');
+  await expect(practice.locator('.explain')).toBeVisible();
+  await practice.getByRole('button', { name: 'Finish' }).click();
+  await expect(answered).toHaveText('1');
+  await expect(hub).toContainText(`${items.length - 1} not yet seen`);
+});
+
+test('AKT plan moves focus to completion when the last item is answered elsewhere', async ({ page, context }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  const practice = await context.newPage();
+  await practice.goto(`/practice?mode=tutor&n=${items.length}`);
+  await expect(practice.locator('.question .stem')).toBeVisible();
+  await page.goto('/akt');
+  await page.bringToFront();
+  const hub = page.locator('[data-akt-hub]');
+  await hub.getByRole('link', { name: 'Start today' }).focus();
+  // Use the actual tutor controls and answer key, without seeding a history.
+  await practice.evaluate(bank => {
+    const keys = new Map(bank.map(item => [item.stem, item.answer[0]]));
+    for (let i = 0; i < bank.length; i++) {
+      const key = keys.get(document.querySelector('.question .stem').textContent);
+      const option = [...document.querySelectorAll('.options button')].find(b => b.querySelector('.key').textContent === key);
+      option.click();
+      if (i + 1 < bank.length) document.querySelector('.toolbar button:last-child').click();
+    }
+  }, items);
+  await expect(hub.getByText('All caught up for today.')).toBeFocused();
+});
+
 test('daily plan with nothing due shows a finished state, not an error', async ({ page }) => {
   await page.goto('/akt');
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
