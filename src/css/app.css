@@ -36,6 +36,7 @@ small, .small { font-size: var(--fs-sm); }
 main { display: block; padding-block: var(--s7) var(--s8); min-height: 60vh; }
 .stack > * + * { margin-top: var(--s5); }
 .grid { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.grid > *, .split > * { min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
 .between { justify-content: space-between; }
 .section { padding-block: var(--s7); }
@@ -220,7 +221,13 @@ summary { cursor: pointer; }
 .stack > section:not(.card) { margin-top: var(--s7); }
 .stack > section:not(.card) > h2:first-child { margin-bottom: var(--s5); }
 .grid + p, .row + p, .table-wrap + p, .grid + .row { margin-top: var(--s4); }
-.grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.grid-4 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1080px) {
+  .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* Cards: equal heights, actions pinned to the bottom */
 .grid > .card { display: flex; flex-direction: column; }

@@ -9,3 +9,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-18 Claude: copied all Claude project material (project files + business plan, appraisal and growth docs as Markdown) to the gitignored `materials/` folder on Jay's PC; HANDOFF points local tools there.
 - 2026-12-19 Claude: reverted Antigravity PRs 9-12 (PR 14); loaded the 50 reviewed AKT items (PR 15) and the 11 reviewed Calder Springs StAMPS scenarios (one 8-scenario circuit, collapsible town profile). Next: KFP, revise the 13 StAMPS drafts.
 - 2026-12-19 Claude: KFP practice (24 reviewed KFP items, PR 17) and design/copy polish from a designer + compliance audit; contributor cash pool set to 0. Next: load the full 174-item bank.
+- 2026-12-19 Grok: fixed PR 18 review findings: check-in lede now names the later pass/fail and score-band report, four practice modes stay in 1/2/4 columns, and /akt layout no longer overflows at 320px. Next: remaining open PR reviews.
