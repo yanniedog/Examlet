@@ -1,6 +1,6 @@
 # Examlet rulebook
 
-Version: 0.1.0 (DRAFT, 19 Dec 2026). Written from a 4-agent planning panel; not yet contested by the independent
+Version: 0.2.0 (DRAFT, 19 Dec 2026). Written from a 4-agent planning panel; not yet contested by the independent
 review committee or adopted by ADR-0001 (see HANDOFF "Governance still to finish"). Follow it as written meanwhile.
 Rules marked **[CI]** are enforced only where the check already exists in `tests/` or `scripts/`; the governance
 checker, trust file, provenance ledger and copy lint are planned, not built.
@@ -262,3 +262,4 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 | Version | Date | ADR | Change |
 | --- | --- | --- | --- |
 | 0.1.0 | 2026-12-19 | none yet | Draft from the planning panel of 19 Dec 2026. |
+| 0.2.0 | 2026-12-19 | ADR-0002 | RB-0.2 points at the university-only exception (a §0 change; minor bump while the rulebook is a pre-1.0 draft). |

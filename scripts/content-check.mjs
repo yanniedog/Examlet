@@ -205,6 +205,21 @@ const UNI_LICENCES = new Set(['ARR', 'unknown', 'CC-BY', 'CC-BY-SA', 'CC-BY-ND',
 const UNI_VERBATIM_OK = new Set(['CC-BY', 'CC-BY-SA', 'CC-BY-ND', 'PD-AU-verified']);
 const UNI_ASSESSMENTS = new Set(['final_exam', 'mid_semester_exam', 'sample_exam']);
 const UNI_DENY_HOSTS = /coursehero|studocu|chegg|quizlet|scribd|docsity|oneclass|bartleby|brainly/i;
+// The source must be hosted on the named institution's own domain (ADR-0002 rule 1). Add an institution here only
+// after confirming the domain is the university's own.
+export const UNI_DOMAINS = {
+  'Massachusetts Institute of Technology': ['mit.edu'],
+  'New York University': ['nyu.edu'],
+  'University of Bolton': ['greatermanchester.ac.uk', 'bolton.ac.uk'],
+  'University of Wisconsin-Madison': ['wisc.edu'],
+  'Reed College': ['reed.edu'],
+  'University of Toronto': ['utoronto.ca'],
+};
+const UNI_MIN_AGE_DAYS = 730;
+const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return ''; } };
+const onDomain = (host, ds) => (ds || []).some((d) => host === d || host.endsWith(`.${d}`));
+const strings = (v) => (typeof v === 'string' ? [v] : Array.isArray(v) ? v.flatMap(strings) : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+const keysDeep = (v) => (Array.isArray(v) ? v.flatMap(keysDeep) : v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => [k, ...keysDeep(x)]) : []);
 export const UNI_BANNED = [
   /\b(actual|real|genuine|exact|official|verbatim|leaked|recalled)\s+(past\s+)?(exam|test|paper)\s*(question|paper)?s?\b/i,
   /\b(appeared|came up|was asked|were asked)\s+(on|in)\b/i,
@@ -234,34 +249,38 @@ export function validateUni(uni, today = new Date()) {
     if (!it.topic) p.push(`${at}: topic required`);
     if (words(it.stem) < 25 || words(it.stem) > 180) p.push(`${at}: stem should be 25-180 words`);
     if (words(it.explanation) < 40) p.push(`${at}: explanation too short`);
-    if ('source_text' in it || 'source_question' in it) p.push(`${at}: never store source question text`);
+    if (keysDeep(it).some((k) => /^(source|original)_?(text|question|wording|stem)s?$/i.test(k))) p.push(`${at}: never store source question text`);
     if (it.format === 'sba') {
-      const opts = it.options || [];
+      const opts = Array.isArray(it.options) && it.options.every((o) => o && typeof o === 'object') ? it.options : [];
+      if (opts.some((o) => !String(o.text || '').trim())) p.push(`${at}: blank option text`);
       if (opts.length < 4 || opts.length > 5) p.push(`${at}: sba needs 4-5 options`);
       opts.forEach((o, i) => { if (o.key !== KEYS[i]) p.push(`${at}: option keys must run A, B, C...`); });
-      const texts = opts.map((o) => String(o.text).trim().toLowerCase());
+      const texts = opts.map((o) => String(o.text || '').trim().toLowerCase());
       if (new Set(texts).size !== texts.length) p.push(`${at}: duplicate options`);
       if (texts.some((t) => /\b(all|none) of the above\b/.test(t))) p.push(`${at}: "all/none of the above" not allowed`);
       if (!it.lead_in || !/\?$/.test(it.lead_in.trim())) p.push(`${at}: lead_in must be a question`);
       if (!Array.isArray(it.answer) || it.answer.length !== 1 || !opts.some((o) => o.key === it.answer[0])) p.push(`${at}: sba needs one answer among the options`);
       else {
-        const key = opts.find((o) => o.key === it.answer[0]).text.length;
-        const longest = Math.max(...opts.filter((o) => o.key !== it.answer[0]).map((o) => o.text.length));
+        const key = String(opts.find((o) => o.key === it.answer[0]).text || '').length;
+        const longest = Math.max(...opts.filter((o) => o.key !== it.answer[0]).map((o) => String(o.text || '').length));
         if (key > longest * 1.1) p.push(`${at}: key more than 10% longer than every distractor`);
       }
       if (!it.option_notes || opts.some((o) => !String(it.option_notes[o.key] || '').trim())) p.push(`${at}: option_notes needed for every option`);
     } else if (it.format === 'worked') {
-      const parts = it.parts || [];
+      const parts = Array.isArray(it.parts) ? it.parts : [];
       if (parts.length < 2 || parts.length > 4) p.push(`${at}: worked items need 2-4 parts`);
       if (parts.some((x) => !x.label || !x.prompt || !x.answer || !x.working)) p.push(`${at}: every part needs label, prompt, answer and working`);
     } else p.push(`${at}: format must be sba or worked`);
     const b = it.based_on || {};
-    for (const f of ['institution', 'country', 'unit_code', 'unit_name', 'sitting', 'question_ref', 'url']) if (!String(b[f] || '').trim()) p.push(`${at}: based_on.${f} required`);
-    if (!Number.isInteger(b.year) || b.year > today.getUTCFullYear() - 1) p.push(`${at}: source sitting must be at least six months old (year before this one or earlier)`);
+    for (const f of ['paper_id', 'institution', 'country', 'unit_code', 'unit_name', 'sitting', 'question_ref', 'url']) if (!String(b[f] || '').trim()) p.push(`${at}: based_on.${f} required`);
+    const ended = DATE.test(b.sitting_end || '') ? Date.parse(`${b.sitting_end}T00:00:00Z`) : NaN;
+    if (!Number.isInteger(b.year) || !Number.isFinite(ended) || String(b.year) !== b.sitting_end.slice(0, 4) || today.getTime() - ended < UNI_MIN_AGE_DAYS * 864e5) p.push(`${at}: sitting_end (YYYY-MM-DD, matching year) must be at least two years ago`);
+    if (!onDomain(hostOf(b.url), UNI_DOMAINS[b.institution])) p.push(`${at}: source url must be on ${b.institution}'s own domain (UNI_DOMAINS)`);
     if (!/^https:\/\//.test(b.url || '') || UNI_DENY_HOSTS.test(b.url || '')) p.push(`${at}: source url must be https and not an upload site`);
     if (b.access !== 'open' || b.released_by !== 'institution') p.push(`${at}: only papers the institution itself released openly`);
     if (!UNI_LICENCES.has(b.licence)) p.push(`${at}: unknown source licence`);
-    if (!UNI_ASSESSMENTS.has(b.assessment_type)) p.push(`${at}: only invigilated or sample exams, never take-home work`);
+    if (!UNI_ASSESSMENTS.has(b.assessment_type) || (b.assessment_type !== 'sample_exam' && b.supervised !== true)) p.push(`${at}: only supervised exams or sample exams, never take-home or unsupervised work`);
+    if (b.licence === 'CC-BY-ND' && it.mode !== 'verbatim') p.push(`${at}: CC BY-ND sources may only be used unaltered`);
     if (it.mode === 'verbatim') {
       if (!UNI_VERBATIM_OK.has(b.licence) || !String(it.attribution || '').trim()) p.push(`${at}: verbatim needs CC BY/BY-SA/BY-ND or verified public domain plus attribution`);
       if (b.licence === 'CC-BY-SA' && it.item_licence !== 'CC-BY-SA') p.push(`${at}: verbatim CC BY-SA content must itself be released as CC-BY-SA (item_licence)`);
@@ -274,13 +293,21 @@ export function validateUni(uni, today = new Date()) {
     if (!Array.isArray(it.references) || it.references.length < 1 || it.references.some((r) => !r.title || !/^https:\/\//.test(r.url || ''))) p.push(`${at}: needs a public reference with an https url`);
     if (it.status !== 'reviewed') p.push(`${at}: only panel-reviewed items ship`);
     const revs = Array.isArray(it.reviewers) ? it.reviewers : [];
-    if (new Set(revs).size !== revs.length || !revs.some((r) => /originality/.test(r)) || !revs.some((r) => !/originality/.test(r))) p.push(`${at}: needs distinct subject and originality reviewers`);
-    const text = [it.topic, it.stem, it.lead_in, it.explanation, it.label, ...(it.options || []).map((o) => o.text), ...(it.parts || []).flatMap((x) => [x.prompt, x.answer, x.working])].join('\n');
+    const subject = revs.filter((r) => !/originality|psychometric/.test(r));
+    if (new Set(revs).size !== revs.length || !revs.some((r) => /originality/.test(r)) || !revs.some((r) => /psychometric/.test(r)) || subject.length < 1) p.push(`${at}: needs distinct subject, psychometrician and originality reviewers`);
+    const text = strings([it.topic, it.stem, it.lead_in, it.explanation, it.label, it.attribution, it.options, it.option_notes, it.parts, b.adaptation_note]).join('\n');
     for (const re of UNI_BANNED) if (re.test(text)) p.push(`${at}: banned wording ${re}`);
   }
   // Never rebuild a whole source paper: at most 8 items per paper.
   const perPaper = {};
-  for (const it of uni.items) perPaper[it.based_on?.paper_id] = (perPaper[it.based_on?.paper_id] || 0) + 1;
+  const paperUrl = {};
+  for (const it of uni.items) {
+    const { paper_id: id, url } = it.based_on || {};
+    if (!id) continue;
+    perPaper[id] = (perPaper[id] || 0) + 1;
+    if (paperUrl[url] && paperUrl[url] !== id) p.push(`uni: ${url} is recorded under two paper ids (${paperUrl[url]}, ${id})`);
+    paperUrl[url] = id;
+  }
   for (const [paper, n] of Object.entries(perPaper)) if (n > 8) p.push(`uni: ${n} items from ${paper}; at most 8 per paper`);
   return p;
 }

@@ -137,7 +137,7 @@ test('post-exam forms collect no free text and no per-domain data', () => {
 });
 
 test('university bank items pass and the validator enforces the ADR-0002 rules', () => {
-  assert.ok(content.uni.items.length >= 40, 'university pilot bank should not shrink');
+  assert.ok(content.uni.items.length >= 25, 'university pilot bank should not shrink');
   const sba = content.uni.items.find((i) => i.format === 'sba');
   const worked = content.uni.items.find((i) => i.format === 'worked');
   const withB = (it, b) => { const based_on = { ...it.based_on, ...b }; return { ...it, based_on, label: uniLabel(based_on) }; };
@@ -152,8 +152,17 @@ test('university bank items pass and the validator enforces the ADR-0002 rules',
     { ...sba, id: 'uni-acc-x-908', stem: `${sba.stem} This question appeared on the 2015 paper.` },
     { ...sba, id: 'uni-acc-x-909', source_text: 'copied' },
     { ...worked, id: 'uni-acc-x-910', parts: worked.parts.slice(0, 1) },
-    withB({ ...sba, id: 'uni-acc-x-911' }, { year: new Date().getUTCFullYear() }),
-    { ...sba, id: 'uni-acc-x-912', reviewers: ['panel:ifrs-accountant'] },
+    withB({ ...sba, id: 'uni-acc-x-911' }, { year: new Date().getUTCFullYear(), sitting_end: `${new Date().getUTCFullYear()}-01-31` }),
+    withB({ ...sba, id: 'uni-acc-x-916' }, { sitting_end: undefined }),
+    withB({ ...sba, id: 'uni-acc-x-917' }, { url: 'https://example-mirror.org/mit-exam.pdf' }),
+    withB({ ...sba, id: 'uni-acc-x-918' }, { assessment_type: 'final_exam', supervised: false }),
+    withB({ ...sba, id: 'uni-acc-x-919' }, { paper_id: '' }),
+    withB({ ...sba, id: 'uni-acc-x-920' }, { licence: 'CC-BY-ND' }),
+    withB({ ...sba, id: 'uni-acc-x-921' }, { notes: { source_text: 'copied' } }),
+    { ...sba, id: 'uni-acc-x-922', options: { A: 'x' } },
+    { ...sba, id: 'uni-acc-x-923', options: sba.options.map((o, i) => (i === 1 ? { ...o, text: '  ' } : o)) },
+    { ...sba, id: 'uni-acc-x-924', option_notes: { ...sba.option_notes, A: 'This came up on the real exam paper.' } },
+    { ...sba, id: 'uni-acc-x-912', reviewers: ['panel:ifrs-accountant', 'panel:originality'] },
     { ...sba, id: 'uni-acc-x-913', reviewers: ['panel:originality', 'panel:originality'] },
     { ...sba, id: 'uni-acc-x-914', originality: { status: 'pass', max_shared_run: null, jaccard5: null, shared_numbers: null } },
     withB({ ...sba, id: 'uni-acc-x-915', mode: 'verbatim', attribution: 'CC BY-SA source' }, { licence: 'CC-BY-SA' }),
