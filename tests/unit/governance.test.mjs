@@ -11,6 +11,8 @@ test('the review diagnostic flags Node context controls inside hooks', (t) => {
   // Inspect API names without invoking a control or skipping this test.
   for (const method of [t.skip, t.todo]) {
     assert.ok(hasTestControl('t.' + method.name + '()'));
+    assert.ok(hasTestControl(method.name + ':'));
+    assert.ok(hasTestControl(JSON.stringify(method.name) + ':'));
   }
   assert.equal(hasTestControl('t.' + t.diagnostic.name + '()'), false);
 });

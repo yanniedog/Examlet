@@ -71,11 +71,13 @@ export function checkSnapshot(initial, latest, files) {
 // A hook receives a TestContext whose local variable name is arbitrary.
 // This is a conservative text diagnostic, not a JavaScript parser.
 export function hasTestControl(source) {
-  return /\.\s*(?:skip|todo|only|fixme)\s*\(|[{,]\s*skip\s*:/.test(source);
+  return /(?:\.|\[\s*['"])\s*(?:skip|todo|only|fixme)(?:['"]\s*\])?\s*\(/.test(source) ||
+    /(?:^|[{,])\s*['"]?(?:skip|todo|only|fixme)['"]?\s*:/.test(source);
 }
 
 function addsTestControl(patch) {
-  return patch.split(/\r?\n/).some(line => line.startsWith('+') && hasTestControl(line));
+  const lines = patch.split(/\r?\n/);
+  return lines.some(line => line.startsWith('+') && hasTestControl(line.slice(1)));
 }
 
 export function exceedsLineLimit(tier, lines) {
@@ -114,7 +116,7 @@ export function decisionRecords(ctx, paths) {
 }
 
 // Evaluate public pull-request data supplied by the caller.
-// ctx: { initial, latest, complete, files: [{ filename, status, deletions, previous_filename, patch }], trust,
+// ctx: { initial, latest, complete, files: [{ filename, status, additions, deletions, previous_filename, patch }], trust,
 //        roadmap (base copy), roadmapHead, head: { [path]: text }, base: { [path]: text } }.
 export function evaluate(ctx) {
   const errors = [];
