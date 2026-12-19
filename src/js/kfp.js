@@ -1,6 +1,7 @@
 // KFP practice: select-n key feature cases with instant feedback after each case.
 // Progress stays on this device (localStorage), like the AKT.
 import { citation, reportDialog } from './item.js';
+import { getAuth, renderAuthGate } from './auth.js';
 import { $, el, clear, store, getData, shuffle, setWidth } from './core.js';
 
 export const SET_SIZE = 8;
@@ -317,6 +318,17 @@ function renderHub(root, bank) {
 
 async function mount(root) {
   try {
+    const auth = await getAuth();
+    if (auth.error || (auth.enabled && !auth.user)) {
+      renderAuthGate(root, {
+        title: auth.error ? 'Could not check sign-in' : 'Sign in with Google to practise',
+        description: auth.error
+          ? 'Sign-in could not be checked just now. Full practice stays closed until the check succeeds. You can still try five questions on the home page.'
+          : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, KFP cases, timed simulations and your daily plan. Free during alpha.',
+        next: '/kfp',
+      });
+      return;
+    }
     const bank = await getData('kfp-items');
     renderHub(root, bank);
   } catch {

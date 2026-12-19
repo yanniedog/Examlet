@@ -74,7 +74,7 @@ Owner: Jay (GitHub `yanniedog`). Domain examlet.com (Cloudflare registrar and DN
 | Pages | `src/pages/*.html` + `scripts/build.mjs` -> `dist/` | Static, served by Cloudflare's asset layer for free; the Worker never runs for pages. |
 | Content | `content/` | AKT items, units, lab values, StAMPS scenarios, legal markdown, `site.json` (dates, windows, prices). Validated at build. |
 | Browser code | `src/js/*.js` | Vanilla ES modules. Progress lives in localStorage (`examlet:v1:`). No innerHTML (Trusted Types CSP). |
-| API | `src/worker/` | `/api/e` (POST event), `/api/stats` (public counts, edge-cached 5 min), `/api/health`. |
+| API | `src/worker/` | `/api/e` (POST event), `/api/stats` (public counts, edge-cached 5 min), `/api/health`, `/api/auth/google`, `/api/auth/google/callback`, `/api/auth/me`, `/api/auth/logout` (stateless signed `HttpOnly` cookie, 0 D1 calls, gracefully disabled until secrets are set). |
 | Database | D1 `examlet`, `migrations/` | `counters` (bounded keys), `members` (cap 5,000), `reports` (cap 2,000), `budget` (1 row). |
 | Limits | `src/worker/budget.js`, `wrangler.toml` | 5,000 write events a day site-wide, 10 writes/min per IP, 4 KB bodies, kill switch `WRITES=off`. |
 | Tests | `tests/` | `npm test`. Thresholds in `tests/standards.json`. |
@@ -170,7 +170,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
   check `ci_result`, no bypass. GitHub also switched on "require extra approval for unattributed changes"; if an agent PR
   waits for an approval it doesn't need, turn that option off in the ruleset.
 - Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` set 18 Dec (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). `GEMINI_API_KEY` is unused
-  since the Gemini review workflow was removed; delete it if nothing else needs it.
+  since the Gemini review workflow was removed; delete it if nothing else needs it. Optional Worker secrets to enable Google login: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET` (32+ chars, random hex) set on the `examlet` Worker via Wrangler or the Cloudflare dashboard.
 - Review bots (account-wide on all of Jay's repos, set 18 Dec): Codex, CodeRabbit (retry workflow), Sourcery (out of
   free lines until 6 Jan 2027), Copilot (Jay's Copilot Pro: auto-review once when a PR opens, Lite effort, no re-review
   on pushes or drafts; credits exhausted until 1 Jan). Gemini Code Assist is not used: the GitHub app now needs a paid
