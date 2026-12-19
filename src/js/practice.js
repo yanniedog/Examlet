@@ -183,7 +183,10 @@ class Session {
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      await withHistoryLock(() => record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id], this.key + this.state.started));
+      const write = withHistoryLock(() => record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id], this.key + this.state.started));
+      this.lastWrite = write;
+      await write;
+      if (this.state.finished) return;
     }
     this.save();
     this.render();
@@ -211,6 +214,7 @@ class Session {
     if (this.state.finished) return;
     clearInterval(this.tick);
     this.state.finished = true;
+    if (this.lastWrite) await this.lastWrite;
     if (this.cfg.feedback === 'end') {
       await withHistoryLock(() => {
         for (const id of this.state.ids) {

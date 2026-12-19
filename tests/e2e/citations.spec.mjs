@@ -1,9 +1,10 @@
 import { test, expect } from '@playwright/test';
 
-const href = 'https://guidelines.example.org/topics/assessment';
+const href = 'https://www.racgp.org.au/clinical-resources/clinical-guidelines';
 const sources = [
   { title: 'Guideline', publisher: 'Publisher', version: 'v1', url: href },
   { title: 'Missing', publisher: 'Archive' },
+  { title: 'Reserved', publisher: 'Archive', url: 'https://guidelines.example.org/topics/assessment' },
   { title: 'Unsafe', publisher: 'Archive', url: 'javascript:void(0)' },
   { title: 'Credentials', publisher: 'Archive', url: 'https://user@example.org/path' },
   { title: 'Homepage', publisher: 'Archive', url: 'https://example.org/' },

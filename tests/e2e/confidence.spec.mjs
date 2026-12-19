@@ -51,3 +51,17 @@ test('KFP can start without sitting metadata', async ({ page }) => {
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
   await expect(page.locator('.stem')).toBeVisible();
 });
+
+test('finishing while a history write waits keeps results visible', async ({ page }) => {
+  await page.goto('/practice?mode=tutor&n=1');
+  await page.evaluate(() => new Promise(ready => {
+    navigator.locks.request('examlet:history', () => new Promise(resolve => {
+      window.releaseHistory = resolve;
+      ready();
+    }));
+  }));
+  await page.locator('.option').first().click();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.evaluate(() => window.releaseHistory());
+  await expect(page.locator('[data-readiness]')).toContainText('1 first attempt');
+});

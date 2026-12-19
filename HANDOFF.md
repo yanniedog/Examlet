@@ -8,12 +8,19 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Review the stack and address #27 governance blockers. 2. Verify launch prerequisites (P0.12) and homepage (P0.13). 3. Recheck the configured pool, suppression and review dates before the January opening. |
+| **Top 3 now** | 1. Review the GP fixes and separate governance branch. 2. Review the IELTS acquisition pilot independently. 3. Resume P0.8 recovery and P0.12 launch checks. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026. Latest review branch `codex/calendar-review`. Validate Shadow timestamps and retire stale exam dates and placeholder links. Check sitting dates before the next release. No merge or deployment. |
+| **Updated** | 19 Dec 2026. Latest review branch `codex/results-and-citations`. Preserve finished results across pending writes and test publisher links against the new policy. Review cross-tab recovery on shared devices. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/results-and-citations` (P0.6). Preserve finished results across pending writes and test publisher links against the new policy.
+
+- GP app tip #61. #44 → #45 → #47–50 → #52–57 → #59–61. 87 unit and 204 Chromium browser tests passed on #60. The #61 publisher rules invalidated the old positive fixture. Include codex/results-and-citations and consult the newest PR for the cumulative test result. #45 now covers all 273 report IDs and #47 includes that coverage in CI. #52 corrects the topic mappings. The old Windows verification block is cleared.
+- Separate governance line #50 → #51 → #58. Isolated 86 unit and 197 browser tests passed. Do not activate the workflow or auto-merge. Main-targeted checks still required. Keep the separate #46 account work independent.
+- Owner-requested audience experiment after #61. See [First 100](docs/FIRST_100.md) and ADR-0006. The launch freeze remains in force. The GP work can be reviewed without including the pilot.
+- Older entries are historical.
 
 - `codex/calendar-review` (P0.5). Validate Shadow timestamps and retire stale exam dates and placeholder links.
 
