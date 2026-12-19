@@ -530,8 +530,11 @@ function showProgress(root, bank, site, auth, previous) {
         el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
         due + unseen > 0
           ? el('a', { class: 'btn btn-sm', href: `/practice?mode=daily&n=${Math.min(perDay, due + unseen)}`, text: 'Start today' })
-          : el('p', { class: 'status status-good', text: 'All caught up for today.' })))));
-  if (focused) root.querySelector(focused.tagName === 'A' ? 'a' : 'button')?.focus({ preventScroll: true });
+          : el('p', { class: 'status status-good', tabindex: '-1', text: 'All caught up for today.' })))));
+  if (focused) {
+    const selector = focused.tagName === 'BUTTON' ? 'button' : 'a, .status-good';
+    root.querySelector(selector)?.focus({ preventScroll: true });
+  }
   return summary;
 }
 

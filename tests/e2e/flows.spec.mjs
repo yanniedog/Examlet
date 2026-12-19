@@ -6,14 +6,48 @@ async function expectSourceLink(scope, src) {
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href', src.url);
   await expect(link).toHaveAttribute('target', '_blank');
-  await expect(link).toHaveAttribute('rel', 'noopener');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+}
+
+function hasDirectPath(src) {
+  if (!URL.canParse(src.url)) return false;
+  const url = new URL(src.url);
+  return url.protocol === 'https:' && url.pathname !== '/' && !url.username && !url.password;
 }
 
 async function expectSourceLinks(scope, sources) {
-  const linked = sources.filter((x) => /^https:\/\//.test(x.url || ''));
+  const linked = sources.filter(hasDirectPath);
   await expect(scope.locator('a')).toHaveCount(linked.length);
   for (const src of linked) await expectSourceLink(scope, src);
 }
+
+test('citation labels and link privacy across all three published banks', async ({ page }) => {
+  await page.goto('/data/site.json');
+  const results = await page.evaluate(async () => {
+    const { sourceList } = await import('/js/item.js');
+    const rows = [];
+    for (const path of ['/data/akt-items.json', '/data/kfp-items.json', '/data/stamps.json']) {
+      const bank = await (await fetch(path)).json();
+      for (const item of bank.items || bank.scenarios) {
+        for (const src of item.sources) {
+          const [node] = sourceList([src]);
+          rows.push({ src, label: node.textContent ?? node, href: node.getAttribute?.('href') ?? null,
+            target: node.target, rel: node.rel });
+        }
+      }
+    }
+    return rows;
+  });
+  expect(results.length).toBeGreaterThan(0);
+  for (const { src, label, href, target, rel } of results) {
+    expect(label).toBe(src.title + ' (' + src.publisher + (src.version ? ', ' + src.version : '') + ')');
+    expect(href).toBe(hasDirectPath(src) ? src.url : null);
+    if (href) {
+      expect(target).toBe('_blank');
+      expect(rel).toBe('noopener noreferrer');
+    }
+  }
+});
 
 async function expectOptionNotes(scope, it) {
   const rows = scope.locator('.option-notes li');
@@ -34,7 +68,7 @@ async function revealAktNotes(scope, it) {
   }
 }
 
-test('AKT tutor: every option is explained and every source is a link', async ({ page }) => {
+test('AKT tutor: every option is explained and direct sources are linked', async ({ page }) => {
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
   const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));
   await page.goto('/practice?mode=tutor&n=1');
@@ -176,6 +210,12 @@ test('AKT plan updates when practice is completed in another tab', async ({ page
   const answered = hub.locator('.card').filter({ hasText: 'Answered on this device' }).locator('.stat');
   await expect(answered).toHaveText('0');
   await expect(hub).toContainText(`${items.length} not yet seen`);
+  // Wait for the hub's own cached lookup so a late account refresh cannot pass this test.
+  const account = await page.evaluate(async () => {
+    const { getAuth } = await import(document.querySelector('script[src^="/js/auth.js"]').src);
+    return getAuth();
+  });
+  expect(account.error).toBe(false);
   const practice = await context.newPage();
   await practice.goto('/practice?mode=tutor&n=1');
   await expect(practice.locator('.question .stem')).toBeVisible();
@@ -184,6 +224,28 @@ test('AKT plan updates when practice is completed in another tab', async ({ page
   await practice.getByRole('button', { name: 'Finish' }).click();
   await expect(answered).toHaveText('1');
   await expect(hub).toContainText(`${items.length - 1} not yet seen`);
+});
+
+test('AKT plan moves focus to completion when the last item is answered elsewhere', async ({ page, context }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  const practice = await context.newPage();
+  await practice.goto(`/practice?mode=tutor&n=${items.length}`);
+  await expect(practice.locator('.question .stem')).toBeVisible();
+  await page.goto('/akt');
+  await page.bringToFront();
+  const hub = page.locator('[data-akt-hub]');
+  await hub.getByRole('link', { name: 'Start today' }).focus();
+  // Use the actual tutor controls and answer key, without seeding a history.
+  await practice.evaluate(bank => {
+    const keys = new Map(bank.map(item => [item.stem, item.answer[0]]));
+    for (let i = 0; i < bank.length; i++) {
+      const key = keys.get(document.querySelector('.question .stem').textContent);
+      const option = [...document.querySelectorAll('.options button')].find(b => b.querySelector('.key').textContent === key);
+      option.click();
+      if (i + 1 < bank.length) document.querySelector('.toolbar button:last-child').click();
+    }
+  }, items);
+  await expect(hub.getByText('All caught up for today.')).toBeFocused();
 });
 
 test('daily plan with nothing due shows a finished state, not an error', async ({ page }) => {
