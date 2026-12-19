@@ -182,6 +182,7 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .explain { margin-top: var(--s5); border-top: 1px solid var(--line); padding-top: var(--s5); }
 .refs { font-size: var(--fs-sm); color: var(--ink-2); }
 .about > summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.option-note { margin: var(--s2) 0 var(--s3); }
 .option-notes { padding-left: var(--s5); }
 .option-notes li + li { margin-top: var(--s2); }
 .palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: var(--s2); max-width: none; padding: 0; list-style: none; }

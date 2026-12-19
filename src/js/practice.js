@@ -17,6 +17,11 @@ const MODES = {
   shadow: { title: 'Shadow Sitting', n: 50, feedback: 'end', timing: 'exam' },
 };
 
+function optionNote(item, key) {
+  const text = item.option_notes?.[key];
+  return text ? el('p', { class: 'option-note small', text }) : null;
+}
+
 function getHistory() { return store.get('akt-history', {}); }
 function record(id, right) {
   const h = getHistory();
@@ -228,7 +233,8 @@ class Session {
       return el('li', {}, el('button', {
         class: cls.join(' '), type: 'button', 'aria-pressed': String(chosen === o.key),
         disabled: revealed || false, onclick: () => this.choose(o.key),
-      }, el('span', { class: 'key', 'aria-hidden': 'true', text: o.key }), el('span', { text: o.text })));
+      }, el('span', { class: 'key', 'aria-hidden': 'true', text: o.key }), el('span', { text: o.text })),
+      revealed ? optionNote(item, o.key) : null);
     }));
     const q = el('section', { class: 'question', 'aria-labelledby': 'q-title' },
       el('h2', { class: 'sr-only', id: 'q-title', text: `Question ${s.i + 1} of ${s.ids.length}` }),
@@ -335,7 +341,9 @@ class Session {
       review.append(el('details', { class: 'card' },
         el('summary', {}, `${n + 1}. `, el('span', { class: `pill ${ok ? 'pill-good' : 'pill-bad'}`, text: ok ? 'Correct' : a ? 'Incorrect' : 'Unanswered' }), ` ${it.topic}`),
         el('p', { text: it.stem }), el('p', { class: 'lead', text: it.lead_in }),
-        el('ul', {}, it.options.map((o) => el('li', { text: `${o.key}. ${o.text}${o.key === it.answer[0] ? '  (answer)' : ''}${o.key === a && !ok ? '  (your choice)' : ''}` }))),
+        el('ul', {}, it.options.map((o) => el('li', {},
+          `${o.key}. ${o.text}${o.key === it.answer[0] ? '  (answer)' : ''}${o.key === a && !ok ? '  (your choice)' : ''}`,
+          optionNote(it, o.key)))),
         el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
     });
     root.append(review);

@@ -127,6 +127,10 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
 
 Link HTTPS references with a non-root path inside the collapsed About panel across AKT, KFP and StAMPS. Review 26 missing and 24 root URLs, 73 missing access dates and the flagged wording before closing P0.2.
 
+### P0.3 on `codex/akt-option-notes` (draft)
+
+Show existing AKT notes by option after reveal and in results review. Verify five-option coverage in CI and preserve the timed exam boundary.
+
 ## Private material reconciliation
 
 The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed from Claude, 100 matched the previous mirror by path only and 26 screenshots are rendered previews. The newer private calendar has 339 records. All 174 AKT/KFP IDs match this repository. Do not substitute the older 176-item local bank. No clinical changes are implied by the import.
