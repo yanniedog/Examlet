@@ -5,7 +5,7 @@ import { read } from '../helpers.mjs';
 import { accountReturnPath, googleSignInUrl } from '../../src/js/auth.js';
 import { sanitizeNext } from '../../src/worker/auth.js';
 
-test('Join free takes precedence over practice until the learner goes back', () => {
+test('The membership link takes precedence over practice until the learner goes back', () => {
   const practice = read('dist/akt.html').match(/href="(\/practice\?mode=tutor)"/)[1];
   const login = new URL('/login', 'http://127.0.0.1');
   const destination = () => {

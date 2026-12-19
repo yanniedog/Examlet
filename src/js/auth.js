@@ -157,7 +157,7 @@ async function hydrateLoginPage() {
         el('p', { text: 'Google sign-in is being configured right now. Full practice features remain open while sign-in is being set up.' })),
       el('div', { class: 'row' },
         el('a', { class: 'btn', href: '/akt', text: 'Go to AKT practice' }),
-        el('a', { class: 'btn btn-ghost', href: '#membership', text: 'Join free' })));
+        el('a', { class: 'btn btn-ghost', href: '#membership', text: 'View free membership form' })));
     return;
   }
 
@@ -173,7 +173,7 @@ async function hydrateLoginPage() {
 
   const errMsg = LOGIN_ERRORS[errCode];
   const adult = el('input', { type: 'checkbox', id: 'login-adult' });
-  // Join free and Back change the fragment without rebuilding the button.
+  // The membership link and Back change the fragment without rebuilding the button.
   const signIn = googleButton('Sign in with Google', () => accountReturnPath(new URL(location.href)));
   signIn.disabled = true;
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
@@ -183,7 +183,7 @@ async function hydrateLoginPage() {
     el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),
     el('div', { class: 'row' },
       signIn,
-      el('a', { class: 'btn btn-ghost', href: '#membership', text: 'Join free' })),
+      el('a', { class: 'btn btn-ghost', href: '#membership', text: 'View free membership form' })),
     el('p', { class: 'muted small' },
       'You must be 18 or older. By signing in you agree to the ',
       el('a', { href: '/terms', text: 'Terms of Use' }),
