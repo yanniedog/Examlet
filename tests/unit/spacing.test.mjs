@@ -28,3 +28,13 @@ test('confidence changes scheduling without changing marks', () => {
     assert.deepEqual(state, { box, confidentMiss, due: box ? 5 : 1 });
   }
 });
+
+import { dueDay } from '../../src/js/spacing.js';
+test('legacy review intervals shorten without postponing earlier reviews', () => {
+  const last = new Date(2027, 0, 10, 23).getTime();
+  const date = '2027-01-15';
+  assert.equal(dueDay({ last, box: 5, due: day(last) + 30 }, date), day(last) + 1);
+  assert.equal(dueDay({ at: last, last: 1 }, date), day(last) + 1);
+  assert.equal(dueDay({ last, box: 5, due: day(last) }, date), day(last));
+  assert.equal(day(new Date(2027, 0, 11).getTime()), day(last) + 1);
+});

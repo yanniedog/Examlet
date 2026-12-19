@@ -95,7 +95,7 @@ export async function submit(record) {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(record), signal: ctrl.signal,
     });
     const data = await res.json().catch(() => ({}));
-    return { ok: res.ok && data.ok === true, error: data.error?.message || '' };
+    return { rejected: [400, 401, 403, 422, 429].includes(res.status) && data?.ok === false, ok: res.ok && data.ok === true, error: data.error?.message || '' };
   } catch {
     return { ok: false, error: '' };
   } finally {

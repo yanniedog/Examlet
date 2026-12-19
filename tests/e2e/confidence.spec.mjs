@@ -33,3 +33,21 @@ test('a confident partial KFP answer returns in the final review', async ({ page
   await page.getByRole('button', { name: 'Review confident misses' }).click();
   await expect(page.locator('.stem')).toHaveText(stem);
 });
+
+test('AKT checklist survives hub refresh and reload', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-01-14T01:00:00Z'));
+  await page.goto('/akt');
+  const box = page.getByRole('checkbox', { name: /Pack the required ID/ });
+  await box.check();
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect(box).toBeChecked();
+  await page.reload();
+  await expect(box).toBeChecked();
+});
+
+test('KFP can start without sitting metadata', async ({ page }) => {
+  await page.route('**/data/site.json', route => route.abort());
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await expect(page.locator('.stem')).toBeVisible();
+});

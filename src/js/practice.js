@@ -1,6 +1,6 @@
 import { evidence } from './readiness.js';
 import { claimSitting } from './shadow-claim.js';
-import { day, daysLeft, reviewState, finalReview } from './spacing.js';
+import { dueDay, withHistoryLock, day, daysLeft, reviewState, finalReview } from './spacing.js';
 import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
@@ -28,9 +28,11 @@ function optionNote(item, key) {
 }
 
 function getHistory() { return store.get('akt-history', {}); }
-function record(id, right, examDate, confidence) {
+function record(id, right, examDate, confidence, attempt) {
   const h = getHistory();
   const r = h[id] || { seen: 0, right: 0, box: 0, due: today() };
+  if (attempt != null && r.lastAttempt === attempt) return true;
+  r.lastAttempt = attempt;
   r.seen += 1;
   if (right) r.right += 1;
   Object.assign(r, reviewState(r.box, right, confidence, daysLeft(examDate)));
@@ -40,11 +42,11 @@ function record(id, right, examDate, confidence) {
 }
 
 /** Pick n items: stratified across units, favouring weak units and due reviews. */
-export function pickItems(items, mode, n, unit) {
+export function pickItems(items, mode, n, unit, examDate) {
   let pool = unit ? items.filter((i) => i.unit_id === unit) : items.slice();
   const h = getHistory();
   if (mode === 'daily') {
-    const due = pool.filter((i) => h[i.id] && h[i.id].due <= today());
+    const due = pool.filter((i) => h[i.id] && dueDay(h[i.id], examDate) <= today());
     const fresh = shuffle(pool.filter((i) => !h[i.id]));
     return shuffle(due).slice(0, n).concat(fresh).slice(0, n);
   }
@@ -127,7 +129,7 @@ class Session {
     if (resume && saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => this.byId[id])) {
       this.state = saved;
     } else {
-      const picked = pickItems(this.cfg.selection.items, this.cfg.mode, this.cfg.n, this.cfg.unit);
+      const picked = pickItems(this.cfg.selection.items, this.cfg.mode, this.cfg.n, this.cfg.unit, this.cfg.examDate);
       const per = this.cfg.timing === 'exam' ? this.cfg.secondsPerItem : this.cfg.timing === 'extended' ? this.cfg.secondsPerItem * 1.5 : 0;
       this.state = {
         ids: picked.map((i) => i.id), i: 0, answers: {}, flags: {}, revealed: {},
@@ -174,13 +176,14 @@ class Session {
 
   current() { return this.byId[this.state.ids[this.state.i]]; }
 
-  choose(key) {
+  async choose(key) {
+    if (this.state.finished) return;
     const item = this.current();
     if (this.cfg.feedback === 'instant' && this.state.revealed[item.id]) return;
     this.state.answers[item.id] = key;
     if (this.cfg.feedback === 'instant') {
       this.state.revealed[item.id] = true;
-      record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id]);
+      await withHistoryLock(() => record(item.id, key === item.answer[0], this.cfg.examDate, this.state.confidence?.[item.id], this.key + this.state.started));
     }
     this.save();
     this.render();
@@ -204,15 +207,17 @@ class Session {
         el('button', { class: 'btn btn-ghost', type: 'button', text: 'Keep going', onclick: () => d.close() })));
   }
 
-  finish() {
+  async finish() {
     if (this.state.finished) return;
     clearInterval(this.tick);
     this.state.finished = true;
     if (this.cfg.feedback === 'end') {
-      for (const id of this.state.ids) {
-        const a = this.state.answers[id];
-        if (a) record(id, a === this.byId[id].answer[0], this.cfg.examDate);
-      }
+      await withHistoryLock(() => {
+        for (const id of this.state.ids) {
+          const a = this.state.answers[id];
+          if (a) record(id, a === this.byId[id].answer[0], this.cfg.examDate, null, this.key + this.state.started);
+        }
+      });
     }
     store.set('sessions-completed', store.get('sessions-completed', 0) + 1);
     Promise.all([getData('akt-items'), getData('site')]).then(([b, st]) => snapshotReadiness(b, st)).catch(() => {});
@@ -428,7 +433,14 @@ class Session {
         await claimSitting(id, true).catch(() => {});
         store.remove('shadow-claim');
       }
-      else submitError = res.error || 'Could not submit your score. Delivery is unconfirmed.';
+      else {
+        if (res.rejected) {
+          store.remove('shadow-submitted');
+          store.remove('shadow-claim');
+          await claimSitting(id, 'release').catch(() => {});
+        }
+        submitError = res.error || 'Could not submit your score. Delivery is unconfirmed.';
+      }
     }
     if (submitError) setStatus(status, submitError, 'bad');
     else if (submitted) {
@@ -507,7 +519,7 @@ async function mount(root) {
     clear(root).append(el('p', { text: 'No questions available for this selection.' }), el('a', { href: '/akt', text: 'Back to AKT' }));
     return;
   }
-  if (cfg.mode === 'daily' && !pickItems(available, 'daily', cfg.n, cfg.unit).length) {
+  if (cfg.mode === 'daily' && !pickItems(available, 'daily', cfg.n, cfg.unit, cfg.examDate).length) {
     clear(root).append(el('div', { class: 'card' },
       el('h2', { text: "You're up to date" }),
       el('p', { text: 'Nothing is due for review today and you have seen every question. Come back tomorrow, or try a timed simulation.' }),
@@ -560,12 +572,19 @@ async function renderHub(root) {
     if (delay > 0) timer = setTimeout(refresh, Math.min(delay, 2147483647));
   }
   window.addEventListener('storage', refresh);
-  window.addEventListener('pageshow', refresh);
-  window.addEventListener('focus', refresh);
+  let generation = 0;
+  async function recheck(force = true) {
+    const token = ++generation;
+    refresh();
+    const current = await getAuth(force);
+    if (token !== generation) return;
+    auth = current;
+    refresh();
+  }
+  window.addEventListener('pageshow', e => { if (e.persisted) recheck(); });
+  window.addEventListener('focus', () => recheck());
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
-  refresh();
-  auth = await getAuth();
-  refresh();
+  await recheck(false);
 }
 
 function showProgress(root, all, site, auth) {
@@ -581,7 +600,7 @@ function showProgress(root, all, site, auth) {
   const { answered, correct } = lifetimeStats(activeIds);
   const days = sitting ? daysLeft(sitting.date) : null;
   const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
-  const due = active.filter(([, r]) => r && r.due <= today()).length;
+  const due = active.filter(([, r]) => r && dueDay(r, sitting?.date) <= today()).length;
   const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
   const resting = store.get('rest-date', '') === new Date().toDateString();
@@ -593,11 +612,11 @@ function showProgress(root, all, site, auth) {
     : null;
   clear(root).append(el('div', { class: 'stack' },
     signInCard,
-    days > 0 && days <= 2 ? checklist() : null,
+    days > 0 && days <= 2 ? checklist('akt', sitting.date) : null,
     el('div', { class: 'grid' },
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Next sitting' }),
-        el('p', { class: 'stat', text: days !== null && days > 0 ? `${days} days` : 'TBC' }),
-        el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date).toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
+        el('p', { class: 'stat', text: days === 0 ? 'Today' : days > 0 ? `${days} days` : 'TBC' }),
+        el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date + 'T12:00:00').toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
         el('p', { class: 'stat', text: String(answered) }),
         el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · ${practiceBand(correct, answered) === 'insufficient' ? 'answer 30+ questions for a band' : `band ${practiceBand(correct, answered)}`}` : 'Start with the readiness check' })),

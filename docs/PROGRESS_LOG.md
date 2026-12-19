@@ -60,3 +60,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.2]: Validate exam calendar dates and reject reserved publisher domains. Next: Editorial checks must still verify publisher ownership and redirects.
 - 2026-12-19 Codex [P0.4]: Refresh AKT progress across sitting close, restored pages and storage changes. Next: Exercise the live counts again when the next sitting is configured.
 - 2026-12-19 Codex [P0.7]: Show the r1 band, attempt and coverage counts and the three largest practice gaps. Next: Keep r1 frozen. Next review P0.8 progress recovery and privacy.
+- 2026-12-19 Codex [P0.6]: Recover interrupted reviews, preserve confidence and keep exam plans current across tabs. Next: Verify storage restrictions on shared profiles before launch.

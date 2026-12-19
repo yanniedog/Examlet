@@ -1,6 +1,8 @@
 import { el, store } from './core.js';
 
 export function studyPlan(minutes, remaining) {
+  if (remaining <= 0) return el('p', { text: 'Your results are available for review.' });
+  const warning = el('p', { role: 'status' });
   const date = new Date();
   date.setDate(date.getDate() + 1);
   const tomorrow = date.toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -15,17 +17,33 @@ export function studyPlan(minutes, remaining) {
       `Tomorrow (${tomorrow}), ${remaining === 1 ? 5 : minutes} minutes. ${plan}`;
   }
   toggle.addEventListener('change', () => {
-    store.set('rest-date', toggle.checked ? key : '');
+    warning.textContent = '';
+    if (!store.set('rest-date', toggle.checked ? key : '')) {
+      toggle.checked = !toggle.checked;
+      warning.textContent = 'Could not save this preference on this device.';
+    }
     refresh();
   });
   refresh();
-  return el('div', { class: 'card' }, message, el('label', {}, toggle, ' Take tomorrow off practice'));
+  return el('div', { class: 'card' }, message, el('label', { class: 'check' }, toggle, ' Take tomorrow off practice'), warning);
 }
 
-export function checklist() {
+export function checklist(mode, date) {
+  const key = 'exam-checklist:' + mode;
+  const previous = store.get(key, {});
+  const flags = previous?.date === date ? previous.flags || {} : {};
+  const warning = el('p', { role: 'status' });
   return el('div', { class: 'card' }, el('h3', { text: 'Before the exam' }),
-    ...['Check your booking, time and venue.', 'Pack the required ID.', 'Confirm travel and arrival time.'].map(text =>
-      el('p', {}, el('label', {}, el('input', { type: 'checkbox' }), ' ' + text))));
+    ...['Check your booking, time and venue.', 'Pack the required ID.', 'Confirm travel and arrival time.'].map((text, i) => {
+      const input = el('input', { type: 'checkbox' });
+      input.checked = !!flags[i];
+      input.addEventListener('change', () => {
+        const current = store.get(key, {});
+        const next = { ...(current?.date === date ? current.flags : {}), [i]: input.checked };
+        warning.textContent = store.set(key, { date, flags: next }) ? '' : 'Could not save this checklist.';
+      });
+      return el('label', { class: 'check' }, input, text);
+    }), warning);
 }
 
 export function confidencePicker(state, id, save) {

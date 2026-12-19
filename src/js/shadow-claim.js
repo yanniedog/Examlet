@@ -12,7 +12,9 @@ export function claimSitting(id, finish = false) {
       let outcome;
       request.onsuccess = () => {
         outcome = request.result;
-        if (finish) claims.put('sent', id);
+        if (finish === 'release') {
+          if (outcome === 'pending') claims.delete(id);
+        } else if (finish) claims.put('sent', id);
         else if (!outcome) claims.add('pending', id);
       };
       tx.oncomplete = () => { db.close(); resolve(outcome); };

@@ -1,4 +1,4 @@
-import { day, daysLeft, reviewState, finalReview } from './spacing.js';
+import { dueDay, withHistoryLock, day, daysLeft, reviewState, finalReview } from './spacing.js';
 import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // KFP practice: select-n key feature cases with instant feedback after each case.
 // Progress stays on this device (localStorage), like the AKT.
@@ -21,8 +21,8 @@ export function scoreKfp(item, picks) {
 }
 
 /** Pick n cases: due reviews first, then new cases and weaker scores. */
-export function pickKfp(items, n, history = {}) {
-  const rank = (it) => (history[it.id]?.due <= day() ? -2 : history[it.id] ? history[it.id].last : -1);
+export function pickKfp(items, n, history = {}, examDate) {
+  const rank = (it) => (dueDay(history[it.id], examDate) <= day() ? -2 : history[it.id] ? history[it.id].last : -1);
   return shuffle(items.slice()).sort((a, b) => rank(a) - rank(b)).slice(0, n);
 }
 
@@ -42,9 +42,11 @@ function mergeHistory(base, extra) {
   return out;
 }
 
-function record(item, score, examDate, confidence) {
+function record(item, score, examDate, confidence, attempt) {
   const latest = store.get(HISTORY, {});
   const r = { ...(latest[item.id] || { seen: 0, best: 0 }) };
+  if (attempt != null && r.lastAttempt === attempt) return true;
+  r.lastAttempt = attempt;
   r.seen += 1;
   Object.assign(r, reviewState(r.box, score === 1, confidence, daysLeft(examDate)));
   r.last = score;
@@ -67,7 +69,7 @@ class KfpSession {
     this.storageFailed = false;
   }
 
-  start(resume, n = SET_SIZE, pool = this.bank.items) {
+  async start(resume, n = SET_SIZE, pool = this.bank.items) {
     const saved = store.get(SESSION, null);
     if (resume && saved && !saved.finished) {
       this.state = saved;
@@ -75,12 +77,12 @@ class KfpSession {
       for (const id of this.state.ids) {
         if (this.state.checked[id] && !this.state.recorded[id]) {
           const item = this.byId[id];
-          if (item && !record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate, this.state.confidence?.[item.id])) this.storageFailed = true;
+          if (item && !await withHistoryLock(() => record(item, scoreKfp(item, this.state.picks[id] || []), this.bank.examDate, this.state.confidence?.[item.id], this.state.started))) this.storageFailed = true;
           this.state.recorded[id] = true;
         }
       }
     } else {
-      const ids = pickKfp(pool, Math.min(n, pool.length), store.get(HISTORY, {})).map((i) => i.id);
+      const ids = pickKfp(pool, Math.min(n, pool.length), store.get(HISTORY, {}), this.bank.examDate).map((i) => i.id);
       this.state = { ids, i: 0, picks: {}, checked: {}, recorded: {}, finished: false, started: Date.now() };
     }
     this.save({ replace: true });
@@ -93,12 +95,15 @@ class KfpSession {
     const latest = store.get(SESSION, null);
     if (!replace && latest && this.state && latest.started !== this.state.started) return;
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
+      const confidence = {};
       const picks = {};
       const checked = {};
       const recorded = {};
       for (const id of this.state.ids) {
         const latestChecked = !!(latest.checked && latest.checked[id]);
         const localChecked = !!(this.state.checked && this.state.checked[id]);
+        confidence[id] = latestChecked || !Object.hasOwn(this.state.confidence || {}, id)
+          ? latest.confidence?.[id] : this.state.confidence[id];
         if (latestChecked) {
           checked[id] = true;
           recorded[id] = !!(latest.recorded && latest.recorded[id]) || !!(this.state.recorded && this.state.recorded[id]);
@@ -113,6 +118,7 @@ class KfpSession {
           picks[id] = latest.picks[id];
         }
       }
+      this.state.confidence = confidence;
       this.state.picks = picks;
       this.state.checked = checked;
       this.state.recorded = recorded;
@@ -145,7 +151,7 @@ class KfpSession {
     $(`[data-key="${key}"]`, this.root)?.focus();
   }
 
-  check() {
+  async check() {
     this.save();
     const item = this.current();
     const picks = this.state.picks[item.id] || [];
@@ -154,7 +160,7 @@ class KfpSession {
     this.state.recorded = this.state.recorded || {};
     this.save();
     if (!this.state.recorded[item.id]) {
-      if (!record(item, scoreKfp(item, picks), this.bank.examDate, this.state.confidence?.[item.id])) this.storageFailed = true;
+      if (!await withHistoryLock(() => record(item, scoreKfp(item, picks), this.bank.examDate, this.state.confidence?.[item.id], this.state.started))) this.storageFailed = true;
       this.state.recorded[item.id] = true;
       this.save();
     }
@@ -334,7 +340,7 @@ function renderHub(root, bank) {
       el('p', { class: 'stat', text: `${tried.length} of ${bank.items.length}` }),
       el('p', { class: 'muted', text: tried.length ? `Average score ${pct(avg)} on your latest attempts` : 'Your scores stay on this device.' })),
     startCard));
-  if (remaining > 0 && remaining <= 2) root.prepend(checklist());
+  if (remaining > 0 && remaining <= 2) root.prepend(checklist('kfp', bank.examDate));
   if (misses.length && !canResume) {
     root.prepend(el('button', { class: 'btn', type: 'button', text: 'Review confident misses',
       onclick: () => session.start(false, misses.length, misses) }));
@@ -354,7 +360,7 @@ async function mount(root) {
       });
       return;
     }
-    const [bank, site] = await Promise.all([getData('kfp-items'), getData('site')]);
+    const [bank, site] = await Promise.all([getData('kfp-items'), getData('site').catch(() => ({}))]);
     renderHub(root, { ...bank, examDate: site.kfp_sitting?.date });
   } catch {
     clear(root).append(
