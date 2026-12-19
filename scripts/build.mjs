@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validateContent } from './content-check.mjs';
+import { assertUniversityHold, validateContent } from './content-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,6 +13,7 @@ const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const readJSON = (p) => JSON.parse(read(p));
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 
+assertUniversityHold(readdirSync(join(ROOT, 'content')));
 const site = readJSON('content/site.json');
 const items = readJSON('content/akt/items.json');
 const kfp = readJSON('content/kfp/items.json');
