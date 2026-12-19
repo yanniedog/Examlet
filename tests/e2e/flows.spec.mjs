@@ -1,6 +1,51 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+async function expectSourceLink(scope, src) {
+  const link = scope.locator('a').filter({ hasText: src.title }).first();
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', src.url);
+  await expect(link).toHaveAttribute('target', '_blank');
+  await expect(link).toHaveAttribute('rel', 'noopener');
+}
+
+async function expectSourceLinks(scope, sources) {
+  const linked = sources.filter((x) => /^https:\/\//.test(x.url || ''));
+  await expect(scope.locator('a')).toHaveCount(linked.length);
+  for (const src of linked) await expectSourceLink(scope, src);
+}
+
+async function expectOptionNotes(scope, it) {
+  const rows = scope.locator('.option-notes li');
+  await expect(rows).toHaveCount(it.options.length);
+  for (const [i, o] of it.options.entries()) await expect(rows.nth(i)).toContainText(it.option_notes[o.key]);
+}
+
+test('AKT tutor: every option is explained and every source is a link', async ({ page }) => {
+  const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
+  const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));
+  await page.goto('/practice?mode=tutor');
+  const stem = await page.locator('.question .stem').textContent();
+  const it = byStem[stem];
+  await page.keyboard.press('A');
+  const explain = page.locator('.explain');
+  const notes = explain.locator('details.about').filter({ hasText: 'Why each option' });
+  await expect(notes).not.toHaveAttribute('open', '');
+  await notes.locator('summary').click();
+  await expect(notes.locator('.option-notes li')).toHaveCount(it.options.length);
+  await expectOptionNotes(notes, it);
+  const about = explain.locator('details.about').filter({ hasText: 'About this question' });
+  await about.locator('summary').click();
+  await expectSourceLinks(about, it.sources);
+});
+
+test('footer names the operator and its ACN', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.site-footer')).toContainText('Operated by EyeX Pty Ltd (ACN 669 458 306)');
+  await page.goto('/terms');
+  await expect(page.locator('main')).toContainText('EyeX Pty Ltd (ACN 669 458 306, ABN pending registration)');
+});
+
 test('landing page: answer five questions by keyboard, no account', async ({ page }) => {
   await page.goto('/');
   for (let i = 0; i < 5; i += 1) {
@@ -144,6 +189,8 @@ test('KFP: reached from /akt, select up to N, check, explanation and a full set 
       await about.locator('summary').click();
       await expect(about.getByText(`Last reviewed ${it.written}`)).toBeVisible();
       await expect(about.getByText(it.sources[0].title, { exact: false })).toBeVisible();
+      await expectSourceLinks(about, it.sources);
+      await expectOptionNotes(explain, it);
     }
     await page.getByRole('button', { name: n === total - 1 ? 'See results' : 'Next case' }).click();
   }
@@ -258,4 +305,5 @@ test('StAMPS: every circuit in the data is offered, with the town profile, exami
   await expect(about.getByText(sc.sources[0].title, { exact: false })).toBeHidden();
   await about.locator('summary').click();
   await expect(about.getByText(sc.sources[0].title, { exact: false })).toBeVisible();
+  await expectSourceLinks(about, sc.sources);
 });

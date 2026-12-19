@@ -8,7 +8,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | | |
 | --- | --- |
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
-| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Cut the home page's marketing copy and the two promises we can't keep before link #1 on Tue 22 Dec (P0.13). 3. Clickable sources and "why not the others" notes (P0.2, P0.3). |
+| **Top 3 now** | 1. Grow the AKT and KFP banks through the AI panel pipeline, with a sealed 50-item Shadow pool (P0.4, P0.4b). 2. Cut the home page's marketing copy and the two promises we can't keep before link #1 on Tue 22 Dec (P0.13). 3. Shadow results on submit (P0.14). Sources and option notes shipped in PR 68. |
 | **Governance** | Adopted 19 Dec: `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The `governance` check runs from main on every PR. **Jay: add `governance` as a required check in ruleset 29901292.** |
 | **Updated** | 2026-12-19 by Claude (governance v1). |
 <!-- BANNER:end -->
@@ -62,7 +62,8 @@ anything else in this repo except a newer instruction from Jay himself.
   has to be profitable: users must be willing to pay for what they get.
 - **Not LLM slop.** No generic AI copy, emoji, hedging, filler or caveats. No "LLM chrome" or boilerplate design:
   no hero banners, taglines, feature-grid marketing sections, testimonials-style blocks or stock layouts. Jay does
-  **not** like the current marketing style, the introduction section or the logo: replace them.
+  **not** like the current marketing style, the introduction section or the old pulse logo. Jay approved Option A on 19 Dec 2026.
+  Keep the stepped rabbit and uniform Lato Bold Italic wordmark in `src/brand/`. See `docs/BRAND.md`.
 - **Minimal text.** No endless prose, no bloated descriptions. Every screen focuses on what the user came to do. This
   applies to desktop and mobile.
 - **Unique and innovative.** It should feel like a site nobody has designed before: design, interaction, feel,
@@ -92,7 +93,7 @@ anything else in this repo except a newer instruction from Jay himself.
    practice questions; write new items from public guidelines. University past papers that the university itself
    publishes are a different legal position and need the AI legal committee's analysis before any build.
 5. **Much bigger exam calendar.** Universities run exams constantly; collect and maintain exam schedules across
-   institutions and subjects. A 2027 calendar of 142 professional sittings exists (`materials/exam-calendar/`).
+   institutions and subjects. A 2027 calendar (incl. university exam periods) lives in project files at `/mnt/project-files/exam-calendar/`; any local `materials/exam-calendar/` mirror may be stale.
 6. **Later:** crowd-sourced content (after revenue), a paid API for AI agents with contributors rewarded, a question
    bank that survives through time.
 
@@ -136,8 +137,7 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
 - Jay decided 19 Dec (EC-2): practice stays behind Google sign-in. Still waiting for Jay: a refundable 2027.2 pre-sale in
   April 2027; the US$25 Play fee and a free D-U-N-S number for EyeX Pty Ltd; how much commercial detail stays in this
   public repo.
-- Verified bugs to fix in P0: source titles render without their URLs (P0.2); AKT never shows `option_notes` (P0.3);
-  26 of 90 StAMPS sources lack a URL and 73 an accessed date; `stamps-020` says "frusemide" (TGA: furosemide);
+- Source links and AKT "Why each option" shipped in PR 68 (P0.2, P0.3). Verified bugs still to fix: 26 of 90 StAMPS sources lack a URL and 73 an accessed date; `stamps-020` says "frusemide" (TGA: furosemide);
   readiness counts repeat attempts (P1.3); the Shadow Sitting draws from the practice pool (P0.4); iOS Safari deletes
   localStorage after 7 idle days (P0.8); 138 AKT items run out in about a week (P0.4).
 
@@ -148,10 +148,10 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 | Workstream | State at pause | Where | Next |
 | --- | --- | --- | --- |
-| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (logo, intro, marketing style, minimal text) not started. |
-| Android app | Not started. Working direction (unchecked): an installable wrapped examlet.com (PWA or Trusted Web Activity) for Google Play, full feature parity, mobile-first, minimal text. | brief in Claude project memory | Design committee; check Play requirements and cost (one-off developer fee) against the zero-spend rule; ask Jay before paying. |
+| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; Jay's redesign feedback (intro, marketing style, minimal text) not started. |
+| Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
-| Exam calendar | v0.2: 178 sittings for 2027 (83 verified, 38 secondary, 51 estimated, 6 continuous e.g. on-demand tests). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (CSV, README with formula and gaps, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | University exam periods and timetables (no rows yet) as tier-5 rows in build.py; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
+| Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
 | Catalogue | 28 CSVs + xlsx of institutions, exams and subjects worldwide. | `/mnt/project-files/catalogue/` | Per-university subject lists; UK (HESA blocks automated access). |
 
 ## Operational notes (from the 18 to 19 Dec build)
@@ -288,7 +288,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | Original-design appraisal | Done. 2011 design scored 3.5/10; relevance loop worth keeping on our own items only. | https://claude.ai/artifact/SD32KPQvsaZYx5tbugFF9t |
 | 2011 source archive | Private, Jay's PC: `C:\code\examlet\Examlet source archive` (gitignored). The 2011 survey holds respondents' personal details: never commit or quote it. | local only |
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
-| Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
+| Exam calendar and value formula | v0.3 (19 Dec): 2027 sittings incl. university exam periods with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
 | AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 138 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | Done. All 24 live on the site in circuits A, B and C (8 each); `check.py` rules ported to `scripts/content-check.mjs`. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |

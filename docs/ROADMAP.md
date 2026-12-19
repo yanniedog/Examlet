@@ -220,8 +220,8 @@ peak. Decision: scale, hold, or sell or wind down.
 - **Android app.** Everything on examlet.com with no feature gaps, designed for one-handed mobile use. One codebase:
   installable PWA, then a Trusted Web Activity (Bubblewrap) on Google Play under an EyeX Pty Ltd organisation account
   (P0.12 D-U-N-S, P1.2 build). Any store fee needs Jay's yes (RB-7.4). Purchases inside the Play build follow the
-  P1.5 ADR.
-- **Redesign.** P0.13 cuts the marketing copy now; P1.1 replaces the logo, tokens and layout with a distinctive,
+  P1.5 ADR. Committee design and build order: `docs/android/README.md`.
+- **Redesign.** P0.13 cuts the marketing copy now; the new identity shipped in PR 29; P1.1 replaces the tokens and layout with a distinctive,
   minimal-text design from a contested spec (RB-2.11 to 2.16, RB-3.11 to 3.16).
 - **University past-question bank.** Pilot accounting, economics and finance: original Examlet versions of publicly
   available past questions, tagged with institution, unit and year. Gates: the P1 gate passed, an accepted ADR that

@@ -1,6 +1,6 @@
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
 // daily spaced repetition and the Shadow Sitting. Everything runs on device.
-import { citation, reportDialog } from './item.js';
+import { citation, optionNotes, reportDialog } from './item.js';
 import { getAuth, renderAuthGate, googleButton } from './auth.js';
 import { $, el, clear, store, getData, submit, getStats, setStatus, fmtTime, shuffle, setWidth, lifetimeStats, practiceBand, dialog, daysUntil, readinessScore, snapshotReadiness } from './core.js';
 
@@ -241,6 +241,7 @@ class Session {
         el('p', {}, el('span', { class: `pill ${right ? 'pill-good' : 'pill-bad'}`, text: right ? 'Correct' : `Answer: ${item.answer[0]}` }), ' ',
           el('span', { class: 'muted', text: `${item.unit} · ${item.topic}` })),
         el('p', { text: item.explanation }),
+        optionNotes(item),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
       q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
@@ -336,7 +337,7 @@ class Session {
         el('summary', {}, `${n + 1}. `, el('span', { class: `pill ${ok ? 'pill-good' : 'pill-bad'}`, text: ok ? 'Correct' : a ? 'Incorrect' : 'Unanswered' }), ` ${it.topic}`),
         el('p', { text: it.stem }), el('p', { class: 'lead', text: it.lead_in }),
         el('ul', {}, it.options.map((o) => el('li', { text: `${o.key}. ${o.text}${o.key === it.answer[0] ? '  (answer)' : ''}${o.key === a && !ok ? '  (your choice)' : ''}` }))),
-        el('p', { text: it.explanation }), citation(it, () => reportDialog(it))));
+        el('p', { text: it.explanation }), optionNotes(it), citation(it, () => reportDialog(it))));
     });
     root.append(review);
     const next = el('div', { class: 'row' });
