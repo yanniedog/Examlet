@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectBank } from '../src/js/shadow-pool.js';
-import { correctionProblems, referenceProblems } from './reference-check.mjs';
+import { correctionProblems, referenceProblems, sittingProblems } from './reference-check.mjs';
 import { validateContent } from './content-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
@@ -25,6 +25,7 @@ const errata = readJSON('content/errata.json');
 const guards = readJSON('content/legal/guards.json');
 
 const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
+problems.push(...sittingProblems(site));
 problems.push(...referenceProblems([...items.items, ...kfp.items, ...stamps.scenarios]));
 const scenarioCorrections = errata.scenarios === undefined ? [] : errata.scenarios;
 problems.push(...correctionProblems(scenarioCorrections, new Set(stamps.scenarios.map(s => s.id))));

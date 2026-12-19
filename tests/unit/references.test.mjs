@@ -31,3 +31,15 @@ test('corrections require a known ID, real date and explanation', () => {
   assert.deepEqual(check({}), []);
   for (const patch of [{ item_id: 'x' }, { date: '2025-02-29' }, { date: 'bad' }, { change: ' ' }, { change: [] }]) assert.ok(check(patch).length);
 });
+
+import { sittingProblems } from '../../scripts/reference-check.mjs';
+import { referenceURL } from '../../src/js/reference.js';
+
+test('reserved DNS names and malformed sitting dates are rejected', () => {
+  for (const name of ['router.home', 'home.arpa', 'x.home.arpa', 'office.test', 'x.invalid']) {
+    assert.equal(referenceURL('https://' + name + '/topic'), null);
+  }
+  const check = date => sittingProblems({ exams: [{ sittings: [{ date }] }], kfp_sitting: { date: '2027-01-16' } });
+  assert.equal(check('2027-02-30').length, 1);
+  assert.deepEqual(check('2028-02-29'), []);
+});

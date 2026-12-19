@@ -41,3 +41,15 @@ export function referenceProblems(entries, today = editorialDate()) {
   }
   return problems;
 }
+
+export function sittingProblems(site) {
+  const dates = site.exams.flatMap(exam => exam.sittings ?? []);
+  const errors = [];
+  for (const sitting of [...dates, site.kfp_sitting]) {
+    if (!validDate(sitting?.date, '9999-12-31') ||
+        (sitting?.closes !== undefined && !validDate(sitting.closes, '9999-12-31'))) {
+      errors.push('Invalid sitting date');
+    }
+  }
+  return errors;
+}
