@@ -18,7 +18,7 @@ A = accepted and changed in v1.0.0. P = accepted, scheduled as a roadmap item. J
 | ID | Sev | Finding (short) | Answer |
 | --- | --- | --- | --- |
 | EC-1 | crit | Governance plumbing first in P0 competes with the bank before 15 Jan | A. P0.1 split: P0.1a (fences that protect the bank and CI) now; P0.1b (tiers, budgets, done-claim lint, visual baselines) in P1. Banner reordered. |
-| EC-2 | crit | Google sign-in walls off practice that is stored on the device anyway; "accounts" gate rewards the wall | J. Reverses Jay's PR 19 gating, so Jay decides. Gate metric changed to devices completing a rehearsal unit (A). |
+| EC-2 | crit | Google sign-in walls off practice that is stored on the device anyway; "accounts" gate rewards the wall | J. Jay decided 19 Dec: keep the Google sign-in wall on practice. Gate metric changed to devices completing a rehearsal unit (A). |
 | EC-3 | crit | Live copy promises peer comparison and a published calibration report that can't happen in January | P. P0.13 removes both sentences; CI guard bans them until the calibration test passes. |
 | EC-4 | maj | Shadow results wait 8 days, landing 4 days before the exam | P. P0.14: score, bands, gaps and explanations on submit; only cohort numbers wait (n >= 30). Pool stays sealed until 11 Jan. |
 | EC-5 | maj | No KFP growth or KFP spacing in P0, though KFP is the paper people resit | A. P0.4b (20 KFP cases) and KFP in the P0.5 scheduler. |

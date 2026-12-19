@@ -8,7 +8,7 @@ import { ROOT, read, readJSON, distPages, htmlText, jsStrings } from '../helpers
 const lint = readJSON('content/legal/copy-lint.json');
 const pages = Object.fromEntries(distPages().map((f) => [f, read(`dist/${f}`)]));
 const ui = jsStrings(readdirSync(join(ROOT, 'src/js')).map((f) => read(`src/js/${f}`)).join('\n'));
-const emoji = /\p{Extended_Pictographic}/u;
+const emoji = /[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]/u; // includes regional-indicator flags
 
 test('no slop words in pages or UI strings', () => {
   for (const [where, text] of [...Object.entries(pages).map(([f, h]) => [f, htmlText(h)]), ['src/js', ui]]) {

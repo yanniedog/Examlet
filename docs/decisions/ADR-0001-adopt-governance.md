@@ -6,7 +6,7 @@ date: 2026-12-19
 proposer: claude/opus-5.5
 roadmap: P0.1a
 paths: [.github/**, tests/unit/governance.test.mjs, tests/unit/copy-lint.test.mjs, scripts/governance/**, content/legal/copy-lint.json, content/LICENSE.md, docs/RULEBOOK.md, docs/governance/**, AGENTS.md, CLAUDE.md, GEMINI.md, .agents/**, .agent/**, .cursor/**]
-jay_required: false
+jay_required: true
 ---
 
 ## Context

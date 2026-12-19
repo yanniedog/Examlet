@@ -11,7 +11,7 @@ HANDOFF 4) the rest of the RULEBOOK 5) the ROADMAP 6) everything else.
 
 **Every PR** (checked by the `governance` job, which runs from main and can't be changed by your PR):
 - Branch prefix names your tool: `claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`, `antigravity/`, `jay/`.
-- Body starts with `Agent: <tool>/<model>` and `Roadmap: <item id or M>`; use `.github/pull_request_template.md`.
+- Body has `Agent: <tool>/<model>` and `Roadmap: <one item id or M>` at the top; use `.github/pull_request_template.md`.
 - One roadmap item per PR. Add one line to `docs/PROGRESS_LOG.md`.
 - Protected paths (`docs/governance/trust.json`) change only with an accepted ADR in `docs/decisions/` covering them.
 - **Thresholds:** any change to `tests/standards.json`, looser or tighter, needs an ADR naming the key and quoting the

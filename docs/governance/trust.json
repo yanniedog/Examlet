@@ -1,5 +1,5 @@
 {
-  "$comment": "Read from main by .github/workflows/governance.yml and pr-auto-merge.yml. Changing this file needs an ADR (RB-1.6). Rules: docs/RULEBOOK.md.",
+  "$comment": "Read from main by .github/workflows/governance.yml. Changing this file needs an ADR (RB-1.6). Rules: docs/RULEBOOK.md.",
   "tools": {
     "claude": {
       "tier": 3,
@@ -75,5 +75,15 @@
   "no_removed_lines": [
     "tests/**"
   ],
-  "owner_prefix": "jay"
+  "owner_prefix": "jay",
+  "owner_login": "yanniedog",
+  "jay_paths": [
+    "docs/governance/**",
+    "content/legal/**",
+    "content/LICENSE.md",
+    "src/economics/**",
+    "src/worker/**",
+    "migrations/**",
+    "wrangler.toml"
+  ]
 }

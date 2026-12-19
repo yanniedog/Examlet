@@ -76,7 +76,7 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
 - [ ] **P0.12 Launch operations (Jay plus agents).** Inbox delivery tested, link #1 to 3 to 5 named candidates, Shadow
       Sitting run, domain auto-renew on, Cloudflare billing alert and `/api/*` rate limit. Add `governance` as a
       required check in the ruleset. Apply for a free D-U-N-S number for EyeX Pty Ltd (Play organisation account).
-      Footer shows "EyeX Pty Ltd · ACN 669 458 306". Sign-in scope per Jay's decision on EC-2.
+      Footer shows "EyeX Pty Ltd · ACN 669 458 306". Practice stays behind Google sign-in (Jay, 19 Dec, EC-2).
 - [ ] **P0.5 Exam-date spacing for AKT and KFP.** Intervals capped at 20% of days to the exam; KFP cases join the
       same scheduler (a missed key feature is due next day). Rest days are an opt-in toggle, off by default. In the
       last 48 hours the default set is confident misses plus a logistics checklist; every other mode stays one tap

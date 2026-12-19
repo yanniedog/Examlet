@@ -133,8 +133,7 @@ the committee reviews (each phase gate, a mid-phase pulse, any new roadmap or ru
       Until then it switches auto-merge off on failure but can't block a manual merge.
 - [ ] P0.1b in P1: per-tier path allowlists, CI screenshots as artifacts, main's unit tests run against the PR tree,
       maintenance budget from merged-PR history, done-claim check, hash ledger.
-- Decisions waiting for Jay (each has a recommendation in the review file): EC-2 sign-in wall on practice (committee:
-  practice needs no sign-in; sign-in only for Shadow scores and founding places); a refundable 2027.2 pre-sale in
+- Jay decided 19 Dec (EC-2): practice stays behind Google sign-in. Still waiting for Jay: a refundable 2027.2 pre-sale in
   April 2027; the US$25 Play fee and a free D-U-N-S number for EyeX Pty Ltd; how much commercial detail stays in this
   public repo.
 - Verified bugs to fix in P0: source titles render without their URLs (P0.2); AKT never shows `option_notes` (P0.3);

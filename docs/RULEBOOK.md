@@ -62,8 +62,9 @@ words change a rule, the next PR records it in an ADR.
 - **RB-1.3 One roadmap item per PR.** Out-of-scope things you notice go in the PR's "Out of scope noticed" section or
   the roadmap backlog. Do not fix them in the same PR.
 - **RB-1.4 Branch names** start with your tool's prefix: `claude/`, `codex/`, `cursor/`, `grok/`, `copilot/`,
-  `antigravity/`, `jay/` (list in `docs/governance/trust.json`). The PR body starts with `Agent: <tool>/<model>` and
-  `Roadmap: <id>` **[CI]**. Only the listed prefixes except `antigravity/` get auto-merge, and never when the diff
+  `antigravity/`, `jay/` (list in `docs/governance/trust.json`). The PR body has `Agent: <tool>/<model>` (tool equal to the
+  prefix) and `Roadmap: <one id>` at the top, after any attribution header a tool adds **[CI]**. `jay/` is honoured
+  only for Jay's own GitHub account **[CI]**. Only the listed prefixes except `antigravity/` get auto-merge, and never when the diff
   touches a protected path **[CI]**. Other prefixes (`feat/`, `fix/`, `agent/`) still run CI but never auto-merge.
 - **RB-1.5 Size limits.** Content PRs: at most 25 items added or changed, none removed without an ADR **[CI]**. Code
   PRs: keep each to one roadmap item; Antigravity PRs at most 300 changed lines **[CI-planned]**.
@@ -225,8 +226,8 @@ words change a rule, the next PR records it in an ADR.
   sources (eTG, AMH, UpToDate) may be cited as extras, never quoted, never the only source. Banned: recall or exam-tip
   sites, forums, Wikipedia, AI-generated pages, promotional pages. No more than 12 consecutive words copied from any
   source. Sources show as clickable links in the collapsed About panel.
-- **RB-5.6 Provenance.** A PR that adds or changes items says so in its body with a `Review:` section listing every
-  changed id, the panel roles, each verdict and the sources checked (full transcripts stay in the private project
+- **RB-5.6 Provenance.** A PR that adds or changes items says so in its body with a `## Review` section listing every
+  changed id **[CI]**, the panel roles, each verdict and the sources checked as links **[CI]** (full transcripts stay in the private project
   files). The governance check compares the PR's banks with `main`: at most 25 ids added or changed, 0 removed and
   bank sizes at or above the floors in `docs/governance/trust.json`, unless an accepted ADR covers the bank file
   **[CI]**. A hash ledger of shipped items is **[CI-planned]** (P0.1b).
@@ -310,10 +311,13 @@ words change a rule, the next PR records it in an ADR.
 - **RB-9.1** Propose a change as a PR that edits this file, raises the `Version:` line and adds an ADR
   (`docs/decisions/ADR-NNNN-*.md`, template ADR-0000). **[CI]**
 - **RB-9.2** The ADR needs at least two `approve` verdicts and no `reject` from reviewers other than the proposer,
-  drawn from the review committee roles in `docs/REVIEW_COMMITTEE.md`. Verdicts from a different AI vendor count double
+  drawn from the review committee roles in `docs/REVIEW_COMMITTEE.md`, as rows of the ADR's review table
+  (`| … | approve |`); an ADR without them does not count as accepted **[CI]**. Verdicts from a different AI vendor count double
   in spirit: get one wherever possible.
 - **RB-9.3** ADRs that touch cost, legal, content banks, trust tiers or pricing set `jay_required: true` and need a
-  `Jay-approved:` line in the PR body quoting Jay's own words. Jay can veto any ADR at any time; a veto is carried out
+  `Jay-approved:` line in the PR body quoting Jay's own words. The check also demands it whenever a PR opens a path in
+  `jay_paths` or uses an ADR to lift a content-bank limit, whatever the ADR says, and such PRs never auto-merge
+  **[CI]**. Jay can veto any ADR at any time; a veto is carried out
   by a revert PR that cites the ADR.
 - **RB-9.4** Versioning: MAJOR for a change to §0, the trust tiers or protected paths; MINOR for a new rule or check;
   PATCH for wording. Rule ids are never reused; removed rules are struck through.
