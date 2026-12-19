@@ -20,9 +20,10 @@ const units = readJSON('content/akt/units.json');
 const stamps = readJSON('content/stamps/scenarios.json');
 const labs = readJSON('content/akt/lab-values.json');
 const errata = readJSON('content/errata.json');
+const uni = readJSON('content/uni/items.json');
 const guards = readJSON('content/legal/guards.json');
 
-const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
+const problems = validateContent({ site, items, kfp, units, stamps, labs, errata, uni });
 if (problems.length) {
   console.error('Content validation failed:\n- ' + problems.join('\n- '));
   process.exit(1);

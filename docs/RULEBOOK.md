@@ -24,7 +24,7 @@ disagree with this file, Jay wins, and the next PR records his decision in an AD
 - **RB-0.2 Original content only.** Every item is written new from public guidelines. Never collect, reproduce,
   retheme, adapt or invite exam recalls, past papers, practice papers, SAPTs or college exam-report examples. This
   applies to every exam until an accepted ADR, backed by the AI legal committee, scopes an exception (the proposed
-  university past-question track in `docs/ROADMAP.md` cannot start without one).
+  university past-question track is scoped by `docs/decisions/ADR-0002-university-past-questions.md`, for university units only).
   **[CI]** (`content/legal/guards.json`).
 - **RB-0.3 No human in the loop, no public caveats.** Content is checked by panels of AI expert reviewers until it is
   robust, then ships. Never show "pending review", "needs verification", "in progress", "unverified", "AI-generated",

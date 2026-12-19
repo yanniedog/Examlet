@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContent, validateItems, validateKfp, validateStamps } from '../../scripts/content-check.mjs';
+import { validateContent, validateItems, validateKfp, validateStamps, validateUni, uniLabel } from '../../scripts/content-check.mjs';
 import { readJSON, standards } from '../helpers.mjs';
 
 const content = {
   site: readJSON('content/site.json'), items: readJSON('content/akt/items.json'), kfp: readJSON('content/kfp/items.json'), units: readJSON('content/akt/units.json'),
-  stamps: readJSON('content/stamps/scenarios.json'), labs: readJSON('content/akt/lab-values.json'), errata: readJSON('content/errata.json'),
+  stamps: readJSON('content/stamps/scenarios.json'), labs: readJSON('content/akt/lab-values.json'), errata: readJSON('content/errata.json'), uni: readJSON('content/uni/items.json'),
 };
 
 test('all content passes validation', () => {
@@ -134,4 +134,27 @@ test('post-exam forms collect no free text and no per-domain data', () => {
   assert.ok(s.opens > content.site.debrief.self_rating.closes, 'self-rating closes before the study survey opens');
   assert.ok(s.questions.every((q) => !/domain|topic|question|case/i.test(q.label)), 'study survey must not ask about exam content');
   assert.ok(outcome.opens >= '2027-02-15', 'results form opens only after results');
+});
+
+test('university bank items pass and the validator enforces the ADR-0002 rules', () => {
+  assert.ok(content.uni.items.length >= 40, 'university pilot bank should not shrink');
+  const sba = content.uni.items.find((i) => i.format === 'sba');
+  const worked = content.uni.items.find((i) => i.format === 'worked');
+  const withB = (it, b) => { const based_on = { ...it.based_on, ...b }; return { ...it, based_on, label: uniLabel(based_on) }; };
+  const bad = [
+    { ...sba, id: 'uni-acc-x-901', status: 'draft' },
+    { ...sba, id: 'uni-acc-x-902', mode: 'verbatim' },
+    withB({ ...sba, id: 'uni-acc-x-903' }, { url: 'https://www.studocu.com/x.pdf' }),
+    withB({ ...sba, id: 'uni-acc-x-904' }, { access: 'login' }),
+    withB({ ...sba, id: 'uni-acc-x-905' }, { assessment_type: 'take_home' }),
+    { ...sba, id: 'uni-acc-x-906', originality: { ...sba.originality, jaccard5: 0.2 } },
+    { ...sba, id: 'uni-acc-x-907', label: 'Deakin ACCT101 actual exam question' },
+    { ...sba, id: 'uni-acc-x-908', stem: `${sba.stem} This question appeared on the 2015 paper.` },
+    { ...sba, id: 'uni-acc-x-909', source_text: 'copied' },
+    { ...worked, id: 'uni-acc-x-910', parts: worked.parts.slice(0, 1) },
+    withB({ ...sba, id: 'uni-acc-x-911' }, { year: new Date().getUTCFullYear() }),
+    { ...sba, id: 'uni-acc-x-912', reviewers: ['panel:ifrs-accountant'] },
+  ];
+  const problems = validateUni({ schema_version: 1, items: bad });
+  for (const it of bad) assert.ok(problems.some((p) => p.includes(it.id)), `${it.id} should fail`);
 });

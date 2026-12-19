@@ -1,0 +1,3266 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "uni-fin-mit-15401-2008-q2",
+   "discipline": "finance",
+   "topic": "Growing annuity versus lump sum: break-even term",
+   "level": "postgraduate",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Wattle Design Studio needs drafting software. The vendor, Ironbark Systems, offers two plans. Plan 1 is a perpetual licence for $12,000 paid today. Plan 2 is a subscription billed at the end of each year: $1,000 at the end of year 1, rising by 3% a year after that for as long as the studio keeps the software. The studio's discount rate is 8% a year. Ignore tax.",
+   "lead_in": "Answer each part. Show your working.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "What is the present value of the subscription if the studio uses the software for exactly 10 years?",
+     "marks": 5,
+     "answer": "$7,550 (to the nearest dollar)",
+     "working": "PV = C/(r - g) x [1 - ((1+g)/(1+r))^n] = 1,000/0.05 x [1 - (1.03/1.08)^10] = 20,000 x 0.37751 = $7,550."
+    },
+    {
+     "label": "b",
+     "prompt": "For how many years must the studio expect to use the software before the perpetual licence is the cheaper choice?",
+     "marks": 7,
+     "answer": "About 19.3 years, so 20 or more years of use favours the licence",
+     "working": "Set 20,000 x [1 - (1.03/1.08)^n] = 12,000, so (1.03/1.08)^n = 0.4. n = ln 0.4 / ln(1.03/1.08) = -0.9163 / -0.0474 = 19.33 years."
+    },
+    {
+     "label": "c",
+     "prompt": "What is the most the studio would ever pay, in present value terms, for the subscription if it kept it forever?",
+     "marks": 3,
+     "answer": "$20,000",
+     "working": "Growing perpetuity: C/(r - g) = 1,000/0.05 = $20,000. Since this exceeds $12,000, a long enough horizon always makes the licence cheaper."
+    }
+   ],
+   "explanation": "A payment stream that grows at a constant rate g and is discounted at r is a growing annuity. Its present value is C/(r - g) multiplied by [1 - ((1+g)/(1+r))^n]. To find the break-even term, set that present value equal to the lump sum and solve for n with logarithms. Here the factor (1.03/1.08)^n must fall to 0.4, which takes about 19.3 years. Below that horizon the subscription costs less in present value; above it the one-off licence wins. Part (c) is the sanity check: the subscription's present value can never exceed the growing perpetuity value of $20,000, so a break-even point exists only because $12,000 sits below that ceiling.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.401-2008-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.401",
+    "unit_name": "Finance Theory I",
+    "year": 2008,
+    "sitting": "Fall sample final",
+    "question_ref": "2",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "sample_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.401 · 2008 Fall sample final · Q2",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-mit-15401-2008-q3",
+   "discipline": "finance",
+   "topic": "Term structure: bootstrapping spot rates, forward rates and bond pricing",
+   "level": "postgraduate",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Two Commonwealth-style government bonds trade today, each with a face value of $100 and annual payments. Bond K is a one-year zero-coupon bond priced at $96.15. Bond L matures in two years, pays a 6% annual coupon and is priced at $101.00. Assume no arbitrage and annual compounding.",
+   "lead_in": "Answer each part. Give rates to two decimal places.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Bootstrap the one-year and two-year spot rates.",
+     "marks": 8,
+     "answer": "One-year spot 4.00%; two-year spot 5.50%",
+     "working": "s1 = 100/96.15 - 1 = 4.00%. For Bond L: 101.00 = 6/1.0400 + 106/(1+s2)^2, so 106/(1+s2)^2 = 101.00 - 5.769 = 95.231, (1+s2)^2 = 1.11308, s2 = 5.50%."
+    },
+    {
+     "label": "b",
+     "prompt": "A new two-year bond pays an 8% annual coupon. What is its no-arbitrage price?",
+     "marks": 8,
+     "answer": "$104.72",
+     "working": "P = 8/1.0400 + 108/1.0550^2 = 7.692 + 97.028 = $104.72."
+    },
+    {
+     "label": "c",
+     "prompt": "What one-year rate, starting in one year, is implied by these prices?",
+     "marks": 6,
+     "answer": "7.02%",
+     "working": "(1+s2)^2 = (1+s1)(1+f) gives f = 1.11308/1.0400 - 1 = 7.02%."
+    }
+   ],
+   "explanation": "Bootstrapping prices each coupon bond as a bundle of zero-coupon cash flows. The one-year zero gives the one-year spot rate directly. The two-year coupon bond's first coupon is discounted at that rate, and the remaining value pins down the two-year spot rate. Once the spot curve is known, any bond with the same timing of cash flows has a single no-arbitrage price: discount each payment at its own spot rate, not at one yield. The implied forward rate is the rate that makes investing for two years at s2 equal to rolling a one-year investment at s1 into a one-year investment at f. An upward-sloping spot curve implies a forward rate above both spot rates, as here (7.02% versus 4.00% and 5.50%).",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.401-2008-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.401",
+    "unit_name": "Finance Theory I",
+    "year": 2008,
+    "sitting": "Fall sample final",
+    "question_ref": "3",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "sample_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.401 · 2008 Fall sample final · Q3",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-mit-15401-2008-q5",
+   "discipline": "finance",
+   "topic": "Multi-stage dividend discount model and PVGO",
+   "level": "postgraduate",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Saltbush Logistics expects earnings per share of $3.00 next year. For the next two years it will retain 50% of earnings and earn a 14% return on equity on reinvestment. From year 3 onward it will retain 20% of earnings at a 15% return on equity, and growth will stay constant forever. Shareholders require a 10% return. Dividends are paid at the end of each year.",
+   "lead_in": "What is the present value of growth opportunities (PVGO) per share?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$5.13"
+    },
+    {
+     "key": "B",
+     "text": "$9.25"
+    },
+    {
+     "key": "C",
+     "text": "$20.13"
+    },
+    {
+     "key": "D",
+     "text": "$35.13"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "option_notes": {
+    "A": "Correct: share price $35.13 minus the no-growth value of $3.00/0.10 = $30.00.",
+    "B": "Uses the terminal price at year 2 ($39.25) undiscounted, then subtracts $30.00.",
+    "C": "Subtracts the next dividend capitalised ($1.50/0.10) instead of next year's earnings.",
+    "D": "This is the full share price, not the part due to growth."
+   },
+   "explanation": "Growth is g = ROE x retention: 14% x 0.5 = 7% for years 1 and 2, then 15% x 0.2 = 3% for ever. EPS runs $3.00, $3.21, $3.4347. Dividends are $1.50 and $1.605, then year 3's dividend is $3.4347 x 0.8 = $2.7478. The year-2 terminal value is 2.7478/(0.10 - 0.03) = $39.25. Price today = 1.50/1.10 + 1.605/1.10^2 + 39.25/1.10^2 = $35.13. If the firm paid out everything and never grew, each share would be worth EPS1/r = $30.00. PVGO is the difference, $5.13: the value added by reinvesting at returns above the 10% cost of equity.",
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "mit-15.401-2008-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.401",
+    "unit_name": "Finance Theory I",
+    "year": 2008,
+    "sitting": "Fall sample final",
+    "question_ref": "5",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "sample_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.401 · 2008 Fall sample final · Q5",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-mit-15401-2008-q7",
+   "discipline": "finance",
+   "topic": "Capital budgeting NPV with tax, depreciation and sunk costs",
+   "level": "postgraduate",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Tasman Craft Brewing is deciding whether to install a canning line costing $600,000 today. It will be depreciated straight line to zero over its 4-year life and has no salvage value. The line adds $400,000 of revenue each year. Can and lid costs are $120,000 in year 1 and rise 5% a year. Last year the brewery paid consultants $50,000 for a feasibility study. The tax rate is 30% and the discount rate is 10%. Ignore working capital.",
+   "lead_in": "Answer each part. Show your working.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "How should the $50,000 feasibility study be treated in the analysis?",
+     "marks": 3,
+     "answer": "Ignore it: it is a sunk cost",
+     "working": "The fee has already been paid and does not change whichever decision is made, so it is not an incremental cash flow."
+    },
+    {
+     "label": "b",
+     "prompt": "Calculate the after-tax free cash flow for each of years 1 to 4.",
+     "marks": 12,
+     "answer": "Year 1 $241,000; year 2 $236,800; year 3 $232,390; year 4 $227,759.50",
+     "working": "Depreciation = $150,000 a year. Year 1: (400,000 - 120,000 - 150,000) x 0.7 + 150,000 = $241,000. Costs then rise to $126,000, $132,300 and $138,915, giving $236,800, $232,390 and $227,759.50."
+    },
+    {
+     "label": "c",
+     "prompt": "Calculate the NPV and state the decision.",
+     "marks": 10,
+     "answer": "NPV is about $144,954; accept the project",
+     "working": "NPV = -600,000 + 241,000/1.1 + 236,800/1.1^2 + 232,390/1.1^3 + 227,759.50/1.1^4 = $144,954 > 0."
+    }
+   ],
+   "explanation": "Only incremental after-tax cash flows matter. The feasibility study is sunk: it is paid whether or not the line is built, so including it would wrongly cut NPV to about $94,954. Depreciation is not a cash flow, but it reduces tax, so free cash flow is EBIT x (1 - t) plus depreciation. Equivalently, it is (revenue - cash costs) x (1 - t) plus t x depreciation, the depreciation tax shield of $45,000 a year. Because can costs grow each year, each year's cash flow must be built separately rather than treated as an annuity. Discounting at 10% gives a positive NPV of about $144,954, so the project adds value and should go ahead.",
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "mit-15.401-2008-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.401",
+    "unit_name": "Finance Theory I",
+    "year": 2008,
+    "sitting": "Fall sample final",
+    "question_ref": "7",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "sample_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.401 · 2008 Fall sample final · Q7",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-mit-15401-2008-q9",
+   "discipline": "finance",
+   "topic": "Portfolio theory: two-asset minimum-variance weight",
+   "level": "postgraduate",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "An investor can hold two risky managed funds. The Eucalypt Equity Fund has a standard deviation of returns of 20%. The Coral Reef Resources Fund has a standard deviation of 30%. The correlation between their returns is 0.2. No short selling is needed for the answer.",
+   "lead_in": "What weight in the Eucalypt Equity Fund gives the minimum-variance portfolio?",
+   "options": [
+    {
+     "key": "A",
+     "text": "26.4%"
+    },
+    {
+     "key": "B",
+     "text": "60.0%"
+    },
+    {
+     "key": "C",
+     "text": "69.2%"
+    },
+    {
+     "key": "D",
+     "text": "73.6%"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "option_notes": {
+    "A": "This is the weight in the Coral Reef fund, not the Eucalypt fund.",
+    "B": "Weights by inverse standard deviation, 0.30/(0.20 + 0.30), ignoring variance and correlation.",
+    "C": "Treats the funds as uncorrelated: 0.09/(0.04 + 0.09).",
+    "D": "Correct: (0.09 - 0.012)/(0.04 + 0.09 - 0.024) = 0.736."
+   },
+   "explanation": "For two assets, the minimum-variance weight in asset A is (sB^2 - rho sA sB) / (sA^2 + sB^2 - 2 rho sA sB). Here sA^2 = 0.04, sB^2 = 0.09 and the covariance rho sA sB = 0.2 x 0.20 x 0.30 = 0.012. The weight is (0.09 - 0.012)/(0.04 + 0.09 - 0.024) = 0.078/0.106 = 73.6% in Eucalypt and 26.4% in Coral Reef. The lower-risk fund gets the larger weight, but because the correlation is below 1 the investor still holds some of the riskier fund to diversify. With zero correlation the weight would be 69.2%; positive correlation pushes more weight towards the lower-risk asset.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.401-2008-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.401",
+    "unit_name": "Finance Theory I",
+    "year": 2008,
+    "sitting": "Fall sample final",
+    "question_ref": "9",
+    "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/f8870d5f537f04e75e7ecc243416e02a_MIT15_401F08_final.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "sample_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.401 · 2008 Fall sample final · Q9",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15511-2004-q1",
+   "discipline": "accounting",
+   "topic": "Inventory cost formulas: FIFO versus weighted average",
+   "level": "postgraduate",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Banksia Garden Supplies uses a periodic inventory system for bags of potting mix. It began the year with 200 bags costing $10 each. During the year it bought 300 bags at $12 and then 500 bags at $13. It sold 700 bags. Banksia reports under AASB 102 Inventories.",
+   "lead_in": "How does gross profit under FIFO compare with gross profit under the weighted average cost formula?",
+   "options": [
+    {
+     "key": "A",
+     "text": "FIFO gross profit is $270 higher"
+    },
+    {
+     "key": "B",
+     "text": "FIFO gross profit is $270 lower"
+    },
+    {
+     "key": "C",
+     "text": "FIFO gross profit is $700 higher"
+    },
+    {
+     "key": "D",
+     "text": "Gross profit is the same under both"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "option_notes": {
+    "A": "Correct: FIFO cost of sales is $8,200 against $8,470 under weighted average.",
+    "B": "Right amount, wrong direction: with rising costs FIFO expenses the older, cheaper units.",
+    "C": "Compares FIFO with LIFO ($8,900 cost of sales), which AASB 102 does not permit.",
+    "D": "Cost formulas allocate cost differently between cost of sales and closing inventory when prices change."
+   },
+   "explanation": "Goods available cost $2,000 + $3,600 + $6,500 = $12,100 for 1,000 bags. Under FIFO the 700 bags sold are the oldest: 200 at $10, 300 at $12 and 200 at $13, so cost of sales is $8,200 and closing inventory is $3,900. Under weighted average the unit cost is $12.10, so cost of sales is $8,470 and closing inventory $3,630. When purchase prices rise, FIFO gives lower cost of sales and higher profit, here by $270. The source course used US GAAP and also tested LIFO; AASB 102 and IAS 2 prohibit LIFO, so this version compares the two formulas allowed under IFRS.",
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "mit-15.511-2004-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.511",
+    "unit_name": "Financial Accounting",
+    "year": 2004,
+    "sitting": "Summer final",
+    "question_ref": "1",
+    "url": "https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/78161e504124ba144755d49e12ff1f9d_final_soln.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.511 · 2004 Summer final · Q1",
+   "references": [
+    {
+     "title": "IAS 2 Inventories",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 1,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15511-2004-q2",
+   "discipline": "accounting",
+   "topic": "Lessee accounting under AASB 16: implicit rate, liability and expense",
+   "level": "postgraduate",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "On 1 July 2025 Kookaburra Freight leases a forklift from Murray Equipment Hire for 4 years. Rent is $46,000 a year, paid on 30 June each year, starting 30 June 2026. The forklift's fair value at the start of the lease is $145,814, and there is no residual value or purchase option. Kookaburra has a 30 June year end, uses straight-line depreciation and reports under AASB 16 Leases.",
+   "lead_in": "Answer each part. Round to the nearest dollar.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Show that the interest rate implicit in the lease is 10%.",
+     "marks": 4,
+     "answer": "10%",
+     "working": "PV of $46,000 for 4 years at 10% = 46,000 x 3.16987 = $145,814, which equals the fair value, so 10% is the implicit rate."
+    },
+    {
+     "label": "b",
+     "prompt": "Give the journal entry at 1 July 2025 and the lease liability at 30 June 2026.",
+     "marks": 8,
+     "answer": "Dr Right-of-use asset $145,814, Cr Lease liability $145,814; liability at 30 June 2026 is $114,395",
+     "working": "Interest year 1 = 145,814 x 10% = $14,581. Closing liability = 145,814 + 14,581 - 46,000 = $114,395."
+    },
+    {
+     "label": "c",
+     "prompt": "What total lease-related expense appears in profit or loss in each of the first two years?",
+     "marks": 10,
+     "answer": "Year to 30 June 2026: $51,035; year to 30 June 2027: $47,894",
+     "working": "Depreciation = 145,814/4 = $36,454 a year (rounded). Year 2 interest = 114,395 x 10% = $11,440. Totals: 14,581 + 36,454 = 51,035 and 11,440 + 36,454 = 47,894."
+    },
+    {
+     "label": "d",
+     "prompt": "Why can Kookaburra not simply expense the $46,000 rent each year?",
+     "marks": 3,
+     "answer": "AASB 16 has a single lessee model: all leases go on balance sheet unless short-term or low-value",
+     "working": "The operating-lease option for lessees was removed when AASB 16 replaced AASB 117. Only leases of 12 months or less, or of low-value assets, may be expensed straight line."
+    }
+   ],
+   "explanation": "AASB 16 (IFRS 16) requires a lessee to recognise a right-of-use asset and a lease liability measured at the present value of lease payments, discounted at the implicit rate. The liability then unwinds using the effective interest method: interest is charged on the opening balance and each payment reduces it. The asset is depreciated separately, here straight line over the 4-year term. The result is front-loaded expense: $51,035 in year 1 against $46,000 cash, falling each year as interest shrinks. The source course used the US GAAP capital versus operating lease split from 2004. For an Australian lessee that split no longer exists, so this version applies the single on-balance-sheet model.",
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "mit-15.511-2004-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.511",
+    "unit_name": "Financial Accounting",
+    "year": 2004,
+    "sitting": "Summer final",
+    "question_ref": "2",
+    "url": "https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/78161e504124ba144755d49e12ff1f9d_final_soln.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.511 · 2004 Summer final · Q2",
+   "references": [
+    {
+     "title": "IFRS 16 Leases",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15511-2004-q4a",
+   "discipline": "accounting",
+   "topic": "Equity investments at fair value through profit or loss",
+   "level": "postgraduate",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "On 1 May 2026 Coolabah Pastoral buys 8,000 shares in a listed company for $4.20 each and classifies them at fair value through profit or loss under AASB 9. At its 30 June 2026 year end the price is $4.65. On 15 August 2026 it sells 5,000 shares for $4.50 each. At 30 June 2027 the price of the remaining shares is $4.80. Ignore transaction costs and dividends.",
+   "lead_in": "What net gain or loss on these shares is recognised in profit or loss for the year ended 30 June 2027?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A net loss of $300"
+    },
+    {
+     "key": "B",
+     "text": "A net loss of $750"
+    },
+    {
+     "key": "C",
+     "text": "A net gain of $1,500"
+    },
+    {
+     "key": "D",
+     "text": "A net gain of $3,300"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "option_notes": {
+    "A": "Correct: $750 loss on the sale against the $4.65 carrying amount, offset by a $450 gain on the 3,000 shares kept.",
+    "B": "Records the loss on the shares sold but omits the year-end remeasurement of the shares kept.",
+    "C": "Measures the sale gain against original cost and ignores the shares kept.",
+    "D": "Measures everything against original cost, counting again the $3,600 gain already recognised in 2026."
+   },
+   "explanation": "Under AASB 9, shares at fair value through profit or loss are remeasured to fair value at each reporting date, with every change going to profit. At 30 June 2026 the holding was written up from $33,600 to $37,200, a $3,600 gain in the 2026 year. The new carrying amount is $4.65 a share. The August sale realises $4.50 against $4.65, a $750 loss on 5,000 shares. The 3,000 shares kept rise from $4.65 to $4.80, a $450 gain. Net for 2027: a $300 loss. The source used the US GAAP 'trading securities' category; FVTPL under AASB 9 is the IFRS equivalent, and gains are measured from the last carrying amount, not original cost.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.511-2004-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.511",
+    "unit_name": "Financial Accounting",
+    "year": 2004,
+    "sitting": "Summer final",
+    "question_ref": "4B-D",
+    "url": "https://ocw.mit.edu/courses/15-511-financial-accounting-summer-2004/78161e504124ba144755d49e12ff1f9d_final_soln.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.511 · 2004 Summer final · Q4B-D",
+   "references": [
+    {
+     "title": "IFRS 9 Financial Instruments",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15501-2004-qa1",
+   "discipline": "accounting",
+   "topic": "Reconstructing cash collections from receivables and allowance roll-forwards",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Extracts from the records of Jarrah Office Furniture for the year ended 30 June 2026: gross trade receivables were $240,000 at the start of the year and $265,000 at the end. The allowance for expected credit losses was $18,000 at the start and $22,500 at the end. Impairment expense on receivables was $31,000. All sales are on credit and totalled $1,900,000.",
+   "lead_in": "How much cash was collected from customers during the year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$1,822,000"
+    },
+    {
+     "key": "B",
+     "text": "$1,844,000"
+    },
+    {
+     "key": "C",
+     "text": "$1,848,500"
+    },
+    {
+     "key": "D",
+     "text": "$1,875,000"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "option_notes": {
+    "A": "Deducts the write-offs twice.",
+    "B": "Deducts the impairment expense as if it were the amount written off.",
+    "C": "Correct: write-offs of $26,500 come off gross receivables before solving for cash.",
+    "D": "Ignores write-offs, treating every reduction in receivables as cash."
+   },
+   "explanation": "Work the allowance account first. Opening $18,000 plus expense $31,000 minus write-offs equals closing $22,500, so write-offs were $26,500. Write-offs reduce gross receivables without any cash. Then roll forward gross receivables: opening $240,000 plus credit sales $1,900,000 minus write-offs $26,500 minus cash collected equals closing $265,000. Cash collected is $1,848,500. The common error is to use the impairment expense instead of write-offs. The expense is an estimate charged to the allowance; only write-offs leave the gross receivables account. Reconstructing a hidden amount from opening and closing balances is a core skill in reading financial statements.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.501-2004-spring-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.501",
+    "unit_name": "Introduction to Financial and Managerial Accounting",
+    "year": 2004,
+    "sitting": "Spring final",
+    "question_ref": "A1",
+    "url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/de8acaa36de86f97d1a88c3f3a61e55b_final_exas04_ans.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.501 · 2004 Spring final · QA1",
+   "references": [
+    {
+     "title": "IFRS 9 Financial Instruments",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15501-2004-qa2",
+   "discipline": "accounting",
+   "topic": "Accruals: the gap between profit and operating cash flow",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Quandong Retail reported profit of $4.2 million and net cash from operating activities of $3.1 million for the year. An auditor finds that management's estimate of expected credit losses was $0.3 million too low. The error has no tax effect and no effect on any cash flow.",
+   "lead_in": "After the error is corrected, what are Quandong's total accruals (profit minus operating cash flow)?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$0.8 million"
+    },
+    {
+     "key": "B",
+     "text": "$1.1 million"
+    },
+    {
+     "key": "C",
+     "text": "$1.4 million"
+    },
+    {
+     "key": "D",
+     "text": "-$0.8 million"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "option_notes": {
+    "A": "Correct: profit falls to $3.9 million, cash is unchanged, so accruals are $0.8 million.",
+    "B": "Assumes the correction changes cash as well as profit, leaving accruals unchanged.",
+    "C": "Adds the extra expense to profit instead of deducting it.",
+    "D": "Calculates operating cash flow minus profit, reversing the sign."
+   },
+   "explanation": "Total accruals are profit minus cash flow from operations. They capture the part of profit that has not yet turned into cash. Before correction accruals are $4.2m - $3.1m = $1.1m. A higher credit-loss estimate is a non-cash expense: it reduces profit and the net receivable, but no cash moves. Corrected profit is $3.9m, so accruals fall to $0.8m. The same logic shows why estimates matter to analysts. Choices that raise profit without raising cash, such as an optimistic allowance, longer useful lives or early revenue recognition, increase accruals. High accruals relative to cash flow are often read as lower earnings quality.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.501-2004-spring-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.501",
+    "unit_name": "Introduction to Financial and Managerial Accounting",
+    "year": 2004,
+    "sitting": "Spring final",
+    "question_ref": "A2",
+    "url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/de8acaa36de86f97d1a88c3f3a61e55b_final_exas04_ans.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.501 · 2004 Spring final · QA2",
+   "references": [
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-mit-15501-2004-qc1",
+   "discipline": "accounting",
+   "topic": "Joint cost allocation: physical units versus net realisable value",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Riverland Citrus presses oranges in one joint process costing $90,000 a month. The process yields three products. Juice: 30,000 kg, sold for $3.00 per kg after $15,000 of further pasteurising. Pulp: 10,000 kg, sold at split-off for $1.50 per kg. Peel: 20,000 kg, sold for $0.80 per kg after $6,000 of further drying. The joint cost cannot be avoided by dropping any one product.",
+   "lead_in": "Answer each part. Show your working.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Allocate the joint cost on the net realisable value (NRV) method and give the profit of each product.",
+     "marks": 7,
+     "answer": "Juice $67,500 (profit $7,500); pulp $13,500 (profit $1,500); peel $9,000 (profit $1,000)",
+     "working": "NRVs: juice 90,000 - 15,000 = 75,000; pulp 15,000; peel 16,000 - 6,000 = 10,000; total 100,000. Allocate 90,000 in proportion 75:15:10."
+    },
+    {
+     "label": "b",
+     "prompt": "Allocate the joint cost by weight instead. What profit or loss does peel now show?",
+     "marks": 6,
+     "answer": "Peel is allocated $30,000 and shows a loss of $20,000",
+     "working": "Total 60,000 kg, so $1.50 per kg. Peel: 20,000 x 1.50 = 30,000. Profit = 16,000 - 6,000 - 30,000 = -20,000. Juice gets $45,000 and pulp $15,000."
+    },
+    {
+     "label": "c",
+     "prompt": "A manager uses the result in (b) to argue that peel should be dumped as waste. Advise.",
+     "marks": 6,
+     "answer": "Keep selling peel: it adds $10,000 a month",
+     "working": "Dropping peel saves only the $6,000 drying cost and loses $16,000 of revenue; the $90,000 joint cost is incurred anyway. Monthly profit would fall by $10,000."
+    }
+   ],
+   "explanation": "Joint costs are common to all products up to split-off, so any allocation is arbitrary for decision purposes. The weight basis charges peel the same per kilogram as juice even though peel is worth far less, making a viable product look like a $20,000 loser. The NRV basis allocates in line with each product's ability to bear the cost, so every product shows a profit. Neither allocation should drive a keep-or-drop decision. The right test is incremental: compare the revenue a product brings in after split-off with the costs that would be saved by dropping it. Peel adds $16,000 of revenue for $6,000 of further cost, so it contributes $10,000 a month to covering the joint cost.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-15.501-2004-spring-final",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "15.501",
+    "unit_name": "Introduction to Financial and Managerial Accounting",
+    "year": 2004,
+    "sitting": "Spring final",
+    "question_ref": "C1",
+    "url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/de8acaa36de86f97d1a88c3f3a61e55b_final_exas04_ans.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 15.501 · 2004 Spring final · QC1",
+   "references": [
+    {
+     "title": "Principles of Accounting, Volume 2: Managerial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-managerial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-nyu-corpfin-1992-q1",
+   "discipline": "finance",
+   "topic": "Recapitalisation: re-levered beta, cost of equity and WACC",
+   "level": "second-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Gidgee Mining is currently all-equity financed with a beta of 0.9. The board plans to borrow and buy back shares to reach a debt-to-equity ratio of 0.5. New debt will cost 6% before tax. The corporate tax rate is 30%, the risk-free rate is 4% and the market risk premium is 6%. Use the Hamada relationship to re-lever beta.",
+   "lead_in": "What is Gidgee's weighted average cost of capital after the recapitalisation, to two decimal places?",
+   "options": [
+    {
+     "key": "A",
+     "text": "7.67%"
+    },
+    {
+     "key": "B",
+     "text": "7.75%"
+    },
+    {
+     "key": "C",
+     "text": "8.93%"
+    },
+    {
+     "key": "D",
+     "text": "9.53%"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "option_notes": {
+    "A": "Keeps the unlevered beta of 0.9 for the cost of equity, ignoring the extra financial risk.",
+    "B": "Uses the debt-to-equity ratio of 0.5 as the debt weight instead of D/V = 1/3.",
+    "C": "Correct: levered beta 1.215, cost of equity 11.29%, WACC = 2/3 x 11.29% + 1/3 x 4.2%.",
+    "D": "Omits the interest tax shield and uses the 6% pre-tax cost of debt."
+   },
+   "explanation": "Re-lever beta with Hamada: bL = bU x [1 + (1 - t) x D/E] = 0.9 x (1 + 0.7 x 0.5) = 1.215. CAPM then gives a cost of equity of 4% + 1.215 x 6% = 11.29%. A debt-to-equity ratio of 0.5 means debt is one-third of total capital and equity two-thirds. The after-tax cost of debt is 6% x 0.7 = 4.2%. WACC = (2/3 x 11.29%) + (1/3 x 4.2%) = 8.93%. Borrowing lowers WACC from the all-equity 9.4% because cheaper, tax-deductible debt replaces equity. The cost of equity rises as shareholders bear more financial risk, but not by enough to offset the gain.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "nyu-stern-corpfin-1992-fall-final",
+    "institution": "New York University",
+    "country": "US",
+    "unit_code": "Corporate Finance",
+    "unit_name": "Corporate Finance",
+    "year": 1992,
+    "sitting": "Fall final",
+    "question_ref": "1",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/cfexams/cffinals.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default); openly posted as practice material by the instructor"
+   },
+   "label": "Based on New York University · Corporate Finance · 1992 Fall final · Q1",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-nyu-corpfin-1992-q2",
+   "discipline": "finance",
+   "topic": "Ex-dividend price drop with different tax rates on dividends and capital gains",
+   "level": "second-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Mallee Telecom's shares are about to go ex-dividend. The dividend is $1.20 per share and carries no tax credits. The marginal investor who sets the share price pays tax of 40% on dividends and 20% on capital gains. Assume no transaction costs and no other news.",
+   "lead_in": "By how much should the share price fall when the shares go ex-dividend?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$0.72"
+    },
+    {
+     "key": "B",
+     "text": "$0.90"
+    },
+    {
+     "key": "C",
+     "text": "$1.20"
+    },
+    {
+     "key": "D",
+     "text": "$1.60"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "option_notes": {
+    "A": "Applies only the dividend tax and ignores that a lower sale price also reduces capital gains tax.",
+    "B": "Correct: $1.20 x (1 - 0.40)/(1 - 0.20) = $0.90.",
+    "C": "This is the drop only if dividends and capital gains are taxed at the same rate.",
+    "D": "Inverts the ratio of the two tax factors."
+   },
+   "explanation": "Around the ex-dividend date, the marginal investor must be indifferent between selling just before (keeping the capital gain) and selling just after (receiving the dividend). The after-tax dividend D(1 - td) must equal the after-tax value of the price drop, dP(1 - tg). So dP = D x (1 - td)/(1 - tg) = 1.20 x 0.60/0.80 = $0.90. When dividends are taxed more heavily than capital gains, the price falls by less than the dividend. This tax clientele argument is one reason firms whose investors face high dividend taxes may prefer buybacks. In Australia, franking credits change the calculation, so this question assumes an unfranked dividend.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "nyu-stern-corpfin-1992-fall-final",
+    "institution": "New York University",
+    "country": "US",
+    "unit_code": "Corporate Finance",
+    "unit_name": "Corporate Finance",
+    "year": 1992,
+    "sitting": "Fall final",
+    "question_ref": "2c",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/cfexams/cffinals.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default); openly posted as practice material by the instructor"
+   },
+   "label": "Based on New York University · Corporate Finance · 1992 Fall final · Q2c",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-fin-nyu-corpfin-1992-q3",
+   "discipline": "finance",
+   "topic": "Two-stage dividend discount model with fundamentals-based growth",
+   "level": "second-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Lyrebird Software has just reported earnings per share of $2.50. For the next four years it will reinvest two-thirds of earnings at a return on capital of 18%, with a beta of 1.4. From year 5 it becomes a mature firm: growth falls to 4% for ever, return on capital on new investment falls to 12%, and its beta drops to 1.0. The risk-free rate is 4% and the market risk premium is 5.5%.",
+   "lead_in": "Answer each part. Round per-share values to the nearest cent.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "From year 5, what payout ratio is consistent with 4% growth and a 12% return on new investment?",
+     "marks": 4,
+     "answer": "Payout 2/3 (retention 1/3)",
+     "working": "Retention = g/ROC = 4%/12% = 1/3, so payout = 1 - 1/3 = 2/3."
+    },
+    {
+     "label": "b",
+     "prompt": "Value one Lyrebird share today.",
+     "marks": 12,
+     "answer": "$35.21",
+     "working": "High growth g = 18% x 2/3 = 12%. EPS years 1-4: 2.80, 3.136, 3.512, 3.934; dividends at 1/3 payout: 0.933, 1.045, 1.171, 1.311. High-growth cost of equity = 4% + 1.4 x 5.5% = 11.7%; PV of dividends = 3.356. EPS5 = 3.934 x 1.04 = 4.091; D5 = 2.727. Stable cost of equity = 4% + 1.0 x 5.5% = 9.5%. P4 = 2.727/(0.095 - 0.04) = 49.59; PV = 49.59/1.117^4 = 31.855. Value = $35.21."
+    },
+    {
+     "label": "c",
+     "prompt": "An analyst keeps the one-third payout after year 4 but otherwise follows your method. What value does the analyst get, and why is it wrong?",
+     "marks": 4,
+     "answer": "About $19.28; it understates value because a mature firm earning 12% needs to retain only 1/3 to grow at 4%",
+     "working": "D5 = 4.091 x 1/3 = 1.364; P4 = 1.364/0.055 = 24.79; PV = 24.79/1.117^4 = 15.93. Value = 3.356 + 15.93 = $19.28. Retaining 2/3 at 12% would imply 8% growth, inconsistent with the 4% assumed."
+    }
+   ],
+   "explanation": "Growth should come from fundamentals: g = return on capital x retention ratio. In the high-growth phase 18% x 2/3 gives 12%. When the firm matures, its payout must rise to match lower growth and lower returns: retention = g/ROC = 4%/12% = 1/3, so payout is 2/3. Keeping the old one-third payout cuts stable dividends in half and the value to about $19.28. The terminal price at year 4 uses the stable-phase cost of equity (9.5%), because it values cash flows from year 5 on. That price and the high-growth dividends are then discounted to today at the high-growth cost of equity (11.7%), because the firm is riskier during years 1 to 4. The result, $35.21, is dominated by the terminal value.",
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "nyu-stern-corpfin-1992-fall-final",
+    "institution": "New York University",
+    "country": "US",
+    "unit_code": "Corporate Finance",
+    "unit_name": "Corporate Finance",
+    "year": 1992,
+    "sitting": "Fall final",
+    "question_ref": "3",
+    "url": "https://pages.stern.nyu.edu/~adamodar/pdfiles/cfexams/cffinals.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default); openly posted as practice material by the instructor"
+   },
+   "label": "Based on New York University · Corporate Finance · 1992 Fall final · Q3",
+   "references": [
+    {
+     "title": "Principles of Finance",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-finance"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:finance-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc5001-2024-q3",
+   "discipline": "accounting",
+   "topic": "Deferred tax on accelerated tax depreciation (AASB 112)",
+   "level": "second-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "On 1 July 2025 Paperbark Printing buys a press for $240,000. For accounting it is depreciated straight line over 4 years to nil. The tax office allows the cost to be deducted evenly over 3 years. Profit before depreciation and tax is $500,000 in each of the four years to 30 June 2029. The tax rate is 30%. There are no other differences between accounting and taxable profit.",
+   "lead_in": "Answer each part. Show your working.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "For each year end from 30 June 2026 to 30 June 2029, give the carrying amount, tax base and taxable temporary difference of the press.",
+     "marks": 8,
+     "answer": "2026: 180,000 / 160,000 / 20,000. 2027: 120,000 / 80,000 / 40,000. 2028: 60,000 / 0 / 60,000. 2029: 0 / 0 / 0",
+     "working": "Accounting depreciation 60,000 a year; tax deduction 80,000 a year for 3 years."
+    },
+    {
+     "label": "b",
+     "prompt": "Give the deferred tax liability at each year end and the deferred tax expense or income for each year.",
+     "marks": 8,
+     "answer": "DTL 6,000; 12,000; 18,000; nil. Deferred tax expense 6,000 in each of the first three years, deferred tax income of 18,000 in the fourth",
+     "working": "DTL = temporary difference x 30%. The movement in the DTL is the deferred tax charge."
+    },
+    {
+     "label": "c",
+     "prompt": "Show that total income tax expense for the year to 30 June 2029 equals 30% of accounting profit.",
+     "marks": 6,
+     "answer": "$132,000",
+     "working": "Current tax = (500,000 - 0) x 30% = 150,000. Deferred tax income = -18,000. Total 132,000 = (500,000 - 60,000) x 30%."
+    }
+   ],
+   "explanation": "Under AASB 112 (IAS 12), a temporary difference is the gap between an asset's carrying amount and its tax base. Faster tax depreciation makes the tax base fall below the carrying amount, creating a taxable temporary difference: the entity has paid less tax now and will pay more later. The deferred tax liability is that difference times the tax rate. It builds up while tax deductions exceed depreciation and reverses in year 4, when there is no tax deduction left but accounting depreciation continues. Current tax plus the movement in deferred tax gives total tax expense of $132,000 every year, which is 30% of accounting profit of $440,000. Deferred tax accounting removes the timing distortion.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc5001-2024-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC5001",
+    "unit_name": "Financial Accounting and Reporting",
+    "year": 2024,
+    "sitting": "Semester 1 exam",
+    "question_ref": "3",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2023-24-Sem1/A-E/ACC5001.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (Crown/university copyright by default, all rights reserved); marked 'PAST EXAMINATION' on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC5001 · 2024 Semester 1 exam · Q3",
+   "references": [
+    {
+     "title": "IAS 12 Income Taxes",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc5001-2024-q4",
+   "discipline": "accounting",
+   "topic": "AASB 16 initial measurement: lease term with extension option and initial direct costs",
+   "level": "second-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "On 1 July 2026 Wombat Analytics leases office space for 3 years at $40,000 a year, paid in arrears. It has an option to extend for 2 more years at the same rent and, given the fit-out it plans, it is reasonably certain to exercise the option. Wombat paid a leasing agent $5,000 to secure the lease. The rate implicit in the lease cannot be determined; the incremental borrowing rate is 8%.",
+   "lead_in": "At what amount should the right-of-use asset be recognised on 1 July 2026?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$103,084"
+    },
+    {
+     "key": "B",
+     "text": "$108,084"
+    },
+    {
+     "key": "C",
+     "text": "$159,708"
+    },
+    {
+     "key": "D",
+     "text": "$164,708"
+    }
+   ],
+   "answer": [
+    "D"
+   ],
+   "option_notes": {
+    "A": "Uses only the 3-year non-cancellable term and leaves out the agent fee.",
+    "B": "Includes the agent fee but ignores the extension option that is reasonably certain to be exercised.",
+    "C": "This is the lease liability; the right-of-use asset also includes initial direct costs.",
+    "D": "Correct: PV of 5 payments of $40,000 at 8% ($159,708) plus $5,000 initial direct costs."
+   },
+   "explanation": "Under AASB 16 the lease term is the non-cancellable period plus any extension period the lessee is reasonably certain to use. Here that is 5 years. The lease liability is the present value of the 5 payments of $40,000 at the incremental borrowing rate of 8%, because the implicit rate is unknown: 40,000 x 3.99271 = $159,708. The right-of-use asset starts at the liability plus initial direct costs (the $5,000 agent fee), plus any prepaid rent and restoration costs, less incentives received. So the asset is $164,708. A common error is to stop at the 3-year term, which understates both the asset and the liability by more than $50,000.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc5001-2024-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC5001",
+    "unit_name": "Financial Accounting and Reporting",
+    "year": 2024,
+    "sitting": "Semester 1 exam",
+    "question_ref": "4",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2023-24-Sem1/A-E/ACC5001.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (Crown/university copyright by default, all rights reserved); marked 'PAST EXAMINATION' on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC5001 · 2024 Semester 1 exam · Q4",
+   "references": [
+    {
+     "title": "IFRS 16 Leases",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 5,
+    "jaccard5": 0.0093,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc5001-2024-q5",
+   "discipline": "accounting",
+   "topic": "Borrowing costs on a qualifying asset (AASB 123)",
+   "level": "second-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "On 1 July 2026 Brolga Cold Storage borrows $5 million at 7% a year, specifically to build a new warehouse. Construction runs from 1 July 2026 until the warehouse is ready for use on 31 March 2027. While waiting to pay contractors, Brolga invests unspent loan funds and earns $40,000 of interest during construction. Its year end is 30 June 2027.",
+   "lead_in": "How much borrowing cost should be capitalised into the cost of the warehouse?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$222,500"
+    },
+    {
+     "key": "B",
+     "text": "$262,500"
+    },
+    {
+     "key": "C",
+     "text": "$310,000"
+    },
+    {
+     "key": "D",
+     "text": "$350,000"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "option_notes": {
+    "A": "Correct: 9 months of interest ($262,500) less $40,000 of investment income on the specific borrowing.",
+    "B": "Capitalises 9 months of interest but does not deduct the investment income.",
+    "C": "Capitalises a full year of interest, including the 3 months after the asset was ready, less the investment income.",
+    "D": "Capitalises the full year of interest and ignores the investment income."
+   },
+   "explanation": "AASB 123 (IAS 23) requires borrowing costs directly attributable to building a qualifying asset to be capitalised. For funds borrowed specifically for the asset, the amount capitalised is the actual borrowing cost during the construction period less any income from temporarily investing those funds. Capitalisation stops when the asset is substantially ready for its intended use, here 31 March 2027. Interest for 9 months is $5,000,000 x 7% x 9/12 = $262,500. Less investment income of $40,000 gives $222,500. The remaining 3 months of interest, $87,500, is expensed in profit or loss for the year ended 30 June 2027.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc5001-2024-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC5001",
+    "unit_name": "Financial Accounting and Reporting",
+    "year": 2024,
+    "sitting": "Semester 1 exam",
+    "question_ref": "5",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2023-24-Sem1/A-E/ACC5001.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (Crown/university copyright by default, all rights reserved); marked 'PAST EXAMINATION' on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC5001 · 2024 Semester 1 exam · Q5",
+   "references": [
+    {
+     "title": "IAS 23 Borrowing Costs",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-23-borrowing-costs/"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc4013-2023-q2",
+   "discipline": "accounting",
+   "topic": "Partnership appropriation with a mid-year change in profit-sharing ratio",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Nguyen, Patel and O'Brien run a landscaping partnership. Their fixed capital balances are $120,000, $80,000 and $40,000. The agreement gives 5% a year interest on capital and O'Brien a salary of $24,000 a year. Residual profit was shared 2:2:1 (Nguyen:Patel:O'Brien) until 31 December 2025 and 3:2:1 from 1 January 2026. Profit for the year to 30 June 2026 was $186,000, earned evenly. There were no drawings.",
+   "lead_in": "Answer each part. Show your working.",
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Prepare the profit appropriation for the half-year to 31 December 2025.",
+     "marks": 6,
+     "answer": "Interest 3,000 / 2,000 / 1,000; O'Brien salary 12,000; residual 75,000 shared 30,000 / 30,000 / 15,000",
+     "working": "Half-year profit 93,000. Interest = capital x 5% x 6/12. Residual = 93,000 - 6,000 - 12,000 = 75,000, split 2:2:1."
+    },
+    {
+     "label": "b",
+     "prompt": "Prepare the appropriation for the half-year to 30 June 2026.",
+     "marks": 5,
+     "answer": "Interest 3,000 / 2,000 / 1,000; salary 12,000; residual 75,000 shared 37,500 / 25,000 / 12,500",
+     "working": "Same interest and salary; residual 75,000 split 3:2:1."
+    },
+    {
+     "label": "c",
+     "prompt": "Give each partner's total share of profit for the year.",
+     "marks": 4,
+     "answer": "Nguyen $73,500; Patel $59,000; O'Brien $53,500",
+     "working": "Nguyen 6,000 + 67,500; Patel 4,000 + 55,000; O'Brien 2,000 + 24,000 + 27,500. Total 186,000."
+    },
+    {
+     "label": "d",
+     "prompt": "If there were no written agreement, how would the $186,000 be shared under the state Partnership Acts?",
+     "marks": 3,
+     "answer": "Equally: $62,000 each",
+     "working": "By default partners share profits equally and are not entitled to salaries or interest on capital."
+    }
+   ],
+   "explanation": "When the profit-sharing ratio changes during the year, split the profit into the periods before and after the change, here by time because profit was earned evenly. Salaries and interest on capital are also time-apportioned, then the residual in each period is shared in that period's ratio. Interest and salary are appropriations of profit, not expenses, so they do not change the $186,000 total; they only change how it is divided. A good check is that the three totals add back to the profit. Without an agreement, the default rules in the Partnership Acts give equal shares and no salary or interest on capital, which would shift profit from Nguyen to O'Brien.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc4013-2023-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC4013",
+    "unit_name": "Financial Accounting Fundamentals",
+    "year": 2023,
+    "sitting": "Semester 1 exam",
+    "question_ref": "2",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2022-23-Sem-1/A-E/ACC4013.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (university copyright, all rights reserved by default); published as past paper on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC4013 · 2023 Semester 1 exam · Q2",
+   "references": [
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 1,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc4013-2023-q3",
+   "discipline": "accounting",
+   "topic": "Bank reconciliation: correcting the cash book and timing differences",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "At 31 May 2026 the cash book of Galah Bakery shows a debit balance of $8,420. Comparing it with the bank statement reveals: bank fees of $35, an insurance direct debit of $410 and a dishonoured customer cheque of $260, none yet in the cash book; interest received of $18 not in the cash book; cheques issued but not yet presented of $1,950; and a deposit of $1,200 made on 31 May that the bank had not yet recorded.",
+   "lead_in": "What balance does the bank statement show at 31 May 2026?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$6,983"
+    },
+    {
+     "key": "B",
+     "text": "$7,733"
+    },
+    {
+     "key": "C",
+     "text": "$8,483"
+    },
+    {
+     "key": "D",
+     "text": "$9,170"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "option_notes": {
+    "A": "Uses the correct cash book figure but reverses the two timing adjustments.",
+    "B": "This is the corrected cash book balance, not the bank statement balance.",
+    "C": "Correct: corrected cash book $7,733 plus unpresented cheques $1,950 less the outstanding deposit $1,200.",
+    "D": "Applies the timing adjustments to the uncorrected cash book balance."
+   },
+   "explanation": "Reconcile in two steps. First correct the cash book for items the bank knows about but the business has not recorded: $8,420 - $35 - $410 - $260 + $18 = $7,733. Then reconcile to the bank statement using timing differences only. Unpresented cheques have been deducted in the cash book but not yet by the bank, so the bank balance is higher by $1,950. The outstanding deposit has been added in the cash book but not yet by the bank, so the bank balance is lower by $1,200. Bank statement balance = $7,733 + $1,950 - $1,200 = $8,483. Only the corrected $7,733 belongs in the statement of financial position.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc4013-2023-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC4013",
+    "unit_name": "Financial Accounting Fundamentals",
+    "year": 2023,
+    "sitting": "Semester 1 exam",
+    "question_ref": "3",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2022-23-Sem-1/A-E/ACC4013.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (university copyright, all rights reserved by default); published as past paper on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC4013 · 2023 Semester 1 exam · Q3",
+   "references": [
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 1,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-acc-bolton-acc4013-2023-q5",
+   "discipline": "accounting",
+   "topic": "Depreciation: straight-line and diminishing balance with part-year charges",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Lorikeet Couriers has a 30 June year end and charges depreciation for each month an asset is held. On 1 October 2025 it bought a van for $48,000, with a residual value of $6,000 and a 5-year life, depreciated straight line. On 1 March 2026 it bought a sorting machine for $30,000, depreciated at 25% a year on the diminishing balance method.",
+   "lead_in": "What is total depreciation expense for the year ended 30 June 2027?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$14,025"
+    },
+    {
+     "key": "B",
+     "text": "$15,275"
+    },
+    {
+     "key": "C",
+     "text": "$15,900"
+    },
+    {
+     "key": "D",
+     "text": "$16,475"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "option_notes": {
+    "A": "Charges a full year on the machine in 2026, giving too low a carrying amount for 2027.",
+    "B": "Correct: van $8,400 plus machine 25% of $27,500 = $6,875.",
+    "C": "Applies 25% to the machine's original cost, which is the straight-line pattern, not diminishing balance.",
+    "D": "Ignores the van's $6,000 residual value."
+   },
+   "explanation": "The year to 30 June 2027 is the second year for both assets, so each takes a full year's charge, but the first-year time apportionment still matters for the diminishing balance asset. Van: (48,000 - 6,000)/5 = $8,400 a year; the part-year in 2026 does not change the annual straight-line figure. Machine: 2026 charge = 30,000 x 25% x 4/12 = $2,500, leaving a carrying amount of $27,500. The 2027 charge is 25% of that, $6,875. Total $15,275. Diminishing balance applies the rate to the opening carrying amount, not cost, and ignores residual value in the formula. Straight line uses cost less residual value.",
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc4013-2023-sem1",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC4013",
+    "unit_name": "Financial Accounting Fundamentals",
+    "year": 2023,
+    "sitting": "Semester 1 exam",
+    "question_ref": "5b",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2022-23-Sem-1/A-E/ACC4013.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (university copyright, all rights reserved by default); published as past paper on public quality hub"
+   },
+   "label": "Based on University of Bolton · ACC4013 · 2023 Semester 1 exam · Q5b",
+   "references": [
+    {
+     "title": "IAS 16 Property, Plant and Equipment",
+     "publisher": "IFRS Foundation",
+     "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/"
+    },
+    {
+     "title": "Principles of Accounting, Volume 1: Financial Accounting",
+     "publisher": "OpenStax (Rice University)",
+     "url": "https://openstax.org/details/books/principles-financial-accounting"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:accounting-author"
+   ],
+   "reviewers": [
+    "panel:ifrs-accountant",
+    "panel:finance-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1401-2023-q4-3",
+   "discipline": "economics",
+   "topic": "Monopoly pricing, deadweight loss and a fare cap",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Saltmarsh Ferries holds the only licence to run passenger ferries between two islands in a fictional Queensland bay. Daily demand for crossings is Q = 300 − 5P, where P is the fare in dollars. Each crossing costs the operator a constant $12 (no fixed costs). If the route were opened to many competing operators with the same cost, the fare would settle at marginal cost.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find the profit-maximising fare and number of daily crossings for Saltmarsh as a monopolist, and its daily profit.",
+     "marks": 4,
+     "answer": "P = $36, Q = 120 crossings; profit = $2,880",
+     "working": "Inverse demand P = 60 − Q/5, so MR = 60 − 2Q/5. Set MR = MC: 60 − 0.4Q = 12, Q = 120. P = 60 − 120/5 = $36. Profit = (36 − 12) × 120 = 2,880."
+    },
+    {
+     "label": "b",
+     "prompt": "The state transport regulator caps the fare at $20. How many crossings does Saltmarsh now run, and what is its daily profit?",
+     "marks": 3,
+     "answer": "Q = 200 crossings; profit = $1,600",
+     "working": "Below the cap MR is flat at $20 > MC, so Saltmarsh serves everyone who wants to travel at $20: Q = 300 − 5 × 20 = 200. Profit = (20 − 12) × 200 = 1,600."
+    },
+    {
+     "label": "c",
+     "prompt": "Compare the daily deadweight loss with no cap and with the $20 cap.",
+     "marks": 4,
+     "answer": "No cap: $1,440; $20 cap: $160",
+     "working": "Efficient output is where P = MC = 12: Q = 300 − 60 = 240. No cap: ½ × (36 − 12) × (240 − 120) = 1,440. Cap: ½ × (20 − 12) × (240 − 200) = 160."
+    },
+    {
+     "label": "d",
+     "prompt": "What cap removes the deadweight loss entirely, and how many crossings run under it?",
+     "marks": 2,
+     "answer": "A cap of $12; 240 crossings",
+     "working": "At a $12 cap the firm still covers its cost on every crossing and serves all demand at marginal cost: Q = 240, the efficient level."
+    }
+   ],
+   "explanation": "A monopolist restricts output to where marginal revenue equals marginal cost, here 120 crossings at $36, half the efficient 240. A binding fare cap changes the firm's marginal revenue: up to the quantity demanded at the cap, every extra crossing earns the capped fare, so the firm expands output while the cap exceeds marginal cost. A $20 cap cuts profit from $2,880 to $1,600 but lifts output to 200 and shrinks the deadweight loss from $1,440 to $160. A cap equal to marginal cost, $12, restores the efficient 240 crossings. A cap below $12 would make every crossing loss-making, so the service would stop.",
+   "option_notes": null,
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-14.01-2023-midterm",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.01",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2023,
+    "sitting": "Fall midterm",
+    "question_ref": "4.4-4.7",
+    "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_midterm.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.01 · 2023 Fall midterm · Q4.4-4.7",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1401-2023-q2-4",
+   "discipline": "economics",
+   "topic": "Income and substitution effects; compensating variation",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "Tamsin is a freelance photographer in Hobart. Each month she spends her equipment budget of $2,880 on studio hire, x (hours, $40 per hour), and lens rental, y (days, $60 per day). Her preferences are represented by U(x, y) = xy. A new council levy raises studio hire to $90 per hour; the lens rental price and her budget do not change.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find her optimal bundle before and after the levy.",
+     "marks": 3,
+     "answer": "Before: x = 36, y = 24. After: x = 16, y = 24.",
+     "working": "With U = xy she spends half her budget on each good. Before: x = 1,440/40 = 36, y = 1,440/60 = 24. After: x = 1,440/90 = 16, y = 24."
+    },
+    {
+     "label": "b",
+     "prompt": "What is the smallest increase in her monthly budget that would leave her as well off as before the levy, and which bundle would she buy with it?",
+     "marks": 4,
+     "answer": "$1,440; x = 24, y = 36",
+     "working": "Original utility = 36 × 24 = 864. At least cost, y/x = 90/60, so y = 1.5x. Then 1.5x² = 864, x = 24, y = 36. Cost = 90 × 24 + 60 × 36 = 4,320, so she needs 4,320 − 2,880 = 1,440 more."
+    },
+    {
+     "label": "c",
+     "prompt": "Use the bundle from (b) to split the fall in studio hours into substitution and income effects.",
+     "marks": 3,
+     "answer": "Substitution effect −12 hours; income effect −8 hours",
+     "working": "SE = 24 − 36 = −12. IE = 16 − 24 = −8. Total = 16 − 36 = −20."
+    }
+   ],
+   "explanation": "The Hicksian decomposition holds utility fixed at its original level and asks how the bundle would change if only relative prices moved. The compensated bundle (24, 36) lies on the original indifference curve where the slope matches the new price ratio. Moving from 36 to 24 studio hours is the substitution effect; the further fall from 24 to 16 is the income effect, caused by the loss of purchasing power. The substitution effect of a price rise is always negative; the income effect is also negative here because studio hire is a normal good. The compensating variation is the extra income that funds the compensated bundle at new prices: $4,320 − $2,880 = $1,440.",
+   "option_notes": null,
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "mit-14.01-2023-midterm",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.01",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2023,
+    "sitting": "Fall midterm",
+    "question_ref": "2.4/2.5",
+    "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_midterm.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.01 · 2023 Fall midterm · Q2.4/2.5",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 5,
+    "jaccard5": 0.0061,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1401-2023-q1-1",
+   "discipline": "economics",
+   "topic": "Perfect complements: response to a price rise",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Ravi builds skateboards for fun. Each board needs exactly one deck and two wheel sets; spare decks or wheel sets give him no benefit, so his utility is U = min(d, w/2). He spends $600 a term on decks at $60 each and wheel sets at $30 each. The price of wheel sets then rises to $45.",
+   "lead_in": "Which statement best describes his response?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Decks stay at 5 and wheel sets fall to about 6.7, as only wheels got dearer"
+    },
+    {
+     "key": "B",
+     "text": "Decks fall from 5 to 4 and wheel sets from 10 to 8, all of it an income effect"
+    },
+    {
+     "key": "C",
+     "text": "Decks fall from 5 to 4 and wheel sets from 10 to 8, mostly a substitution effect"
+    },
+    {
+     "key": "D",
+     "text": "Decks rise from 5 to 6 and wheel sets fall from 10 to 4 as he swaps toward decks"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "parts": null,
+   "explanation": "With perfect complements the consumer always buys the goods in a fixed ratio, here two wheel sets per deck, so what matters is the price of a complete board. Before the rise a board costs 60 + 2 × 30 = $120, so $600 buys 5 boards: 5 decks and 10 wheel sets. After the rise a board costs 60 + 2 × 45 = $150, so he builds 4 boards: 4 decks and 8 wheel sets. Because his indifference curves are L-shaped, the cheapest way to reach his original utility at the new prices is still the original corner bundle, so the substitution effect is zero and the whole change is an income effect. Note that decks fall even though their price did not change.",
+   "option_notes": {
+    "A": "Holding decks fixed ignores the fixed ratio; extra decks without wheels add nothing.",
+    "B": "Correct: the bundle cost rises from $120 to $150, and with L-shaped curves there is no substitution.",
+    "C": "The quantities are right but perfect complements have a zero substitution effect.",
+    "D": "Swapping toward decks would leave unusable decks and cannot raise his utility."
+   },
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "mit-14.01-2023-midterm",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.01",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2023,
+    "sitting": "Fall midterm",
+    "question_ref": "1.1",
+    "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_midterm.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.01 · 2023 Fall midterm · Q1.1",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1401-2023-q2-2",
+   "discipline": "economics",
+   "topic": "In-kind transfer and a kinked budget constraint",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Hana, a Perth university student, has $400 a month to spend on groceries (G, in dollars) and everything else (Z, in dollars). Her preferences are U = G^0.25 Z^0.75. A student-welfare scheme gives her a $300 monthly voucher that can be spent only on groceries and cannot be resold.",
+   "lead_in": "Which bundle does Hana choose with the voucher?",
+   "options": [
+    {
+     "key": "A",
+     "text": "G = $175 and Z = $525"
+    },
+    {
+     "key": "B",
+     "text": "G = $300 and Z = $400"
+    },
+    {
+     "key": "C",
+     "text": "G = $350 and Z = $350"
+    },
+    {
+     "key": "D",
+     "text": "G = $400 and Z = $300"
+    }
+   ],
+   "answer": [
+    "B"
+   ],
+   "parts": null,
+   "explanation": "With Cobb-Douglas preferences she would like to spend a quarter of total resources on groceries. If the $300 were cash, she would choose G = 0.25 × 700 = $175 and Z = $525. But the voucher cannot buy anything other than groceries, so the most she can spend on other goods is her own $400. Her desired grocery spending ($175) is below the voucher value, so she ends up at the kink of the budget line: she spends the whole voucher on groceries and all her cash on other goods, G = $300 and Z = $400. The restriction binds, so she is worse off than with $300 cash.",
+   "option_notes": {
+    "A": "This is her choice with $300 cash; it needs $125 of voucher spent on non-grocery goods.",
+    "B": "Correct: her desired grocery share is below the voucher, so she sits at the kink.",
+    "C": "An equal split ignores the 0.25 and 0.75 weights in her preferences.",
+    "D": "This adds the voucher to her own-income choice of $100 groceries; she would rather move cash to other goods."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-14.01-2023-midterm",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.01",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2023,
+    "sitting": "Fall midterm",
+    "question_ref": "2.2",
+    "url": "https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2023/mit14_01_f23_midterm.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.01 · 2023 Fall midterm · Q2.2",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1402-2023-q1b",
+   "discipline": "economics",
+   "topic": "Real GDP growth at base-year prices",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "The fictional island economy of Tallowmere produces only mangoes and kayaks.\n2024: 1,000 boxes of mangoes at $2 each; 50 kayaks at $400 each.\n2025: 1,200 boxes of mangoes at $3 each; 55 kayaks at $500 each.\nThe statistics office uses 2024 as the base year.",
+   "lead_in": "What is real GDP growth from 2024 to 2025, to one decimal place?",
+   "options": [
+    {
+     "key": "A",
+     "text": "10.9%"
+    },
+    {
+     "key": "B",
+     "text": "11.1%"
+    },
+    {
+     "key": "C",
+     "text": "20.0%"
+    },
+    {
+     "key": "D",
+     "text": "41.4%"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "Real GDP values each year's output at base-year (2024) prices so that only quantities change. Real GDP 2024 = 1,000 × $2 + 50 × $400 = $22,000. Real GDP 2025 = 1,200 × $2 + 55 × $400 = $24,400. Growth = 24,400 / 22,000 − 1 = 10.9%. Nominal GDP in 2025 is 1,200 × $3 + 55 × $500 = $31,100, which is 41.4% above 2024, but most of that rise is price increases. Using 2025 prices instead gives 11.1%, showing that the base year matters when relative prices change.",
+   "option_notes": {
+    "A": "Correct: both years valued at 2024 prices.",
+    "B": "This uses 2025 prices as the base, not 2024.",
+    "C": "This is the growth in mango output alone and ignores kayaks.",
+    "D": "This is nominal GDP growth and includes price increases."
+   },
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "mit-14.02-2023-quiz1",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.02",
+    "unit_name": "Principles of Macroeconomics",
+    "year": 2023,
+    "sitting": "Spring quiz 1",
+    "question_ref": "1B",
+    "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_quiz1.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.02 · 2023 Spring quiz 1 · Q1B",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1402-2023-q2a",
+   "discipline": "economics",
+   "topic": "Money-market equilibrium and the interest rate",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "In a simple model of the Australian money market, nominal income is $2,400 billion and money demand is M_d = Y(0.25 − i), where i is the nominal interest rate as a decimal. The money supply is currently $480 billion, giving an equilibrium rate of 5%. The central bank wants the equilibrium rate to fall to 3.5%.",
+   "lead_in": "Holding income fixed, what money supply does it need?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$444 billion"
+    },
+    {
+     "key": "B",
+     "text": "$504 billion"
+    },
+    {
+     "key": "C",
+     "text": "$516 billion"
+    },
+    {
+     "key": "D",
+     "text": "$564 billion"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "parts": null,
+   "explanation": "Money demand falls as the interest rate rises because i is the opportunity cost of holding non-interest-bearing money instead of bonds. Equilibrium requires money supply to equal money demand: M = Y(0.25 − i). At i = 0.05: 2,400 × 0.20 = 480, which matches the current supply. For i = 0.035: M = 2,400 × (0.25 − 0.035) = 2,400 × 0.215 = $516 billion. The central bank must add $36 billion through open market purchases of bonds; buying bonds raises their price and lowers the yield.",
+   "option_notes": {
+    "A": "This is the supply for a 6.5% rate: the rate change was applied in the wrong direction.",
+    "B": "This is the supply for a 4% rate, a one-point cut rather than 1.5 points.",
+    "C": "Correct: 2,400 × (0.25 − 0.035) = 516.",
+    "D": "This adds 3.5% of income to the current supply instead of solving the equilibrium condition."
+   },
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "mit-14.02-2023-quiz1",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.02",
+    "unit_name": "Principles of Macroeconomics",
+    "year": 2023,
+    "sitting": "Spring quiz 1",
+    "question_ref": "2A",
+    "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_quiz1.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.02 · 2023 Spring quiz 1 · Q2A",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    },
+    {
+     "title": "How the Reserve Bank Implements Monetary Policy",
+     "publisher": "Reserve Bank of Australia",
+     "url": "https://www.rba.gov.au/education/resources/explainers/how-rba-implements-monetary-policy.html"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 6,
+    "jaccard5": 0.0171,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1402-2023-q2b",
+   "discipline": "economics",
+   "topic": "IS curve with a central-bank policy rate: investment shock and offsets",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "A closed economy has consumption C = 200 + 0.75(Y − T), investment I = 300 − 2,000i, government spending G = 400 and lump-sum taxes T = 400 (all in $ billion). The central bank sets the policy rate i directly and currently holds it at 4% (i = 0.04). A slump in business confidence then cuts investment by $60 billion at every interest rate.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find the spending multiplier and equilibrium output before the shock.",
+     "marks": 3,
+     "answer": "Multiplier = 4; Y = $2,080 billion",
+     "working": "Y = 200 + 0.75(Y − 400) + 300 − 80 + 400, so 0.25Y = 520 and Y = 2,080. Multiplier = 1/(1 − 0.75) = 4."
+    },
+    {
+     "label": "b",
+     "prompt": "What policy rate would keep output at its pre-shock level?",
+     "marks": 3,
+     "answer": "i = 1%",
+     "working": "Investment must regain $60 billion: 2,000 × Δi = −60, Δi = −0.03. New rate = 0.04 − 0.03 = 0.01."
+    },
+    {
+     "label": "c",
+     "prompt": "The central bank will not set the rate below 2%. With the rate at 2%, what cut in lump-sum taxes restores output to its pre-shock level?",
+     "marks": 4,
+     "answer": "Tax cut of about $26.7 billion",
+     "working": "Cutting to 2% restores 2,000 × 0.02 = $40 billion of investment, leaving a $20 billion gap in autonomous spending, i.e. an output gap of 4 × 20 = $80 billion. Tax multiplier = −0.75/0.25 = −3, so ΔT = −80/3 ≈ −$26.7 billion."
+    }
+   ],
+   "explanation": "When the central bank fixes the interest rate, the LM curve is horizontal and output is set by the IS curve. The shock lowers autonomous spending by $60 billion, so with a multiplier of 4 output would fall by $240 billion at an unchanged rate. Monetary policy can fully offset it by raising investment back by $60 billion, which needs a three-point cut. If the rate is limited, as near the lower bound, fiscal policy must fill the remaining gap. A tax cut is weaker per dollar than government spending because households save a quarter of it, so the tax multiplier is −3 rather than 4 and the required cut is $26.7 billion rather than $20 billion of extra spending.",
+   "option_notes": null,
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "mit-14.02-2023-quiz1",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.02",
+    "unit_name": "Principles of Macroeconomics",
+    "year": 2023,
+    "sitting": "Spring quiz 1",
+    "question_ref": "2B",
+    "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_quiz1.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.02 · 2023 Spring quiz 1 · Q2B",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    },
+    {
+     "title": "The Transmission of Monetary Policy",
+     "publisher": "Reserve Bank of Australia",
+     "url": "https://www.rba.gov.au/education/resources/explainers/the-transmission-of-monetary-policy.html"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-mit-1402-2023-q2c",
+   "discipline": "economics",
+   "topic": "Balanced-budget rule with income-dependent taxes",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "A state government in a fictional federation must balance its budget every year, so spending G always equals tax revenue T. Taxes are T = 60 + 0.25Y. Households consume C = 150 + 0.8(Y − T) and investment is fixed at I = 240 (all in $ billion). The economy is closed.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find equilibrium output and government spending under the rule.",
+     "marks": 4,
+     "answer": "Y = $2,680 billion; G = $730 billion",
+     "working": "Substitute G = T: Y = 150 + 0.8(Y − T) + 240 + T, which gives Y = [150 + 240 + 0.2 × 60]/(0.2 × 0.75) = 402/0.15 = 2,680. G = T = 60 + 0.25 × 2,680 = 730."
+    },
+    {
+     "label": "b",
+     "prompt": "Investment falls by $30 billion. By how much does output fall under the rule, and by how much would it fall if G were instead held at $730 billion?",
+     "marks": 4,
+     "answer": "Under the rule: −$200 billion. With fixed G: −$75 billion.",
+     "working": "Rule multiplier = 1/[(1 − 0.8)(1 − 0.25)] = 1/0.15 ≈ 6.67, so ΔY = −30 × 6.67 = −200. Fixed G multiplier = 1/[1 − 0.8 × 0.75] = 2.5, so ΔY = −75."
+    },
+    {
+     "label": "c",
+     "prompt": "Explain why the balanced-budget rule makes output more volatile.",
+     "marks": 3,
+     "answer": "Falling income cuts tax revenue, which forces G down, adding a second round of demand loss.",
+     "working": "Under the rule, each $1 fall in Y cuts T by $0.25 and therefore G by $0.25. Government spending moves with the cycle instead of acting as an automatic stabiliser, so the multiplier rises from 2.5 to 6.67. G falls by 0.25 × 200 = $50 billion after the shock."
+    }
+   ],
+   "explanation": "Income-dependent taxes are normally an automatic stabiliser: when output falls, revenue falls and the deficit cushions household spending. A balanced-budget rule removes that cushion because lower revenue must be matched by lower spending. Algebraically, substituting G = T gives Y(1 − c)(1 − t) = c0 + I + (1 − c)t0, so the multiplier on autonomous spending is 1/[(1 − c)(1 − t)] = 6.67, compared with 1/[1 − c(1 − t)] = 2.5 when G is fixed. A $30 billion fall in investment therefore costs $200 billion of output instead of $75 billion. This is the standard argument against strict annual balanced-budget rules.",
+   "option_notes": null,
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "mit-14.02-2023-quiz1",
+    "institution": "Massachusetts Institute of Technology",
+    "country": "US",
+    "unit_code": "14.02",
+    "unit_name": "Principles of Macroeconomics",
+    "year": 2023,
+    "sitting": "Spring quiz 1",
+    "question_ref": "2C",
+    "url": "https://ocw.mit.edu/courses/14-02-principles-of-macroeconomics-spring-2023/mit14_02_s23_quiz1.pdf",
+    "licence": "CC-BY-NC-SA",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "CC BY-NC-SA 4.0 (MIT OpenCourseWare site licence; NonCommercial: rewrite only, no verbatim)"
+   },
+   "label": "Based on Massachusetts Institute of Technology · 14.02 · 2023 Spring quiz 1 · Q2C",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-wisc-econ101-2022-q12",
+   "discipline": "economics",
+   "topic": "Linear demand from two observed points",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "A Darwin food truck sells mango smoothies. When it charged $6, it sold 180 smoothies a day; when it raised the price to $10, daily sales fell to 120. Assume the demand curve is a straight line and nothing else changed between the two observations.",
+   "lead_in": "Which equation describes daily demand?",
+   "options": [
+    {
+     "key": "A",
+     "text": "Q = 270 − 15P"
+    },
+    {
+     "key": "B",
+     "text": "Q = 270 − P/15"
+    },
+    {
+     "key": "C",
+     "text": "Q = 90 + 15P"
+    },
+    {
+     "key": "D",
+     "text": "Q = 300 − 20P"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "The slope of demand in quantity terms is ΔQ/ΔP = (120 − 180)/(10 − 6) = −60/4 = −15 smoothies per dollar. Using the point (P = 6, Q = 180): 180 = a − 15 × 6, so a = 270, giving Q = 270 − 15P. Check with the second point: 270 − 150 = 120. Rearranged as an inverse demand curve, P = 18 − Q/15, so no smoothies would sell at $18 or more. Always check a candidate equation against both observed points.",
+   "option_notes": {
+    "A": "Correct: slope −15 and intercept 270 fit both points.",
+    "B": "This inverts the slope, using ΔP/ΔQ in a Q-on-P equation.",
+    "C": "This has the wrong sign: demand slopes downward.",
+    "D": "This fits $6 and 180 but gives 100, not 120, at $10."
+   },
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "wisc-econ101-2022-spring-midterm1",
+    "institution": "University of Wisconsin-Madison",
+    "country": "US",
+    "unit_code": "ECON 101",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2022,
+    "sitting": "Spring midterm 1",
+    "question_ref": "12",
+    "url": "https://users.ssc.wisc.edu/~ekelly/econ101/firstmidtermspring2022withanswers.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Wisconsin-Madison · ECON 101 · 2022 Spring midterm 1 · Q12",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-wisc-econ101-2022-q19",
+   "discipline": "economics",
+   "topic": "Production possibilities frontier: feasible and efficient bundles",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "The farms of the fictional Mirrabook Valley can produce wool (W, bales) and barley (B, tonnes). With all land and labour fully used, their production possibilities frontier is 3W + 2B = 600. Any bundle with 3W + 2B below 600 can be produced but leaves resources idle.",
+   "lead_in": "Which bundle is both attainable and efficient?",
+   "options": [
+    {
+     "key": "A",
+     "text": "120 bales of wool and 100 tonnes of barley"
+    },
+    {
+     "key": "B",
+     "text": "150 bales of wool and 90 tonnes of barley"
+    },
+    {
+     "key": "C",
+     "text": "100 bales of wool and 150 tonnes of barley"
+    },
+    {
+     "key": "D",
+     "text": "80 bales of wool and 170 tonnes of barley"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "parts": null,
+   "explanation": "Substitute each bundle into 3W + 2B. A bundle is unattainable if the total exceeds 600, attainable but inefficient if it is below 600, and efficient if it equals exactly 600. A gives 360 + 200 = 560 (inside, inefficient). B gives 450 + 180 = 630 (outside, unattainable). C gives 300 + 300 = 600 (on the frontier). D gives 240 + 340 = 580 (inside). Only C uses every resource. The frontier's slope shows the opportunity cost: each extra bale of wool costs 1.5 tonnes of barley.",
+   "option_notes": {
+    "A": "3(120) + 2(100) = 560, so resources are idle.",
+    "B": "3(150) + 2(90) = 630, beyond the frontier.",
+    "C": "Correct: 3(100) + 2(150) = 600 exactly.",
+    "D": "3(80) + 2(170) = 580, so it lies inside the frontier."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "wisc-econ101-2022-spring-midterm1",
+    "institution": "University of Wisconsin-Madison",
+    "country": "US",
+    "unit_code": "ECON 101",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2022,
+    "sitting": "Spring midterm 1",
+    "question_ref": "19",
+    "url": "https://users.ssc.wisc.edu/~ekelly/econ101/firstmidtermspring2022withanswers.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Wisconsin-Madison · ECON 101 · 2022 Spring midterm 1 · Q19",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-wisc-econ101-2022-q25",
+   "discipline": "economics",
+   "topic": "Binding and non-binding price ceilings and floors",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "In a coastal town, monthly demand for short-term kayak hire is Qd = 500 − 20P and supply is Qs = −100 + 40P, where P is the daily hire price in dollars. The council is debating four possible price controls: a ceiling of $9, a ceiling of $12, a floor of $8 and a floor of $9.50.",
+   "lead_in": "Which option correctly identifies a binding control and the quantity then hired?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A ceiling of $9, with 260 hires a month"
+    },
+    {
+     "key": "B",
+     "text": "A ceiling of $9, with 320 hires a month"
+    },
+    {
+     "key": "C",
+     "text": "A floor of $9.50, with 310 hires a month"
+    },
+    {
+     "key": "D",
+     "text": "A floor of $8, with 220 hires a month"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "First find equilibrium: 500 − 20P = −100 + 40P gives P = $10 and Q = 300. A ceiling binds only if it is set below equilibrium, and a floor binds only if set above it. So the $9 ceiling binds, while the $12 ceiling, the $8 floor and the $9.50 floor do not. Under the $9 ceiling, buyers want 500 − 180 = 320 hires but sellers offer only −100 + 360 = 260. Trade is limited by the short side of the market, so 260 hires occur and there is a shortage of 60.",
+   "option_notes": {
+    "A": "Correct: the ceiling is below $10 and the quantity traded is the smaller quantity supplied.",
+    "B": "320 is quantity demanded; buyers cannot hire more kayaks than sellers offer.",
+    "C": "A floor below the $10 equilibrium does not bind; the market stays at 300.",
+    "D": "A floor of $8 is below equilibrium and has no effect on trade."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "wisc-econ101-2022-spring-midterm1",
+    "institution": "University of Wisconsin-Madison",
+    "country": "US",
+    "unit_code": "ECON 101",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2022,
+    "sitting": "Spring midterm 1",
+    "question_ref": "25",
+    "url": "https://users.ssc.wisc.edu/~ekelly/econ101/firstmidtermspring2022withanswers.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Wisconsin-Madison · ECON 101 · 2022 Spring midterm 1 · Q25",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-wisc-econ101-2022-q27",
+   "discipline": "economics",
+   "topic": "Government cost of a price support scheme",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "In the market for export-grade apples from a fictional Tasmanian growing region, demand is Qd = 900 − 30P and supply is Qs = −300 + 50P, with Q in thousands of boxes and P in dollars per box. To support growers, the state government guarantees a price of $18 per box and buys any boxes that private buyers do not take.",
+   "lead_in": "How much does the government spend buying surplus apples?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$0.72 million"
+    },
+    {
+     "key": "B",
+     "text": "$3.60 million"
+    },
+    {
+     "key": "C",
+     "text": "$4.32 million"
+    },
+    {
+     "key": "D",
+     "text": "$10.80 million"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "parts": null,
+   "explanation": "Without intervention the market clears where 900 − 30P = −300 + 50P, so P = $15 and Q = 450 thousand boxes. At the support price of $18, growers supply −300 + 900 = 600 thousand boxes but private buyers take only 900 − 540 = 360 thousand. The government must buy the 240 thousand-box surplus at the guaranteed $18, so its outlay is 240,000 × $18 = $4.32 million. The support raises output above the efficient level and adds a deadweight loss on top of the budget cost.",
+   "option_notes": {
+    "A": "This multiplies the surplus by the $3 price rise rather than the full price paid.",
+    "B": "This values the surplus at the old $15 equilibrium price, not the $18 the government pays.",
+    "C": "Correct: (600 − 360) thousand boxes × $18.",
+    "D": "This buys all 600 thousand boxes, but private buyers still purchase 360 thousand."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "wisc-econ101-2022-spring-midterm1",
+    "institution": "University of Wisconsin-Madison",
+    "country": "US",
+    "unit_code": "ECON 101",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2022,
+    "sitting": "Spring midterm 1",
+    "question_ref": "27",
+    "url": "https://users.ssc.wisc.edu/~ekelly/econ101/firstmidtermspring2022withanswers.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Wisconsin-Madison · ECON 101 · 2022 Spring midterm 1 · Q27",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-wisc-econ101-2022-q36",
+   "discipline": "economics",
+   "topic": "Market supply from firms with different shut-down prices",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "A regional market for firewood has two kinds of seller. Ten small family operators each supply q = 2P − 8 loads a week when P ≥ $4 and nothing below $4. Twenty larger contractors each supply q = P − 10 loads when P ≥ $10 and nothing below $10. Weekly market demand is Q = 190 − 10P, where P is dollars per load.",
+   "lead_in": "What are the equilibrium price and quantity?",
+   "options": [
+    {
+     "key": "A",
+     "text": "P = $9.00 and Q = 100 loads"
+    },
+    {
+     "key": "B",
+     "text": "P = $9.40 and Q = 96 loads"
+    },
+    {
+     "key": "C",
+     "text": "P = $10.00 and Q = 90 loads"
+    },
+    {
+     "key": "D",
+     "text": "P = $6.60 and Q = 124 loads"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "Market supply is the horizontal sum of firm supplies, and it changes shape at each shut-down price. Between $4 and $10 only the small operators produce: Qs = 10(2P − 8) = 20P − 80. Above $10 the contractors join: Qs = 40P − 280. Try the lower segment first: 190 − 10P = 20P − 80 gives P = $9, which lies inside $4 to $10, so it is valid; Q = 100. The contractors stay out because price is below their $10 shut-down point. Using the upper segment gives P = $9.40, which is below $10 and so contradicts the assumption that contractors are producing.",
+   "option_notes": {
+    "A": "Correct: the lower segment gives a price consistent with its own range.",
+    "B": "This includes contractors at a price below their shut-down price.",
+    "C": "At $10 supply is 120 and demand 90, so the market does not clear.",
+    "D": "This multiplies the slope but not the intercept by ten when summing small operators."
+   },
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "wisc-econ101-2022-spring-midterm1",
+    "institution": "University of Wisconsin-Madison",
+    "country": "US",
+    "unit_code": "ECON 101",
+    "unit_name": "Principles of Microeconomics",
+    "year": 2022,
+    "sitting": "Spring midterm 1",
+    "question_ref": "36",
+    "url": "https://users.ssc.wisc.edu/~ekelly/econ101/firstmidtermspring2022withanswers.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "mid_semester_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Wisconsin-Madison · ECON 101 · 2022 Spring midterm 1 · Q36",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 7,
+    "jaccard5": 0.0224,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-reed-econ201-2010-qc-2",
+   "discipline": "economics",
+   "topic": "Budget constraints and revealed preference",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Mei has $100 a month for paperbacks at $5 each and takeaway coffees at $2 each. She prefers more of either good to less. This month she buys bundle A: 12 paperbacks and 20 coffees. Two other bundles are B: 14 paperbacks and 15 coffees, and C: 16 paperbacks and 12 coffees.",
+   "lead_in": "What can be concluded about her preferences?",
+   "options": [
+    {
+     "key": "A",
+     "text": "A is revealed preferred to B; nothing follows about A versus C"
+    },
+    {
+     "key": "B",
+     "text": "A is revealed preferred to both B and C, because she chose A"
+    },
+    {
+     "key": "C",
+     "text": "C is preferred to A, because C contains more paperbacks in total"
+    },
+    {
+     "key": "D",
+     "text": "She is indifferent between A and B, because both cost exactly $100"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "Revealed preference says that if a consumer chooses one bundle when another was also affordable, the chosen bundle is revealed preferred. Bundle B costs 14 × 5 + 15 × 2 = $100, so Mei could have bought it and did not: A is revealed preferred to B. Bundle C costs 16 × 5 + 12 × 2 = $104, more than her budget, so her choice tells us nothing about how she ranks A against C. Equal cost does not imply indifference: it only shows that both bundles were available, and she picked A.",
+   "option_notes": {
+    "A": "Correct: B was affordable and rejected; C was unaffordable.",
+    "B": "C cost $104, so rejecting it reveals nothing about her ranking.",
+    "C": "C has fewer coffees than A, so neither bundle dominates the other.",
+    "D": "Being on the same budget line does not make two bundles equally liked."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "reed-econ201-2010-fall-final",
+    "institution": "Reed College",
+    "country": "US",
+    "unit_code": "ECON 201",
+    "unit_name": "Introduction to Economics (micro + macro)",
+    "year": 2010,
+    "sitting": "Fall final",
+    "question_ref": "C-2",
+    "url": "https://www.reed.edu/economics/parker/f10/201/Final_Exam_Soln.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on Reed College · ECON 201 · 2010 Fall final · QC-2",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-reed-econ201-2010-qc-3",
+   "discipline": "economics",
+   "topic": "Phillips curve with adaptive expectations",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "In a small open economy, inflation follows π_t = π^e_t − 0.5(u_t − 5), where π is inflation and u is the unemployment rate (both in per cent) and 5% is the natural rate. Expectations are adaptive: π^e_t = π_(t−1). Inflation has been steady at 2.5% with unemployment at 5%. A new government then uses stimulus to hold unemployment at 4% for three years.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find inflation in each of the three years of stimulus.",
+     "marks": 3,
+     "answer": "3.0%, 3.5%, 4.0%",
+     "working": "Each year π = previous π + 0.5. Year 1: 2.5 + 0.5 = 3.0. Year 2: 3.0 + 0.5 = 3.5. Year 3: 3.5 + 0.5 = 4.0."
+    },
+    {
+     "label": "b",
+     "prompt": "In year 4 the stimulus ends and unemployment returns to 5%. What is inflation in year 4?",
+     "marks": 2,
+     "answer": "4.0%",
+     "working": "π = π^e − 0 = 4.0. Inflation stays at its new higher level; it does not fall back by itself."
+    },
+    {
+     "label": "c",
+     "prompt": "What unemployment rate in year 5 would bring inflation back to 2.5% in that single year?",
+     "marks": 3,
+     "answer": "8%",
+     "working": "2.5 = 4.0 − 0.5(u − 5), so u − 5 = 3 and u = 8."
+    }
+   ],
+   "explanation": "With adaptive expectations, unemployment below the natural rate raises inflation above what people expected, and next year that higher inflation becomes the expectation. Holding unemployment at 4% therefore adds half a point every year, an accelerating path: the short-run Phillips curve shifts up each period. When unemployment returns to the natural rate, inflation equals expected inflation and stays at 4%, so the long-run Phillips curve is vertical at 5%. Reversing the gain needs a period of unemployment above the natural rate: removing 1.5 points in one year needs three points of excess unemployment, the mirror image of the earlier gain.",
+   "option_notes": null,
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "reed-econ201-2010-fall-final",
+    "institution": "Reed College",
+    "country": "US",
+    "unit_code": "ECON 201",
+    "unit_name": "Introduction to Economics (micro + macro)",
+    "year": 2010,
+    "sitting": "Fall final",
+    "question_ref": "C-3",
+    "url": "https://www.reed.edu/economics/parker/f10/201/Final_Exam_Soln.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on Reed College · ECON 201 · 2010 Fall final · QC-3",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    },
+    {
+     "title": "The NAIRU",
+     "publisher": "Reserve Bank of Australia",
+     "url": "https://www.rba.gov.au/education/resources/explainers/nairu.html"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-uoft-eco209-2016-qi-9",
+   "discipline": "economics",
+   "topic": "Mundell-Fleming: monetary expansion, open versus closed economy",
+   "level": "second-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Korowa is a fictional small open economy with a floating currency and sticky prices in the short run. Capital is partly mobile: funds move abroad when Korowan rates fall below world rates, but not enough to tie the two together. The Korowa Reserve Bank buys government bonds, permanently expanding the money supply. World rates and fiscal policy do not change.",
+   "lead_in": "Compared with the same bond purchase in an otherwise identical closed economy, what happens to Korowa's output in the short run?",
+   "options": [
+    {
+     "key": "A",
+     "text": "It rises by more, because the currency depreciates and net exports rise"
+    },
+    {
+     "key": "B",
+     "text": "It rises by less, because capital outflows offset part of the rate cut"
+    },
+    {
+     "key": "C",
+     "text": "It rises by the same amount, because exchange rates do not affect spending"
+    },
+    {
+     "key": "D",
+     "text": "It rises by more, because the currency appreciates and draws in capital"
+    },
+    {
+     "key": "E",
+     "text": "It rises by less, because the interest rate falls further than if closed"
+    }
+   ],
+   "answer": [
+    "A"
+   ],
+   "parts": null,
+   "explanation": "Bond purchases shift LM right and push Korowa's interest rate below the world rate. In a closed economy that is the whole story: the lower rate lifts investment and output. In the open economy, the rate gap also sends capital abroad. With imperfect mobility the outflow does not close the gap at once, but it does depreciate the currency, making exports cheaper and imports dearer. Net exports rise, the IS curve shifts right, and output rises by more than in the closed economy. The IS shift also pulls the interest rate partly back up, so the rate falls by less. Under perfect mobility the rate would end at the world level and the whole effect would come through the exchange rate.",
+   "option_notes": {
+    "A": "Correct: the outflow weakens the currency, shifting IS right on top of the LM shift.",
+    "B": "Outflows do not cut spending; they depreciate the currency, which adds net exports.",
+    "C": "A weaker currency makes exports cheaper and imports dearer, so net exports rise.",
+    "D": "A lower domestic rate pushes capital out, so the currency depreciates, not appreciates.",
+    "E": "The rate falls by less than if closed, because the IS shift pushes it back up."
+   },
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "uoft-eco209-2016-april-final",
+    "institution": "University of Toronto",
+    "country": "CA",
+    "unit_code": "ECO209Y",
+    "unit_name": "Macroeconomic Theory and Policy",
+    "year": 2016,
+    "sitting": "April final",
+    "question_ref": "I.9",
+    "url": "https://www.economics.utoronto.ca/gindart/2016-209AprilExam.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Toronto · ECO209Y · 2016 April final · QI.9",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 5,
+    "jaccard5": 0.005,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-uoft-eco209-2016-qi-7",
+   "discipline": "economics",
+   "topic": "Deriving aggregate supply from the labour market",
+   "level": "second-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "With the capital stock fixed, an economy's output is Y = 50√N, where N is employment. Firms are competitive and hire until the real wage W/P equals the marginal product of labour. Workers set labour supply on the basis of the expected price level P^e: N = 16(W/P^e)². Nominal wages adjust to clear the labour market, given P^e.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Show that employment is N = 100(P/P^e) and write the aggregate supply curve.",
+     "marks": 4,
+     "answer": "N = 100(P/P^e); Y = 500√(P/P^e)",
+     "working": "MPL = 25/√N, so W = 25P/√N. Then W/P^e = 25(P/P^e)/√N. Substitute into labour supply: N = 16 × 625(P/P^e)²/N, so N² = 10,000(P/P^e)² and N = 100(P/P^e). Y = 50√N = 500√(P/P^e)."
+    },
+    {
+     "label": "b",
+     "prompt": "Find output, employment and the real wage when expectations are correct.",
+     "marks": 2,
+     "answer": "Y = 500, N = 100, W/P = 2.5",
+     "working": "P = P^e gives N = 100 and Y = 500. W/P = 25/√100 = 2.5."
+    },
+    {
+     "label": "c",
+     "prompt": "The price level turns out 21% above what workers expected. Find output, the actual real wage and the real wage workers think they are getting.",
+     "marks": 4,
+     "answer": "Y = 550; actual W/P ≈ 2.27; perceived W/P^e = 2.75",
+     "working": "P/P^e = 1.21 gives N = 121 and Y = 500 × 1.1 = 550. Actual W/P = 25/11 ≈ 2.27. Perceived W/P^e = 2.27 × 1.21 = 2.75, which also equals √(121/16)."
+    }
+   ],
+   "explanation": "This is the worker-misperception model of an upward-sloping short-run aggregate supply curve. Firms see the actual price level, so they hire more whenever the real wage falls. Workers judge their real wage using the expected price level. If prices rise unexpectedly, nominal wages rise by less than prices: firms see a lower real wage (2.27) and hire more, while workers believe their real wage has risen (2.75) and supply more hours. Output rises above its natural level of 500. Once expectations catch up, P/P^e returns to 1 and output returns to 500, so the long-run AS curve is vertical.",
+   "option_notes": null,
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "uoft-eco209-2016-april-final",
+    "institution": "University of Toronto",
+    "country": "CA",
+    "unit_code": "ECO209Y",
+    "unit_name": "Macroeconomic Theory and Policy",
+    "year": 2016,
+    "sitting": "April final",
+    "question_ref": "I.7",
+    "url": "https://www.economics.utoronto.ca/gindart/2016-209AprilExam.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Toronto · ECO209Y · 2016 April final · QI.7",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 4,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-uoft-eco209-2016-qii-3",
+   "discipline": "economics",
+   "topic": "Temporary adverse supply shock with passive policy",
+   "level": "second-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "An economy's aggregate demand is Y = 800 − 30P. Short-run aggregate supply is P = P^e + 0.02(Y − 500) + z, where 500 is potential output, z is a cost shock and P^e equals last period's price level. The economy starts at P = 10 and Y = 500. In period 1 a one-off spike in fuel costs sets z = 1.6; from period 2 onward z = 0. The central bank and government take no action.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Find the price level and output in period 1.",
+     "marks": 3,
+     "answer": "P = 11; Y = 470",
+     "working": "P = 10 + 0.02(800 − 30P − 500) + 1.6 = 17.6 − 0.6P, so 1.6P = 17.6 and P = 11. Y = 800 − 330 = 470."
+    },
+    {
+     "label": "b",
+     "prompt": "Find the price level and output in period 2.",
+     "marks": 3,
+     "answer": "P = 10.625; Y = 481.25",
+     "working": "P^e = 11, z = 0: P = 11 + 0.02(300 − 30P) = 17 − 0.6P, so P = 17/1.6 = 10.625. Y = 800 − 318.75 = 481.25."
+    },
+    {
+     "label": "c",
+     "prompt": "Find the price level and output in period 3, and the levels the economy settles at in the long run.",
+     "marks": 3,
+     "answer": "Period 3: P ≈ 10.39, Y ≈ 488.3. Long run: P = 10, Y = 500.",
+     "working": "P^e = 10.625: P = 10.625 + 0.02(300 − 30P) = 16.625 − 0.6P, so P = 16.625/1.6 ≈ 10.39 and Y = 800 − 30 × 10.39 ≈ 488.3. In the long run P = P^e, so Y = 500 and AD gives P = (800 − 500)/30 = 10."
+    }
+   ],
+   "explanation": "A temporary cost shock shifts short-run aggregate supply up, so prices rise and output falls at the same time: stagflation. With passive policy, the recovery comes from expectations and wages. Output below potential means slack in the labour market, so wage and price expectations are revised down each period. The SRAS curve shifts back down, prices fall from 11 to 10.625 to about 10.39 and on toward 10, while output climbs from 470 toward 500. The shock leaves no permanent effect. The cost of passivity is the period of lost output; the benefit is that inflation expectations are not pushed up by accommodating the shock.",
+   "option_notes": null,
+   "difficulty": "hard",
+   "based_on": {
+    "paper_id": "uoft-eco209-2016-april-final",
+    "institution": "University of Toronto",
+    "country": "CA",
+    "unit_code": "ECO209Y",
+    "unit_name": "Macroeconomic Theory and Policy",
+    "year": 2016,
+    "sitting": "April final",
+    "question_ref": "II.3",
+    "url": "https://www.economics.utoronto.ca/gindart/2016-209AprilExam.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (all rights reserved by default)"
+   },
+   "label": "Based on University of Toronto · ECO209Y · 2016 April final · QII.3",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    },
+    {
+     "title": "Causes of Inflation",
+     "publisher": "Reserve Bank of Australia",
+     "url": "https://www.rba.gov.au/education/resources/explainers/causes-of-inflation.html"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 3,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-bolton-acc4015-2024-qpart-1",
+   "discipline": "economics",
+   "topic": "Economic profit versus accounting profit",
+   "level": "first-year",
+   "format": "sba",
+   "mode": "rewrite",
+   "stem": "Lena left a salaried design job paying $70,000 a year to run her own pottery studio in Geelong. In its first year the studio earns revenue of $180,000 and pays $95,000 in rent, clay, power and wages. She also put $50,000 of her savings into kilns; those savings could have earned 4% a year in a term deposit.",
+   "lead_in": "What is the studio's economic profit for the year?",
+   "options": [
+    {
+     "key": "A",
+     "text": "$85,000"
+    },
+    {
+     "key": "B",
+     "text": "$15,000"
+    },
+    {
+     "key": "C",
+     "text": "$13,000"
+    },
+    {
+     "key": "D",
+     "text": "−$35,000"
+    }
+   ],
+   "answer": [
+    "C"
+   ],
+   "parts": null,
+   "explanation": "Accounting profit subtracts only explicit costs: $180,000 − $95,000 = $85,000. Economic profit also subtracts implicit costs, the value of the owner's resources in their best alternative use. Lena gives up $70,000 of salary and $2,000 of interest (4% of $50,000). Economic profit = $85,000 − $70,000 − $2,000 = $13,000. Positive economic profit means the studio earns more than her next best option. The $50,000 itself is not a cost for the year; only the return it could have earned is.",
+   "option_notes": {
+    "A": "This is accounting profit; it ignores her forgone salary and interest.",
+    "B": "This subtracts the forgone salary but not the forgone interest.",
+    "C": "Correct: explicit costs plus $72,000 of implicit costs.",
+    "D": "This treats the whole $50,000 as a cost instead of the $2,000 of forgone interest."
+   },
+   "difficulty": "easy",
+   "based_on": {
+    "paper_id": "bolton-acc4015-2024-sem2",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC4015",
+    "unit_name": "Principles of Economics",
+    "year": 2024,
+    "sitting": "Semester 2 exam",
+    "question_ref": "Part 1 Q12",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2023-24-Sem2/A-E/ACC4015.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (university copyright, all rights reserved by default)"
+   },
+   "label": "Based on University of Bolton · ACC4015 · 2024 Semester 2 exam · Part 1 Q12",
+   "references": [
+    {
+     "title": "Principles of Microeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-microeconomics-3e"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 2,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  },
+  {
+   "id": "uni-econ-bolton-acc4015-2024-qpart-2-q1",
+   "discipline": "economics",
+   "topic": "Measuring unemployment and classifying its types",
+   "level": "first-year",
+   "format": "worked",
+   "mode": "rewrite",
+   "stem": "A fictional economy's labour force survey reports a civilian working-age population of 20.0 million, of whom 13.6 million are employed and 0.6 million are unemployed (without work, available and actively looking). The rest are not in the labour force.",
+   "lead_in": null,
+   "options": null,
+   "answer": null,
+   "parts": [
+    {
+     "label": "a",
+     "prompt": "Calculate the unemployment rate and the participation rate.",
+     "marks": 3,
+     "answer": "Unemployment rate ≈ 4.2%; participation rate = 71.0%",
+     "working": "Labour force = 13.6 + 0.6 = 14.2 million. Unemployment rate = 0.6/14.2 = 4.2%. Participation = 14.2/20.0 = 71.0%."
+    },
+    {
+     "label": "b",
+     "prompt": "In the next survey, 0.1 million of the unemployed give up looking because they believe no jobs are available. Nothing else changes. Recalculate both rates and comment.",
+     "marks": 3,
+     "answer": "Unemployment rate ≈ 3.5%; participation rate = 70.5%",
+     "working": "Unemployed = 0.5 million; labour force = 14.1 million. Rate = 0.5/14.1 = 3.5%. Participation = 14.1/20.0 = 70.5%. The headline rate falls although no one found work."
+    },
+    {
+     "label": "c",
+     "prompt": "Classify each person as frictional, structural or cyclical unemployment: (i) a newly qualified nurse waiting two weeks to start at a hospital that has offered her a job; (ii) a printing-press operator whose skills are no longer needed after the plant automates; (iii) a carpenter laid off when home building falls during a recession.",
+     "marks": 3,
+     "answer": "(i) frictional; (ii) structural; (iii) cyclical",
+     "working": "(i) short search or transition between jobs; (ii) mismatch between skills and available jobs; (iii) caused by weak aggregate demand."
+    }
+   ],
+   "explanation": "The unemployment rate is unemployed divided by the labour force, not by the whole population, and the labour force counts only people who are working or actively searching. Discouraged workers who stop searching leave the labour force, so the measured rate can fall even when labour-market conditions have not improved; checking the participation rate guards against that misreading. Frictional unemployment reflects normal job search, structural unemployment reflects a mismatch of skills or location with available jobs, and cyclical unemployment rises and falls with the business cycle. Frictional and structural unemployment together make up the natural rate.",
+   "option_notes": null,
+   "difficulty": "moderate",
+   "based_on": {
+    "paper_id": "bolton-acc4015-2024-sem2",
+    "institution": "University of Bolton",
+    "country": "UK",
+    "unit_code": "ACC4015",
+    "unit_name": "Principles of Economics",
+    "year": 2024,
+    "sitting": "Semester 2 exam",
+    "question_ref": "Part 2 Q1",
+    "url": "https://hub.greatermanchester.ac.uk/Quality/EEE/Examination-Papers/Documents/2023-24-Sem2/A-E/ACC4015.pdf",
+    "licence": "ARR",
+    "access": "open",
+    "released_by": "institution",
+    "assessment_type": "final_exam",
+    "licence_note": "none stated (university copyright, all rights reserved by default)"
+   },
+   "label": "Based on University of Bolton · ACC4015 · 2024 Semester 2 exam · Part 2 Q1",
+   "references": [
+    {
+     "title": "Principles of Macroeconomics 3e",
+     "publisher": "OpenStax (Rice University), CC BY 4.0",
+     "url": "https://openstax.org/details/books/principles-macroeconomics-3e"
+    },
+    {
+     "title": "Unemployment: Its Measurement and Types",
+     "publisher": "Reserve Bank of Australia",
+     "url": "https://www.rba.gov.au/education/resources/explainers/unemployment-its-measurement-and-types.html"
+    }
+   ],
+   "originality": {
+    "status": "pass",
+    "max_shared_run": 1,
+    "jaccard5": 0.0,
+    "shared_numbers": 0,
+    "checked": "2026-12-19"
+   },
+   "authors": [
+    "panel:economics-author"
+   ],
+   "reviewers": [
+    "panel:micro-examiner",
+    "panel:macro-examiner",
+    "panel:originality"
+   ],
+   "written": "2026-12-19",
+   "status": "reviewed"
+  }
+ ]
+}
