@@ -12,6 +12,12 @@ export function el(tag, attrs = {}, ...children) {
     else if (k === 'text') node.textContent = v;
     else node.setAttribute(k, v === true ? '' : String(v));
   }
+  append(node, ...children);
+  return node;
+}
+
+/** Append children, skipping null/false so optional nodes never become the text "null". */
+export function append(node, ...children) {
   for (const c of children.flat()) {
     if (c === null || c === undefined || c === false) continue;
     node.append(c instanceof Node ? c : document.createTextNode(String(c)));
@@ -144,11 +150,15 @@ export function practiceBand(correct, answered) {
   return '80+';
 }
 
-export function lifetimeStats() {
+export function lifetimeStats(ids) {
   const h = store.get('akt-history', {});
   let answered = 0;
   let correct = 0;
-  for (const rec of Object.values(h)) { answered += rec.seen || 0; correct += rec.right || 0; }
+  for (const [id, rec] of Object.entries(h)) {
+    if (ids && !ids.has(id)) continue;
+    answered += rec.seen || 0;
+    correct += rec.right || 0;
+  }
   return { answered, correct };
 }
 

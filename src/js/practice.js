@@ -449,8 +449,19 @@ async function mount(root) {
     return;
   }
   const session = new Session(root, cfg, bank);
-  const saved = store.get(`session:${mode}`, null);
+  let saved = store.get(`session:${mode}`, null);
   const validIds = new Set(bank.items.map((i) => i.id));
+  if (saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length) {
+    const ids = saved.ids.filter((id) => validIds.has(id));
+    if (!ids.length) {
+      store.remove(`session:${mode}`);
+      saved = null;
+    } else if (ids.length !== saved.ids.length) {
+      const keep = (obj) => Object.fromEntries(ids.filter((id) => obj && obj[id] !== undefined).map((id) => [id, obj[id]]));
+      saved = { ...saved, ids, i: Math.min(saved.i || 0, ids.length - 1), answers: keep(saved.answers), flags: keep(saved.flags), revealed: keep(saved.revealed) };
+      store.set(`session:${mode}`, saved);
+    }
+  }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => validIds.has(id));
   if (saved && !saved.finished && !canResume) store.remove(`session:${mode}`);
   if (mode !== 'taste' && canResume && root.dataset.autostart === undefined) {
@@ -468,9 +479,9 @@ async function renderHub(root) {
   const [bank, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
-  const { answered, correct } = lifetimeStats();
   const days = sitting ? daysUntil(sitting.date) : null;
   const activeIds = new Set(bank.items.map((i) => i.id));
+  const { answered, correct } = lifetimeStats(activeIds);
   const active = Object.entries(store.get('akt-history', {})).filter(([id]) => activeIds.has(id));
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;

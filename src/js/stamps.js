@@ -1,7 +1,7 @@
 // StAMPS rehearsal studio: solo (timed, optional on-device recording, self-score),
 // partner mode (examiner script / candidate view over your own video call) and
 // a full timed circuit. Recordings never leave the device.
-import { $, el, clear, store, getData, fmtTime } from './core.js';
+import { $, el, clear, append, store, getData, fmtTime } from './core.js';
 
 let READ_S = 300;
 let ANSWER_S = 600;
@@ -149,7 +149,7 @@ function scoreSheet(data, sc, onSave) {
 function aboutScenario(sc) {
   return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this scenario' }),
     el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }), sc.sources.map((s) => `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('; ')),
-    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Last reviewed ${sc.written}.` : ''}` }));
+    el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI reviewers in rural generalist, examiner and educator roles.${sc.written ? ` Written ${sc.written}. Current as of ${sc.written}.` : ''}` }));
 }
 
 function townDetails(setting, label = 'Full town profile') {
@@ -231,7 +231,7 @@ function runSolo(root, data, sc, { onDone, onScore, circuitLabel } = {}) {
     const q = sc.questions[qi];
     phase.textContent = `Answering · question ${q.n} of ${sc.questions.length}`;
     const last = qi === sc.questions.length - 1;
-    clear(body).append(
+    append(clear(body),
       q.reveal ? el('div', { class: 'reveal' }, el('p', { text: q.reveal })) : null,
       el('p', { class: 'prompt', text: q.prompt }),
       el('p', { class: 'muted', text: `Aim for about ${Math.round((q.time_guide_s || 200) / 60)} minutes. Say your answer out loud.` }),

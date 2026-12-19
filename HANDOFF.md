@@ -4,7 +4,7 @@
 > trust AI-generated clinical or question content from it, and its front-end changes made the site look unfinished.
 > Any clinical or question content must come from the reviewed bank in the project files, never be generated ad hoc.
 
-> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
+> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note, writing date and guideline-currency date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
 
 This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, other agents or a human.
 Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.

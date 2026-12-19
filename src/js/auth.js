@@ -1,5 +1,5 @@
 // Google sign-in client helpers. Zero third-party scripts, no innerHTML (Trusted Types CSP).
-import { $, el, clear } from './core.js';
+import { $, el, clear, append } from './core.js';
 
 const LOGIN_ERRORS = {
   cancelled: 'Sign-in was cancelled. You can try again whenever you are ready.',
@@ -169,7 +169,7 @@ async function hydrateLoginPage() {
   const signIn = googleButton('Sign in with Google', next);
   signIn.disabled = true;
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
-  clear(box).append(
+  append(clear(box),
     errMsg ? el('p', { class: 'status status-bad', role: 'status', text: errMsg }) : null,
     el('p', { text: 'Use your Google account to unlock full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
     el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),

@@ -2,7 +2,7 @@
 // Progress stays on this device (localStorage), like the AKT.
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate } from './auth.js';
-import { $, el, clear, store, getData, shuffle, setWidth } from './core.js';
+import { $, el, clear, append, store, getData, shuffle, setWidth } from './core.js';
 
 export const SET_SIZE = 8;
 const WORDS = { 1: 'one', 2: 'two', 3: 'three', 4: 'four' };
@@ -236,7 +236,7 @@ class KfpSession {
     const primary = checked
       ? el('button', { class: 'btn', type: 'button', text: last ? 'See results' : 'Next case', onclick: () => (last ? this.finish() : this.go(s.i + 1)) })
       : el('button', { class: 'btn', type: 'button', text: 'Check answer', disabled: !(s.picks[item.id] || []).length, onclick: () => this.check() });
-    root.append(
+    append(root,
       el('div', { class: 'app-bar' },
         el('div', {}, el('p', { class: 'phase', text: 'KFP practice' }),
           el('p', { class: 'muted', text: `Case ${s.i + 1} of ${s.ids.length}` }))),
@@ -291,8 +291,19 @@ function renderHub(root, bank) {
   const tried = bank.items.filter((it) => h[it.id]);
   const avg = tried.length ? tried.reduce((t, it) => t + h[it.id].last, 0) / tried.length : 0;
   const session = new KfpSession(root, bank);
-  const saved = store.get(SESSION, null);
+  let saved = store.get(SESSION, null);
   const ids = new Set(bank.items.map((i) => i.id));
+  if (saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length) {
+    const kept = saved.ids.filter((id) => ids.has(id));
+    if (!kept.length) {
+      store.remove(SESSION);
+      saved = null;
+    } else if (kept.length !== saved.ids.length) {
+      const keep = (obj) => Object.fromEntries(kept.filter((id) => obj && obj[id] !== undefined).map((id) => [id, obj[id]]));
+      saved = { ...saved, ids: kept, i: Math.min(saved.i || 0, kept.length - 1), picks: keep(saved.picks), checked: keep(saved.checked), recorded: keep(saved.recorded) };
+      store.set(SESSION, saved);
+    }
+  }
   const canResume = saved && !saved.finished && Array.isArray(saved.ids) && saved.ids.length && saved.ids.every((id) => ids.has(id));
   if (saved && !saved.finished && !canResume) store.remove(SESSION);
   const setN = Math.min(SET_SIZE, bank.items.length);
