@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { publisherHost } from '../../src/js/item.js';
 
 async function expectSourceLink(scope, src) {
   const link = scope.locator('a').filter({ hasText: src.title }).first();
@@ -12,7 +13,8 @@ async function expectSourceLink(scope, src) {
 function hasDirectPath(src) {
   if (!URL.canParse(src.url)) return false;
   const url = new URL(src.url);
-  return url.protocol === 'https:' && url.pathname !== '/' && !url.username && !url.password;
+  return url.protocol === 'https:' && url.pathname !== '/' && !url.username && !url.password &&
+    publisherHost(url.hostname);
 }
 
 async function expectSourceLinks(scope, sources) {
@@ -20,6 +22,11 @@ async function expectSourceLinks(scope, sources) {
   await expect(scope.locator('a')).toHaveCount(linked.length);
   for (const src of linked) await expectSourceLink(scope, src);
 }
+
+test('publisher hosts exclude DNS infrastructure but allow the RACGP publisher', () => {
+  expect(publisherHost('ipv4only.arpa')).toBe(false); // RFC 7050 discovery name
+  expect(publisherHost('www.racgp.org.au')).toBe(true);
+});
 
 test('the local practice server is not a named publisher', async ({ page }) => {
   await page.goto('/data/site.json');

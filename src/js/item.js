@@ -9,7 +9,7 @@ export function publisherHost(hostname) {
   const host = hostname.replace(/\.$/, '');
   if (!host.includes('.') || host.includes(':') || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return false;
   if (host.split('.').some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return false;
-  return !/(^|\.)(localhost|local|internal|lan|test|invalid|alt|example|example\.(org|net|com)|onion|home|home\.arpa)$/.test(host);
+  return !/(^|\.)(localhost|local|internal|lan|test|invalid|alt|example|example\.(org|net|com)|onion|home|arpa)$/.test(host);
 }
 
 function directSource(url) {
@@ -17,7 +17,7 @@ function directSource(url) {
   try {
     const ref = new URL(url);
     return ref.protocol === 'https:' && !ref.username && !ref.password &&
-      /[^/]/.test(ref.pathname) && publisherHost(ref.hostname);
+      ref.pathname !== '/' && publisherHost(ref.hostname);
   } catch {
     return false;
   }
