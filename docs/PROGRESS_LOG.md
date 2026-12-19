@@ -28,3 +28,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Claude (Android): 3-agent committee designed the Android app (docs/android/): PWA + TWA, answer-sheet question screen, Desk/Shelf/You, copy budgets, zero-cost PWA PRs first. Next: P-A.1 manifest, P-A.2 service worker; Jay to approve US$25 Play fee at submission.
 - 2026-12-19 Codex [M]: Applied approved Option A to shared headers, icons and social cards. Next: P0.2.
 - 2026-12-19 Claude [P0.2, P0.3]: Sources render as https links (new tab, noopener) on AKT, KFP and StAMPS; AKT feedback and results review show "Why each option"; footer and legal pages name EyeX Pty Ltd, ACN 669 458 306, ABN pending. StAMPS URLs left to PR 38. Next: P0.4.
+- 2026-12-20 Codex [P0.2]: Added tutor and exam reveal checks and compared every AKT review row against the published bank (#74). Next: verify current CI and review feedback before squash.

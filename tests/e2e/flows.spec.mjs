@@ -38,6 +38,7 @@ test('AKT tutor: every option is explained and every source is a link', async ({
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
   const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));
   await page.goto('/practice?mode=tutor&n=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
   const stem = await page.locator('.question .stem').textContent();
   const it = byStem[stem];
   await expect(page.locator('.option-notes')).toHaveCount(0);
@@ -60,6 +61,7 @@ async function reviewAktNotes(page, it) {
 test('AKT exam: option notes stay hidden until submitted and opened in review', async ({ page }) => {
   const { items } = await (await page.request.get('/data/akt-items.json')).json();
   await page.goto('/practice?mode=exam&n=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
   const stem = await page.locator('.question .stem').textContent();
   const it = items.find(item => item.stem === stem);
   await expect(page.locator('.option-notes')).toHaveCount(0);
@@ -70,6 +72,34 @@ test('AKT exam: option notes stay hidden until submitted and opened in review', 
   await expect(page.locator('.option-notes')).toHaveCount(0);
   await page.getByRole('button', { name: 'Submit now' }).click();
   await reviewAktNotes(page, it);
+});
+
+test('AKT review: every published item renders its own visible option notes', async ({ page }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  await page.goto(`/practice?mode=exam&n=${items.length}`);
+  await expect(page.locator('.question .stem')).toBeVisible();
+  const navigator = page.getByRole('list', { name: 'Question navigator' });
+  if (!await navigator.isVisible()) await page.getByText('All questions', { exact: true }).click();
+  await navigator.getByRole('button', { name: `Question ${items.length}`, exact: true }).click();
+  await page.getByRole('button', { name: 'Review and submit' }).click();
+  await page.getByRole('button', { name: 'Submit now' }).click();
+
+  const cards = page.locator('details.card').filter({ has: page.locator('.option-notes') });
+  await expect(cards).toHaveCount(items.length);
+  // Inspect the real review DOM in one browser pass regardless of question order.
+  const rendered = await cards.evaluateAll(nodes => nodes.map(card => {
+    card.querySelector(':scope > summary').click();
+    card.querySelector('.option-notes').closest('details').querySelector('summary').click();
+    const rows = [...card.querySelectorAll('.option-notes li')];
+    return [card.querySelector(':scope > p').textContent,
+      rows.map(row => row.checkVisibility({ visibilityProperty: true }) ? row.textContent : null)];
+  }));
+  const byStem = new Map(rendered);
+  expect(byStem.size).toBe(items.length);
+  for (const item of items) {
+    expect(byStem.get(item.stem), item.id).toEqual(
+      item.options.map(o => `${o.key}. ${o.text}: ${item.option_notes[o.key]}`));
+  }
 });
 
 test('footer names the operator and its ACN', async ({ page }) => {
