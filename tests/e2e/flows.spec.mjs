@@ -6,14 +6,48 @@ async function expectSourceLink(scope, src) {
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href', src.url);
   await expect(link).toHaveAttribute('target', '_blank');
-  await expect(link).toHaveAttribute('rel', 'noopener');
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+}
+
+function hasDirectPath(src) {
+  if (!URL.canParse(src.url)) return false;
+  const url = new URL(src.url);
+  return url.protocol === 'https:' && url.pathname !== '/' && !url.username && !url.password;
 }
 
 async function expectSourceLinks(scope, sources) {
-  const linked = sources.filter((x) => /^https:\/\//.test(x.url || ''));
+  const linked = sources.filter(hasDirectPath);
   await expect(scope.locator('a')).toHaveCount(linked.length);
   for (const src of linked) await expectSourceLink(scope, src);
 }
+
+test('citation labels and link privacy across all three published banks', async ({ page }) => {
+  await page.goto('/data/site.json');
+  const results = await page.evaluate(async () => {
+    const { sourceList } = await import('/js/item.js');
+    const rows = [];
+    for (const path of ['/data/akt-items.json', '/data/kfp-items.json', '/data/stamps.json']) {
+      const bank = await (await fetch(path)).json();
+      for (const item of bank.items || bank.scenarios) {
+        for (const src of item.sources) {
+          const [node] = sourceList([src]);
+          rows.push({ src, label: node.textContent ?? node, href: node.getAttribute?.('href') ?? null,
+            target: node.target, rel: node.rel });
+        }
+      }
+    }
+    return rows;
+  });
+  expect(results.length).toBeGreaterThan(0);
+  for (const { src, label, href, target, rel } of results) {
+    expect(label).toBe(src.title + ' (' + src.publisher + (src.version ? ', ' + src.version : '') + ')');
+    expect(href).toBe(hasDirectPath(src) ? src.url : null);
+    if (href) {
+      expect(target).toBe('_blank');
+      expect(rel).toBe('noopener noreferrer');
+    }
+  }
+});
 
 async function expectOptionNotes(scope, it) {
   const rows = scope.locator('.option-notes li');
@@ -34,7 +68,7 @@ async function revealAktNotes(scope, it) {
   }
 }
 
-test('AKT tutor: every option is explained and every source is a link', async ({ page }) => {
+test('AKT tutor: every option is explained and direct sources are linked', async ({ page }) => {
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
   const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));
   await page.goto('/practice?mode=tutor&n=1');

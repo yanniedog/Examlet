@@ -35,3 +35,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [M]: Shortened the founding offer and clarified that both account links open the free membership form. Live sign-in verification remains pending.
 - 2026-12-20 Codex [M]: Updated #72 lookup ordering, retry, header fragment navigation and membership submission wording. The matched callback now retains the destination on retry. Next: verify live Google sign-in before rollout.
 - 2026-12-20 Codex [P0.2]: Added tutor and exam reveal checks and compared every AKT review row against the published bank (#74). Next: verify current CI and review feedback before squash.
+- 2026-12-20 Codex [P0.2] retained full citation labels and suppressed referrers on direct links. Replace 24 homepage and 26 missing URL occurrences with verified direct references in a separate content review.
