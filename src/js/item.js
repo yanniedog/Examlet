@@ -3,11 +3,30 @@
 import { checkNote } from './guard.js';
 import { el, submit, setStatus, dialog, store } from './core.js';
 
+// Sources as links: an https URL opens in a new tab; a source without one stays plain text.
+export function sourceList(sources) {
+  return sources.flatMap((s, i) => {
+    const label = `${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`;
+    const node = /^https:\/\//.test(s.url || '')
+      ? el('a', { href: s.url, target: '_blank', rel: 'noopener', text: label })
+      : label;
+    return i ? ['; ', node] : [node];
+  });
+}
+
+// Why each option is right or wrong, collapsed by default.
+export function optionNotes(item) {
+  if (!item.option_notes) return null;
+  return el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'Why each option' }),
+    el('ul', { class: 'option-notes small' }, item.options.map((o) =>
+      el('li', {}, el('strong', { text: `${o.key}. ${o.text}: ` }), item.option_notes[o.key] || ''))));
+}
+
 export function citation(item, onReport) {
   return el('div', { class: 'refs' },
     el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'About this question' }),
       el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }),
-        item.sources.map((s, i) => `${i ? '; ' : ''}${s.title} (${s.publisher}${s.version ? `, ${s.version}` : ''})`).join('')),
+        sourceList(item.sources)),
       el('p', { class: 'muted small', text: `Written from the cited guidelines and checked by Examlet's expert panel of AI clinician reviewers. Last reviewed ${item.written}.` })),
     el('button', { class: 'btn btn-ghost btn-sm', type: 'button', onclick: onReport, text: 'Report an error' }));
 }

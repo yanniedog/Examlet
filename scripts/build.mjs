@@ -97,7 +97,7 @@ function footer() {
 <a href="/errata">Error log</a><a href="/for-ai">For AI builders</a><a href="mailto:${site.contact_email}?subject=Report%20a%20concern">Report a concern or takedown</a>
 </nav>
 <p>Examlet is an independent study tool, not affiliated with RACGP, ACRRM or any college, and no college has reviewed or approved it. Every practice question is original. We never collect exam questions, cases or answers. Education only, not medical advice.</p>
-<p>Operated from Tasmania, Australia. ABN ${esc(site.abn)}. Contact <a href="mailto:${site.contact_email}">${site.contact_email}</a>.</p>
+<p>Operated by ${esc(site.entity_name)} (ACN ${esc(site.acn)}) from Tasmania, Australia. ABN ${esc(site.abn)}. Contact <a href="mailto:${site.contact_email}">${site.contact_email}</a>.</p>
 </div></footer>`;
 }
 
@@ -177,6 +177,7 @@ function md(src) {
 
 const fill = (s) => s
   .replaceAll('[entity name]', site.entity_name)
+  .replaceAll('ABN [ABN to be inserted]', `ACN ${site.acn}, ABN ${site.abn}`)
   .replaceAll('[ABN to be inserted]', site.abn);
 
 const sitemap = [];

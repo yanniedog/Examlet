@@ -1,6 +1,6 @@
 // KFP practice: select-n key feature cases with instant feedback after each case.
 // Progress stays on this device (localStorage), like the AKT.
-import { citation, reportDialog } from './item.js';
+import { citation, optionNotes, reportDialog } from './item.js';
 import { getAuth, renderAuthGate } from './auth.js';
 import { $, el, clear, append, store, getData, shuffle, setWidth } from './core.js';
 
@@ -216,9 +216,7 @@ class KfpSession {
           el('span', { class: 'muted', text: `${item.unit} · ${item.topic}` })),
         el('p', {}, el('strong', { text: 'Answer: ' }), item.answer.join(', ')),
         el('p', { text: item.explanation }),
-        el('details', { class: 'about' }, el('summary', { class: 'muted small', text: 'Why each option' }),
-          el('ul', { class: 'option-notes small' }, item.options.map((o) =>
-            el('li', {}, el('strong', { text: `${o.key}. ${o.text}: ` }), item.option_notes[o.key])))),
+        optionNotes(item),
         citation(item, () => reportDialog(item))));
     }
     return q;

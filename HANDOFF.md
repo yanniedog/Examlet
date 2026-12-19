@@ -151,8 +151,8 @@ change; phase gates with battle testing; anti-drift mechanics; and guardrails th
       item plus its review record), `.github/pull_request_template.md`, copy lint for slop and emoji, pointer files
       (`GEMINI.md`, `.agents/rules/`, `.cursor/rules/`, `.github/copilot-instructions.md`) that only point to
       `AGENTS.md`, and the auto-merge allowlist with `antigravity/` left out.
-- Panel findings worth acting on now (verified in the code 19 Dec): `src/js/item.js` and `src/js/stamps.js` print
-  source titles without their URLs; AKT never renders `option_notes`;
+- Panel findings worth acting on now (verified in the code 19 Dec): source links and AKT `option_notes` fixed by
+  `claude/sources-notes` (sources render as https links in every About panel; "Why each option" shows on AKT);
   26 of 90 StAMPS sources lack a URL and 73 lack an accessed date; `stamps-020` uses "frusemide" (TGA name: furosemide);
   readiness counts repeat attempts; the Shadow Sitting draws from the practice pool; iOS Safari deletes localStorage
   after 7 idle days, which would wipe a resitter's progress; the bank (138 AKT) runs out in about a week of daily use.
@@ -172,7 +172,7 @@ are mirrored on Jay's PC under `materials/` (copied 18 Dec; newer files may only
 
 | Workstream | State at pause | Where | Next |
 | --- | --- | --- | --- |
-| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; EyeX Pty Ltd + ACN in footer and legal pages; Jay's redesign feedback (intro, marketing style, minimal text) not started. |
+| Site build | No open PRs. PRs 21 and 22 merged: main has 138 AKT, 36 KFP, 24 StAMPS live. | this repo | P0 top 3 above; Jay's redesign feedback (intro, marketing style, minimal text) not started. |
 | Android app | Design v0 done 19 Dec by a 3-agent committee: PWA + Trusted Web Activity on Google Play, "answer sheet" question screen, Desk/Shelf/You structure, ~70% less copy, paper-and-ink look. | `docs/android/README.md` (decision, build order, Jay's asks) + committee reports in `docs/android/` | Next: P-A.1 manifest and P-A.2 service worker (zero cost). Needs Jay: US$25 Play fee (before P-A.6, for internal testing), ABN, package name `com.examlet.app`, OK on the look. |
 | University past-question bank | Plan only. Pilot: accounting, economics, finance. Blind rewrite process (original Examlet version of each publicly available past question, with source context: institution, unit, year). | `/mnt/project-files/uni-bank/BRIEF.md` | AI legal committee ruling on public past papers; pilot. **Copy-rule conflict:** `content/legal/guards.json` bans "past papers" site-wide. Keep that ban for RACGP/ACRRM; university content needs its own scoped exception, added by ADR. |
 | Exam calendar | v0.3 (19 Dec 2026): professional sittings plus university exam periods for 2027; counts and verification status are in the project-files README. | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` (README, `scripts/build.py` + `economics.py`; rebuild with `python3 -I scripts/build.py <folder>`) | Subject-level dates from public per-unit timetables released 4-8 weeks before each period; remaining universities and gaps listed in the README; refresh RACGP 2027.2 and CCE dates; add RANZCP, RCPA, RNZCGP and the UK royal colleges. |
