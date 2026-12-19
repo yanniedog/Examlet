@@ -13,7 +13,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
-Account maintenance (20 Dec 2026). The local #46 candidate shares src/account.html between /login and /founding. Practice sign-in keeps the destination and /founding returns to membership. Joining still requires separate consent and submission. Keep release on hold pending live sign-in verification.
+Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Practice sign-in keeps the destination and /founding returns to membership. Joining still requires separate consent and submission. The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
 
 ## Jay's instructions (the brief, in his words where it matters)
 

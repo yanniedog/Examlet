@@ -30,3 +30,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Claude [P0.2, P0.3]: Sources render as https links (new tab, noopener) on AKT, KFP and StAMPS; AKT feedback and results review show "Why each option"; footer and legal pages name EyeX Pty Ltd, ACN 669 458 306, ABN pending. StAMPS URLs left to PR 38. Next: P0.4.
 - 2026-12-19 Codex [M]: Combined sign-in and founding membership on one account page. Next: Verify Google return and membership consent on mobile.
 - 2026-12-20 Codex [M]: Reconciled #46 against 59611ff, retaining the source-link work and separate membership consent. Release remains on hold pending live account checks.
+- 2026-12-20 Codex [M]: Replaced #72's simulated sign-in additions with offline checks of the unconfigured Worker and built consent forms. Live Google return remains unverified.
