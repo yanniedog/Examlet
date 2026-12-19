@@ -108,7 +108,7 @@ export async function submit(record) {
 let statsPromise = null;
 export function getStats() {
   if (!statsPromise) {
-    statsPromise = fetch('/api/stats')
+    statsPromise = fetch('/api/stats?policy=2')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => (data && data.ok ? statsView(data.rows) : null))
       .catch(() => null);

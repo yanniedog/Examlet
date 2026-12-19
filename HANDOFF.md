@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Review the stack and address #27 governance blockers. 2. Verify launch prerequisites (P0.12) and homepage (P0.13). 3. Recheck the configured pool, suppression and review dates before the January opening. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026. Latest review branch `codex/round-reports`. Run the #45 report checks for all 273 IDs in regular CI. Review the stacked browser changes before release. No merge or deployment. |
+| **Updated** | 19 Dec 2026. Latest review branch `codex/shadow-client-review`. Version the stats request and serialize simultaneous Shadow submissions across tabs. Counts represent submissions. Lost responses and separate devices can still produce repeats. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/shadow-client-review` (P0.14). Version the stats request and serialize simultaneous Shadow submissions across tabs.
 
 - `codex/round-reports` (P0.4). Run the #45 report checks for all 273 IDs in regular CI.
 

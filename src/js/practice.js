@@ -380,7 +380,16 @@ class Session {
     const status = el('p', { class: 'status', role: 'status' });
     box.append(status);
     // Render the local review immediately, even if the anonymous POST times out.
-    this.sendShadowScore(pct, status);
+    // Keep concurrent same-origin tabs from both submitting an unfinished sitting.
+    // Recheck the shared success flag and closing time after acquiring the lock.
+    const send = () => this.sendShadowScore(pct, status);
+    if (navigator.locks?.request) {
+      setStatus(status, 'Submitting score…');
+      navigator.locks.request('examlet:shadow:' + this.cfg.shadowId, send)
+        .catch(() => setStatus(status, 'Could not submit your score. Your result remains on this device.', 'bad'));
+    } else {
+      send();
+    }
     return box;
   }
 
