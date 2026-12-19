@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Review the stack and address #27 governance blockers. 2. Verify launch prerequisites (P0.12) and homepage (P0.13). 3. Recheck the configured pool, suppression and review dates before the January opening. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026. Latest review branch `codex/confidence-reviews`. Let trainees mark confidence before reveal and revisit guesses and confident misses. Check the readiness card against the frozen model in P0.7. No merge or deployment. |
+| **Updated** | 19 Dec 2026. Latest review branch `codex/shadow-submission-guard`. Reserve one Shadow submission per sitting in browser storage before posting. An interrupted submission can remain unconfirmed. Counts still describe submissions across devices. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/shadow-submission-guard` (P0.14). Reserve one Shadow submission per sitting in browser storage before posting.
 
 - `codex/confidence-reviews` (P0.6). Let trainees mark confidence before reveal and revisit guesses and confident misses.
 

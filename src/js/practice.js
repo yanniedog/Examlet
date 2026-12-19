@@ -1,3 +1,4 @@
+import { claimSitting } from './shadow-claim.js';
 import { day, daysLeft, reviewState, finalReview } from './spacing.js';
 import { studyPlan, checklist, confidencePicker } from './study-plan.js';
 // AKT practice engine: taste (home), readiness check, tutor, exam simulation,
@@ -400,12 +401,24 @@ class Session {
     const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
     let submitError = '';
     let submitted = store.get('shadow-submitted', null) === this.cfg.shadowId;
+    if (store.get('shadow-claim', null) === this.cfg.shadowId) submitted = false;
     if (sittingOpen && !submitted) {
       setStatus(status, 'Submitting score…');
+      const id = this.cfg.shadowId;
+      const claim = await claimSitting(id).catch(() => 'unavailable');
+      if (claim === 'sent') return setStatus(status, 'Score submitted anonymously.', 'good');
+      if (claim === 'pending') return setStatus(status, 'A submission was started on this device. Delivery is unconfirmed.');
+      if (claim || !store.set('shadow-claim', id) || !store.set('shadow-submitted', id)) {
+        return setStatus(status, 'Could not submit your score. Storage is unavailable.', 'bad');
+      }
+      // Older tabs recognise this flag. A pending claim takes precedence over it here.
       const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
       submitted = res.ok;
-      if (submitted) store.set('shadow-submitted', this.cfg.shadowId);
-      else submitError = res.error || 'Could not submit your score. Please sign in and try again.';
+      if (submitted) {
+        await claimSitting(id, true).catch(() => {});
+        store.remove('shadow-claim');
+      }
+      else submitError = res.error || 'Could not submit your score. Delivery is unconfirmed.';
     }
     if (submitError) setStatus(status, submitError, 'bad');
     else if (submitted) {
