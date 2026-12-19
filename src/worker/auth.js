@@ -2,6 +2,7 @@
 // Zero runtime dependencies, zero D1 calls, zero third-party browser scripts.
 export const GOOGLE_AUTH_URL = 'https://accounts.google.com/o/oauth2/v2/auth';
 export const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token';
+export const GOOGLE_CERTS_URL = 'https://www.googleapis.com/oauth2/v3/certs';
 export const SESSION_COOKIE = 'examlet_session';
 export const OAUTH_COOKIE = 'examlet_oauth';
 export const SESSION_TTL_SECONDS = 60 * 24 * 60 * 60;
@@ -123,7 +124,8 @@ function parseCookies(header) {
 
 function cookieAttrs(url, { path, maxAge }) {
   const secure = url.protocol === 'https:' ? '; Secure' : '';
-  return `HttpOnly; SameSite=Lax; Path=${path}; Max-Age=${maxAge}${secure}`;
+  const domain = /(^|\.)examlet\.com$/i.test(url.hostname) ? '; Domain=.examlet.com' : '';
+  return `HttpOnly; SameSite=Lax; Path=${path}; Max-Age=${maxAge}${secure}${domain}`;
 }
 
 export function sanitizeNext(raw) {
@@ -135,11 +137,8 @@ export function sanitizeNext(raw) {
   return u.pathname + u.search + u.hash;
 }
 
-function decodeJwtPayload(jwt) {
-  if (typeof jwt !== 'string' || jwt.length > 8192) return null;
-  const parts = jwt.split('.');
-  if (parts.length !== 3) return null;
-  const bytes = b64urlDecode(parts[1]);
+function decodeJwtPart(part) {
+  const bytes = b64urlDecode(part);
   if (!bytes) return null;
   try {
     const obj = JSON.parse(dec.decode(bytes));
@@ -147,6 +146,46 @@ function decodeJwtPayload(jwt) {
   } catch {
     return null;
   }
+}
+
+async function verifyGoogleIdToken(jwt) {
+  if (typeof jwt !== 'string' || jwt.length > 8192) return null;
+  const parts = jwt.split('.');
+  if (parts.length !== 3) return null;
+  const header = decodeJwtPart(parts[0]);
+  const claims = decodeJwtPart(parts[1]);
+  const signature = b64urlDecode(parts[2]);
+  if (!header || !claims || !signature || header.alg !== 'RS256' || typeof header.kid !== 'string') return null;
+  let jwks;
+  try {
+    const certsRes = await fetch(GOOGLE_CERTS_URL, { signal: AbortSignal.timeout(10000) });
+    if (!certsRes.ok) return null;
+    jwks = await certsRes.json();
+  } catch {
+    return null;
+  }
+  const jwk = Array.isArray(jwks?.keys) ? jwks.keys.find((k) => k && k.kid === header.kid) : null;
+  if (!jwk) return null;
+  try {
+    const key = await crypto.subtle.importKey(
+      'jwk',
+      jwk,
+      { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
+      false,
+      ['verify'],
+    );
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, signature, enc.encode(`${parts[0]}.${parts[1]}`));
+    return ok ? claims : null;
+  } catch {
+    return null;
+  }
+}
+
+function pendingFlows(oauth) {
+  if (!oauth || typeof oauth !== 'object') return [];
+  if (Array.isArray(oauth.flows)) return oauth.flows.filter((f) => f && typeof f.state === 'string');
+  if (typeof oauth.state === 'string') return [oauth];
+  return [];
 }
 
 export async function getSessionUser(request, env, nowSec = Math.floor(Date.now() / 1000)) {
@@ -187,7 +226,7 @@ export async function handleAuth(request, env) {
     }
     if (env.WRITE_LIMIT) {
       const { success } = await env.WRITE_LIMIT.limit({ key: `auth:${request.headers.get('cf-connecting-ip') || 'unknown'}` });
-      if (!success) return failJson(429, 'rate', 'Too many sign-in attempts. Please wait a minute.');
+      if (!success) return redirectWithCookies(`${url.origin}/login?error=rate`);
     }
     const clientId = env.GOOGLE_CLIENT_ID.trim();
     const secret = env.SESSION_SECRET.trim();
@@ -197,7 +236,10 @@ export async function handleAuth(request, env) {
     const challenge = await sha256B64url(verifier);
     const next = sanitizeNext(url.searchParams.get('next'));
     const exp = Math.floor(Date.now() / 1000) + OAUTH_TTL_SECONDS;
-    const signed = await signToken({ state, nonce, verifier, next, exp }, secret);
+    const cookies = parseCookies(request.headers.get('cookie'));
+    const existing = cookies.get(OAUTH_COOKIE) ? await verifyToken(cookies.get(OAUTH_COOKIE), secret) : null;
+    const flows = pendingFlows(existing).concat([{ state, nonce, verifier, next }]).slice(-3);
+    const signed = await signToken({ v: 1, flows, exp }, secret);
 
     const authUrl = new URL(GOOGLE_AUTH_URL);
     authUrl.searchParams.set('client_id', clientId);
@@ -222,10 +264,8 @@ export async function handleAuth(request, env) {
     if (!isAuthEnabled(env)) return failRedirect('unavailable');
     if (env.WRITE_LIMIT) {
       const { success } = await env.WRITE_LIMIT.limit({ key: `auth:${request.headers.get('cf-connecting-ip') || 'unknown'}` });
-      if (!success) return failJson(429, 'rate', 'Too many sign-in attempts. Please wait a minute.');
+      if (!success) return redirectWithCookies(`${url.origin}/login?error=rate`);
     }
-    const errParam = url.searchParams.get('error');
-    if (errParam) return failRedirect(errParam === 'access_denied' ? 'cancelled' : 'oauth_failed');
 
     const code = url.searchParams.get('code');
     const state = url.searchParams.get('state');
@@ -236,10 +276,14 @@ export async function handleAuth(request, env) {
     const clientId = env.GOOGLE_CLIENT_ID.trim();
     const clientSecret = env.GOOGLE_CLIENT_SECRET.trim();
 
-    const oauth = rawOauth ? await verifyToken(rawOauth, secret, nowSec) : null;
-    if (!oauth || !code || !state || !timingSafeEqual(oauth.state, state)) {
+    const oauthBag = rawOauth ? await verifyToken(rawOauth, secret, nowSec) : null;
+    const oauth = pendingFlows(oauthBag).find((f) => state && timingSafeEqual(f.state, state)) || null;
+    if (!oauth || !state) {
       return failRedirect('invalid_state');
     }
+    const errParam = url.searchParams.get('error');
+    if (errParam) return failRedirect(errParam === 'access_denied' ? 'cancelled' : 'oauth_failed');
+    if (!code) return failRedirect('invalid_state');
 
     let tokenData;
     try {
@@ -262,7 +306,7 @@ export async function handleAuth(request, env) {
       return failRedirect('oauth_failed');
     }
 
-    const claims = decodeJwtPayload(tokenData?.id_token);
+    const claims = await verifyGoogleIdToken(tokenData?.id_token);
     if (
       !claims ||
       !ALLOWED_ISSUERS.has(claims.iss) ||

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import worker from '../../src/worker/index.js';
 import {
   GOOGLE_AUTH_URL,
+  GOOGLE_CERTS_URL,
   GOOGLE_TOKEN_URL,
   OAUTH_COOKIE,
   SESSION_COOKIE,
@@ -43,12 +44,45 @@ const getCookieValue = (res, name) => {
 const getCookieLine = (res, name) =>
   res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`)) || '';
 
-const makeIdToken = (claims) => {
+const TEST_KID = 'examlet-test-kid';
+let testKeys;
+let testJwk;
+
+async function ensureTestKeys() {
+  if (testKeys) return;
+  testKeys = await crypto.subtle.generateKey(
+    { name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+    true,
+    ['sign', 'verify'],
+  );
+  testJwk = await crypto.subtle.exportKey('jwk', testKeys.publicKey);
+  testJwk.kid = TEST_KID;
+  testJwk.alg = 'RS256';
+  testJwk.use = 'sig';
+}
+
+async function makeIdToken(claims, { kid = TEST_KID, sign = true } = {}) {
+  await ensureTestKeys();
   const enc = new TextEncoder();
-  const h = b64urlEncode(enc.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT' })));
+  const h = b64urlEncode(enc.encode(JSON.stringify({ alg: 'RS256', typ: 'JWT', kid })));
   const p = b64urlEncode(enc.encode(JSON.stringify(claims)));
-  return `${h}.${p}.sig`;
-};
+  if (!sign) return `${h}.${p}.sig`;
+  const sig = new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5', testKeys.privateKey, enc.encode(`${h}.${p}`)));
+  return `${h}.${p}.${b64urlEncode(sig)}`;
+}
+
+function mockGoogleFetch(idToken) {
+  return async (url) => {
+    if (String(url) === GOOGLE_CERTS_URL) {
+      return new Response(JSON.stringify({ keys: [testJwk] }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return new Response(JSON.stringify({ id_token: idToken }), { status: 200, headers: { 'content-type': 'application/json' } });
+  };
+}
+
+function oauthFlow(payload) {
+  return payload?.flows?.at(-1) || payload;
+}
 
 test('auth disabled gracefully when secrets are missing or SESSION_SECRET is too short', async () => {
   for (const extra of [
@@ -70,7 +104,22 @@ test('auth disabled gracefully when secrets are missing or SESSION_SECRET is too
       headers: { 'content-type': 'application/json', origin: ORIGIN },
       body: JSON.stringify({ kind: 'shadow', sitting: 'akt-2027.1', pct: 68 }),
     }), env, ctx);
-    // Allowed without session when auth is disabled (only window check applies).
+    const RealDate = Date;
+    const fixedMs = RealDate.parse('2027-01-05T00:00:00Z');
+    globalThis.Date = class MockDate extends RealDate {
+      constructor(...args) { super(...(args.length ? args : [fixedMs])); }
+      static now() { return fixedMs; }
+    };
+    try {
+      const open = await worker.fetch(new Request(`${ORIGIN}/api/e`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: ORIGIN },
+        body: JSON.stringify({ kind: 'shadow', sitting: 'akt-2027.1', pct: 68 }),
+      }), env, ctx);
+      assert.equal(open.status, 200);
+    } finally {
+      globalThis.Date = RealDate;
+    }
     assert.notEqual(shadow.status, 401);
   }
 });
@@ -104,7 +153,8 @@ test('OAuth start sets signed PKCE cookie, canonicalizes www, and enforces rate 
     makeEnv({ WRITE_LIMIT: { limit: async () => ({ success: false }) } }),
     ctx,
   );
-  assert.equal(limited.status, 429);
+  assert.equal(limited.status, 302);
+  assert.equal(limited.headers.get('location'), `${ORIGIN}/login?error=rate`);
 
   const res = await worker.fetch(new Request(`${ORIGIN}/api/auth/google?next=%2Fpractice%3Fmode%3Dtutor%26n%3D20`), env, ctx);
   assert.equal(res.status, 302);
@@ -125,7 +175,7 @@ test('OAuth start sets signed PKCE cookie, canonicalizes www, and enforces rate 
   assert.match(cookieLine, /Secure/);
 
   const oauthVal = getCookieValue(res, OAUTH_COOKIE);
-  const payload = await verifyToken(oauthVal, SESSION_SECRET);
+  const payload = oauthFlow(await verifyToken(oauthVal, SESSION_SECRET));
   assert.ok(payload);
   assert.equal(payload.state, loc.searchParams.get('state'));
   assert.equal(payload.nonce, loc.searchParams.get('nonce'));
@@ -138,12 +188,12 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
   const start = await worker.fetch(new Request(`${ORIGIN}/api/auth/google?next=%2Fpractice%3Fmode%3Dtutor`), env, ctx);
   const loc = new URL(start.headers.get('location'));
   const oauthCookie = getCookieValue(start, OAUTH_COOKIE);
-  const oauthPayload = await verifyToken(oauthCookie, SESSION_SECRET);
+  const oauthPayload = oauthFlow(await verifyToken(oauthCookie, SESSION_SECRET));
   const cookieHeader = `${OAUTH_COOKIE}=${oauthCookie}`;
 
   // User cancelled at Google
   const cancelled = await worker.fetch(
-    new Request(`${ORIGIN}/api/auth/google/callback?error=access_denied`, { headers: { cookie: cookieHeader } }),
+    new Request(`${ORIGIN}/api/auth/google/callback?error=access_denied&state=${oauthPayload.state}`, { headers: { cookie: cookieHeader } }),
     env, ctx,
   );
   assert.equal(cancelled.status, 302);
@@ -187,10 +237,7 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
       { nonce: 'wrong-nonce' },
       { email_verified: false },
     ]) {
-      globalThis.fetch = async () => new Response(JSON.stringify({ id_token: makeIdToken({ ...validClaims, ...override }) }), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      });
+      globalThis.fetch = mockGoogleFetch(await makeIdToken({ ...validClaims, ...override }));
       const res = await worker.fetch(
         new Request(`${ORIGIN}/api/auth/google/callback?code=abc&state=${oauthPayload.state}`, { headers: { cookie: cookieHeader } }),
         env, ctx,
@@ -202,12 +249,23 @@ test('OAuth callback handles cancel, invalid state, happy path and bad id_token 
 
     // Happy path
     let seenCall = null;
+    const signed = await makeIdToken(validClaims);
     globalThis.fetch = async (url, init) => {
-      seenCall = { url: String(url), method: init.method, body: init.body.toString() };
-      return new Response(JSON.stringify({ id_token: makeIdToken(validClaims) }), {
-        status: 200,
-        headers: { 'content-type': 'application/json' },
-      });
+      if (String(url) === GOOGLE_TOKEN_URL) seenCall = { url: String(url), method: init.method, body: init.body.toString() };
+      return mockGoogleFetch(signed)(url, init);
+    };
+
+    globalThis.fetch = mockGoogleFetch(await makeIdToken(validClaims, { sign: false }));
+    const unsigned = await worker.fetch(
+      new Request(`${ORIGIN}/api/auth/google/callback?code=abc&state=${oauthPayload.state}`, { headers: { cookie: cookieHeader } }),
+      env, ctx,
+    );
+    assert.equal(unsigned.status, 302);
+    assert.equal(unsigned.headers.get('location'), `${ORIGIN}/login?error=oauth_failed`);
+
+    globalThis.fetch = async (url, init) => {
+      if (String(url) === GOOGLE_TOKEN_URL) seenCall = { url: String(url), method: init.method, body: init.body.toString() };
+      return mockGoogleFetch(signed)(url, init);
     };
     const okRes = await worker.fetch(
       new Request(`${ORIGIN}/api/auth/google/callback?code=auth-code-1&state=${oauthPayload.state}`, { headers: { cookie: cookieHeader } }),

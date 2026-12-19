@@ -14,8 +14,8 @@ export function getAuth(force = false) {
   if (!authPromise || force) {
     authPromise = fetch('/api/auth/me', { credentials: 'same-origin' })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => (data && data.ok ? { enabled: Boolean(data.enabled), user: data.user || null } : { enabled: false, user: null, error: true }))
-      .catch(() => ({ enabled: false, user: null, error: true }));
+      .then((data) => (data && data.ok ? { enabled: Boolean(data.enabled), user: data.user || null, error: false } : { enabled: true, user: null, error: true }))
+      .catch(() => ({ enabled: true, user: null, error: true }));
   }
   return authPromise;
 }
@@ -49,14 +49,20 @@ export function googleButton(label = 'Sign in with Google', next, cls = 'btn btn
 
 export async function signOut() {
   try {
-    await fetch('/api/auth/logout', {
+    const res = await fetch('/api/auth/logout', {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'content-type': 'application/json' },
       body: '{}',
     });
-  } catch { /* ignore network errors and refresh state */ }
+    if (!res.ok) throw new Error('logout failed');
+  } catch {
+    const navSlot = $('[data-auth-nav]');
+    if (navSlot) navSlot.append(el('span', { class: 'status status-bad', role: 'status', text: 'Could not sign out. Please try again.' }));
+    return;
+  }
   authPromise = null;
+  try { localStorage.setItem('examlet:v1:auth-ping', String(Date.now())); } catch { /* ignore */ }
   if (location.pathname === '/practice') location.assign('/akt');
   else location.reload();
 }
@@ -87,6 +93,7 @@ async function hydrateHeader() {
   const menuSlot = $('[data-auth-menu]');
   if (!navSlot && !menuSlot) return;
   const auth = await getAuth();
+  if (auth.error) return;
   if (!auth.enabled) return;
 
   if (auth.user) {
@@ -130,6 +137,13 @@ async function hydrateLoginPage() {
   const next = params.get('next') || '/akt';
   const auth = await getAuth();
 
+  if (auth.error) {
+    clear(box).append(
+      el('p', { class: 'status status-bad', role: 'status', text: 'Could not check sign-in. Please try again.' }),
+      el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { getAuth(true).then(() => hydrateLoginPage()); } }));
+    return;
+  }
+
   if (!auth.enabled) {
     clear(box).append(
       el('div', { class: 'note' },
@@ -151,11 +165,16 @@ async function hydrateLoginPage() {
   }
 
   const errMsg = LOGIN_ERRORS[errCode];
+  const adult = el('input', { type: 'checkbox', id: 'login-adult' });
+  const signIn = googleButton('Sign in with Google', next);
+  signIn.disabled = true;
+  adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
   clear(box).append(
     errMsg ? el('p', { class: 'status status-bad', role: 'status', text: errMsg }) : null,
     el('p', { text: 'Use your Google account to unlock full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+    el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),
     el('div', { class: 'row' },
-      googleButton('Sign in with Google', next),
+      signIn,
       el('a', { class: 'btn btn-ghost', href: '/#try', text: 'Try 5 free questions' })),
     el('p', { class: 'muted small' },
       'You must be 18 or older. By signing in you agree to the ',
@@ -164,6 +183,16 @@ async function hydrateLoginPage() {
       el('a', { href: '/privacy', text: 'Privacy Policy' }),
       '. Your practice history stays on this device.'));
 }
+
+function refreshAuthUi() {
+  getAuth(true).then(() => {
+    hydrateHeader().catch(() => {});
+    hydrateLoginPage().catch(() => {});
+  }).catch(() => {});
+}
+
+window.addEventListener('focus', refreshAuthUi);
+window.addEventListener('storage', (e) => { if (e.key === 'examlet:v1:auth-ping') refreshAuthUi(); });
 
 hydrateHeader().catch(() => { /* header degrades gracefully */ });
 hydrateLoginPage().catch(() => { /* login box degrades gracefully */ });

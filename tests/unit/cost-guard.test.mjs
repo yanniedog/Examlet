@@ -36,12 +36,14 @@ test('Worker has no scheduled, queue or background work', () => {
     assert.doesNotMatch(src, /setInterval|setTimeout/, `${f}: no timers`);
     if (f === 'auth.js') {
       assert.match(src, /GOOGLE_TOKEN_URL\s*=\s*'https:\/\/oauth2\.googleapis\.com\/token'/, 'auth.js must pin Google token endpoint');
+      assert.match(src, /GOOGLE_CERTS_URL\s*=\s*'https:\/\/www\.googleapis\.com\/oauth2\/v3\/certs'/, 'auth.js must pin Google certs endpoint');
       const fetchCalls = [...src.matchAll(/\bfetch\s*\(([^,)]+)/g)].map((m) => m[1].trim());
-      assert.deepEqual(fetchCalls, ['GOOGLE_TOKEN_URL'], 'auth.js may only fetch GOOGLE_TOKEN_URL');
+      assert.deepEqual(fetchCalls.sort(), ['GOOGLE_CERTS_URL', 'GOOGLE_TOKEN_URL'], 'auth.js may only fetch Google token and certs endpoints');
       for (const m of src.matchAll(/https?:\/\/[^\s'"`)]+/g)) {
         assert.ok(
           m[0].startsWith('https://accounts.google.com')
             || m[0].startsWith('https://oauth2.googleapis.com/token')
+            || m[0].startsWith('https://www.googleapis.com/oauth2/v3/certs')
             || m[0].startsWith('https://examlet.com'),
           `auth.js: unexpected external URL ${m[0]}`,
         );

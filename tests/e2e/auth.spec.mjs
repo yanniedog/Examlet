@@ -38,6 +38,10 @@ test('signed out with auth enabled: landing preview stays open, practice and sha
     route.fulfill({ status: 200, contentType: 'text/plain', body: 'ok' });
   });
 
+  await page.goto('/practice?mode=taste&n=50&timing=exam');
+  await expect(page.locator('.auth-gate')).toBeVisible();
+  await expect(page.locator('.question .stem')).toHaveCount(0);
+
   await page.goto('/practice?mode=tutor');
   await expect(page.locator('.auth-gate')).toBeVisible();
   await expect(page.locator('.question .stem')).toHaveCount(0);

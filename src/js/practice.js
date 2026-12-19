@@ -407,6 +407,10 @@ class Session {
     if (store.get('shadow-submitted', null) !== this.cfg.shadowId) {
       const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
       if (res.ok) store.set('shadow-submitted', this.cfg.shadowId);
+      else {
+        setStatus(status, res.error || 'Could not submit your score. Please sign in and try again.', 'bad');
+        return box;
+      }
     }
     const stats = await getStats();
     const dist = stats ? stats.all(`shadow:${this.cfg.shadowId}`) : [];
@@ -423,26 +427,29 @@ async function mount(root) {
   if (!store.get('first-use', null)) store.set('first-use', Date.now());
   const params = new URLSearchParams(location.search);
   const mode = root.dataset.mode || params.get('mode') || 'tutor';
-  if (mode !== 'taste') {
+  const isPreview = root.dataset.mode === 'taste' && root.hasAttribute('data-autostart');
+  if (!isPreview) {
     const auth = await getAuth();
-    if (auth.enabled && !auth.user) {
+    if (auth.error || (auth.enabled && !auth.user)) {
       renderAuthGate(root, {
-        title: mode === 'shadow' ? 'Sign in with Google for the Shadow Sitting' : 'Sign in with Google to practise',
-        description: mode === 'shadow'
-          ? 'Sign in with your Google account to sit the timed AKT Shadow Sitting. Your submitted score stays anonymous and is never linked to your email.'
-          : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, timed simulations and your daily plan. Free during alpha.',
+        title: auth.error ? 'Could not check sign-in' : (mode === 'shadow' ? 'Sign in with Google for the Shadow Sitting' : 'Sign in with Google to practise'),
+        description: auth.error
+          ? 'Sign-in could not be checked just now. Full practice stays closed until the check succeeds. You can still try five questions on the home page.'
+          : (mode === 'shadow'
+            ? 'Sign in with your Google account to sit the timed AKT Shadow Sitting. Your submitted score stays anonymous and is never linked to your email.'
+            : 'You can try five questions free on the home page. Sign in with your Google account to unlock full AKT practice, timed simulations and your daily plan. Free during alpha.'),
         next: `${location.pathname}${location.search}`,
       });
       return;
     }
   }
-  const base = MODES[mode] || MODES.tutor;
+  const base = MODES[isPreview ? 'taste' : mode] || MODES.tutor;
   const [bank, site] = await Promise.all([getData('akt-items'), getData('site')]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
-  const n = Math.min(Number(root.dataset.n || params.get('n') || base.n) || base.n, bank.items.length);
+  const n = isPreview ? 5 : Math.min(Number(root.dataset.n || params.get('n') || base.n) || base.n, bank.items.length);
   const timing = params.get('timing') || base.timing;
   const cfg = {
-    ...base, mode, n, timing, unit: params.get('unit') || '',
+    ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
     secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, minN: site.shadow.min_n_for_percentile,
   };
   if (mode === 'shadow') {

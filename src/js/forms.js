@@ -30,7 +30,7 @@ function founding(form) {
     setStatus(status, 'Joining…');
     const res = await submit({
       kind: 'founding', exam: String(data.get('exam_id') || ''), email, adult: true,
-      updates: data.get('updates') === 'on', results_email: data.get('results_email') === 'on', terms: 'alpha-2026-12-18',
+      updates: data.get('updates') === 'on', results_email: data.get('results_email') === 'on', terms: 'alpha-2026-12-19',
     });
     btn.disabled = false;
     if (!res.ok) { setStatus(status, res.error || NET_ERR, 'bad'); return; }
