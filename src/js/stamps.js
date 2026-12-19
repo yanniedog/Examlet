@@ -174,7 +174,7 @@ function scenarioCard(data, id, h) {
   const s = data.scenarios.find((x) => x.id === id);
   const done = h[id];
   return el('div', { class: 'card' },
-    el('p', { class: 'card-kicker', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
+    el('p', { class: done ? 'card-kicker' : 'card-kicker card-kicker-quiet', text: done ? `Last score ${done.total}/${done.max}` : 'Not tried yet' }),
     el('h3', { text: s.title }),
     el('div', { class: 'row' },
       el('a', { class: 'btn btn-sm', href: `/stamps?s=${encodeURIComponent(id)}&mode=solo`, text: 'Solo' }),
