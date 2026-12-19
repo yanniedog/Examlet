@@ -348,6 +348,8 @@ test('KFP: an unfinished set can be resumed', async ({ page }) => {
   await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
   await page.locator('.option').first().click();
   await page.getByRole('button', { name: 'Check answer' }).click();
+  // The history lock is asynchronous. Wait for check() to finish rendering.
+  await expect(page.getByRole('button', { name: 'Next case' })).toBeVisible();
   const progress = () => page.evaluate(() => {
     const session = JSON.parse(localStorage.getItem('examlet:v1:session:kfp'));
     const history = JSON.parse(localStorage.getItem('examlet:v1:kfp-history'));
