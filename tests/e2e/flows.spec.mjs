@@ -21,22 +21,85 @@ async function expectOptionNotes(scope, it) {
   for (const [i, o] of it.options.entries()) await expect(rows.nth(i)).toContainText(it.option_notes[o.key]);
 }
 
+async function revealAktNotes(scope, it) {
+  const notes = scope.locator('details.about').filter({ hasText: 'Why each option' });
+  await expect(notes).not.toHaveAttribute('open', '');
+  await expect(notes.locator('.option-notes')).toBeHidden();
+  await notes.locator('summary').click();
+  await expectOptionNotes(notes, it);
+  for (const [i, option] of it.options.entries()) {
+    const row = notes.locator('.option-notes li').nth(i);
+    await expect(row).toBeVisible();
+    await expect(row.locator('strong')).toHaveText(`${option.key}. ${option.text}:`);
+  }
+}
+
 test('AKT tutor: every option is explained and every source is a link', async ({ page }) => {
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
   const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));
-  await page.goto('/practice?mode=tutor');
+  await page.goto('/practice?mode=tutor&n=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
   const stem = await page.locator('.question .stem').textContent();
   const it = byStem[stem];
+  await expect(page.locator('.option-notes')).toHaveCount(0);
   await page.keyboard.press('A');
   const explain = page.locator('.explain');
-  const notes = explain.locator('details.about').filter({ hasText: 'Why each option' });
-  await expect(notes).not.toHaveAttribute('open', '');
-  await notes.locator('summary').click();
-  await expect(notes.locator('.option-notes li')).toHaveCount(it.options.length);
-  await expectOptionNotes(notes, it);
+  await revealAktNotes(explain, it);
   const about = explain.locator('details.about').filter({ hasText: 'About this question' });
   await about.locator('summary').click();
   await expectSourceLinks(about, it.sources);
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await reviewAktNotes(page, it);
+});
+
+async function reviewAktNotes(page, it) {
+  const review = page.locator('details.card').filter({ hasText: it.stem });
+  await review.locator(':scope > summary').click();
+  await revealAktNotes(review, it);
+}
+
+test('AKT exam: option notes stay hidden until submitted and opened in review', async ({ page }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  await page.goto('/practice?mode=exam&n=1');
+  await expect(page.locator('.question .stem')).toBeVisible();
+  const stem = await page.locator('.question .stem').textContent();
+  const it = items.find(item => item.stem === stem);
+  await expect(page.locator('.option-notes')).toHaveCount(0);
+  await page.keyboard.press('A');
+  await expect(page.locator('.options button[aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('.option-notes')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Review and submit' }).click();
+  await expect(page.locator('.option-notes')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Submit now' }).click();
+  await reviewAktNotes(page, it);
+});
+
+test('AKT review: every published item renders its own visible option notes', async ({ page }) => {
+  const { items } = await (await page.request.get('/data/akt-items.json')).json();
+  await page.goto(`/practice?mode=exam&n=${items.length}`);
+  await expect(page.locator('.question .stem')).toBeVisible();
+  const navigator = page.getByRole('list', { name: 'Question navigator' });
+  if (!await navigator.isVisible()) await page.getByText('All questions', { exact: true }).click();
+  await navigator.getByRole('button', { name: `Question ${items.length}`, exact: true }).click();
+  await page.getByRole('button', { name: 'Review and submit' }).click();
+  await page.getByRole('button', { name: 'Submit now' }).click();
+
+  const cards = page.locator('details.card').filter({ has: page.locator('.option-notes') });
+  await expect(cards).toHaveCount(items.length);
+  // Inspect the real review DOM in one browser pass regardless of question order.
+  const rendered = await cards.evaluateAll(nodes => nodes.map(card => {
+    card.querySelector(':scope > summary').click();
+    card.querySelector('.option-notes').closest('details').querySelector('summary').click();
+    const rows = [...card.querySelectorAll('.option-notes li')];
+    return [card.querySelector(':scope > p').textContent,
+      rows.map(row => row.checkVisibility({ visibilityProperty: true }) ? row.textContent : null)];
+  }));
+  const byStem = new Map(rendered);
+  expect(byStem.size).toBe(items.length);
+  for (const item of items) {
+    expect(byStem.get(item.stem), item.id).toEqual(
+      item.options.map(o => `${o.key}. ${o.text}: ${item.option_notes[o.key]}`));
+  }
 });
 
 test('footer names the operator and its ACN', async ({ page }) => {

@@ -13,14 +13,21 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.html between /login and /founding. Sign-in reads the destination at click time. The View free membership form link and /founding return to membership, and Back restores the practice destination. A stalled account lookup shows Try again after ten seconds. Retry refreshes the header and account together. The newest lookup takes precedence. Joining still requires separate consent and submission. After state validation, cancelled sign-in retains the destination for retry under [ADR-0012](docs/decisions/ADR-0012-account-retry.md). The offline account checks use the unconfigured Worker and both built pages. Keep release on hold pending live sign-in verification.
+
+AKT review coverage (20 Dec 2026). #74 landed as ac95baa. The exam review test checks every published option against its source after submission. This covers presentation only. The separate #35 stack remains intact.
+
 ## CodeRabbit advisory review proposal, 20 December 2026
 
 [ADR-0011](docs/decisions/ADR-0011-coderabbit-advisory.md) proposes disabling CodeRabbit's built-in
 automatic reviews and approvals. The separate [retry workflow](.github/workflows/pr-coderabbit-rate-limit-retry.yml)
 can still request reviews automatically after a matching comment. Its author check matches a login prefix.
-Hold adoption pending review of that quota risk and the ADR. Check current CI and resolve substantive
+Two independent AI reviews support retiring the retry. Hold adoption pending owner approval,
+workflow retirement and a check for queued or running retries. Check current CI and resolve substantive
 feedback before squash merge. A green check alone does not establish that review happened.
 
+
+Account and practice update. #72 and #74 landed by squash after CI and feedback review. Signed-in Google completion still needs separate verification. #45, #54, #67 and #69 are stacked changes under review. Keep #27 and its dependants intact.
 
 ## Jay's instructions (the brief, in his words where it matters)
 

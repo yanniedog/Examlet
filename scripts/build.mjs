@@ -85,8 +85,8 @@ function header(active) {
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Examlet home"><span class="brand-art">${LOGO}</span><span class="badge-alpha">Alpha</span></a>
-<nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a><span class="auth-slot hidden" data-auth-nav></span></nav>
-<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a><div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
+<nav class="nav" aria-label="Main">${links}<span class="auth-slot" data-auth-nav><a class="btn btn-sm" href="/founding">Join free</a></span></nav>
+<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<div class="auth-slot-menu" data-auth-menu><a href="/founding">Join free</a></div></nav></details>
 </div></header>`;
 }
 
@@ -181,6 +181,7 @@ const fill = (s) => s
   .replaceAll('[ABN to be inserted]', site.abn);
 
 const sitemap = [];
+const account = read('src/account.html');
 const pagesDir = join(ROOT, 'src/pages');
 const pricingRows = PLANNED_PRICES.map((p) =>
   `<div class="card"><p class="card-kicker">${esc(p.label)}</p><p class="price"><span data-price-tier="${p.id}">AU$${p.price_aud}</span></p><p class="muted">${esc(p.period)}, including GST. Planned, not charged during alpha.</p></div>`).join('');
@@ -202,6 +203,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
   const meta = JSON.parse(m[1]);
   meta.id = file.replace(/\.html$/, '');
   let body = text.slice(m[0].length)
+    .replaceAll('{{account}}', account)
     .replaceAll('{{founding_limit}}', String(site.founding_limit))
     .replaceAll('{{pricing_cards}}', pricingRows)
     .replaceAll('{{incumbent_rows}}', incumbentRows)

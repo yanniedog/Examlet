@@ -12,12 +12,23 @@ const LOGIN_ERRORS = {
 let authPromise = null;
 export function getAuth(force = false) {
   if (!authPromise || force) {
-    authPromise = fetch('/api/auth/me', { credentials: 'same-origin' })
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    const lookup = fetch('/api/auth/me', { credentials: 'same-origin', signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => (data && data.ok ? { enabled: Boolean(data.enabled), user: data.user || null, error: false } : { enabled: true, user: null, error: true }))
-      .catch(() => ({ enabled: true, user: null, error: true }));
+      .catch(() => ({ enabled: true, user: null, error: true }))
+      .finally(() => clearTimeout(timeout))
+      // A newer focus, storage or retry lookup owns the session for every caller.
+      .then(result => authPromise === lookup ? result : getAuth());
+    authPromise = lookup;
   }
   return authPromise;
+}
+
+export function accountReturnPath(url) {
+  if (url.pathname === '/founding' || url.hash === '#membership') return '/login#membership';
+  return url.searchParams.get('next') || '/akt';
 }
 
 export function googleSignInUrl(next) {
@@ -43,7 +54,7 @@ export function googleButton(label = 'Sign in with Google', next, cls = 'btn btn
   return el('button', {
     type: 'button',
     class: cls,
-    onclick: () => { location.assign(googleSignInUrl(next)); },
+    onclick: () => { location.assign(googleSignInUrl(typeof next === 'function' ? next() : next)); },
   }, googleIcon(), label);
 }
 
@@ -83,7 +94,7 @@ export function renderAuthGate(root, { title, description, next } = {}) {
 }
 
 function loginHref() {
-  if (location.pathname === '/login') return '/login';
+  if ($('[data-login-box]')) return location.pathname + location.search + location.hash;
   const next = `${location.pathname}${location.search}`;
   return `/login?next=${encodeURIComponent(next)}`;
 }
@@ -99,14 +110,14 @@ async function hydrateHeader() {
   if (auth.user) {
     if (navSlot) {
       clear(navSlot).append(
-        el('span', { class: 'auth-user', title: auth.user.email, text: auth.user.name }),
+        el('a', { href: '/login', class: 'auth-user', title: auth.user.email, text: auth.user.name }),
         el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Sign out', onclick: signOut }),
       );
       navSlot.classList.remove('hidden');
     }
     if (menuSlot) {
       clear(menuSlot).append(
-        el('p', { class: 'auth-menu-user muted small', text: `Signed in as ${auth.user.name}` }),
+        el('a', { href: '/login', class: 'auth-menu-user muted small', text: `Signed in as ${auth.user.name}` }),
         el('button', { type: 'button', class: 'btn btn-ghost btn-sm auth-menu-btn', text: 'Sign out', onclick: signOut }),
       );
       menuSlot.classList.remove('hidden');
@@ -117,13 +128,13 @@ async function hydrateHeader() {
       clear(navSlot).append(el('a', {
         class: 'auth-link',
         href,
-        'aria-current': location.pathname === '/login' ? 'page' : false,
-        text: 'Sign in',
+        'aria-current': $('[data-login-box]') ? 'page' : false,
+        text: 'Sign in or join',
       }));
       navSlot.classList.remove('hidden');
     }
     if (menuSlot) {
-      clear(menuSlot).append(el('a', { href, text: 'Sign in' }));
+      clear(menuSlot).append(el('a', { href, text: 'Sign in or join' }));
       menuSlot.classList.remove('hidden');
     }
   }
@@ -134,13 +145,12 @@ async function hydrateLoginPage() {
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const errCode = params.get('error') || '';
-  const next = params.get('next') || '/akt';
   const auth = await getAuth();
 
   if (auth.error) {
     clear(box).append(
       el('p', { class: 'status status-bad', role: 'status', text: 'Could not check sign-in. Please try again.' }),
-      el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: () => { getAuth(true).then(() => hydrateLoginPage()); } }));
+      el('button', { type: 'button', class: 'btn', text: 'Try again', onclick: refreshAuthUi }));
     return;
   }
 
@@ -150,7 +160,7 @@ async function hydrateLoginPage() {
         el('p', { text: 'Google sign-in is being configured right now. Full practice features remain open while sign-in is being set up.' })),
       el('div', { class: 'row' },
         el('a', { class: 'btn', href: '/akt', text: 'Go to AKT practice' }),
-        el('a', { class: 'btn btn-ghost', href: '/founding', text: 'Join free' })));
+        el('a', { class: 'btn btn-ghost', href: '#membership', text: 'View free membership form' })));
     return;
   }
 
@@ -166,16 +176,17 @@ async function hydrateLoginPage() {
 
   const errMsg = LOGIN_ERRORS[errCode];
   const adult = el('input', { type: 'checkbox', id: 'login-adult' });
-  const signIn = googleButton('Sign in with Google', next);
+  // The membership link and Back change the fragment without rebuilding the button.
+  const signIn = googleButton('Sign in with Google', () => accountReturnPath(new URL(location.href)));
   signIn.disabled = true;
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
   append(clear(box),
     errMsg ? el('p', { class: 'status status-bad', role: 'status', text: errMsg }) : null,
-    el('p', { text: 'Use your Google account to unlock full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+    el('p', { text: 'Sign in for timed simulations, your daily plan and the Shadow Sitting.' }),
     el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),
     el('div', { class: 'row' },
       signIn,
-      el('a', { class: 'btn btn-ghost', href: '/#try', text: 'Try 5 free questions' })),
+      el('a', { class: 'btn btn-ghost', href: '#membership', text: 'View free membership form' })),
     el('p', { class: 'muted small' },
       'You must be 18 or older. By signing in you agree to the ',
       el('a', { href: '/terms', text: 'Terms of Use' }),
@@ -193,6 +204,9 @@ function refreshAuthUi() {
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   window.addEventListener('focus', refreshAuthUi);
+  if ($('[data-login-box]')) {
+    window.addEventListener('hashchange', () => { hydrateHeader().catch(() => {}); });
+  }
   window.addEventListener('storage', (e) => { if (e.key === 'examlet:v1:auth-ping') refreshAuthUi(); });
   hydrateHeader().catch(() => { /* header degrades gracefully */ });
   hydrateLoginPage().catch(() => { /* login box degrades gracefully */ });
