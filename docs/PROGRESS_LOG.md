@@ -65,3 +65,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.6]: Preserve finished results across pending writes and test publisher links against the new policy. Next: Review cross-tab recovery on shared devices.
 - 2026-12-19 Codex [Audience pilot]: Pilot free IELTS Reading practice with two original passages and a shareable retry flow. Next: Keep the audience experiment separate from GP launch approval.
 - 2026-12-19 Codex [Audience pilot]: Add fifteen original chemistry, physics and biology exercises with worked explanations. Next: Keep IELTS Reading as the primary acquisition experiment.
+- 2026-12-19 Codex [Audience pilot]: Add twenty foundations exercises across law, accounting, pathology and radiology. Next: Review the pilot separately and measure demand before increasing breadth.

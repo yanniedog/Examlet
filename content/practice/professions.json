@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "law",
+    "title": "Australian law",
+    "description": "Explore constitutional change, the High Court and consumer rights through five introductory scenarios.",
+    "questions": [
+      {
+        "stem": "A proposed change to the Australian Constitution wins 54% of formal votes nationally. Three states and both mainland territories record Yes majorities. Which part of the referendum test is met?",
+        "options": [
+          "Both majorities",
+          "The national majority only",
+          "The majority of states only",
+          "Neither majority"
+        ],
+        "answer": 1,
+        "explanation": "The national tally clears 50%. The second count looks at the six states, so it takes four state majorities. Territory votes contribute to the national tally but cannot supply the missing fourth state.",
+        "source": {
+          "title": "Australian Electoral Commission | Double majority",
+          "url": "https://www.aec.gov.au/elections/referendums/files/double-majority-fact-sheet.pdf"
+        }
+      },
+      {
+        "stem": "A company loses an ordinary civil appeal in a state Court of Appeal. What permission must it obtain to have the High Court hear a further appeal?",
+        "options": [
+          "A referral by the state Attorney-General",
+          "A certificate from the Federal Court",
+          "Consent from the successful party",
+          "Special leave from the High Court"
+        ],
+        "answer": 3,
+        "explanation": "The High Court decides which appeals it will hear. The company first seeks special leave. Losing in the state appeal court gives it no automatic entitlement to another hearing.",
+        "source": {
+          "title": "High Court of Australia | Role of the High Court",
+          "url": "https://www.hcourt.gov.au/about/overview-high-court/role-high-court"
+        }
+      },
+      {
+        "stem": "A student is classifying the work of Australia's highest court. Which task is an example of deciding a constitutional validity challenge?",
+        "options": [
+          "Deciding whether Parliament had power to enact a disputed law",
+          "Voting on the final text of a bill",
+          "Counting votes on a proposed constitutional change",
+          "Drafting a regulation for a minister"
+        ],
+        "answer": 0,
+        "explanation": "A validity challenge asks whether the law falls within constitutional limits. The High Court can decide that legal question. Voting on bills, administering elections and drafting regulations are separate functions.",
+        "source": {
+          "title": "High Court of Australia | Role of the High Court",
+          "url": "https://www.hcourt.gov.au/about/overview-high-court/role-high-court"
+        }
+      },
+      {
+        "stem": "A retailer sells a new household kettle with an exposed live wire. The buyer returns it immediately and requests a remedy under Australian consumer guarantees. Who chooses between a full refund and a replacement of the same type?",
+        "options": [
+          "The retailer after assessing repair costs",
+          "The manufacturer under its warranty",
+          "The buyer because the kettle is unsafe",
+          "The distributor after checking stock"
+        ],
+        "answer": 2,
+        "explanation": "An exposed live wire makes the product unsafe, which is a major problem. For a product returned in these circumstances, the buyer can choose a refund or a replacement. A retailer cannot insist on repair first.",
+        "source": {
+          "title": "ACCC | Repair, replace, refund, cancel",
+          "url": "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel"
+        }
+      },
+      {
+        "stem": "A shopper buys a correctly labelled green mug in a shop. It works perfectly, but the shopper later prefers blue. The shop offered no change-of-mind returns. What do the Australian consumer guarantees require solely because of this preference?",
+        "options": [
+          "A refund within seven days",
+          "No compulsory remedy",
+          "An exchange at the same price",
+          "A credit for the original price"
+        ],
+        "answer": 1,
+        "explanation": "The shopper received the colour selected and the mug works. A later preference for blue does not establish a failure of a guarantee. A shop that had promised change-of-mind returns would have to honour that policy.",
+        "source": {
+          "title": "ACCC | Repair, replace, refund, cancel",
+          "url": "https://www.accc.gov.au/consumers/problem-with-a-product-or-service-you-bought/repair-replace-refund-cancel"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "accounting",
+    "title": "Australian accounting",
+    "description": "Work through inventory costs, depreciation and cash flow classification using Australian Accounting Standards. All amounts are in Australian dollars.",
+    "questions": [
+      {
+        "stem": "A retailer buys 100 identical mugs for resale. The supplier lists the batch at $1,000 and gives a 10% trade discount. Inbound freight costs $80 for the batch. With no taxes or other costs, what is the purchase cost per mug?",
+        "options": [
+          "$9.00",
+          "$10.00",
+          "$9.80",
+          "$10.80"
+        ],
+        "answer": 2,
+        "explanation": "Deduct the $100 trade discount and add the $80 freight needed to bring the mugs to the retailer. The batch costs $980. Dividing by 100 gives $9.80 per mug.",
+        "source": {
+          "title": "AASB 102 Inventories, paragraphs 6 and 9–11",
+          "url": "https://standards.aasb.gov.au/aasb-102-dec-2021"
+        }
+      },
+      {
+        "stem": "A retailer holds a damaged desk for resale. It cost $460. After $40 of necessary finishing work it should sell for $480, with a further $30 needed to make the sale. What carrying amount applies under AASB 102 at reporting date?",
+        "options": [
+          "$410",
+          "$440",
+          "$460",
+          "$480"
+        ],
+        "answer": 0,
+        "explanation": "Net realisable value is the expected selling price less completion and selling costs, or $480 − $40 − $30 = $410. Compare that with cost of $460. The lower amount is $410, a write-down of $50.",
+        "source": {
+          "title": "AASB 102 Inventories, paragraphs 6 and 9–11",
+          "url": "https://standards.aasb.gov.au/aasb-102-dec-2021"
+        }
+      },
+      {
+        "stem": "A machine costs $26,000 and has an estimated residual value of $2,000 after six years of use. It is available for the full year. What is the annual straight-line depreciation charge if estimates stay unchanged?",
+        "options": [
+          "$2,000",
+          "$4,333.33",
+          "$4,666.67",
+          "$4,000"
+        ],
+        "answer": 3,
+        "explanation": "First remove the residual value from cost. The business expects to consume $24,000 of the machine's value over six years. Equal annual charges of $24,000 ÷ 6 give $4,000.",
+        "source": {
+          "title": "AASB 116 Property, Plant and Equipment, paragraphs 50–55 and 62",
+          "url": "https://standards.aasb.gov.au/aasb-116-dec-2021"
+        }
+      },
+      {
+        "stem": "A workshop pays for a press on 1 March. It arrives on 10 March and installation and safety checks finish on 18 March, when it can operate as intended. The first customer job starts on 1 April. When does depreciation begin under AASB 116?",
+        "options": [
+          "1 March",
+          "10 March",
+          "18 March",
+          "1 April"
+        ],
+        "answer": 2,
+        "explanation": "Depreciation starts when the asset is in the required place and condition for its intended use. The press still needed installation on arrival. It was ready on 18 March even though the first order came later.",
+        "source": {
+          "title": "AASB 116 Property, Plant and Equipment, paragraphs 50–55 and 62",
+          "url": "https://standards.aasb.gov.au/aasb-116-dec-2021"
+        }
+      },
+      {
+        "stem": "A bakery receives $50,000 in cash from a five-year bank loan and pays $42,000 cash for a new production oven recorded as equipment. Which cash flows arise from these two transactions under AASB 107?",
+        "options": [
+          "$8,000 operating inflow",
+          "$50,000 financing inflow and $42,000 investing outflow",
+          "$50,000 investing inflow and $42,000 financing outflow",
+          "$8,000 financing inflow"
+        ],
+        "answer": 1,
+        "explanation": "Borrowing brings in financing cash. Buying equipment uses investing cash. The bakery's cash increases by $8,000 overall, but reporting only that difference would hide both the source of the funds and the investment.",
+        "source": {
+          "title": "AASB 107 Statement of Cash Flows, paragraphs 16–17",
+          "url": "https://standards.aasb.gov.au/sites/default/files/2026-03/AASB107_08-15_COMPsep24_01-26.pdf#page=8"
+        }
+      }
+    ]
+  }
+]

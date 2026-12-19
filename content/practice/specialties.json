@@ -1,0 +1,166 @@
+[
+  {
+    "slug": "pathology",
+    "title": "Pathology",
+    "description": "Explore normal tissue structure, from renewing skin to the junctions between heart muscle cells.",
+    "questions": [
+      {
+        "stem": "A short pulse of dye marks dividing keratinocytes in a model of normal thin skin. Which epidermal layer should contain most of the marked cells immediately after the pulse?",
+        "options": [
+          "Stratum corneum",
+          "Stratum granulosum",
+          "Stratum basale",
+          "Stratum spinosum"
+        ],
+        "answer": 2,
+        "explanation": "Most dividing keratinocytes lie in the basal layer beside the dermis. Their descendants move towards the surface, so a later sample could show labelled cells higher up.",
+        "source": {
+          "title": "University of Leeds, The Histology Guide — Epidermis",
+          "url": "https://histology.leeds.ac.uk/home/skin/epidermis_layers/"
+        }
+      },
+      {
+        "stem": "A micrograph shows a thin sheet containing laminin and collagen between an epithelium and its supporting connective tissue. Which structure has been highlighted?",
+        "options": [
+          "Basal lamina",
+          "Apical membrane",
+          "Brush border",
+          "Tight junction"
+        ],
+        "answer": 0,
+        "explanation": "The basal lamina is a sheet of extracellular matrix beneath epithelial cells. Laminin and collagen help form the supporting network. A brush border sits on the opposite surface.",
+        "source": {
+          "title": "University of Leeds, The Histology Guide — Basal Lamina",
+          "url": "https://histology.leeds.ac.uk/home/tissue_types/connective/con_basal_lam/"
+        }
+      },
+      {
+        "stem": "A routine section of hyaline cartilage shows chondrocytes in lacunae, but individual collagen fibres are hard to see. Which feature of the matrix best explains this?",
+        "options": [
+          "Thick type I collagen bundles run in parallel.",
+          "Elastic fibres replace all the collagen.",
+          "Collagen is confined to the lacunae.",
+          "Fine type II collagen fibres are widely dispersed."
+        ],
+        "answer": 3,
+        "explanation": "Fine type II collagen fibres strengthen hyaline cartilage. Their distribution makes individual fibres difficult to distinguish in a routine section, even though the matrix contains collagen.",
+        "source": {
+          "title": "University of Leeds, The Histology Guide — Types of cartilage",
+          "url": "https://histology.leeds.ac.uk/home/bone/cartilage_types/"
+        }
+      },
+      {
+        "stem": "An animation of an intercalated disc shows ions passing directly from one cardiac muscle cell into the next. Which junction should the animator label?",
+        "options": [
+          "Desmosome",
+          "Gap junction",
+          "Hemidesmosome",
+          "Adherens junction"
+        ],
+        "answer": 1,
+        "explanation": "Gap junctions form channels between adjacent cells. Ion movement through them helps electrical activity spread. Desmosomes provide mechanical attachment.",
+        "source": {
+          "title": "University of Leeds, The Histology Guide — Muscle Cell Junctions",
+          "url": "https://histology.leeds.ac.uk/home/tissue_types/muscle/muscle_cell_junctions/"
+        }
+      },
+      {
+        "stem": "Two strips of connective tissue stretch to the same length. One returns more readily to its original length when released. Which fibre component most directly provides this recoil?",
+        "options": [
+          "Type I collagen",
+          "Type II collagen",
+          "Elastin",
+          "Type III collagen"
+        ],
+        "answer": 2,
+        "explanation": "Elastin gives elastic fibres the ability to stretch and spring back. Collagen helps limit how far a tissue stretches under load.",
+        "source": {
+          "title": "University of Leeds, The Histology Guide — Fibres",
+          "url": "https://histology.leeds.ac.uk/home/tissue_types/connective/connective_fibres/"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "radiology",
+    "title": "Radiology",
+    "description": "Trace how ultrasound, CT and MRI scanners turn physical signals into images.",
+    "questions": [
+      {
+        "stem": "An ultrasound pulse returns to its probe 40 microseconds after emission. Sound travels at 1,500 metres per second in the test block. How deep is the reflecting surface directly below the probe?",
+        "options": [
+          "15 mm",
+          "30 mm",
+          "60 mm",
+          "120 mm"
+        ],
+        "answer": 1,
+        "explanation": "The pulse travels 1,500 × 0.000040 = 0.060 metres, or 60 mm. This distance includes the outward and return paths, so the surface is 30 mm deep.",
+        "source": {
+          "title": "NIBIB — Ultrasound",
+          "url": "https://www.nibib.nih.gov/science-education/science-topics/ultrasound"
+        }
+      },
+      {
+        "stem": "A laboratory probe uses one piezoelectric element to send and receive ultrasound. What happens in that element when an echo arrives?",
+        "options": [
+          "It emits a pulse of X-rays.",
+          "It aligns the surrounding hydrogen nuclei.",
+          "It converts visible light into sound.",
+          "It generates an electrical signal in response to pressure changes."
+        ],
+        "answer": 3,
+        "explanation": "The returning sound wave deforms the piezoelectric element and produces an electrical signal. During transmission, an applied electric field makes the element vibrate.",
+        "source": {
+          "title": "NIBIB — Ultrasound",
+          "url": "https://www.nibib.nih.gov/science-education/science-topics/ultrasound"
+        }
+      },
+      {
+        "stem": "A CT scanner rotates its X-ray tube around a stationary test object. What does the rotation contribute to reconstruction of a single slice?",
+        "options": [
+          "Transmission measurements from different angles",
+          "Repeated measurements from one fixed direction",
+          "Echo times from successive depths",
+          "Measurements of proton relaxation"
+        ],
+        "answer": 0,
+        "explanation": "The tube and opposing detectors sample paths through the object from many directions. A computer combines those measurements to reconstruct a cross-section.",
+        "source": {
+          "title": "NIBIB — Computed Tomography (CT)",
+          "url": "https://www.nibib.nih.gov/science-education/science-topics/computed-tomography-ct"
+        }
+      },
+      {
+        "stem": "A CT model consists of 24 adjacent slices, each 2.5 mm thick, with no gaps or overlap. What length of the model do the slices cover along the stack?",
+        "options": [
+          "9.6 mm",
+          "26.5 mm",
+          "60 mm",
+          "120 mm"
+        ],
+        "answer": 2,
+        "explanation": "Each slice represents a slab 2.5 mm thick. With no gaps or overlap, the total coverage is 24 × 2.5 mm = 60 mm.",
+        "source": {
+          "title": "NIBIB — Computed Tomography (CT)",
+          "url": "https://www.nibib.nih.gov/science-education/science-topics/computed-tomography-ct"
+        }
+      },
+      {
+        "stem": "A water sample sits in the static magnetic field of an MRI scanner. Which input tips the net magnetisation of its hydrogen nuclei away from equilibrium?",
+        "options": [
+          "A short X-ray exposure",
+          "A radiofrequency pulse at resonance",
+          "A pulse of high-frequency sound",
+          "A flash of visible light"
+        ],
+        "answer": 1,
+        "explanation": "The static field establishes a net magnetisation along the field. A resonant radiofrequency pulse tips it away from that direction, allowing the scanner to detect a signal.",
+        "source": {
+          "title": "NIBIB — Magnetic Resonance Imaging (MRI)",
+          "url": "https://www.nibib.nih.gov/sites/default/files/2022-05/Fact-Sheet-Magnetic-Resonance-Imaging-MRI.pdf"
+        }
+      }
+    ]
+  }
+]
