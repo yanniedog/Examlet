@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertUniversityHold, validateContent } from './content-check.mjs';
+import { calendarProblems } from './calendar-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,6 +25,7 @@ const errata = readJSON('content/errata.json');
 const guards = readJSON('content/legal/guards.json');
 
 const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
+problems.push(...calendarProblems(site));
 if (problems.length) {
   console.error('Content validation failed:\n- ' + problems.join('\n- '));
   process.exit(1);
@@ -48,6 +50,7 @@ for (const f of jsFiles) {
 // Data the browser needs. Item bank and scenarios are static and cached on device.
 const publicSite = {
   name: site.name, origin: site.origin, founding_limit: site.founding_limit, exams: site.exams,
+  kfp_sitting: site.kfp_sitting,
   shadow: site.shadow, debrief: site.debrief, pledge_url: site.pledge_url,
 };
 const data = {

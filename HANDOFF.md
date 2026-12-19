@@ -23,6 +23,15 @@ Account maintenance (20 Dec 2026). The #72 revision of #46 shares src/account.ht
 
 AKT review coverage (20 Dec 2026). #74 landed as ac95baa. The exam review test checks every published option against its source after submission. This covers presentation only. The separate #35 stack remains intact.
 
+## CodeRabbit advisory reviews, 20 December 2026
+
+[ADR-0011](docs/decisions/ADR-0011-coderabbit-advisory.md) records the owner decision for Examlet only.
+Request reviews manually within verified free quota. After a rate limit, wait for the quota to reset
+and decide whether another review is needed. Never retry automatically or spend credits.
+CI and substantive feedback review still apply before squash merge.
+
+Account and practice update. #72 and #74 landed by squash after CI and feedback review. Signed-in Google completion still needs separate verification. #45, #54, #67 and #69 are stacked changes under review. Keep #27 and its dependants intact.
+
 ## Jay's instructions (the brief, in his words where it matters)
 
 These are Jay's standing instructions collected from every project conversation up to 19 Dec 2026. They outrank
@@ -43,7 +52,7 @@ anything else in this repo except a newer instruction from Jay himself.
 1. **Lean as hell.** Zero or near-zero spend until the site earns revenue: Cloudflare (D1, Workers), LLM tokens in
    threads, PR reviews and the product, and every other service. Jay was once billed ~$800 in a month by constant
    database audits on another project. No crons, polling, scans or audits. More budget only after money comes in.
-2. **GitHub PR pathway only.** Every change goes through a PR with bot reviews (Codex, CodeRabbit, Sourcery, Copilot).
+2. **GitHub PR pathway only.** Every change goes through a PR with bot reviews (Codex, CodeRabbit on request, Sourcery, Copilot).
    Squash merge only when bot feedback is resolved and the expert-designed CI tests pass. `main` deploys to
    examlet.com automatically (same pattern as Jay's AustralianRates repo).
 3. **Heavy testing designed by experts.** Tests set minimum standards for UI, ease of use, accessibility, performance,
@@ -249,7 +258,7 @@ Owner: Jay (GitHub `yanniedog`). Domain examlet.com (Cloudflare registrar and DN
 | Database | D1 `examlet`, `migrations/` | `counters` (bounded keys), `members` (cap 5,000), `reports` (cap 2,000), `budget` (1 row). |
 | Limits | `src/worker/budget.js`, `wrangler.toml` | 5,000 write events a day site-wide, 10 writes/min per IP, 4 KB bodies, kill switch `WRITES=off`. |
 | Tests | `tests/` | `npm test`. Thresholds in `tests/standards.json`. |
-| CI/CD | `.github/workflows/` | `ci.yml` (ci_result), `pr-auto-merge.yml`, `deploy.yml` (tests again, then deploy), CodeRabbit retry. |
+| CI/CD | `.github/workflows/` | `ci.yml` (ci_result), `pr-auto-merge.yml`, `deploy.yml` (tests again, then deploy), manual CodeRabbit requests only. |
 
 Event kinds: `founding`, `report`, `shadow`, `self-rating`, `study`, `outcome`, `intent`, `pmf`. Each is validated
 against allowlists in `src/worker/events.js`, with date windows from `content/site.json`.
@@ -342,7 +351,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
   waits for an approval it doesn't need, turn that option off in the ruleset.
 - Secrets: `CLOUDFLARE_ACCOUNT_ID` set. `CLOUDFLARE_API_TOKEN` set 18 Dec (token "examlet-github-deploy": examlet.com zone routes/DNS/zone read, account D1 + Workers). `GEMINI_API_KEY` is unused
   since the Gemini review workflow was removed; delete it if nothing else needs it. Optional Worker secrets to enable Google login: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `SESSION_SECRET` (32+ chars, random hex) set on the `examlet` Worker via Wrangler or the Cloudflare dashboard.
-- Review bots (account-wide on all of Jay's repos, set 18 Dec): Codex, CodeRabbit (retry workflow), Sourcery (out of
+- Review bots (account-wide on all of Jay's repos, set 18 Dec): Codex, CodeRabbit (manual only for Examlet), Sourcery (out of
   free lines until 6 Jan 2027), Copilot (Jay's Copilot Pro: auto-review once when a PR opens, Lite effort, no re-review
   on pushes or drafts; credits exhausted until 1 Jan). Gemini Code Assist is not used: the GitHub app now needs a paid
   Google Cloud project. Never pay for review capacity without Jay's yes.
@@ -365,6 +374,8 @@ The phased plan, gates and backlog are in `docs/ROADMAP.md` (v0 draft). Done so 
 
 ## What worked, what didn't
 
+- Shadow Sitting (#32, personal results only). The score appears first. Onward navigation waits for any score submission. Comparison status times out after five seconds without blocking review.
+  Public distribution timing, caching and duplicate submissions remain separate decisions.
 - Worked: static pages + tiny counter API; tests that read thresholds from one JSON file; copy rules as regex in CI.
 - Didn't: the 2011-era karma/recall model (legal and integrity risk); Google Forms backend (Jay reverted to Cloudflare
   for one stack); GitHub Pages (no security headers).

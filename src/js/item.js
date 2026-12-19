@@ -3,12 +3,21 @@
 import { checkNote } from './guard.js';
 import { el, submit, setStatus, dialog, store } from './core.js';
 
-// Keep the citation readable when the source lacks a direct, public HTTPS path.
+// Use URL.hostname after parsing. Publisher citations require a named domain,
+// even for publicly routable IPs. DNS and redirects still need editorial review.
+export function publisherHost(hostname) {
+  const host = hostname.replace(/\.$/, '');
+  if (!host.includes('.') || host.includes(':') || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return false;
+  if (host.split('.').some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return false;
+  return !/(^|\.)(localhost|local|internal|lan|test|invalid|alt|example|example\.(org|net|com)|onion|home|arpa)$/.test(host);
+}
+
 function directSource(url) {
   if (typeof url !== 'string' || !/^https:\/\/[^/\\]/i.test(url) || /[\s\\]/.test(url)) return false;
   try {
     const ref = new URL(url);
-    return ref.protocol === 'https:' && !ref.username && !ref.password && ref.pathname !== '/';
+    return ref.protocol === 'https:' && !ref.username && !ref.password &&
+      ref.pathname !== '/' && publisherHost(ref.hostname);
   } catch {
     return false;
   }
