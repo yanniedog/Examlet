@@ -1,16 +1,15 @@
 # Examlet handoff (read this first, whatever AI or editor you are)
 
 > **Do not use Google Antigravity on this repo (Jay, 19 Dec 2026).** Its PRs 9 to 12 were reverted in full: Jay does not
-
-> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
 > trust AI-generated clinical or question content from it, and its front-end changes made the site look unfinished.
 > Any clinical or question content must come from the reviewed bank in the project files, never be generated ad hoc.
 
+> **Review rule (Jay, 19 Dec 2026).** No human in the loop and no public caveats. Every item and scenario is checked by a panel of AI expert reviewer agents in clinician roles (plus examiner, educator, legal) until it is robust, and only `reviewed` content ships (the content check enforces it). Keep all review/validation copy off the front end: no badges; sources, the panel note and last-reviewed date sit only in a collapsed "About this question/scenario" link, plus the policy text in terms and integrity. Never show "clinician review pending", "in progress", "needs verification" or similar labels, and never claim a named human reviewed anything.
 
-This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, Antigravity or a human.
+This is the single source of truth for anyone continuing Examlet: Claude, Codex, Cursor, other agents or a human.
 Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
 
-## Takeover: start here (18 Dec 2026, handed from Claude to Google Antigravity)
+## Start here
 
 1. **PR #4** (`claude/project-thread-f4eqlo`) holds the whole rebuild. Auto-merge (squash) is on; it lands when
    `ci_result` passes. If it is still open: check its checks and review threads, fix, push, resolve. Never weaken a test.
@@ -20,11 +19,12 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
 3. **DNS:** the Worker uses zone routes `examlet.com/*` and `www.examlet.com/*` over the existing proxied apex A record
    (old host 210.18.194.13) and www CNAME. Leave those records proxied; deleting or un-proxying them takes the site down.
    Keep any MX/TXT records.
-4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` has 74 reviewed items (50 AKT,
-   24 select-n KFP), 0 validator errors, `unit_id` on each (new unit `haematology` must be added to `content/akt/units.json`).
-   `pending-fix.json` holds 96 drafts still to fix (79 of the current `akt-00NN` items, 17 women/children, 6 short-answer
-   KFPs not yet converted); 18 near-duplicates were cut (`reviews/chair-kills.json`). Finish steps: `question-bank/STATUS.md`.
-   Lessons: few fixers at once (web fetches are rate-limited); the "key is the longest option" cue is the main flaw.
+4. **Question bank status:** `/mnt/project-files/question-bank/racgp-akt-kfp.v1.json` is complete: 174 reviewed items
+   (138 AKT, 36 select-n KFP), 0 validator errors. Live on the site: 136 AKT in `content/akt/items.json` and all 36 KFP in
+   `content/kfp/items.json`, bank ids kept. `akt-der-003` and `akt-0051` are held back because their key is more than 10%
+   longer than every distractor (the per-item long-key rule in `tests/standards.json` `content.long_key_cue_margin`);
+   they return once the bank fixes their option lengths. Site-side overrides: `akt-pop-002` sits in the Aboriginal and
+   Torres Strait Islander health unit, and `kfp-hae-001`'s topic says "in a woman". Details: `question-bank/STATUS.md`.
 5. **StAMPS bank status:** 24 original scenarios in `/mnt/project-files/stamps/stamps-scenarios.json` (circuits A, B, C;
    5 rating areas; places Calder Springs, Yellowbox Creek, Tanners Well, CDAHS, replacing the Wattle Creek preview).
    11 are `reviewed` (shown as "Reviewed by the Examlet expert panel"); 13 are `draft` with `open_issues`:
@@ -33,10 +33,9 @@ Keep it current. Append one line per working session to `docs/PROGRESS_LOG.md`.
    final AI expert-panel pass (no human sign-off step). Rulings: `RULINGS.md`; status: `STATUS.md`.
    Live on the site since 19 Dec: the 11 reviewed ones (setting profile is split into `summary` + `profile_points`,
    `critical_errors` shown as `pitfalls`); add more by status, never drafts.
-6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are now on Jay's PC in
-   `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map them into the existing
-   schemas (`content/akt/items.json`, `content/stamps/scenarios.json`), keep the bank's own ids (`akt-<subject>-NNN`, `kfp-...`; the Worker's ITEM_ID regex accepts them), run `npm test`, then set
-   `tests/standards.json` `content.long_key_cue_max_fraction` to 0.
+6. **Content swap:** the reviewed AKT/KFP bank and the 24-scenario StAMPS bank are also on Jay's PC in
+   `materials\question-bank\` and `materials\stamps\` (see "Local materials folder" below). Map new bank items into the
+   existing schemas, keep the bank's own ids, and run `npm test`.
 7. **Launch steps** are in "Growth and launch" below (link #1 to 3-5 named people Tue 22 Dec; Shadow Sitting 3-10 Jan).
 8. Append a line to `docs/PROGRESS_LOG.md` at the end of every session.
 
@@ -139,7 +138,7 @@ Private material stays out of this public repo; these links open only for Jay. P
 the Claude project's shared folder (cloud).
 
 **Local materials folder:** a full copy of that folder, plus Markdown exports of the business plan, design appraisal and
-growth plan docs, is at `C:\code\examlet\materials\` on Jay's PC (copied 18 Dec 2026). Antigravity, Codex, Cursor and
+growth plan docs, is at `C:\code\examlet\materials\` on Jay's PC (copied 18 Dec 2026). Codex, Cursor and
 other local tools read it there; `materials/README.md` indexes it. Map `/mnt/project-files/X` below to `materials/X`.
 It is gitignored (`materials/`): never commit it or copy its contents into tracked files, because the repo is public.
 
@@ -151,7 +150,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 | First 100 users (growth) | Done. Plan below in "Growth and launch". | https://claude.ai/artifact/QE3CwJdo6t55ywPj1DDCmt , `/mnt/project-files/growth/ux-onboarding-critique.md` |
 | Exam calendar and value formula | Done. 142 sittings in 2027 with a willingness-to-pay formula (economics inputs are estimates). | https://claude.ai/artifact/VVpq1cciNo8zi5fm3yZACK , `/mnt/project-files/exam-calendar/` |
 | Institutions and exams catalogue | Done. 28 CSVs, worldwide. Not imported yet; keep its column names if you do. | `/mnt/project-files/catalogue/` (README lists sources) |
-| AKT and KFP question bank | In progress, paused on a usage limit. Drafts, reviews and fixed items (long-key cue fixed, free sources, no real town names). | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
+| AKT and KFP question bank | Done. 174 reviewed items (138 AKT, 36 KFP); 136 AKT and 36 KFP live on the site. | `/mnt/project-files/question-bank/` (SCHEMA.md, AUTHOR_BRIEF.md, FIX_BRIEF.md, drafts/, fixed/) |
 | StAMPS scenario bank (24 scenarios, Calder Springs) | In progress, paused on a usage limit. Blueprint and schema written. | `/mnt/project-files/stamps/` (BLUEPRINT.md, SCHEMA.md) |
 | Economics model and legal memo | The working files were lost in a cleanup on 18 Dec. What they decided is in this repo: prices and invariants in `src/economics/pricing.mjs`, legal pages and copy rules in `content/legal/`, quality thresholds in `tests/standards.json`. Rebuild the full model only if needed. | this repo |
 
@@ -175,7 +174,7 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
   free lines until 6 Jan 2027), Copilot (Jay's Copilot Pro: auto-review once when a PR opens, Lite effort, no re-review
   on pushes or drafts; credits exhausted until 1 Jan). Gemini Code Assist is not used: the GitHub app now needs a paid
   Google Cloud project. Never pay for review capacity without Jay's yes.
-- Antigravity (and any IDE agent) as reviewer: when Jay asks, read each open PR's diff, check it against this file,
+- IDE agents (never Antigravity) as reviewer: when Jay asks, read each open PR's diff, check it against this file,
   AGENTS.md and the cost guard, and post one review comment ending with the tool's attribution. Don't review unasked.
 - Cloudflare: one account; the examlet.com zone is active there. Apex A and www CNAME are proxied legacy records
   that the Worker routes sit on top of; mail CNAMEs point at secureserver.net. Cloudflare's Claude Code plugin (`cloudflare@cloudflare`) is installed on Jay's laptop.
@@ -185,11 +184,11 @@ It is gitignored (`materials/`): never commit it or copy its contents into track
 
 - [x] `CLOUDFLARE_API_TOKEN` secret added; DNS clash avoided with zone routes (see step 3).
 - [ ] Before link #1 (target Tue 22 Dec): inbox delivery tested.
-- [ ] Replace `content/akt/items.json` with the reviewed bank from the question-bank work (keep the bank's own ids),
-      then lower `tests/standards.json` `content.long_key_cue_max_fraction` from 0.35 to 0.
-- [x] KFP practice at `/kfp` (linked from `/akt`): the 24 reviewed select-n cases in `content/kfp/items.json` (bank ids,
+- [x] Load the full reviewed bank: 136 of 138 AKT items and all 36 KFP cases (bank ids kept); long-key cue is a
+      per-item rule (key not more than 10% longer than every distractor).
+- [ ] Bring back `akt-der-003` and `akt-0051` once the bank evens out their option lengths.
+- [x] KFP practice at `/kfp` (linked from `/akt`): the 36 reviewed select-n cases in `content/kfp/items.json` (bank ids,
       validated in `scripts/content-check.mjs`), select up to N, check, answer and explanation, progress in localStorage.
-- [ ] Add the 12 newer reviewed KFP cases now in the bank (`kfp-wom-001` ... `kfp-eme-101`).
 - [x] Replace the Wattle Creek preview with the 11 reviewed Calder Springs scenarios (circuit A of 8, 3 more as extras).
 - [ ] Add the other 13 Calder Springs scenarios once each passes the AI expert panel (circuits B and C).
 - [ ] Email delivery for founding confirmations (free tier only, after first users).

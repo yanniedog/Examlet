@@ -2209,6 +2209,1170 @@
       "originality": "Written new from the cited free Australian guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
       "unit_id": "eyes-ent"
+    },
+    {
+      "id": "kfp-wom-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Women's health and obstetrics",
+      "topic": "Newly diagnosed gestational diabetes: initial management",
+      "contexts": [
+        "Pregnancy"
+      ],
+      "stem": "Chloe, 32, is 27 weeks pregnant with a BMI of 31 kg/m2 and no prior diabetes. A 75 g OGTT shows fasting glucose 5.0 mmol/L, 1-hour 10.9 mmol/L and 2-hour 8.6 mmol/L. She takes no regular medicines and is otherwise well.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start metformin today"
+        },
+        {
+          "key": "B",
+          "text": "Refer to an accredited practising dietitian"
+        },
+        {
+          "key": "C",
+          "text": "Repeat the OGTT in 2 weeks to confirm the diagnosis"
+        },
+        {
+          "key": "D",
+          "text": "Measure an HbA1c to confirm the diagnosis"
+        },
+        {
+          "key": "E",
+          "text": "Refer to a credentialled diabetes educator for self-monitoring of blood glucose"
+        },
+        {
+          "key": "F",
+          "text": "Start basal insulin"
+        },
+        {
+          "key": "G",
+          "text": "Advise induction of labour at 37 weeks regardless of glucose control"
+        },
+        {
+          "key": "H",
+          "text": "Arrange a 75 g OGTT at 6 to 12 weeks postpartum"
+        },
+        {
+          "key": "I",
+          "text": "Advise a diet below 50 g of carbohydrate daily"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "E",
+        "H"
+      ],
+      "explanation": "Under the 2025 ADIPS thresholds a fasting glucose of 5.3 mmol/L or more, a 1-hour value of 10.6 or more, or a 2-hour value of 9.0 or more diagnoses GDM, and any one abnormal value is enough. Chloe's 1-hour value of 10.9 meets this, so no confirmatory test is needed, and HbA1c is not used to diagnose GDM. Management starts with lifestyle: referral to a dietitian and a credentialled diabetes educator, with blood glucose monitoring, and metformin or insulin added only if targets are not met. Plan a 75 g OGTT at 6 to 12 weeks postpartum because of the future type 2 diabetes risk.",
+      "option_notes": {
+        "A": "Pharmacotherapy is added only if lifestyle fails.",
+        "B": "Correct.",
+        "C": "Any one abnormal value is diagnostic.",
+        "D": "HbA1c is poorly sensitive and not used for GDM diagnosis.",
+        "E": "Correct.",
+        "F": "Not first-line before lifestyle trial.",
+        "G": "Induction timing is individualised, not automatic.",
+        "H": "Correct.",
+        "I": "Severe carbohydrate restriction is not recommended; individualised dietary advice is."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Australasian Diabetes in Pregnancy Society (ADIPS) 2025 consensus recommendations for the screening, diagnosis and classification of gestational diabetes",
+          "publisher": "Medical Journal of Australia / ADIPS",
+          "url": "https://www.mja.com.au/journal/2025/223/3/australasian-diabetes-pregnancy-society-adips-2025-consensus-recommendations",
+          "version": "MJA 2025;223(3)",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Gestational diabetes (Management of type 2 diabetes: a handbook for general practice)",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/management-of-type-2-diabetes/gestational-diabetes",
+          "version": "Current web edition",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "ADIPS 2025 consensus recommendations; RACGP gestational diabetes chapter (current web edition)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "womens-health"
+    },
+    {
+      "id": "kfp-wom-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Women's health and obstetrics",
+      "topic": "Contraception for a woman taking an enzyme-inducing antiepileptic",
+      "stem": "Zoe, 27, has epilepsy treated with carbamazepine and is seizure-free. She does not wish to conceive for at least 3 years, has had no children, and has no contraindication to any method. She currently relies on condoms and wants a more reliable method. She has regular periods and no history of pelvic infection.",
+      "lead_in": "Select the TWO most appropriate contraceptive methods.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Etonogestrel implant"
+        },
+        {
+          "key": "B",
+          "text": "Combined oral contraceptive pill"
+        },
+        {
+          "key": "C",
+          "text": "Progestogen-only pill"
+        },
+        {
+          "key": "D",
+          "text": "Combined vaginal ring"
+        },
+        {
+          "key": "E",
+          "text": "Levonorgestrel intrauterine device"
+        },
+        {
+          "key": "F",
+          "text": "Condoms used consistently"
+        },
+        {
+          "key": "G",
+          "text": "Copper intrauterine device"
+        },
+        {
+          "key": "H",
+          "text": "Fertility awareness methods"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "E",
+        "G"
+      ],
+      "explanation": "Carbamazepine is an enzyme inducer. Enzyme inducers reduce the efficacy of the etonogestrel implant and the combined pill, and Australian practical guidance advises against relying on the vaginal ring or the progestogen-only pill with them. Intrauterine methods are the recommended alternative: both the levonorgestrel and copper devices have no drug interactions and fall in the most reliable category (fewer than 1 pregnancy per 100 women per year). Condoms and fertility awareness are much less reliable. Neither method depends on daily adherence, which suits a woman who wants reliable contraception for several years.",
+      "option_notes": {
+        "A": "Efficacy is reduced by enzyme-inducing drugs.",
+        "B": "Efficacy is reduced by enzyme-inducing drugs.",
+        "C": "Not recommended with enzyme-inducing drugs, and less reliable.",
+        "D": "Efficacy is reduced by enzyme-inducing drugs.",
+        "E": "Correct: no drug interaction and among the most reliable methods.",
+        "F": "Less reliable than the methods that suit her needs; she wants a more reliable method.",
+        "G": "Correct: no drug interaction and among the most reliable methods.",
+        "H": "Least reliable category."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Clinical Practice Guidelines: Contraception",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://rch.org.au/clinicalguide/guideline_index/Contraception",
+          "version": "Current web page",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "A practical guide to contraception. Part 1: Contraceptive pills and vaginal rings (McNamee, Harvey, Bateson)",
+          "publisher": "MedicineToday / Family Planning NSW",
+          "url": "https://www.fpnsw.org.au/sites/default/files/assets/pills_and_rings.pdf",
+          "version": "MedicineToday 2013;14(7)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RCH Contraception guideline (current web page); MedicineToday/FPNSW contraception guide (2013)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "womens-health"
+    },
+    {
+      "id": "kfp-sex-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Men's health and sexual health",
+      "topic": "Starting HIV PrEP: baseline assessment",
+      "stem": "Jamal, 29, is a man who has sex with men and has had three casual partners in the past 3 months, including condomless receptive anal sex. He has no symptoms. He wants to start daily PrEP and reports a negative home HIV test taken 2 weeks ago. He has no known medical conditions. His renal function and hepatitis status are unknown.",
+      "lead_in": "Select the FOUR most appropriate baseline actions before prescribing.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Point-of-care HIV test alone"
+        },
+        {
+          "key": "B",
+          "text": "Venous 4th-generation HIV Ag/Ab test within 7 days"
+        },
+        {
+          "key": "C",
+          "text": "Accept the self-reported home HIV test result"
+        },
+        {
+          "key": "D",
+          "text": "CD4 count and HIV viral load"
+        },
+        {
+          "key": "E",
+          "text": "Creatinine and eGFR with urine protein:creatinine ratio"
+        },
+        {
+          "key": "F",
+          "text": "Defer PrEP until all STI results are back"
+        },
+        {
+          "key": "G",
+          "text": "Hepatitis A, B and C serology"
+        },
+        {
+          "key": "H",
+          "text": "Chest X-ray"
+        },
+        {
+          "key": "I",
+          "text": "Screen for gonorrhoea, chlamydia and syphilis"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "B",
+        "E",
+        "G",
+        "I"
+      ],
+      "explanation": "The ASHM PrEP guidelines require a venous 4th-generation HIV antigen/antibody test within 7 days of the evaluation; home or self-reported results and point-of-care tests alone are not enough. Baseline renal assessment includes creatinine, eGFR and a urine protein:creatinine ratio, and hepatitis A, B and C status should be documented. Screening for gonorrhoea, chlamydia and syphilis is done at baseline, but a positive result should not delay PrEP. CD4 count and viral load are not part of the baseline assessment of an HIV-negative person, and chest imaging has no role.",
+      "option_notes": {
+        "A": "Point-of-care tests cannot be used alone.",
+        "B": "Correct: venous 4th-generation HIV Ag/Ab test within 7 days of evaluation.",
+        "C": "Patient-reported or home test results should not be accepted.",
+        "D": "Not part of the baseline PrEP assessment of an HIV-negative person.",
+        "E": "Correct: baseline renal assessment includes creatinine, eGFR and urine protein:creatinine ratio.",
+        "F": "An STI at baseline should not delay PrEP.",
+        "G": "Correct: document hepatitis status at initiation.",
+        "H": "Not a baseline requirement.",
+        "I": "Correct: baseline STI screening."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Australian National Guidelines for the use of HIV pre-exposure prophylaxis (PrEP)",
+          "publisher": "ASHM",
+          "url": "https://ashm.org.au/wp-content/uploads/2025/08/ASHM-PrEP-guidelines-2025_FINAL.pdf",
+          "version": "2025 edition (PDF, August 2025)",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "ASHM Australian National Guidelines for HIV PrEP, 2025 edition",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "mens-sexual-health"
+    },
+    {
+      "id": "kfp-mhe-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Men's health and sexual health",
+      "topic": "Confirmed testicular mass: pre-treatment actions",
+      "stem": "Tom, 24, has a 2 cm solid mass within the left testis confirmed on scrotal ultrasound. He is otherwise well. The right testis is normal on ultrasound. He is anxious and asks what happens next; he hopes to have children in the future.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine needle aspiration of the mass"
+        },
+        {
+          "key": "B",
+          "text": "Serum AFP, hCG and LDH before surgery"
+        },
+        {
+          "key": "C",
+          "text": "Antibiotics for 2 weeks and repeat ultrasound"
+        },
+        {
+          "key": "D",
+          "text": "Urgent referral to a urologist"
+        },
+        {
+          "key": "E",
+          "text": "Scrotal biopsy to confirm histology"
+        },
+        {
+          "key": "F",
+          "text": "Repeat ultrasound in 3 months"
+        },
+        {
+          "key": "G",
+          "text": "Discuss sperm banking before treatment"
+        },
+        {
+          "key": "H",
+          "text": "Testosterone replacement"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "G"
+      ],
+      "explanation": "A confirmed testicular mass needs urgent referral to a urologist, to be seen within 2 weeks. Serum AFP, hCG and LDH should be measured before orchidectomy, and the GP can order them while the patient waits for review. Sperm banking should be discussed with every man before treatment, particularly before chemotherapy or radiotherapy, and fertility advice should not delay treatment. Fine needle aspiration and scrotal biopsy of a testicular tumour are not appropriate, and waiting or giving empirical antibiotics only delays care.",
+      "option_notes": {
+        "A": "Not appropriate or advised for a testis tumour.",
+        "B": "Correct: tumour markers are taken before orchidectomy.",
+        "C": "No infective features; delays care.",
+        "D": "Correct: to be seen within 2 weeks.",
+        "E": "Not appropriate; scrotal biopsy of a testis tumour is not advised.",
+        "F": "Unsafe delay.",
+        "G": "Correct: offer sperm banking to every man before treatment.",
+        "H": "Not indicated."
+      },
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Testicular cancer: clinical summary guide",
+          "publisher": "Healthy Male (Andrology Australia)",
+          "url": "https://healthymale.org.au/clinical-summary-guides/testicular-cancer",
+          "version": "Clinical summary guide, current web page",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Healthy Male testicular cancer clinical summary guide (current web page)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "mens-sexual-health"
+    },
+    {
+      "id": "kfp-chi-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Paediatrics and child health",
+      "topic": "Severe croup in a remote clinic",
+      "contexts": [
+        "Children",
+        "Rural and remote"
+      ],
+      "stem": "Ethan, 2 years old, has had a barking cough for 36 hours. He now has stridor at rest, is pale and increasingly agitated, with marked sternal recession and abdominal breathing. Respiratory rate is 48 breaths/min and SpO2 is 94% in air. You are in a rural clinic; the nearest hospital is 40 minutes away.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Oral amoxicillin"
+        },
+        {
+          "key": "B",
+          "text": "Dexamethasone 0.6 mg/kg (maximum 12 mg)"
+        },
+        {
+          "key": "C",
+          "text": "Steam inhalation"
+        },
+        {
+          "key": "D",
+          "text": "Oral dexamethasone 0.15 mg/kg"
+        },
+        {
+          "key": "E",
+          "text": "Nebulised adrenaline"
+        },
+        {
+          "key": "F",
+          "text": "Cough suppressant"
+        },
+        {
+          "key": "G",
+          "text": "Examine the throat with a spatula to exclude epiglottitis"
+        },
+        {
+          "key": "H",
+          "text": "Arrange urgent ambulance transfer to hospital"
+        },
+        {
+          "key": "I",
+          "text": "Nebulised salbutamol"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "E",
+        "H"
+      ],
+      "explanation": "This is severe croup: stridor at rest, pallor, increasing agitation, marked recession and abdominal breathing. Hypoxia is a late sign, so an SpO2 of 94% is not reassuring. The RCH croup guideline advises dexamethasone at the higher dose (0.6 mg/kg, maximum 12 mg) for severe croup, nebulised adrenaline, and hospital transfer for observation, because the effect of adrenaline wears off. Examining the throat can precipitate complete obstruction. Antibiotics, bronchodilators, steam and cough suppressants have no role in croup.",
+      "option_notes": {
+        "A": "Croup is viral; antibiotics have no role.",
+        "B": "Correct: the dose for severe croup.",
+        "C": "No proven benefit.",
+        "D": "The lower dose is for mild croup and is not enough for severe croup.",
+        "E": "Correct: treats severe upper airway obstruction.",
+        "F": "No role and risk of respiratory depression.",
+        "G": "Risks precipitating complete airway obstruction.",
+        "H": "Correct: severe croup needs hospital observation.",
+        "I": "No role: this is upper airway obstruction."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Clinical Practice Guidelines: Croup (laryngotracheobronchitis)",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Croup_laryngotracheobronchitis/",
+          "version": "Current web page",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RCH Croup (laryngotracheobronchitis) clinical practice guideline (current web page)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "paediatrics"
+    },
+    {
+      "id": "kfp-chi-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Paediatrics and child health",
+      "topic": "Confidential contraception request from a 15-year-old",
+      "contexts": [
+        "Children"
+      ],
+      "stem": "Grace, 15, attends alone for the first time and asks for contraception. She has been in a relationship for 3 months with a boy her age. Her mother is in the waiting room and does not know. Grace appears of good understanding, is at school, and says she feels a bit down lately but denies self-harm.",
+      "lead_in": "Select the FOUR most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explain confidentiality and its limits before the history"
+        },
+        {
+          "key": "B",
+          "text": "Contact her mother now to obtain consent"
+        },
+        {
+          "key": "C",
+          "text": "Decline to prescribe without parental consent"
+        },
+        {
+          "key": "D",
+          "text": "Assess and document her capacity to consent as a mature minor"
+        },
+        {
+          "key": "E",
+          "text": "Prescribe the combined pill without further assessment"
+        },
+        {
+          "key": "F",
+          "text": "Make an immediate notification to child protection solely because she is under 16"
+        },
+        {
+          "key": "G",
+          "text": "Complete a HEEADSSS psychosocial assessment with her alone"
+        },
+        {
+          "key": "H",
+          "text": "Recommend long-acting reversible contraception, with condoms for STI protection"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "A",
+        "D",
+        "G",
+        "H"
+      ],
+      "explanation": "Adolescents have a legal right to confidential care unless they are not a mature minor, or there is significant concern about risk of harm to themselves or others, or about abuse. Most 14 to 18 year olds are presumed to be mature minors. Explain confidentiality and its limits first, assess and document capacity, and interview alone using a HEEADSSS approach that covers mood, sexuality, safety and suicide risk, which matters given her low mood. Long-acting reversible contraception is the contraception of choice for young people, with condoms alongside for STI protection. A consensual relationship with a peer, with no sign of harm or abuse, does not override confidentiality.",
+      "option_notes": {
+        "A": "Correct: explain confidentiality and exceptions at the outset.",
+        "B": "Breaches confidentiality without a risk indication.",
+        "C": "Not required for a mature minor.",
+        "D": "Correct: capacity is a clinical judgment and should be documented.",
+        "E": "Skips the psychosocial and capacity assessment.",
+        "F": "A consensual peer relationship does not override confidentiality; significant risk of harm or abuse does.",
+        "G": "Correct: includes mood, sexuality, safety and suicide risk.",
+        "H": "Correct: LARC is the contraception of choice for young people; condoms add STI protection."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Clinical Practice Guidelines: Engaging with and assessing the adolescent patient",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Engaging_with_and_assessing_the_adolescent_patient/",
+          "version": "Current web page",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Clinical Practice Guidelines: Contraception",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://rch.org.au/clinicalguide/guideline_index/Contraception",
+          "version": "Current web page",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RCH adolescent assessment and contraception guidelines (current web pages)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-women-children"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-1",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor"
+      ],
+      "originality": "Written new from the cited guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "paediatrics"
+    },
+    {
+      "id": "kfp-cvs-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Cardiovascular",
+      "topic": "STEMI at a rural hospital: adjunct medicines with fibrinolysis",
+      "contexts": [
+        "Rural and remote"
+      ],
+      "stem": "You are the doctor on call at a small rural hospital. At 0600 a 58-year-old man presents with 90 minutes of central crushing chest pain radiating to the left arm, with sweating. He smokes and has hypertension. He has no bleeding history and no contraindication to fibrinolysis. BP is 138/86 mmHg, heart rate 92 beats per minute and oxygen saturation 96% on room air. The ECG shows 3 mm ST elevation in leads V1 to V4. A PCI-capable centre is about three hours away by aeromedical retrieval, and fibrinolysis has been decided on.",
+      "lead_in": "Select the THREE most appropriate medicines to give with the fibrinolytic before transfer.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Aspirin"
+        },
+        {
+          "key": "B",
+          "text": "Ticagrelor"
+        },
+        {
+          "key": "C",
+          "text": "Supplemental high-flow oxygen"
+        },
+        {
+          "key": "D",
+          "text": "Clopidogrel"
+        },
+        {
+          "key": "E",
+          "text": "Intravenous metoprolol"
+        },
+        {
+          "key": "F",
+          "text": "Prasugrel"
+        },
+        {
+          "key": "G",
+          "text": "Intravenous magnesium sulfate"
+        },
+        {
+          "key": "H",
+          "text": "Prophylactic intravenous amiodarone"
+        },
+        {
+          "key": "I",
+          "text": "Oral nifedipine"
+        },
+        {
+          "key": "J",
+          "text": "Enoxaparin or unfractionated heparin"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "D",
+        "J"
+      ],
+      "explanation": "With STEMI presenting within 12 hours and primary PCI not achievable within 120 minutes of first medical contact, fibrinolysis is recommended, ideally within 30 minutes of arrival, followed by transfer. The adjunct regimen is dual antiplatelet therapy with aspirin and clopidogrel (ticagrelor and prasugrel are not paired with fibrinolysis) plus an anticoagulant, enoxaparin or unfractionated heparin. His oxygen saturation is normal, so oxygen is unnecessary. Routine beta-blockers, magnesium and prophylactic antiarrhythmics add risk without benefit. Analgesia and nitrates can be considered for ongoing pain, but they are not the focus of this question.",
+      "option_notes": {
+        "A": "Loading aspirin is part of dual antiplatelet therapy in every STEMI.",
+        "B": "Not the P2Y12 inhibitor of choice when fibrinolysis is used; clopidogrel is recommended.",
+        "C": "Not needed when saturation is 90% or above; routine oxygen is not recommended.",
+        "D": "The recommended P2Y12 inhibitor with fibrinolysis, completing dual antiplatelet therapy.",
+        "E": "Routine early beta-blockade is not recommended in STEMI and risks harm if heart failure or hypotension develops.",
+        "F": "Not recommended alongside fibrinolysis; clopidogrel is the P2Y12 inhibitor paired with it.",
+        "G": "No role in routine STEMI care.",
+        "H": "Prophylactic antiarrhythmics are not recommended; treat arrhythmias if they occur.",
+        "I": "Not indicated; short-acting calcium channel blockers are not part of STEMI treatment.",
+        "J": "An anticoagulant is given as an adjunct to fibrinolysis."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Australian clinical guideline for diagnosing and managing acute coronary syndromes (STEMI recommendations)",
+          "publisher": "National Heart Foundation of Australia and CSANZ",
+          "url": "https://www.heartfoundation.org.au/for-professionals/acs-guideline",
+          "version": "2025 guideline (MJA 2026;224(2))",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "Australian ACS guideline 2025 (Heart Foundation / CSANZ)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "cardiovascular"
+    },
+    {
+      "id": "kfp-end-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Endocrine and metabolic",
+      "topic": "Type 2 diabetes with albuminuria: adding kidney and cardiovascular protection",
+      "contexts": [
+        "Aboriginal and Torres Strait Islander health",
+        "Rural and remote"
+      ],
+      "stem": "A 38-year-old Aboriginal woman attends a remote community clinic after a diagnosis of type 2 diabetes (HbA1c 9.1%). Her mother receives dialysis. She uses a contraceptive implant. Metformin has been started and she is receiving lifestyle support from the Aboriginal health practitioner. BMI is 34 kg/m2 and BP 142/88 mmHg. Repeat testing shows uACR 40 mg/mmol on two occasions, eGFR 85 mL/min/1.73 m2 and potassium 4.2 mmol/L. LDL cholesterol is 3.4 mmol/L. She is a non-smoker.",
+      "lead_in": "Select the THREE most appropriate medicines to add now.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gliclazide"
+        },
+        {
+          "key": "B",
+          "text": "Amlodipine"
+        },
+        {
+          "key": "C",
+          "text": "Empagliflozin"
+        },
+        {
+          "key": "D",
+          "text": "Low-dose aspirin"
+        },
+        {
+          "key": "E",
+          "text": "Pioglitazone"
+        },
+        {
+          "key": "F",
+          "text": "Perindopril"
+        },
+        {
+          "key": "G",
+          "text": "Hydrochlorothiazide"
+        },
+        {
+          "key": "H",
+          "text": "Atorvastatin"
+        },
+        {
+          "key": "I",
+          "text": "Spironolactone"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "F",
+        "H"
+      ],
+      "explanation": "Persistent severely increased albuminuria (uACR 40 mg/mmol) with diabetes places her in the clinically high cardiovascular risk group in the 2023 Australian CVD risk guideline. Three drug classes follow: an ACE inhibitor (or ARB) for blood pressure and albuminuria, an SGLT2 inhibitor for kidney and cardiovascular protection, and a statin because of her risk category. An ACE inhibitor and ARB are not combined. Glucose-lowering agents without organ-protective evidence, thiazides, calcium channel blockers, aspirin and mineralocorticoid antagonists are not the best additions here. Her implant covers the pregnancy risk of ACE inhibitor use.",
+      "option_notes": {
+        "A": "Lowers glucose but offers no kidney or cardiovascular protection and adds hypoglycaemia risk.",
+        "B": "Lowers BP but does not reduce albuminuria; an ACE inhibitor or ARB is the preferred first agent.",
+        "C": "An SGLT2 inhibitor slows kidney disease progression and reduces cardiovascular risk in type 2 diabetes with kidney disease.",
+        "D": "Not recommended for primary prevention here; bleeding risk outweighs benefit.",
+        "E": "Causes fluid retention and has no role in kidney protection.",
+        "F": "An ACE inhibitor lowers BP and albuminuria; she has effective contraception, which matters for this drug class.",
+        "G": "Not first-line for albuminuria and not a kidney-protective agent.",
+        "H": "Albuminuria at this level puts her in the clinically high-risk group, so a statin is indicated at any cholesterol level.",
+        "I": "Not a routine addition at this stage and carries hyperkalaemia risk."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Assessing and managing cardiovascular disease risk - 2023 Australian guideline and calculator",
+          "publisher": "Heart Foundation / CVD Check",
+          "url": "https://www.cvdcheck.org.au/",
+          "version": "2023 guideline and calculator",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Management of type 2 diabetes: type 2 diabetes and cardiovascular risk",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/management-of-type-2-diabetes/complications/type-2-diabetes-and-cardiovascular-risk",
+          "version": "Handbook for general practice, current web edition",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Chronic Kidney Disease (CKD) Management in Primary Care, 5th edition",
+          "publisher": "Kidney Health Australia",
+          "url": "https://jcu.pressbooks.pub/app/uploads/sites/119/2024/09/KHA-CKD-Handbook-5th-Ed-July2024.pdf",
+          "version": "5th edition, July 2024",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "2023 Australian CVD risk guideline; RACGP T2D handbook (current web edition); KHA CKD handbook 5th ed",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "endocrine"
+    },
+    {
+      "id": "kfp-chi-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Paediatrics and child health",
+      "topic": "First simple febrile seizure: GP management and advice",
+      "contexts": [
+        "Children"
+      ],
+      "stem": "A 20-month-old girl is brought to your practice an hour after a seizure at home. Her parents describe generalised stiffening and jerking for about two minutes, followed by 20 minutes of drowsiness. She has had a runny nose and fever since yesterday. She is now alert, playing and drinking. Temperature is 38.9 degrees Celsius, her throat is red and her chest is clear. There are no meningeal signs or rash. She is fully immunised with normal development, and this was her first seizure.",
+      "lead_in": "Select the THREE most appropriate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explain that recurrence occurs in about one in three at her age"
+        },
+        {
+          "key": "B",
+          "text": "Start daily oral sodium valproate"
+        },
+        {
+          "key": "C",
+          "text": "Give regular paracetamol for 48 hours to prevent recurrence"
+        },
+        {
+          "key": "D",
+          "text": "Arrange a CT brain scan today"
+        },
+        {
+          "key": "E",
+          "text": "Perform a lumbar puncture"
+        },
+        {
+          "key": "F",
+          "text": "Limit investigations to what the fever source requires"
+        },
+        {
+          "key": "G",
+          "text": "Refer for routine EEG"
+        },
+        {
+          "key": "H",
+          "text": "Admit overnight to a paediatric ward"
+        },
+        {
+          "key": "I",
+          "text": "Teach seizure first aid and when to seek urgent help"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "F",
+        "I"
+      ],
+      "explanation": "This was a simple febrile seizure: generalised, brief, with full recovery and a fever without central nervous system infection, in a child aged between 6 months and 6 years. Management is supportive. Parents should be told about recurrence risk, which is about 30% at two years of age, that fever medicines do not prevent seizures, and how to give first aid, including seeking help if a seizure lasts beyond 5 minutes. Tests are directed only at the cause of fever. Neuroimaging, lumbar puncture and EEG are low yield, and long-term anticonvulsants are not recommended.",
+      "option_notes": {
+        "A": "Recurrence risk is about 30% at age two, and parents need this counselling.",
+        "B": "Ongoing anticonvulsant prophylaxis is not recommended after a simple febrile seizure.",
+        "C": "Antipyretics do not prevent febrile seizures, so this offers false reassurance.",
+        "D": "Neuroimaging is low yield after a simple febrile seizure.",
+        "E": "Not indicated: she is well, immunised and has no meningeal signs.",
+        "F": "A simple febrile seizure needs no extra tests beyond assessing the cause of the fever.",
+        "G": "EEG is not routinely needed after a simple febrile seizure.",
+        "H": "Not needed for a well child with a simple febrile seizure and reliable carers.",
+        "I": "First-aid education before discharge is recommended, including treatment or an ambulance call for seizures beyond 5 minutes."
+      },
+      "difficulty": "easy",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Clinical Practice Guidelines: Febrile seizure",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/Febrile_seizure/",
+          "version": "Current page, retrieved 2026-12-18",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RCH febrile seizure guideline, current web page",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "paediatrics"
+    },
+    {
+      "id": "kfp-wom-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Women's health and obstetrics",
+      "topic": "Suspected ectopic pregnancy with early haemodynamic compromise",
+      "stem": "A 27-year-old woman presents to a regional general practice with 24 hours of lower abdominal pain, worse on the right, and light vaginal bleeding. Her last menstrual period was seven weeks ago. She had an STI treated three years ago. She feels lightheaded on standing. BP is 104/66 mmHg and heart rate 102 beats per minute. There is right iliac fossa tenderness with guarding. A urine pregnancy test is positive. The nearest emergency department is 40 minutes away.",
+      "lead_in": "Select the THREE most appropriate immediate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange outpatient pelvic ultrasound tomorrow"
+        },
+        {
+          "key": "B",
+          "text": "Give intramuscular methotrexate in the practice"
+        },
+        {
+          "key": "C",
+          "text": "Arrange immediate ambulance transfer to the emergency department"
+        },
+        {
+          "key": "D",
+          "text": "Repeat serum hCG in 48 hours and review"
+        },
+        {
+          "key": "E",
+          "text": "Send her home with analgesia and return advice"
+        },
+        {
+          "key": "F",
+          "text": "Obtain intravenous access and give fluids while awaiting the ambulance"
+        },
+        {
+          "key": "G",
+          "text": "Perform transvaginal ultrasound and hCG in the practice before she leaves"
+        },
+        {
+          "key": "H",
+          "text": "Pre-notify the receiving emergency department"
+        },
+        {
+          "key": "I",
+          "text": "Give Rh D immunoglobulin before transfer"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "F",
+        "H"
+      ],
+      "explanation": "Unilateral pain, guarding, bleeding, postural lightheadedness and tachycardia in early pregnancy with an STI history suggest ectopic pregnancy with possible haemoperitoneum until proven otherwise. The woman is haemodynamically compromised, so the priority is immediate transfer to an emergency department rather than testing or outpatient pathways in the practice. Pre-notification helps the hospital prepare for gynaecological and blood bank input, and intravenous access with fluids supports her while awaiting the ambulance. Methotrexate and expectant management apply only to stable women who meet defined criteria, and imaging and hCG are done in hospital. Rh D immunoglobulin is relevant later if she is Rh D negative.",
+      "option_notes": {
+        "A": "Delays definitive assessment in a woman with signs of possible intraperitoneal bleeding.",
+        "B": "Methotrexate is only for stable women with specific criteria and confirmed diagnosis, not in this setting.",
+        "C": "An unstable or compromised woman with suspected ectopic pregnancy needs immediate transfer for assessment and surgery.",
+        "D": "A conservative pathway is for stable women; she is symptomatic with tenderness and guarding.",
+        "E": "Unsafe given tachycardia, postural symptoms and peritonism.",
+        "F": "Intravenous access with fluid support is appropriate for a compromised woman while transport is arranged.",
+        "G": "Imaging and hCG belong in hospital and must not delay transfer.",
+        "H": "Handover in advance allows early gynaecology involvement and preparation.",
+        "I": "Rh D status is checked in hospital; treatment can follow later and must not delay transfer."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Early pregnancy bleeding",
+          "publisher": "RACGP, Australian Family Physician",
+          "url": "https://www.racgp.org.au/afp/2016/may/early-pregnancy-bleeding",
+          "version": "AFP May 2016",
+          "accessed": "2026-12-18"
+        },
+        {
+          "title": "Clinical practice guideline: Ectopic pregnancy",
+          "publisher": "Queensland Ambulance Service",
+          "url": "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0023/219065/cpg_ectopic-pregnancy.pdf",
+          "version": "Version dated July 2022",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP AFP 2016; QAS clinical practice guideline July 2022",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "womens-health"
+    },
+    {
+      "id": "kfp-old-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Older person's health and palliative care",
+      "topic": "Cognitive decline in an older woman taking anticholinergic medicines",
+      "contexts": [
+        "Older people"
+      ],
+      "stem": "A 76-year-old retired accountant attends with her daughter, who reports 12 months of worsening forgetfulness. She repeats questions, has missed two bill payments and recently got lost driving to a familiar shopping centre. She denies low mood. She has hypertension and urge incontinence, for which she takes perindopril and oxybutynin. She also buys a sedating antihistamine sleeping tablet from the pharmacy. Examination is unremarkable with no focal neurological signs.",
+      "lead_in": "Select the FOUR most appropriate steps in her initial assessment and management.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Take a collateral history from her daughter about function"
+        },
+        {
+          "key": "B",
+          "text": "Start donepezil today"
+        },
+        {
+          "key": "C",
+          "text": "Arrange amyloid PET imaging"
+        },
+        {
+          "key": "D",
+          "text": "Request an EEG"
+        },
+        {
+          "key": "E",
+          "text": "Plan gradual antihistamine withdrawal and review of oxybutynin"
+        },
+        {
+          "key": "F",
+          "text": "Commence a low-dose antipsychotic to settle her behaviour"
+        },
+        {
+          "key": "G",
+          "text": "Arrange structural brain imaging (CT or MRI)"
+        },
+        {
+          "key": "H",
+          "text": "Perform a lumbar puncture for CSF biomarkers"
+        },
+        {
+          "key": "I",
+          "text": "Request bloods including B12, folate, TFTs, electrolytes and glucose"
+        },
+        {
+          "key": "J",
+          "text": "Cease perindopril"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "A",
+        "E",
+        "G",
+        "I"
+      ],
+      "explanation": "Assessment of cognitive decline in general practice combines a history from the patient and an informant, a review of function, medicines review, blood tests for reversible causes, and structural brain imaging. This woman takes two strongly anticholinergic agents, oxybutynin and a sedating antihistamine, which impair cognition in older people and should be withdrawn or replaced gradually with monitoring. Starting a cholinesterase inhibitor before the work-up is complete, specialised imaging, EEG, lumbar puncture and antipsychotics are not appropriate initial steps. Driving safety also needs attention once the assessment is done.",
+      "option_notes": {
+        "A": "Informant input clarifies the deficits and their effect on daily function.",
+        "B": "Not appropriate before assessment is complete; anticholinergics also counteract it and initial PBS prescribing needs specialist input.",
+        "C": "Not part of routine initial assessment in general practice.",
+        "D": "Not routinely required in a typical dementia work-up.",
+        "E": "Anticholinergic load is a common reversible contributor and should be reduced.",
+        "F": "No behavioural symptoms are described, and antipsychotics carry harms in older people.",
+        "G": "Imaging helps exclude tumour, subdural haematoma and other structural causes.",
+        "H": "Not an initial general practice investigation.",
+        "I": "Screens for reversible medical contributors to cognitive decline.",
+        "J": "Not implicated in her cognitive symptoms; her blood pressure still needs control."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "RACGP aged care clinical guide (Silver Book): Dementia",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/silver-book/part-a/dementia",
+          "version": "Part A, current web edition",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "RACGP Silver Book Part A, current web edition",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "older-palliative"
+    },
+    {
+      "id": "kfp-eme-101",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Emergency medicine and rural procedural practice",
+      "topic": "Suspected metastatic spinal cord compression in a rural setting",
+      "contexts": [
+        "Rural and remote",
+        "Older people"
+      ],
+      "stem": "A 71-year-old man with prostate cancer on androgen deprivation therapy presents with three weeks of worsening thoracic back pain that wakes him at night. Over two days his legs have felt heavy and clumsy, and this morning he had difficulty passing urine. There is tenderness over the T8 spinous process, mild bilateral leg weakness, brisk knee reflexes and reduced sensation below the umbilicus. He lives in a coastal town two hours from the nearest tertiary hospital.",
+      "lead_in": "Select the FOUR most appropriate immediate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Obtain plain thoracic spine X-rays and review in 48 hours"
+        },
+        {
+          "key": "B",
+          "text": "Book an outpatient bone scan next week"
+        },
+        {
+          "key": "C",
+          "text": "Start dexamethasone"
+        },
+        {
+          "key": "D",
+          "text": "Advise mobilisation as pain allows"
+        },
+        {
+          "key": "E",
+          "text": "Arrange urgent spinal MRI via transfer to a centre that can treat"
+        },
+        {
+          "key": "F",
+          "text": "Prescribe an NSAID and refer to physiotherapy"
+        },
+        {
+          "key": "G",
+          "text": "Perform a lumbar puncture"
+        },
+        {
+          "key": "H",
+          "text": "Discuss with his oncology team and the receiving spinal service"
+        },
+        {
+          "key": "I",
+          "text": "Check his PSA and review next week"
+        },
+        {
+          "key": "J",
+          "text": "Check for urinary retention with a bladder scan"
+        }
+      ],
+      "select_count": 4,
+      "answer": [
+        "C",
+        "E",
+        "H",
+        "J"
+      ],
+      "explanation": "Night-time thoracic pain, leg weakness, upper motor neurone signs, a sensory level and urinary symptoms in a man with prostate cancer indicate metastatic spinal cord compression, an oncological emergency in which outcome depends on neurological function when treatment starts. Start dexamethasone on suspicion, arrange urgent imaging of the spine by transfer if it is not locally available, contact his oncology and the receiving spinal service, and assess bladder function. Maintain spinal precautions and bed rest until stability is established. X-rays, outpatient imaging, NSAIDs and mobilisation all delay or risk harm.",
+      "option_notes": {
+        "A": "X-rays cannot exclude cord compression and delay definitive care.",
+        "B": "Far too slow for a progressing neurological deficit.",
+        "C": "Corticosteroid is started on suspicion of cord compression, with gastric protection.",
+        "D": "Strict bed rest with spinal precautions applies until stability is determined.",
+        "E": "Urgent imaging and definitive treatment are needed, and local imaging may be unavailable.",
+        "F": "Misses an oncological emergency and risks irreversible paralysis.",
+        "G": "Contraindicated with a possible spinal mass lesion and not diagnostic here.",
+        "H": "Specialist input (oncology, neurosurgery or orthopaedics) determines stability and definitive treatment.",
+        "I": "Does not change immediate management.",
+        "J": "Bladder dysfunction is part of the deficit and needs assessment and management."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Malignant Spinal Cord Compression Clinical Practice Standard",
+          "publisher": "WA Country Health Service",
+          "url": "https://www.wacountry.health.wa.gov.au/~/media/WACHS/Documents/About-us/Policies/Malignant-Spinal-Cord-Compression-Clinical-Practice-Standard.pdf?thn=0",
+          "version": "Current published standard",
+          "accessed": "2026-12-18"
+        }
+      ],
+      "guideline_version": "WACHS Malignant Spinal Cord Compression Clinical Practice Standard (current)",
+      "review_by": "2027-06-30",
+      "written": "2026-12-18",
+      "authors": [
+        "panel:gp-examiner-kfp"
+      ],
+      "reviewers": [
+        "panel:hostile-clinical-reviewer-2",
+        "panel:psychometrician",
+        "panel:ai-legal-reviewer",
+        "panel:hostile-clinical-auditor-2"
+      ],
+      "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
+      "status": "reviewed",
+      "unit_id": "emergency-rural"
     }
   ]
 }

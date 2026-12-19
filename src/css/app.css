@@ -298,4 +298,5 @@ summary { cursor: pointer; }
   [data-akt-hub] .card:last-child { grid-column: 1 / -1; }
   [data-akt-hub] .card .stat { font-size: var(--fs-lg); }
   [data-akt-hub] .card p:not(.stat) { font-size: var(--fs-sm); }
+  [data-akt-hub] .card > p:first-child { text-wrap: balance; line-height: 1.25; hyphens: none; }
 }

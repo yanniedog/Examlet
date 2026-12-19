@@ -43,7 +43,7 @@ Breaches can cost you your result and your ability to re-sit. Exposed items also
 
 ## Our commitments to colleges
 
-- If a college asks us to switch off the readiness debrief for its exam, we will do so **within 24 hours**, and discuss it afterwards.
+- If a college asks us to switch off the exam check-in or outcome reports for its exam, we will do so **within 24 hours**, and discuss it afterwards.
 - We do not claim affiliation with, or approval from, any college.
 - We hold no information that identifies who contributed to a debrief, outcome report or Shadow Sitting, so we cannot disclose it.
 - We welcome review of these controls by any college.

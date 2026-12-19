@@ -207,7 +207,7 @@ class KfpSession {
       el('h2', { class: 'sr-only', id: 'q-title', text: `Case ${s.i + 1} of ${s.ids.length}` }),
       el('p', { class: 'stem', tabindex: '-1', 'data-stem': '', text: item.stem }),
       el('p', { class: 'lead', text: item.lead_in }),
-      checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected.` }),
+      checked ? null : el('p', { class: 'muted small', 'aria-live': 'polite', text: note || `Select up to ${WORDS[n]}. ${picks.length} of ${n} selected. Keys A to ${item.options[item.options.length - 1].key} work too.` }),
       opts);
     if (checked) {
       const m = marks(item, picks);

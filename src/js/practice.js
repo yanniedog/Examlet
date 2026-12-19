@@ -243,7 +243,7 @@ class Session {
         el('p', { text: item.explanation }),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
-      q.append(el('p', { class: 'muted small', text: 'Choose an option to see the answer and explanation. Keys A to E work too.' }));
+      q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
     }
     return q;
   }
@@ -488,7 +488,7 @@ async function renderHub(root) {
         el('p', { class: 'muted', text: sitting ? `AKT ${sitting.id}, ${new Date(sitting.date).toLocaleDateString('en-AU', { dateStyle: 'long' })}` : '' })),
       el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Answered on this device' }),
         el('p', { class: 'stat', text: String(answered) }),
-        el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · band ${practiceBand(correct, answered)}` : 'Start with the readiness check' })),
+        el('p', { class: 'muted', text: answered ? `${Math.round((100 * correct) / answered)}% correct · ${practiceBand(correct, answered) === 'insufficient' ? 'answer 30+ questions for a band' : `band ${practiceBand(correct, answered)}`}` : 'Start with the readiness check' })),
       el('div', { class: 'card' }, el('p', { class: 'muted', text: "Today's plan" }),
         el('p', { class: 'stat', text: `${Math.min(perDay, due + unseen)} questions` }),
         el('p', { class: 'muted', text: `${due} due for review, ${unseen} not yet seen` }),
