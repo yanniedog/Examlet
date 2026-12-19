@@ -253,12 +253,12 @@ export async function handleAuth(request, env) {
     authUrl.searchParams.set('prompt', 'select_account');
 
     return redirectWithCookies(authUrl.toString(), [
-      `${OAUTH_COOKIE}=${signed}; ${cookieAttrs(url, { path: '/api/auth/google/callback', maxAge: OAUTH_TTL_SECONDS })}`,
+      `${OAUTH_COOKIE}=${signed}; ${cookieAttrs(url, { path: '/api/auth', maxAge: OAUTH_TTL_SECONDS })}`,
     ]);
   }
 
   if (pathname === '/api/auth/google/callback' && request.method === 'GET') {
-    const clearOauth = `${OAUTH_COOKIE}=; ${cookieAttrs(url, { path: '/api/auth/google/callback', maxAge: 0 })}`;
+    const clearOauth = `${OAUTH_COOKIE}=; ${cookieAttrs(url, { path: '/api/auth', maxAge: 0 })}`;
     const failRedirect = (code) => redirectWithCookies(`${url.origin}/login?error=${code}`, [clearOauth]);
 
     if (!isAuthEnabled(env)) return failRedirect('unavailable');
@@ -344,9 +344,13 @@ export async function handleAuth(request, env) {
     }, secret);
 
     const dest = `${url.origin}${sanitizeNext(oauth.next)}`;
+    const remaining = pendingFlows(oauthBag).filter((f) => f.state !== oauth.state);
+    const oauthCookie = remaining.length
+      ? `${OAUTH_COOKIE}=${await signToken({ v: 1, flows: remaining, exp: oauthBag.exp }, secret)}; ${cookieAttrs(url, { path: '/api/auth', maxAge: OAUTH_TTL_SECONDS })}`
+      : clearOauth;
     return redirectWithCookies(dest, [
       `${SESSION_COOKIE}=${sessionToken}; ${cookieAttrs(url, { path: '/', maxAge: SESSION_TTL_SECONDS })}`,
-      clearOauth,
+      oauthCookie,
     ]);
   }
 

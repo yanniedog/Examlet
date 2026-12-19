@@ -404,19 +404,19 @@ class Session {
     const box = el('div', { class: 'card' }, el('h3', { text: 'Shadow Sitting' }));
     const status = el('p', { class: 'status', role: 'status' });
     box.append(status);
-    if (store.get('shadow-submitted', null) !== this.cfg.shadowId) {
+    const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
+    let submitError = '';
+    if (sittingOpen && store.get('shadow-submitted', null) !== this.cfg.shadowId) {
       const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
       if (res.ok) store.set('shadow-submitted', this.cfg.shadowId);
-      else {
-        setStatus(status, res.error || 'Could not submit your score. Please sign in and try again.', 'bad');
-        return box;
-      }
+      else submitError = res.error || 'Could not submit your score. Please sign in and try again.';
     }
     const stats = await getStats();
     const dist = stats ? stats.all(`shadow:${this.cfg.shadowId}`) : [];
     const n = dist.reduce((t, r) => t + r.n, 0);
     const below = dist.filter((r) => Number(r.k2) < pct - (pct % 2)).reduce((t, r) => t + r.n, 0);
-    setStatus(status, n >= this.cfg.minN
+    if (submitError) setStatus(status, submitError, 'bad');
+    else setStatus(status, n >= this.cfg.minN
       ? `You scored higher than ${Math.round((100 * below) / n)}% of ${n} Examlet sitters so far (updates every few minutes).`
       : `Your score is counted anonymously. Comparisons appear once at least ${this.cfg.minN} Examlet sitters have finished${stats ? ` (${n} so far)` : ''}.`, 'good');
     return box;
@@ -450,7 +450,7 @@ async function mount(root) {
   const timing = params.get('timing') || base.timing;
   const cfg = {
     ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
-    secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, minN: site.shadow.min_n_for_percentile,
+    secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes, minN: site.shadow.min_n_for_percentile,
   };
   if (mode === 'shadow') {
     const now = Date.now();

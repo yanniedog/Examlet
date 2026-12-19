@@ -171,7 +171,7 @@ test('OAuth start sets signed PKCE cookie, canonicalizes www, and enforces rate 
   const cookieLine = getCookieLine(res, OAUTH_COOKIE);
   assert.match(cookieLine, /HttpOnly/);
   assert.match(cookieLine, /SameSite=Lax/);
-  assert.match(cookieLine, /Path=\/api\/auth\/google\/callback/);
+  assert.match(cookieLine, /Path=\/api\/auth/);
   assert.match(cookieLine, /Secure/);
 
   const oauthVal = getCookieValue(res, OAUTH_COOKIE);
