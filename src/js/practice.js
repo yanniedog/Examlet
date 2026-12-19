@@ -505,7 +505,7 @@ async function mount(root) {
 }
 
 async function renderHub(root) {
-  const [all, site, auth] = await Promise.all([getData('akt-items'), getData('site'), getAuth()]);
+  const [all, site] = await Promise.all([getData('akt-items'), getData('site')]);
   const bank = selectBank(all, site.shadow, false);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const sitting = exam.sittings[0];
@@ -521,6 +521,7 @@ async function renderHub(root) {
   const due = active.filter(([, r]) => r && r.due <= today()).length;
   const unseen = bank.items.length - active.length;
   const perDay = days && days > 0 ? Math.max(10, Math.ceil(unseen / Math.max(1, days - 2))) : 20;
+  const auth = await getAuth();
   const signInCard = auth.enabled && !auth.user
     ? el('div', { class: 'card auth-gate' },
       el('p', { class: 'muted', text: 'Sign in with Google for full AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),

@@ -38,3 +38,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.4]: prepared optional reservation logic with separate previews and time boundaries. Next: panel-reviewed bank growth and activation.
 - 2026-12-19 Codex [P0.4]: Exclude reserved questions from practice coverage and test full-bank release above 150 items. Next: Validate reviewed reservations before launch.
 - 2026-12-19 Codex [P0.3]: Check visibility of all five option notes in tutor and results review per #31 feedback. Next: Keep the single-item fixture separate from live reservation tests.
+- 2026-12-19 Codex [P0.4]: Refresh practice counts independently of sign-in and check the full curriculum and a bank above 150 items per #34. Next: Panel review precedes pool assignment. ADR-0002 approvals are recorded on #32.
