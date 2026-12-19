@@ -61,8 +61,12 @@ const data = {
 for (const [name, value] of Object.entries(data)) writeFileSync(join(DIST, 'data', name), JSON.stringify(value));
 const dataHash = hash(Object.values(data).map((v) => JSON.stringify(v)).join(''));
 
-const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor" opacity=".12"/><path d="M6 17h5l2.5-6 4.5 12 3-8H26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-writeFileSync(join(DIST, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0b6b70"/><path d="M6 17h5l2.5-6 4.5 12 3-8H26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+// The approved outlined artwork is shared by the header and the downloadable SVG.
+for (const file of readdirSync(join(ROOT, 'src/brand'))) {
+  copyFileSync(join(ROOT, 'src/brand', file), join(DIST, file));
+}
+const LOGO = read('src/brand/examlet.svg')
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 
 const NAV = [
   ['akt', '/akt', 'AKT'],
@@ -80,7 +84,7 @@ function header(active) {
   const menu = NAV.map(([, href, label]) => `<a href="${href}">${label}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
-<a class="brand" href="/" aria-label="Examlet home">${LOGO}<span>Examlet</span><span class="badge-alpha">Alpha</span></a>
+<a class="brand" href="/" aria-label="Examlet home">${LOGO}<span class="badge-alpha">Alpha</span></a>
 <nav class="nav" aria-label="Main">${links}<a class="btn btn-sm" href="/founding">Join free</a><span class="auth-slot hidden" data-auth-nav></span></nav>
 <details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<a href="/founding">Join free</a><div class="auth-slot-menu hidden" data-auth-menu></div></nav></details>
 </div></header>`;
@@ -117,8 +121,17 @@ ${meta.indexable === false ? '<meta name="robots" content="noindex">' : `<link r
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${site.origin}/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Examlet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="mask-icon" href="/pinned-tab.svg" color="#033928">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="data-version" content="${dataHash}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="/css/${cssName}">
 ${scripts}
 </head>
