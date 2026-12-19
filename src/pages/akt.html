@@ -10,8 +10,8 @@
   <div data-akt-hub><p class="muted">Loading your progress…</p></div>
   <section aria-labelledby="modes-title">
     <h2 id="modes-title">Choose how to practise</h2>
-    <div class="grid">
-      <a class="card" href="/practice?mode=check"><p class="card-kicker">Start here · 24 minutes</p><h3>Readiness check</h3><p>15 questions across the curriculum at exam pace. Answers and explanations at the end.</p></a>
+    <div class="grid grid-4">
+      <a class="card card-featured" href="/practice?mode=check"><p class="card-kicker">Start here · 24 minutes</p><h3>Readiness check</h3><p>15 questions across the curriculum at exam pace. Answers and explanations at the end.</p><span class="card-link" aria-hidden="true">Start the check</span></a>
       <a class="card" href="/practice?mode=tutor"><p class="card-kicker">Untimed</p><h3>Revision</h3><p>Instant feedback after each question, weighted towards your weakest areas.</p></a>
       <a class="card" href="/practice?mode=exam&amp;n=50"><p class="card-kicker">80 minutes</p><h3>Timed simulation</h3><p>50 questions with flagging, a navigator, lab values and a review screen before you submit.</p></a>
       <a class="card" href="/kfp"><p class="card-kicker">Key feature problems</p><h3>KFP cases</h3><p>{{kfp_count}} short clinical cases. Select the stated number of answers, then see the explanation.</p></a>
@@ -20,7 +20,14 @@
   </section>
   <section aria-labelledby="bank-title">
     <h2 id="bank-title">What the bank covers</h2>
-    <p>{{item_count}} original questions today. Every item is original: none is taken from any exam. Found a problem? Use "Report an error" on any question; fixes go on the public <a href="/errata">error log</a>. Education only, not medical advice.</p>
-    {{coverage}}
+    <div class="split">
+      <div>
+        <p class="stat">{{item_count}}</p>
+        <p class="muted">original questions today, none taken from any exam.</p>
+        <p>Found a problem? Use "Report an error" on any question; fixes go on the public <a href="/errata">error log</a>.</p>
+        <p class="muted small">Education only, not medical advice.</p>
+      </div>
+      <div class="card card-flush table-wrap">{{coverage}}</div>
+    </div>
   </section>
 </div>
