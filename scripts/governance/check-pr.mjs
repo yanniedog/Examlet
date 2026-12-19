@@ -85,7 +85,15 @@ function flatten(obj, prefix = '', out = {}) {
   return out;
 }
 
-const SKIP = /^\+.*(\b(test|it|describe)\.(skip|only|todo|fixme)\s*\(|\{\s*skip\s*:|\btest\.fixme\s*\()/m;
+// A hook receives a TestContext whose local variable name is arbitrary.
+// This is a conservative text diagnostic, not a JavaScript parser.
+export function hasTestControl(source) {
+  return /\.\s*(?:skip|todo|only|fixme)\s*\(|[{,]\s*skip\s*:/.test(source);
+}
+
+function addsTestControl(patch) {
+  return patch.split(/\r?\n/).some(line => line.startsWith('+') && hasTestControl(line));
+}
 
 // Evaluate public pull-request data supplied by the caller.
 // ctx: { initial, latest, complete, files: [{ filename, status, deletions, previous_filename, patch }], trust,
@@ -179,7 +187,7 @@ export function evaluate(ctx) {
       errors.push(`RB-0.6: ${names.join(' <- ')} removes, renames or changes existing test lines. Tests may only be added unless an accepted ADR covers the file.`);
     } else if (f.patch == null && f.status !== 'unchanged' && /\.(m?js|ts)$/.test(f.filename)) {
       errors.push(`RB-0.6: ${f.filename} is too large for the API to show its diff, so added skips can't be ruled out. Split it.`);
-    } else if (SKIP.test(f.patch || '')) {
+    } else if (addsTestControl(f.patch || '')) {
       errors.push(`RB-0.6: ${f.filename} adds a skipped, focused or todo test.`);
     }
   }

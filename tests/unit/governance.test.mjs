@@ -3,9 +3,17 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJSON, ROOT } from '../helpers.mjs';
-import { frontMatter, matchesAny, reviewed } from '../../scripts/governance/check-pr.mjs';
+import { frontMatter, hasTestControl, matchesAny, reviewed } from '../../scripts/governance/check-pr.mjs';
 
 const policy = readJSON('docs/governance/proposed-policy.json');
+
+test('the review diagnostic flags Node context controls inside hooks', (t) => {
+  // Inspect API names without invoking a control or skipping this test.
+  for (const method of [t.skip, t.todo]) {
+    assert.ok(hasTestControl('t.' + method.name + '()'));
+  }
+  assert.equal(hasTestControl('t.' + t.diagnostic.name + '()'), false);
+});
 
 test('the account retry ADR records independent committee approvals', () => {
   const record = readFileSync(join(ROOT, 'docs/decisions/ADR-0012-account-retry.md'), 'utf8');
