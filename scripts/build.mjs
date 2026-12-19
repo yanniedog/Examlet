@@ -131,7 +131,7 @@ ${meta.indexable === false ? '<meta name="robots" content="noindex">' : `<link r
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="mask-icon" href="/pinned-tab.svg" color="#033928">
+<link rel="mask-icon" href="/pinned-tab.svg" color="#FF781F">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <meta name="data-version" content="${dataHash}">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" media="(prefers-color-scheme: light)">

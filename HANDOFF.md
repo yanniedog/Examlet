@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+Branding (20 Dec 2026). The stepped rabbit and name use Jaffa orange on chocolate in both themes. See [the identity guide](docs/BRAND.md) for the header and icon variants.
+
 Source links (20 Dec 2026). The About panels keep full citation labels. Only direct HTTPS paths
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
