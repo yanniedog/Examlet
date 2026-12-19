@@ -177,6 +177,18 @@ test('KFP: no review labels on the front end', async ({ page }) => {
   expect(visible).not.toMatch(/pending|in progress|needs verification|AI-drafted|clinician review|draft|reviewers?:|panel:/i);
 });
 
+test('KFP and StAMPS do not render the string null for omitted optional nodes', async ({ page }) => {
+  await page.goto('/kfp');
+  await page.getByRole('button', { name: /^Start \d+ cases$/ }).click();
+  await expect(page.locator('.question .stem')).toBeVisible();
+  await expect(page.locator('main').getByText('null', { exact: true })).toHaveCount(0);
+
+  await page.goto('/stamps?s=stamps-004&mode=solo');
+  await page.getByRole('button', { name: 'Start answering' }).click();
+  await expect(page.locator('.prompt')).toBeVisible();
+  await expect(page.locator('main').getByText('null', { exact: true })).toHaveCount(0);
+});
+
 for (const width of [375, 1280]) {
   for (const scheme of ['light', 'dark']) {
     test(`KFP answered case: axe ${scheme} ${width}px`, async ({ page }) => {

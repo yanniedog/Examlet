@@ -2,7 +2,7 @@
 // Progress stays on this device (localStorage), like the AKT.
 import { citation, reportDialog } from './item.js';
 import { getAuth, renderAuthGate } from './auth.js';
-import { $, el, clear, store, getData, shuffle, setWidth } from './core.js';
+import { $, el, clear, append, store, getData, shuffle, setWidth } from './core.js';
 
 export const SET_SIZE = 8;
 const WORDS = { 1: 'one', 2: 'two', 3: 'three', 4: 'four' };
@@ -236,7 +236,7 @@ class KfpSession {
     const primary = checked
       ? el('button', { class: 'btn', type: 'button', text: last ? 'See results' : 'Next case', onclick: () => (last ? this.finish() : this.go(s.i + 1)) })
       : el('button', { class: 'btn', type: 'button', text: 'Check answer', disabled: !(s.picks[item.id] || []).length, onclick: () => this.check() });
-    root.append(
+    append(root,
       el('div', { class: 'app-bar' },
         el('div', {}, el('p', { class: 'phase', text: 'KFP practice' }),
           el('p', { class: 'muted', text: `Case ${s.i + 1} of ${s.ids.length}` }))),
