@@ -58,3 +58,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.6]: Let trainees mark confidence before reveal and revisit guesses and confident misses. Next: Check the readiness card against the frozen model in P0.7.
 - 2026-12-19 Codex [P0.14]: Reserve one Shadow submission per sitting in browser storage before posting. Next: An interrupted submission can remain unconfirmed. Counts still describe submissions across devices.
 - 2026-12-19 Codex [P0.2]: Validate exam calendar dates and reject reserved publisher domains. Next: Editorial checks must still verify publisher ownership and redirects.
+- 2026-12-19 Codex [P0.4]: Refresh AKT progress across sitting close, restored pages and storage changes. Next: Exercise the live counts again when the next sitting is configured.

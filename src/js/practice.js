@@ -539,13 +539,23 @@ async function mount(root) {
 
 async function renderHub(root) {
   const [all, site] = await Promise.all([getData('akt-items'), getData('site')]);
-  // Local progress remains usable even when the account request never completes.
-  showProgress(root, all, site, {});
-  const auth = await getAuth();
-  // History and the release boundary can change while sign-in is pending.
-  const wasFocused = root.querySelector('a:focus');
-  showProgress(root, all, site, auth);
-  if (wasFocused) root.querySelector('a[href^="/practice"]')?.focus({ preventScroll: true });
+  let auth = {};
+  let timer;
+  function refresh() {
+    const focused = root.querySelector('a:focus')?.getAttribute('href');
+    showProgress(root, all, site, auth);
+    if (focused) [...root.querySelectorAll('a')].find(a => a.getAttribute('href') === focused)?.focus({ preventScroll: true });
+    clearTimeout(timer);
+    const delay = Date.parse(site.shadow.closes) + 1 - Date.now();
+    if (delay > 0) timer = setTimeout(refresh, Math.min(delay, 2147483647));
+  }
+  window.addEventListener('storage', refresh);
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+  auth = await getAuth();
+  refresh();
 }
 
 function showProgress(root, all, site, auth) {
