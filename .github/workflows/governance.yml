@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: governance-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  # Let the current mutation and verification finish before a newer decision can act.
+  cancel-in-progress: false
 
 jobs:
   governance:
@@ -35,11 +36,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
       - name: Set auto-merge
-        if: always() && github.event.pull_request.head.repo.full_name == github.repository
+        if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository }}
         uses: actions/github-script@v7
         env:
-          OK: ${{ steps.check.outcome == 'success' && steps.check.outputs.auto_merge_ok == 'true' && !github.event.pull_request.draft }}
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          AUTO_MERGE_OK: ${{ steps.check.outputs.auto_merge_ok }}
         with:
           script: |
-            const { setAutoMerge } = require('./scripts/governance/auto-merge.cjs');
-            await setAutoMerge(github, context, process.env.OK === 'true');
+            const { applyDecision } = require(process.env.GITHUB_WORKSPACE + '/scripts/governance/auto-merge.cjs');
+            await applyDecision(github, context, process.env.CHECK_OUTCOME, process.env.AUTO_MERGE_OK);

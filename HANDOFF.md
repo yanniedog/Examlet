@@ -15,6 +15,7 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 
 ## Current review stack (19 Dec 2026)
 
+- #58 (P0.1a). Load the base module by absolute workspace path and serialise decisions per PR. Missing output fails without changing the setting. Verify every outcome, including no change. Keep governance inactive until the required check and event handling are verified. A failed post-mutation read requires a fresh run.
 - #51 (P0.1a). Check branch names, repository identities and PR metadata before changing auto-merge and after enabling it. A stale run fails without overwriting a newer decision. Keep governance inactive until the required check and event handling are verified. GitHub can pin only the head SHA atomically.
 - `codex/governance-recheck` (P0.1a). Compare content from the merge base and recheck PR metadata at the auto-merge step.
 

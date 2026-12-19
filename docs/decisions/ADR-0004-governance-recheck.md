@@ -36,3 +36,8 @@ Independent design review before implementation, scores out of five.
 | --- | --- | --- | --- |
 | Codex device_ec | EC | approve | Committee scores in template order 4/3/5/3/4/5/5/5/4. |
 | Codex device_rt | RT | approve | Containment 5, engineering 4, privacy and cost 5. Keep event rechecks for metadata edits. |
+
+## Operational limits from #58
+Load the module by absolute workspace path. A missing decision fails without authorising a mutation. Serialise this workflow per PR through a final read on every path. If metadata changes during an enable, withdraw the request only when the same open PR still shows the Actions bot as its author. Never re-enable after a stale disable because changed metadata needs a new decision.
+
+The bot identity cannot distinguish other workflows using the same account. Keep one writer and require the governance check. GitHub has no atomic metadata condition for these mutations. A manual change between calls, an interrupted job or an unavailable final read can leave the setting out of sync. Run governance on the latest event to reconcile before integration.

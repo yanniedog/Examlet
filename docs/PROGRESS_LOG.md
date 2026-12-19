@@ -55,3 +55,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.2]: Check dates, URL destinations and correction records before writing the build. Next: Continue editorial checks for publisher changes.
 - 2026-12-19 Codex [P0.1a]: Compare content from the merge base and recheck PR metadata at the auto-merge step. Next: Keep the workflow inactive until integration checks and ruleset review.
 - 2026-12-19 Codex [P0.1a]: Address #51 review findings with shared snapshot checks and direct tests of both auto-merge mutations. Next: Verify the required check and metadata event handling before activation.
+- 2026-12-19 Codex [P0.1a]: Address #58 by loading the trusted module from the workspace, serialising runs, distinguishing absent decisions from denials and verifying every outcome. Next: Exercise the required check and event handling before activation.
