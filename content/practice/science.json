@@ -1,0 +1,248 @@
+[
+  {
+    "slug": "chemistry",
+    "title": "Chemistry",
+    "description": "Count particles, interpret a balanced equation and work with concentrations.",
+    "questions": [
+      {
+        "stem": "An ion has 17 protons, 20 neutrons and 18 electrons. What are its mass number and net charge, respectively?",
+        "options": [
+          "35 and −1",
+          "37 and −1",
+          "37 and +1",
+          "38 and +1"
+        ],
+        "answer": 1,
+        "explanation": "The mass number counts the particles in the nucleus, so add 17 protons and 20 neutrons to get 37. The extra electron gives the ion one negative charge. Electrons affect the charge but do not count towards the mass number.",
+        "source": {
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+        }
+      },
+      {
+        "stem": "A 0.250 L sample contains 0.0600 mol of dissolved sugar. What is its molar concentration?",
+        "options": [
+          "0.015 mol/L",
+          "0.060 mol/L",
+          "0.240 mol/L",
+          "4.17 mol/L"
+        ],
+        "answer": 2,
+        "explanation": "Molarity measures moles per litre of solution. A quarter of a litre contains 0.0600 mol, so a litre at the same concentration would contain four times that amount. Dividing 0.0600 by 0.250 gives 0.240 mol/L.",
+        "source": {
+          "title": "OpenStax Chemistry 2e, 3.3 Molarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+        }
+      },
+      {
+        "stem": "Water is added to 30.0 mL of a 0.400 mol/L salt solution until the total volume is 120.0 mL. What is the new concentration?",
+        "options": [
+          "0.100 mol/L",
+          "0.133 mol/L",
+          "0.300 mol/L",
+          "1.600 mol/L"
+        ],
+        "answer": 0,
+        "explanation": "Dilution leaves the amount of salt unchanged. The final volume is four times the original volume, so the concentration falls to one quarter of 0.400 mol/L. The 90 mL of water added is not the final volume.",
+        "source": {
+          "title": "OpenStax Chemistry 2e, 3.3 Molarity",
+          "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+        }
+      },
+      {
+        "stem": "The reaction 2 CO + O₂ → 2 CO₂ consumes 0.80 mol of CO. How much O₂ does it consume?",
+        "options": [
+          "1.60 mol",
+          "0.80 mol",
+          "0.20 mol",
+          "0.40 mol"
+        ],
+        "answer": 3,
+        "explanation": "The equation pairs two moles of carbon monoxide with one mole of oxygen molecules. Multiply 0.80 mol by the coefficient ratio 1/2 to obtain 0.40 mol. The subscript in O₂ counts atoms within a molecule.",
+        "source": {
+          "title": "OpenStax Chemistry 2e, 4.3 Reaction Stoichiometry",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry"
+        }
+      },
+      {
+        "stem": "Two neutral atoms have the same atomic number but different mass numbers. Which quantity must differ?",
+        "options": [
+          "Proton count",
+          "Neutron count",
+          "Electron count",
+          "Nuclear charge"
+        ],
+        "answer": 1,
+        "explanation": "The atomic number fixes the proton count and hence the nuclear charge. Neutral atoms also have one electron for each proton. A difference in mass number must therefore come from the neutrons. These atoms are isotopes of one element.",
+        "source": {
+          "title": "OpenStax Chemistry 2e, 2.3 Atomic Structure and Symbolism",
+          "url": "https://openstax.org/books/chemistry-2e/pages/2-3-atomic-structure-and-symbolism"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "physics",
+    "title": "Physics",
+    "description": "Use motion graphs, vector products and kinetic energy to reason about moving objects.",
+    "questions": [
+      {
+        "stem": "A trolley moves east at 3 m/s and accelerates east at a constant 2 m/s² for 4 s. What is its final speed?",
+        "options": [
+          "5 m/s",
+          "8 m/s",
+          "11 m/s",
+          "14 m/s"
+        ],
+        "answer": 2,
+        "explanation": "The acceleration adds 2 m/s each second, giving a change of 8 m/s over four seconds. The trolley was already moving east at 3 m/s. Adding the two velocities gives 11 m/s.",
+        "source": {
+          "title": "OpenStax University Physics Volume 1, 3.4 Motion with Constant Acceleration",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+        }
+      },
+      {
+        "stem": "A straight line on a velocity–time graph runs from +6 m/s at 0 s to −2 m/s at 4 s. What is the displacement over this interval?",
+        "options": [
+          "+8 m",
+          "+10 m",
+          "+16 m",
+          "+24 m"
+        ],
+        "answer": 0,
+        "explanation": "The signed area under the line gives displacement. With constant acceleration the mean velocity is (6 − 2)/2 = 2 m/s. Multiply by four seconds to obtain +8 m. Counting the return leg as positive gives the total distance of 10 m.",
+        "source": {
+          "title": "OpenStax University Physics Volume 1, 3.4 Motion with Constant Acceleration",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/3-4-motion-with-constant-acceleration"
+        }
+      },
+      {
+        "stem": "Two nonzero vectors have magnitudes 3 and 4. Their scalar product is −6. What angle lies between them?",
+        "options": [
+          "30.0°",
+          "60.0°",
+          "90.0°",
+          "120°"
+        ],
+        "answer": 3,
+        "explanation": "The scalar product equals the product of the magnitudes times the cosine of the angle. Here the cosine is −6/12 = −0.5. An angle of 120° gives this value. A negative scalar product requires an obtuse angle in this case.",
+        "source": {
+          "title": "OpenStax University Physics Volume 1, 2.4 Products of Vectors",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/2-4-products-of-vectors"
+        }
+      },
+      {
+        "stem": "Two carts have the same translational kinetic energy. Cart B has four times the mass of cart A. What is the ratio of their speeds, B to A?",
+        "options": [
+          "1 to 4",
+          "1 to 2",
+          "2 to 1",
+          "4 to 1"
+        ],
+        "answer": 1,
+        "explanation": "Kinetic energy depends on mass times speed squared. With four times the mass, cart B needs one quarter of the squared speed to maintain the same energy. Taking the square root gives half the speed.",
+        "source": {
+          "title": "OpenStax University Physics Volume 1, 7.2 Kinetic Energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy"
+        }
+      },
+      {
+        "stem": "A 2.0 kg ball slows from 5.0 m/s to 3.0 m/s. What is its final translational kinetic energy minus its initial translational kinetic energy?",
+        "options": [
+          "−4 J",
+          "−8 J",
+          "−16 J",
+          "−25 J"
+        ],
+        "answer": 2,
+        "explanation": "Calculate each energy before subtracting. Half the mass times speed squared gives 25 J initially and 9 J finally. The change is 9 − 25 = −16 J. Squaring the change in speed loses the contribution of the initial speed.",
+        "source": {
+          "title": "OpenStax University Physics Volume 1, 7.2 Kinetic Energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/7-2-kinetic-energy"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "biology",
+    "title": "Biology",
+    "description": "Interpret population data, ecological interactions and energy flow through food webs.",
+    "questions": [
+      {
+        "stem": "A survey records 160 nesting pairs across 40 square kilometres of wetland. The pairs cluster on small islands. Which measure does 4 pairs per square kilometre describe?",
+        "options": [
+          "Mean density",
+          "Total abundance",
+          "Spatial dispersion",
+          "Population growth"
+        ],
+        "answer": 0,
+        "explanation": "Dividing the number of pairs by the surveyed area gives the mean density. Clustering describes dispersion, a separate property. Two wetlands can have identical mean densities even if the nests form tight groups in one and are evenly spaced in the other.",
+        "source": {
+          "title": "OpenStax Biology 2e, 45.1 Population Demography",
+          "url": "https://openstax.org/books/biology-2e/pages/45-1-population-demography"
+        }
+      },
+      {
+        "stem": "A model gives population growth as rN(1 − N/K), with positive constants r and K. At which population size is the total rate of increase greatest?",
+        "options": [
+          "One tenth of K",
+          "One quarter of K",
+          "Three quarters of K",
+          "One half of K"
+        ],
+        "answer": 3,
+        "explanation": "For a fixed carrying capacity K, growth depends on the product of the occupied and remaining fractions of capacity. At half capacity that product is 0.25. At either one quarter or three quarters it is 0.1875. The per capita growth rate follows a different pattern.",
+        "source": {
+          "title": "OpenStax Biology 2e, 45.3 Environmental Limits to Population Growth",
+          "url": "https://openstax.org/books/biology-2e/pages/45-3-environmental-limits-to-population-growth"
+        }
+      },
+      {
+        "stem": "A bird population produces larger clutches in years when parents invest less energy in each chick. Which life-history trade-off does this illustrate most directly?",
+        "options": [
+          "Mating effort versus lifespan",
+          "Brood size versus care per chick",
+          "Adult survival versus reproductive age",
+          "Dispersal distance versus territory size"
+        ],
+        "answer": 1,
+        "explanation": "The observations connect brood size with investment in each young bird. A finite energy budget can support more offspring with less care per chick, or fewer with more care. The data say nothing about adult survival, territory size or lifetime reproductive success.",
+        "source": {
+          "title": "OpenStax Biology 2e, 45.2 Life Histories and Natural Selection",
+          "url": "https://openstax.org/books/biology-2e/pages/45-2-life-histories-and-natural-selection"
+        }
+      },
+      {
+        "stem": "In a grassland, plants store 8,000 kJ per square metre per year as new biomass. Herbivores produce 640 kJ of new biomass over the same area and year. What is the trophic transfer efficiency between these levels?",
+        "options": [
+          "0.8%",
+          "6.4%",
+          "8.0%",
+          "12.5%"
+        ],
+        "answer": 2,
+        "explanation": "Compare the production at the higher trophic level with that at the level below. Dividing 640 by 8,000 gives 0.08, or 8%. Some plant material goes uneaten, and herbivores use part of the energy they absorb for metabolism.",
+        "source": {
+          "title": "OpenStax Biology 2e, 46.2 Energy Flow through Ecosystems",
+          "url": "https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems"
+        }
+      },
+      {
+        "stem": "A vine gains access to sunlight by climbing a tree. A long-term comparison finds no effect on the tree’s survival, growth or reproduction. Which interaction best fits these observations?",
+        "options": [
+          "Commensalism",
+          "Mutualism",
+          "Parasitism",
+          "Competition"
+        ],
+        "answer": 0,
+        "explanation": "The vine benefits while the host appears unaffected. This pattern fits commensalism. Mutualism would require a benefit to the tree, and parasitism would impose a cost. Competition would involve a cost to both species through their use of a shared limited resource.",
+        "source": {
+          "title": "OpenStax Biology 2e, 45.6 Community Ecology",
+          "url": "https://openstax.org/books/biology-2e/pages/45-6-community-ecology"
+        }
+      }
+    ]
+  }
+]
