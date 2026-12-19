@@ -1,6 +1,9 @@
 // Offline proposal only. The caller supplies both PR snapshots, the complete
 // changed-file list and the trusted merge-base and head documents.
 // No network, repository writes, identity verification or merge decisions.
+import { checkBanks } from './banks.mjs';
+import { checkStandards } from './standards.mjs';
+
 export function globToRegExp(glob) {
   let re = '';
   for (let i = 0; i < glob.length; i++) {
@@ -65,26 +68,6 @@ export function checkSnapshot(initial, latest, files) {
   }
 }
 
-function idsOf(json, list) {
-  const arr = JSON.parse(json)[list];
-  if (!Array.isArray(arr)) throw new Error(`no "${list}" array`);
-  const items = new Map();
-  for (const item of arr) {
-    if (typeof item?.id !== 'string' || !item.id.trim() || items.has(item.id)) {
-      throw new Error('missing or duplicate item id');
-    }
-    items.set(item.id, JSON.stringify(item));
-  }
-  return items;
-}
-
-function flatten(obj, prefix = '', out = {}) {
-  if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-    for (const [k, v] of Object.entries(obj)) flatten(v, prefix ? `${prefix}.${k}` : k, out);
-  } else out[prefix] = JSON.stringify(obj);
-  return out;
-}
-
 // A hook receives a TestContext whose local variable name is arbitrary.
 // This is a conservative text diagnostic, not a JavaScript parser.
 export function hasTestControl(source) {
@@ -93,6 +76,22 @@ export function hasTestControl(source) {
 
 function addsTestControl(patch) {
   return patch.split(/\r?\n/).some(line => line.startsWith('+') && hasTestControl(line));
+}
+
+// Earlier decisions require explicit citation. Never revive a removed or
+// superseded decision from the base when the head no longer supplies it.
+export function decisionRecords(ctx, paths) {
+  const cited = new Set((ctx.latest.body || '').match(/\bADR-\d{4}\b/g) || []);
+  const changed = new Set(paths);
+  const docs = { ...ctx.base, ...ctx.head };
+  const records = [];
+  for (const file of Object.keys(docs)) {
+    const id = /^docs\/decisions\/(ADR-\d{4})-[\w-]+\.md$/.exec(file)?.[1];
+    if (!id || (!changed.has(file) && !cited.has(id))) continue;
+    const text = changed.has(file) ? ctx.head[file] : docs[file];
+    if (text) records.push({ file, text, fm: frontMatter(text) });
+  }
+  return records;
 }
 
 // Evaluate public pull-request data supplied by the caller.
@@ -131,15 +130,24 @@ export function evaluate(ctx) {
     }
   }
 
-  // ADRs added or edited in this PR. One counts only with status accepted, at least two approve verdicts and no reject
-  // in its review table (RB-9.2).
-  const adrs = files.filter((f) => /^docs\/decisions\/ADR-\d{4}-[\w-]+\.md$/.test(f.filename) && f.status !== 'removed')
-    .map((f) => ({ file: f.filename, text: ctx.head[f.filename] || '', fm: frontMatter(ctx.head[f.filename] || '') }));
+  const banks = trust.content_banks;
+  if (!banks || typeof banks !== 'object' || Array.isArray(banks) || !Object.keys(banks).length) {
+    throw new Error('RB-5.6: missing bank policy.');
+  }
+  const adrs = decisionRecords(ctx, paths);
   const accepted = [];
   for (const a of adrs) {
     if (a.fm.status !== 'accepted') continue;
     if (!reviewed(a.text, a.fm)) {
       errors.push('RB-9.2: ' + a.file + ' requires proposer, jay_required, two independent approvals and no rejection.');
+      continue;
+    }
+    if (!Array.isArray(a.fm.paths) || !a.fm.paths.length) {
+      errors.push('RB-1.6: ' + a.file + ' needs explicit paths.');
+      continue;
+    }
+    if (Object.keys(banks).some(path => matchesAny(path, a.fm.paths)) && a.fm.jay_required !== 'true') {
+      errors.push('RB-9.3: ' + a.file + ' covers a bank and requires jay_required: true.');
       continue;
     }
     accepted.push(a);
@@ -153,7 +161,6 @@ export function evaluate(ctx) {
   else if (rid !== 'M' && !new RegExp(`(^|[^\\w.])${rid.replace('.', '\\.')}(?![\\w.])`, 'm').test(rm || '')) errors.push(`RB-0.9: roadmap item ${rid} is not in docs/ROADMAP.md on main.`);
 
   // RB-1.6 protected paths
-  const banks = trust.content_banks;
   const protectedHit = paths.filter((p) => matchesAny(p, trust.protected_paths));
   for (const p of protectedHit) if (!covered(p)) errors.push(`RB-1.6: ${p} is protected. Add an accepted ADR in docs/decisions/ whose paths: cover it.`);
   if (protectedHit.length && tier !== 3) errors.push('RB-1.11: protected paths require a tier 3 tool.');
@@ -166,25 +173,12 @@ export function evaluate(ctx) {
     errors.push(`RB-1.16: ${prefix}/ is on probation and may not change protected paths or content banks (${[...protectedHit, ...bankHit].join(', ')}), ADR or not.`);
   }
 
-  // RB-1.7 thresholds: the covering ADR names each changed key and quotes the measured baseline.
-  if (paths.includes('tests/standards.json') && ctx.base['tests/standards.json'] != null) {
-    try {
-      const before = flatten(JSON.parse(ctx.base['tests/standards.json']));
-      const after = flatten(JSON.parse(ctx.head['tests/standards.json'] || '{}'));
-      const keys = [...new Set([...Object.keys(before), ...Object.keys(after)])].filter((k) => before[k] !== after[k] && !k.startsWith('$comment'));
-      const docs = accepted.filter((a) => matchesAny('tests/standards.json', a.fm.paths || [])).map((a) => a.text).join('\n');
-      const missing = keys.filter((k) => !docs.includes(k.split('.').pop()));
-      if (missing.length) errors.push(`RB-1.7: tests/standards.json changes ${missing.join(', ')}; the covering ADR must name each key.`);
-      if (keys.length && !/baseline/i.test(docs)) errors.push('RB-1.7: the threshold ADR must quote the measured baseline.');
-    } catch (e) { errors.push(`RB-1.7: could not read tests/standards.json: ${e.message}`); }
-  }
-
   // Tests may grow, not shrink (RB-0.6): no deleted lines, no removals or renames, no added skips.
   for (const f of files) {
     const names = [f.filename, f.previous_filename].filter(Boolean);
-    if (!names.some((n) => matchesAny(n, trust.no_removed_lines)) || names.every(covered)) continue;
+    if (!names.some((n) => matchesAny(n, trust.no_removed_lines))) continue;
     if (f.deletions > 0 || f.status === 'removed' || f.status === 'renamed') {
-      errors.push(`RB-0.6: ${names.join(' <- ')} removes, renames or changes existing test lines. Tests may only be added unless an accepted ADR covers the file.`);
+      errors.push(`RB-0.6: ${names.join(' <- ')} removes, renames or changes existing test lines. Review all removed lines for weakening.`);
     } else if (f.patch == null && f.status !== 'unchanged' && /\.(m?js|ts)$/.test(f.filename)) {
       errors.push(`RB-0.6: ${f.filename} is too large for the API to show its diff, so added skips can't be ruled out. Split it.`);
     } else if (addsTestControl(f.patch || '')) {
@@ -192,66 +186,15 @@ export function evaluate(ctx) {
     }
   }
 
-  // RB-5.6 content delta against main. An accepted ADR covering a bank lifts that bank's limits only.
-  let capped = 0;
-  let total = 0;
-  let coveredChanged = false;
-  const changedIds = [];
-  let bankException = false;
-  for (const [path, cfg] of Object.entries(banks)) {
-    if (!paths.includes(path)) continue;
-    let before, after;
-    try {
-      before = ctx.base[path] == null ? new Map() : idsOf(ctx.base[path], cfg.list);
-      after = ctx.head[path] == null ? new Map() : idsOf(ctx.head[path], cfg.list);
-    } catch (e) { errors.push(`RB-5.6: could not read ${path}: ${e.message}`); continue; }
-    const removed = [...before.keys()].filter((id) => !after.has(id));
-    const changed = [...after.keys()].filter((id) => before.get(id) !== after.get(id));
-    changedIds.push(...changed);
-    const byAdr = covered(path);
-    total += changed.length;
-    if (!byAdr) capped += changed.length; else if (changed.length) coveredChanged = true;
-    if (removed.length) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} removes ${removed.length} item(s) (${removed.slice(0, 5).join(', ')}). Removal needs an accepted ADR covering ${path}.`); }
-    if (after.size < cfg.floor) { if (byAdr) bankException = true; else errors.push(`RB-5.6: ${path} would hold ${after.size} items, below the floor of ${cfg.floor}.`); }
-    if (byAdr && changed.length > trust.content_max_changed_per_pr) bankException = true;
-    const replaced = changed.filter(id => before.has(id)).length + removed.length;
-    if (before.size && replaced > before.size * 0.2) {
-      if (byAdr) bankException = true;
-      else errors.push(`RB-5.6: more than 20% of ${path} replaced. An accepted ADR is required.`);
-    }
-    if (changed.length) notes.push(`${path}: ${changed.length} item(s) added or changed.`);
-  }
-  if (total > trust.content_max_changed_per_pr && coveredChanged) bankException = true;
-  if (capped > trust.content_max_changed_per_pr) {
-    errors.push(`RB-5.6: ${capped} items added or changed in banks no ADR covers; the limit is ${trust.content_max_changed_per_pr} per PR. Split it, or add an accepted ADR.`);
-  }
-  if (changedIds.length) {
-    const records = files.filter(f => f.status === 'added' && /^docs\/reviews\/content\/RV-[^/]+\.md$/.test(f.filename));
-    const ids = new Set(records.flatMap(f => (ctx.head[f.filename] || '').match(/[a-zA-Z0-9_-]+/g) || []));
-    const missing = changedIds.filter(id => !ids.has(id));
-    if (missing.length) errors.push(`RB-5.6: missing new review records for ${missing.join(', ')}.`);
-    if (!ctx.head['content/provenance/ledger.json']) {
-      errors.push('RB-5.6: no provenance ledger supplied for the changed bank.');
-    }
-    // The proposal does not know the final ledger format or attest reviewer identity.
-    errors.push('RB-5.6: independent verification required for ledger hashes, roles, verdicts and sources per item.');
-  }
+  const bankException = checkBanks({ trust, files, paths, ctx, covered, errors, notes });
+  checkStandards({ ctx, paths, accepted, files, owner, errors, rid, matchesAny });
 
-  // RB-9.3 Jay approval: from the ADR's own flag, from the paths it opens, or from a content-bank exception.
-  const jayPaths = protectedHit.filter((p) => matchesAny(p, trust.jay_paths || []));
-  const jayNeeded = accepted.some((a) => a.fm.jay_required === 'true') || jayPaths.length > 0 || bankException;
-  if (jayNeeded && !field(body, 'Jay-approved')) errors.push(`RB-9.3: this PR needs a "Jay-approved:" line quoting Jay (${jayPaths.length ? jayPaths.join(', ') : bankException ? 'content-bank exception' : 'ADR sets jay_required'}).`);
-
-  // RB-1.8 progress log: a new dated line, not just any edit.
-  if (!owner) {
-    const f = files.find((x) => x.filename === 'docs/PROGRESS_LOG.md' && x.status !== 'removed');
-    if (!f || !/^\+- \d{4}-\d{2}-\d{2} /m.test(f.patch || '')) errors.push('RB-1.8: add one dated line ("- YYYY-MM-DD Tool [id]: â€¦") to docs/PROGRESS_LOG.md.');
-  }
-
-  // RB-9.1 rulebook version
-  if (paths.includes('docs/RULEBOOK.md')) {
-    const v = (t) => ((t || '').match(/^Version:\s*(\S+)/m) || [])[1];
-    if (v(ctx.base['docs/RULEBOOK.md']) === v(ctx.head['docs/RULEBOOK.md'])) errors.push('RB-9.1: docs/RULEBOOK.md changed but its Version: line did not.');
+  const jayPaths = paths.filter(p => matchesAny(p, trust.jay_paths || []));
+  if (accepted.some(a => a.fm.jay_required === 'true') || jayPaths.length || bankException) {
+    const quote = field(body, 'Jay-approved');
+    const match = /^(?:"([^"]+)"|“([^“”]+)”)$/u.exec(quote);
+    if (!(match?.[1] || match?.[2])?.trim()) errors.push('RB-9.3: quote the owner decision on one Jay-approved line.');
+    else notes.push('RB-9.3: verify the quoted approval and its scope independently.');
   }
 
   return { errors, notes, protectedHit };

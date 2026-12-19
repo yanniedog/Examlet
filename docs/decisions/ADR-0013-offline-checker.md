@@ -5,7 +5,7 @@ status: proposed
 date: 2026-12-20
 proposer: codex/gpt-6
 roadmap: P0.1
-paths: [scripts/governance/check-pr.mjs, docs/governance/proposed-policy.json, tests/unit/governance.test.mjs]
+paths: [scripts/governance/check-pr.mjs, scripts/governance/banks.mjs, scripts/governance/standards.mjs, docs/governance/proposed-policy.json, tests/unit/governance.test.mjs, tests/unit/governance-banks.test.mjs, tests/unit/governance-standards.test.mjs]
 jay_required: true
 ---
 
@@ -26,6 +26,14 @@ The #40 replay reported missing provenance. Item edits always require a
 separate ledger and review check. The proposed branch rules also flag the
 existing draft/ and review/ branch prefixes, including this proposal's own
 review branch. Resolve that policy difference before considering activation.
+
+Supply any earlier decision cited by ID in the PR with the reviewed documents.
+Changed or removed decisions supersede their earlier versions. Explicit paths
+limit coverage. Independently confirm that any quotation is authentic and
+applies to this change. A covered test still receives the same review checks.
+The offline threshold diagnostic looks for a line per changed setting giving
+its full dotted name followed by a numeric baseline. This convention is
+proposed only. It cannot validate the measurement itself.
 
 ## Preserved work
 
