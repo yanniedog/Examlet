@@ -29,11 +29,22 @@ export const PUBLIC_METRICS = Object.freeze([
 ]);
 
 /** k-anonymity: drop every cell of a group (metric, k1) whose total is below k. */
-export function suppress(rows) {
+export function suppress(rows, now = new Date()) {
+  const { id, closes, min_n_for_percentile: minimum } = site.shadow;
+  // Writes include the closing instant. Count submissions across score buckets.
+  const closed = typeof closes === 'string' && now.getTime() > Date.parse(closes);
+  const canPublish = closed && typeof id === 'string' && id.trim() !== '' && Number.isSafeInteger(minimum) && minimum >= 30;
   const k = site.debrief.k_threshold;
   const totals = new Map();
   for (const r of rows) totals.set(`${r.metric}|${r.k1}`, (totals.get(`${r.metric}|${r.k1}`) || 0) + r.n);
-  return rows.filter((r) => !/^(self_rating|outcome):/.test(r.metric) || totals.get(`${r.metric}|${r.k1}`) >= k);
+  return rows.filter((r) => {
+    const total = totals.get(`${r.metric}|${r.k1}`);
+    if (r.metric.startsWith('shadow:')) {
+      return canPublish && r.metric === `shadow:${id}` && r.k1 === '' &&
+        Number.isSafeInteger(total) && total >= minimum;
+    }
+    return !/^(self_rating|outcome):/.test(r.metric) || total >= k;
+  });
 }
 
 const str = (v, max) => (typeof v === 'string' && v.length <= max ? v : null);

@@ -119,3 +119,29 @@ test('k-anonymity suppression hides small groups', () => {
   ]);
   assert.deepEqual(rows.map((r) => r.k1), ['70-79', 'count']);
 });
+
+test('Shadow distribution requires both a closed sitting and enough submissions across buckets', () => {
+  const shadow = readJSON('content/site.json').shadow;
+  const metric = `shadow:${shadow.id}`;
+  const close = Date.parse(shadow.closes);
+  const first = { metric, k1: '', k2: '060', n: shadow.min_n_for_percentile - 1 };
+  const last = { metric, k1: '', k2: '080', n: 1 };
+  const unrelated = [{ ...first, metric: 'shadow:other', n: 100 }, { ...first, k1: 'other', n: 100 }];
+  const after = new Date(close + 1);
+  for (const at of [close - 1, close, NaN]) {
+    assert.deepEqual(suppress([first, last], new Date(at)), []);
+  }
+  assert.deepEqual(suppress([first, ...unrelated], after), []);
+  assert.deepEqual(suppress([first, last, ...unrelated], after), [first, last]);
+});
+
+test('public stats withhold a single Shadow score without hiding founding totals', async () => {
+  const env = setup();
+  const shadow = readJSON('content/site.json').shadow;
+  const insert = env.DB.raw.prepare('INSERT INTO counters VALUES (?, ?, ?, ?)');
+  insert.run(`shadow:${shadow.id}`, '', '080', 1);
+  insert.run('founding', 'count', '', 1);
+  const stats = await json(await worker.fetch(new Request(`${ORIGIN}/api/stats`), env, ctx));
+  assert.equal(stats.status, 200);
+  assert.deepEqual(stats.body.rows, [{ metric: 'founding', k1: 'count', k2: '', n: 1 }]);
+});

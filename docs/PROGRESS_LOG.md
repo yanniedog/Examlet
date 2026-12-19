@@ -34,3 +34,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.13]: reconciled the question-first page with the #29 logo, icons and manifest. Next: P0.2 and P0.3.
 - 2026-12-19 Codex [P0.2]: Link HTTPS references with a non-root path inside the collapsed About panel across AKT, KFP and StAMPS. Next: Review 26 missing and 24 root URLs, 73 missing access dates and the flagged wording before closing P0.2.
 - 2026-12-19 Codex [P0.3]: Show existing AKT notes by option after reveal and in results review. Next: Verify five-option coverage in CI and preserve the timed exam boundary.
+- 2026-12-19 Codex [P0.14]: Show personal results without waiting on the network and withhold public Shadow counts through close and below 30 submissions. Next: Review proposed ADR-0002 independently. P0.4 still needs fresh items to reserve a separate pool.

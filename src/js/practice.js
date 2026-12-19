@@ -73,10 +73,6 @@ export function pickItems(items, mode, n, unit) {
   return shuffle(out);
 }
 
-function readiness() {
-  return getData('akt-items').then((bank) => readinessScore(bank));
-}
-
 async function labDialog() {
   const labs = await getData('lab-values');
   dialog('Lab values', el('p', { class: 'muted', text: labs.note }),
@@ -317,12 +313,17 @@ class Session {
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
         el('div', { class: 'card', 'data-readiness': '' }, el('p', { class: 'muted', text: 'Readiness score' }), el('p', { class: 'score-ring', text: '…' }),
           el('p', { class: 'muted small', text: 'From all your answers on this device, weighted by curriculum coverage.' }))));
-    const score = await readiness();
+    const score = readinessScore(this.bank);
     $('[data-readiness] .score-ring', root).textContent = score === null ? 'Answer 15+' : String(score);
 
     if (this.cfg.mode === 'shadow') {
       store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });
-      root.append(await this.shadowPanel(pct));
+      // The timed sitting counts unanswered questions as misses, just like the score.
+      const band = practiceBand(right, s.ids.length);
+      if (band !== 'insufficient') {
+        $('.score-ring', root).after(el('p', { class: 'muted', text: `Sitting band: ${band}%` }));
+      }
+      root.append(this.shadowPanel(pct));
     }
 
     const bars = el('div', { class: 'bars' });
@@ -373,14 +374,21 @@ class Session {
     root.querySelector('h2').focus();
   }
 
-  async shadowPanel(pct) {
+  shadowPanel(pct) {
     const box = el('div', { class: 'card' }, el('h3', { text: 'Shadow Sitting' }));
     const status = el('p', { class: 'status', role: 'status' });
     box.append(status);
+    // Render the local review immediately, even if the anonymous POST times out.
+    this.sendShadowScore(pct, status);
+    return box;
+  }
+
+  async sendShadowScore(pct, status) {
     const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
     let submitError = '';
     let submitted = store.get('shadow-submitted', null) === this.cfg.shadowId;
     if (sittingOpen && !submitted) {
+      setStatus(status, 'Submitting score…');
       const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
       submitted = res.ok;
       if (submitted) store.set('shadow-submitted', this.cfg.shadowId);
@@ -390,7 +398,6 @@ class Session {
     else if (submitted) {
       setStatus(status, 'Score submitted anonymously.', 'good');
     } else setStatus(status, 'The sitting has closed. Your score stays on this device.');
-    return box;
   }
 }
 
@@ -427,10 +434,10 @@ async function mount(root) {
     const now = Date.now();
     const mine = store.get(`shadow-result:${site.shadow.id}`, null);
     if (now > Date.parse(site.shadow.closes) && mine && !params.has('preview')) {
-      // Submissions are closed, but your own result and the comparison stay readable.
+      // Submissions are closed, but your own score stays readable.
       const session = new Session(root, cfg, bank);
       clear(root).append(el('h2', { tabindex: '-1', text: 'Your Shadow Sitting result' }),
-        el('p', { class: 'score-ring', text: `${mine.pct}%` }), await session.shadowPanel(mine.pct));
+        el('p', { class: 'score-ring', text: `${mine.pct}%` }), session.shadowPanel(mine.pct));
       return;
     }
     if (now < Date.parse(site.shadow.opens) || now > Date.parse(site.shadow.closes)) {

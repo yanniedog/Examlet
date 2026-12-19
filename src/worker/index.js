@@ -86,7 +86,7 @@ async function event(request, env) {
 
 async function stats(request, env, ctx) {
   const cache = typeof caches !== 'undefined' ? caches.default : null;
-  const key = new Request(new URL('/api/stats', request.url).toString());
+  const key = new Request(new URL('/api/stats?policy=2', request.url).toString());
   if (cache) {
     const hit = await cache.match(key);
     if (hit) return hit;

@@ -131,6 +131,10 @@ Link HTTPS references with a non-root path inside the collapsed About panel acro
 
 Show existing AKT notes by option after reveal and in results review. Verify five-option coverage in CI and preserve the timed exam boundary.
 
+### P0.14 on `codex/shadow-personal-results` (draft)
+
+Show personal results without waiting on the network and withhold public Shadow counts through close and below 30 submissions. Review proposed ADR-0002 independently. P0.4 still needs fresh items to reserve a separate pool.
+
 ## Private material reconciliation
 
 The 19 Dec inventory accounts for 178 source paths. 52 text files were refreshed from Claude, 100 matched the previous mirror by path only and 26 screenshots are rendered previews. The newer private calendar has 339 records. All 174 AKT/KFP IDs match this repository. Do not substitute the older 176-item local bank. No clinical changes are implied by the import.
