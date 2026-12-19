@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContent, validateItems, validateKfp } from '../../scripts/content-check.mjs';
+import { validateContent, validateItems, validateKfp, validateStamps } from '../../scripts/content-check.mjs';
 import { readJSON, standards } from '../helpers.mjs';
 
 const content = {
@@ -55,6 +55,49 @@ test('KFP bank: reviewed select-n cases with answers spread across positions', (
   let total = 0;
   for (const it of items) for (const k of it.answer) { counts[k] = (counts[k] || 0) + 1; total += 1; }
   for (const [k, n] of Object.entries(counts)) assert.ok(n / total <= 0.35, `KFP key ${k} used ${n} of ${total} times`);
+});
+
+test('StAMPS validator catches broken scenarios and circuits', () => {
+  const st = content.stamps;
+  const good = st.scenarios[0];
+  const q0 = good.questions[0];
+  const withQ = (q) => [{ ...q0, ...q }, ...good.questions.slice(1)];
+  const bad = [
+    { ...good, id: 'stamps-901', status: 'alpha' },
+    { ...good, id: 'stamps-902', questions: good.questions.slice(0, 2) },
+    { ...good, id: 'stamps-903', questions: withQ({ model_answer: q0.model_answer.slice(0, 5) }) },
+    { ...good, id: 'stamps-904', questions: withQ({ model_answer: q0.model_answer.map((m) => ({ ...m, tier: 'expected' })) }) },
+    { ...good, id: 'stamps-905', questions: withQ({ rural_management_rubric: { '0-2': 'x', 3: 'x', '4-7': 'x' } }) },
+    { ...good, id: 'stamps-906', questions: withQ({ time_guide_s: 400 }) },
+    { ...good, id: 'stamps-907', communication_rubric: {} },
+    { ...good, id: 'stamps-908', sources: good.sources.slice(0, 1) },
+    { ...good, id: 'stamps-909', pitfalls: [] },
+    { ...good, id: 'stamps-910', candidate_info: `${good.candidate_info} ${'word '.repeat(200)}` },
+    { ...good, id: 'stamps-911', title: 'A recalled ACRRM case' },
+    { ...good, id: 'stamps-912', at_standard_summary: '**Bold** <b>markup</b>' },
+    { ...good, id: 'stamps-913', learning_points: ['Needs verification before use.', 'b', 'c'] },
+    { ...good, id: 'stamps-914', review_by: 'next year' },
+    (({ originality, ...rest }) => ({ ...rest, id: 'stamps-915' }))(good),
+  ];
+  const problems = validateStamps({ ...st, scenarios: [...st.scenarios, ...bad] });
+  for (const s of bad) assert.ok(problems.some((p) => p.includes(s.id) || (s.id === 'stamps-913' && p.includes('needs verification'))), `${s.id} should fail`);
+  const circuits = (cs) => validateStamps({ ...st, circuits: cs });
+  const c0 = st.circuits[0];
+  assert.ok(circuits([...st.circuits, { ...c0 }]).some((p) => p.includes('duplicate id')));
+  assert.ok(circuits([{ ...c0, scenario_ids: c0.scenario_ids.slice(1) }]).some((p) => p.includes('needs 8 scenarios')));
+  assert.ok(circuits([{ ...c0, scenario_ids: [...c0.scenario_ids.slice(1), 'stamps-999'] }]).some((p) => p.includes('unknown scenario stamps-999')));
+  assert.ok(circuits([{ ...c0, scenario_ids: [...c0.scenario_ids].reverse() }]).some((p) => p.includes('expected')));
+  assert.ok(circuits([c0, { ...c0, id: 'Z' }]).some((p) => p.includes('already in circuit')));
+  assert.ok(validateStamps({ ...st, scenarios: [good, { ...good }] }).some((p) => p.includes('duplicate id')));
+  assert.ok(validateStamps({ ...st, source_note: 'Clinician review pending.' }).some((p) => p.includes('caveat')));
+});
+
+test('StAMPS bank: every scenario sits in exactly one full circuit', () => {
+  const st = content.stamps;
+  const placed = st.circuits.flatMap((c) => c.scenario_ids);
+  assert.equal(new Set(placed).size, placed.length, 'a scenario is in two circuits');
+  assert.deepEqual([...placed].sort(), st.scenarios.map((s) => s.id).sort(), 'every shipped scenario belongs to a circuit');
+  assert.ok(st.scenarios.every((s) => s.status === 'reviewed' && s.pitfalls.length > 0));
 });
 
 test('long-key cue: the key is rarely the clear longest option', () => {

@@ -94,27 +94,85 @@ export function validateKfp(kfp, units) {
   return p;
 }
 
+// Ported from the StAMPS bank's check.py (project files), plus the site's own shape rules.
+const STAMPS_ID = /^stamps-\d{3}$/;
+const STAMPS_FIELDS = ['id', 'slot', 'title', 'difficulty', 'lead_domain', 'domains', 'contexts', 'topics', 'candidate_info', 'questions',
+  'problem_definition_rubric', 'communication_rubric', 'at_standard_summary', 'pitfalls', 'learning_points', 'sources', 'guideline_version',
+  'review_by', 'written', 'authors', 'reviewers', 'originality', 'status'];
+const ANCHOR_BANDS = ['0-2', '3', '4-5', '6-7'];
+const TIERS = new Set(['essential', 'expected', 'excellent']);
+const DIFFICULTY = new Set(['moderate', 'hard', 'very hard']);
+const CIRCUIT_SIZE = 8;
+// Candidate-facing text must not name the real exam, other towns or recalled material (sources and originality may).
+const STAMPS_BANNED = ['Red Gully', 'Station Creek', 'RGAHS', 'ACRRM', 'StAMPS', 'past exam', 'past paper', 'recalled'];
+const STAMPS_CAVEATS = ['human_review', 'pending review', 'review pending', 'clinician review', 'needs verification', 'unverified', 'to be confirmed', 'TBC'];
+const STAMPS_UNSCANNED = new Set(['originality', 'sources', 'id', 'reviewers', 'authors']);
+const hasBands = (a) => !!a && typeof a === 'object' && Object.keys(a).length === ANCHOR_BANDS.length && ANCHOR_BANDS.every((k) => String(a[k] || '').trim());
+const nonEmptyList = (v) => Array.isArray(v) && v.length > 0 && v.every((x) => String(x || '').trim());
+
 export function validateStamps(st) {
   const p = [];
+  const words = (s) => String(s || '').trim().split(/\s+/).filter(Boolean).length;
   if (st.exam !== 'acrrm-stamps') p.push('stamps: exam must be acrrm-stamps');
   if (!st.setting || !st.setting.name) p.push('stamps: setting.name required');
+  if (!st.setting?.summary || !nonEmptyList(st.setting?.profile_points)) p.push('stamps: setting needs summary and profile_points (town profile)');
   if (/stampsville/i.test(JSON.stringify(st))) p.push("stamps: never use ACRRM's own fictional town");
   if (!Array.isArray(st.rating_areas) || st.rating_areas.length < 3) p.push('stamps: rating_areas required');
+  const whole = JSON.stringify(st).toLowerCase();
+  for (const c of STAMPS_CAVEATS) if (whole.includes(c.toLowerCase())) p.push(`stamps: caveat string "${c}" must not ship`);
   const ids = new Set();
-  for (const s of st.scenarios) {
+  for (const s of st.scenarios || []) {
     const at = `scenario ${s.id}`;
+    if (!STAMPS_ID.test(s.id || '')) p.push(`${at}: bad id`);
     if (ids.has(s.id)) p.push(`${at}: duplicate id`);
-    if (s.status !== 'reviewed') p.push(`${at}: only panel-reviewed scenarios ship (status must be reviewed)`);
     ids.add(s.id);
+    for (const f of STAMPS_FIELDS) if (s[f] === undefined || s[f] === null || s[f] === '') p.push(`${at}: missing ${f}`);
+    if (s.status !== 'reviewed') p.push(`${at}: only panel-reviewed scenarios ship (status must be reviewed)`);
+    if (!Array.isArray(s.reviewers) || s.reviewers.length === 0) p.push(`${at}: reviewed scenarios must name reviewers`);
+    if (s.difficulty !== undefined && !DIFFICULTY.has(s.difficulty)) p.push(`${at}: difficulty must be moderate, hard or very hard`);
     if (!s.candidate_info || s.candidate_info.length < 200) p.push(`${at}: candidate_info too short`);
+    if (words(s.candidate_info) > 200) p.push(`${at}: candidate_info over 200 words`);
     if (!Array.isArray(s.questions) || s.questions.length !== 3) p.push(`${at}: exactly 3 questions`);
-    for (const q of s.questions || []) {
-      if (!q.prompt) p.push(`${at}: question ${q.n} needs a prompt`);
-      if (!Array.isArray(q.model_answer) || q.model_answer.length < 3) p.push(`${at}: question ${q.n} needs model answer points`);
-    }
-    if (!Array.isArray(s.sources) || s.sources.length < 1) p.push(`${at}: needs sources`);
+    const qs = Array.isArray(s.questions) ? s.questions : [];
+    const time = qs.reduce((t, q) => t + (Number(q.time_guide_s) || 0), 0);
+    if (time < 540 || time > 600) p.push(`${at}: question time guides add up to ${time}s (540-600)`);
+    qs.forEach((q, i) => {
+      const aq = `${at}: question ${q.n}`;
+      if (q.n !== i + 1) p.push(`${aq}: questions must be numbered 1, 2, 3`);
+      if (!q.prompt) p.push(`${aq} needs a prompt`);
+      const pts = Array.isArray(q.model_answer) ? q.model_answer : [];
+      if (pts.length < 6 || pts.length > 14) p.push(`${aq} needs 6-14 model answer points`);
+      if (pts.some((m) => !String(m.point || '').trim() || !TIERS.has(m.tier))) p.push(`${aq}: each model answer point needs text and a tier`);
+      if (pts.filter((m) => m.tier === 'excellent').length < 2) p.push(`${aq}: needs at least 2 excellent points`);
+      if (!hasBands(q.rural_management_rubric)) p.push(`${aq}: rural_management_rubric needs bands ${ANCHOR_BANDS.join(', ')}`);
+    });
+    for (const r of ['problem_definition_rubric', 'communication_rubric']) if (!hasBands(s[r])) p.push(`${at}: ${r} needs bands ${ANCHOR_BANDS.join(', ')}`);
+    if (!nonEmptyList(s.pitfalls)) p.push(`${at}: pitfalls (critical errors) required`);
+    if (!Array.isArray(s.learning_points) || s.learning_points.length < 3) p.push(`${at}: needs at least 3 learning points`);
+    if (!Array.isArray(s.sources) || s.sources.length < 2 || s.sources.some((x) => !x.title || !x.publisher)) p.push(`${at}: needs at least two sources with title and publisher`);
+    for (const f of ['review_by', 'written']) if (!DATE.test(s[f] || '')) p.push(`${at}: ${f} must be YYYY-MM-DD`);
+    if (!s.originality || !/original|written new/i.test(s.originality)) p.push(`${at}: originality statement required`);
+    const blob = JSON.stringify(Object.fromEntries(Object.entries(s).filter(([k]) => !STAMPS_UNSCANNED.has(k))));
+    for (const b of STAMPS_BANNED) if (new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(blob)) p.push(`${at}: banned string "${b}"`);
+    if (/[<>]|\*\*|```/.test(blob)) p.push(`${at}: markup characters (plain text only)`);
   }
-  for (const c of st.circuits || []) for (const id of c.scenario_ids) if (!ids.has(id)) p.push(`circuit ${c.id}: unknown scenario ${id}`);
+  const circuitIds = new Set();
+  const placed = new Map();
+  if (!Array.isArray(st.circuits) || st.circuits.length === 0) p.push('stamps: at least one circuit required');
+  for (const c of st.circuits || []) {
+    if (!c.id || circuitIds.has(c.id)) p.push(`circuit ${c.id}: missing or duplicate id`);
+    circuitIds.add(c.id);
+    if (!c.title) p.push(`circuit ${c.id}: title required`);
+    const list = Array.isArray(c.scenario_ids) ? c.scenario_ids : [];
+    if (list.length !== CIRCUIT_SIZE) p.push(`circuit ${c.id}: needs ${CIRCUIT_SIZE} scenarios, has ${list.length}`);
+    list.forEach((id, i) => {
+      if (!ids.has(id)) p.push(`circuit ${c.id}: unknown scenario ${id}`);
+      if (placed.has(id)) p.push(`circuit ${c.id}: scenario ${id} is already in circuit ${placed.get(id)}`);
+      placed.set(id, c.id);
+      const sc = (st.scenarios || []).find((x) => x.id === id);
+      if (sc && sc.slot !== `${c.id}${i + 1}`) p.push(`circuit ${c.id}: ${id} has slot ${sc.slot}, expected ${c.id}${i + 1}`);
+    });
+  }
   return p;
 }
 

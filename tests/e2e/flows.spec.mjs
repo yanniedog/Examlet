@@ -209,3 +209,41 @@ test('KFP answered case: tap targets on mobile', async ({ page }) => {
     .map(({ n, r }) => `${n.tagName}.${n.className} "${(n.textContent || '').trim().slice(0, 30)}" ${Math.round(r.height)}px`), 44);
   expect(small).toEqual([]);
 });
+
+test('StAMPS: every circuit in the data is offered, with the town profile, examiner pitfalls and a collapsed About', async ({ page }) => {
+  const data = await (await page.request.get('/data/stamps.json')).json();
+  const byId = Object.fromEntries(data.scenarios.map((s) => [s.id, s]));
+  await page.goto('/stamps');
+  await expect(page.getByText(`${data.scenarios.length} original scenarios in ${data.circuits.length} full circuits`)).toBeVisible();
+  await expect(page.getByRole('heading', { name: `Your town: ${data.setting.name}` })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'More scenarios' })).toHaveCount(0);
+  for (const c of data.circuits) {
+    const section = page.locator('section.section').filter({ has: page.getByRole('heading', { name: c.title, exact: true }) });
+    await expect(section.locator('.card h3')).toHaveText(c.scenario_ids.map((id) => byId[id].title));
+    await expect(section.getByRole('link', { name: 'Run full circuit' })).toHaveAttribute('href', `/stamps?circuit=${c.id}`);
+  }
+  await expect(page.locator('body')).not.toContainText(/review pending|unverified|needs verification|reviewed by/i);
+
+  const last = data.circuits[data.circuits.length - 1];
+  await page.goto(`/stamps?circuit=${last.id}`);
+  await expect(page.getByRole('heading', { name: `Read all ${last.scenario_ids.length} scenarios` })).toBeVisible();
+  await expect(page.locator('summary', { hasText: `${data.setting.name} town profile` })).toBeVisible();
+  await expect(page.locator('[data-stamps] .card h3')).toHaveText(last.scenario_ids.map((id) => byId[id].title));
+
+  const sc = byId[last.scenario_ids[0]];
+  await page.goto(`/stamps?s=${sc.id}&mode=examiner`);
+  await expect(page.getByText('Critical errors to watch for')).toBeVisible();
+  await expect(page.getByText(sc.pitfalls[0])).toBeVisible();
+  await expect(page.locator('summary', { hasText: `${data.setting.name} town profile` })).toBeVisible();
+
+  await page.goto(`/stamps?s=${sc.id}&mode=solo`);
+  await expect(page.locator('summary', { hasText: `${data.setting.name} town profile` })).toBeVisible();
+  await page.getByRole('button', { name: 'Start answering' }).click();
+  for (let n = 1; n < sc.questions.length; n += 1) await page.getByRole('button', { name: 'Next question' }).click();
+  await page.getByRole('button', { name: 'Finish and score' }).click();
+  const about = page.locator('details.about').filter({ hasText: 'About this scenario' });
+  await expect(about).not.toHaveAttribute('open', '');
+  await expect(about.getByText(sc.sources[0].title, { exact: false })).toBeHidden();
+  await about.locator('summary').click();
+  await expect(about.getByText(sc.sources[0].title, { exact: false })).toBeVisible();
+});
