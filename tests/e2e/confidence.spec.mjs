@@ -64,6 +64,8 @@ test('finishing while a history write waits keeps results visible', async ({ pag
   }));
   await page.locator('.option').first().click();
   await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.locator('[data-readiness]')).toBeVisible();
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('examlet:v1:session:tutor')).finished)).toBe(true);
   await page.evaluate(() => window.releaseHistory());
   await expect(page.locator('[data-readiness]')).toContainText('1 first attempt');
 });

@@ -1,0 +1,240 @@
+{
+  "panels": {
+    "pilot": {
+      "reviewers": [
+        "keys",
+        "keys2",
+        "psych",
+        "integrity"
+      ],
+      "record": "docs/decisions/ADR-0006-subject-pilot.md"
+    }
+  },
+  "items": {
+    "94cf4a82db69520bff4b549979cc749f3b824887751c11d1960d809e5e70b639": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-1"
+    },
+    "ddb87dc8625fd9523bb222168dce2c0f5a48d6e79604c179342d4d08b0136d1c": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-2"
+    },
+    "34ec265d73d7eeba4c5919cdd5a60779101a4e90182c348230df5ee8e04869da": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-3"
+    },
+    "5e6fff3c0b184b145dcbc316deb8a6fb6e738756081b71fa763a928705dfc56b": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-4"
+    },
+    "bb2495f4265fe408339dac6e95ba62a31f256316cbf1e9c3e1a52456da0cc66f": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-5"
+    },
+    "e100509525abaa751f69a2d766e27e48e8713fddf54bb09f236a87e7574d1af4": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-6"
+    },
+    "e4d352e108d31ea9db4fff176e1a2c32a97af2f708cc08584ef841cc63748656": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-7"
+    },
+    "eb6d2b32723e7149d2c88dec4df0de96d3b7de8b525268a940efa10b4711bd5e": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-8"
+    },
+    "6e94e520eb525896cc69e0e0fe0d6fba553056b47d8f46788bb13cc22585092d": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-9"
+    },
+    "95924b4e93a59880813fb3a8f25420520bedab8a4dd55ab87f81456c279a5ea7": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "ielts-reading-10"
+    },
+    "86c381a370ccc2e60a4e3196e662b1e69e046e79e3ed17a2ad702e294298e510": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "law-1"
+    },
+    "6e8f3d892c90e43f1475d298879f9afb7fc4035c3a0af8be0fe997ed89447c76": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "law-2"
+    },
+    "765a7bc77865f034a0201f19bb157dfbfb3180370e70baeba14795b6396f1cb0": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "law-3"
+    },
+    "2c055f96028fa57e22dc45680c1b86fbf7c84326eb46f40444e30473b0e912c1": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "law-4"
+    },
+    "2aa50f5a566591d51cc19aebade5ce2dbcacaacaadf7c54dce0f2511e7cf37a1": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "law-5"
+    },
+    "83ad30baad1fa4bd99227474ba15dddafd62dff6cd340a66544dabebd9d3401a": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "accounting-1"
+    },
+    "4cdb7d50cbd532da807fd6e7e5a511e7dc0ef3fcdbd41381405dacdd2ef5ede3": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "accounting-2"
+    },
+    "d0ed2e84f67d339722cca9559e298c653e6d03568d319580268350a3646992cf": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "accounting-3"
+    },
+    "8887b833f0f9421f36c655fd49eb8d3976fc3326cd7c3854d8a0a5be10eb3489": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "accounting-4"
+    },
+    "6f22c7bd5f4efaf51eea3905024bbae8be5bc1c5f5f9ee4e769745132072b2e0": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "accounting-5"
+    },
+    "7abc6549da658731c53310a6f2f01043063b0202e6bddc673d6f870c8f5812c8": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "chemistry-1"
+    },
+    "46ac77fb0f076eaf7dc1aa067a8ce262e3a9879c3498042505643a14da846d59": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "chemistry-2"
+    },
+    "6c53cdd07e26ca88a53978f0ab683f30541608b727e614a669d4061467870dff": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "chemistry-3"
+    },
+    "021ba8cc4a2aa15ee41613389c1b92e81782c6975043a3aef283a48fb536e72f": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "chemistry-4"
+    },
+    "16a9d87d7dd187dc37f217a0070b0cba50e57d29239ecf95d5898cdc9d332994": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "chemistry-5"
+    },
+    "c579d24a0e72eaa2898ff060b614dde987ae825c74c216a40681efd638150404": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "physics-1"
+    },
+    "f17e53e025658e9817f5b221ab1573f4f9302a7888111c1085f7a53cddb88955": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "physics-2"
+    },
+    "11d10f6d653bb5ab07a613cee49759a0f86cf904a76af9e1fb2ee425410b2303": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "physics-3"
+    },
+    "5bd42e1915482ccbc69e1044e0f9f08480b2ddbaeaa8277593580213d9477d3b": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "physics-4"
+    },
+    "4c577a4b2759a40868cf894397b8562464476941589a7984cb45cf35a41a9ace": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "physics-5"
+    },
+    "57c6cfd9bcbe600d7ad0d2dd10f07e773eecb3dfe4f44ffba1365379e779b3c5": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "biology-1"
+    },
+    "25c98e91b28cb8ffff58dc4c6836d70428d37da4e5b7ab200867cb187e9eda01": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "biology-2"
+    },
+    "03181f3cd65dcd57a4629c27c7bc95c25cdd49ab798da37b328e8ec4271ce614": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "biology-3"
+    },
+    "aa201ea5de51cb4f979ff057899bd3ff3d157577e9ff81348fe9accd06dc8625": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "biology-4"
+    },
+    "313c40cafea7b665e5d4d3d5a95dbb49ba8505750f13cd409c18d4a82f8b6a57": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "biology-5"
+    },
+    "a11037ce590a967739211d620f2d51aded84475735c3c5209df1c76c845719e5": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "pathology-1"
+    },
+    "c9dbb9a7bcf5cd4c862c9d6d0166a219af483822769afd7e5858be3e112a4842": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "pathology-2"
+    },
+    "7bc3a40dbc881ff1cf542191e70fa9117fe645fceae4983e3c227275f5510752": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "pathology-3"
+    },
+    "6d961d099cb47d78b9f6c6997fbd353227c52084519c80e9bcbf465f95e5ed4a": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "pathology-4"
+    },
+    "13cae7180dbea44c9115a4c51997f2c63d844e9ab629f1fe785330b802f6c3eb": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "pathology-5"
+    },
+    "18b85e66bb835cb4e70c76eabaca90a24f1c540e67cdc5d89f5e35bd1c501600": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "radiology-1"
+    },
+    "e5dd1bb7b6ed8d4cd317f3ef2f9baca749849bfbcd08961592d03cddbd311016": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "radiology-2"
+    },
+    "2bc4ffb4c89b1bc614bed054422a7dfded1ae8d53de13b11e28a1a3cfdc289c2": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "radiology-3"
+    },
+    "b23edbc4d498c4e691e2e24652a5af1374275374dff245da0f0542ce0ee8b285": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "radiology-4"
+    },
+    "a76d28659b6bc52801e54b502779078e3d15d09269be51686375734c04503024": {
+      "status": "reviewed",
+      "panel": "pilot",
+      "item": "radiology-5"
+    }
+  }
+}

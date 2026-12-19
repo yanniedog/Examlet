@@ -1,3 +1,4 @@
+import { verifyExercise } from './exercise-review.mjs';
 import { referenceURL } from '../src/js/reference.js';
 // Build: src/pages + content -> dist/ (static assets, served by Cloudflare without running the Worker).
 // Zero runtime cost: templating, markdown and validation all happen here.
@@ -208,6 +209,7 @@ const errataList = corrections.length
   : '<p class="note">No corrections published yet. When a reported error is confirmed, the fix is listed here with the date.</p>';
 
 // Separate, static learning exercises. No account, GP progress or score submission.
+const exerciseReviews = readJSON('content/exercise-reviews.json');
 const subjects = readdirSync(join(ROOT, 'content/practice')).filter(f => f.endsWith('.json'))
   .flatMap(f => readJSON('content/practice/' + f));
 const slugs = new Set();
@@ -217,6 +219,7 @@ for (const subject of subjects) {
   if (!/^[a-z]+(-[a-z]+)*$/.test(slug) || slugs.has(slug) || !title || !description || !questions?.length)
     throw new Error('Invalid or duplicate subject ' + slug);
   slugs.add(slug);
+  for (const item of questions) verifyExercise(slug, item, exerciseReviews);
   const path = '/' + slug + '-practice';
   const meta = { title: 'Free ' + title + ' practice | Examlet', description: 'Try ' + questions.length + ' original ' + title + ' questions with instant feedback and worked explanations. Practise free without an account.', scripts: ['drill'] };
   const cards = questions.map(({ stem, passage, options, answer, explanation, source }, i) => {

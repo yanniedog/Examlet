@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const href = 'https://www.racgp.org.au/clinical-resources/clinical-guidelines';
+const href = 'https://www.racgp.org.au/clinical-resources/clinical-guidelines/key-racgp-guidelines/view-all-racgp-guidelines/national-guide/chronic-kidney-disease';
 const sources = [
   { title: 'Guideline', publisher: 'Publisher', version: 'v1', url: href },
   { title: 'Missing', publisher: 'Archive' },

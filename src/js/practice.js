@@ -185,12 +185,14 @@ class Session {
 
   current() { return this.byId[this.state.ids[this.state.i]]; }
 
-  track(item, key) {
+  async track(item, key) {
     const confidence = this.state.confidence?.[item.id];
     const attempt = this.key + this.state.started;
-    return withHistoryLock(() => {
-      if (!record(item.id, key === item.answer[0], this.cfg.examDate, confidence, attempt)) this.historyFailed = true;
-    });
+    try {
+      await withHistoryLock(() => {
+        if (!record(item.id, key === item.answer[0], this.cfg.examDate, confidence, attempt)) this.historyFailed = true;
+      });
+    } catch { this.historyFailed = true; }
   }
 
   async choose(key) {
@@ -233,7 +235,7 @@ class Session {
     if (this.state.finished) return;
     clearInterval(this.tick);
     this.state.finished = true;
-    if (this.lastWrite) await this.lastWrite;
+    this.save();
     if (this.cfg.feedback === 'end') {
       await withHistoryLock(() => {
         for (const id of this.state.ids) {
@@ -243,7 +245,7 @@ class Session {
       });
     }
     store.set('sessions-completed', store.get('sessions-completed', 0) + 1);
-    Promise.all([getData('akt-items'), getData('site')]).then(([b, st]) => snapshotReadiness(selectBank(b, st.shadow, false), st)).catch(() => {});
+    Promise.resolve(this.lastWrite).then(() => Promise.all([getData('akt-items'), getData('site')])).then(([b, st]) => snapshotReadiness(selectBank(b, st.shadow, false), st)).catch(() => {});
     this.save();
     document.removeEventListener('keydown', this.onKey);
     this.renderResults();
@@ -329,6 +331,23 @@ class Session {
     }
   }
 
+  renderEvidence(card) {
+    clear(card);
+    if (this.historyFailed) card.append(el('p', { role: 'status', text: 'Some answers could not be saved. Readiness only includes saved answers.' }));
+    const active = selectBank(this.bank, this.cfg.shadow, false);
+    const score = readinessScore(active);
+    const { first, attempts, covered, total, gaps } = evidence(active.items, getHistory());
+    card.append(el('p', { class: 'muted', text: 'Readiness band' }),
+      el('p', { class: 'stat', text: score === null ? 'Answer 15+' : readinessBand(score) }),
+      el('p', { class: 'small', text: `${first} first attempts · ${covered} of ${total} units` }),
+      el('p', { class: 'muted small', text: `Based on ${attempts} answers in the available practice bank on this device.` }));
+    if (gaps.length) {
+      card.append(el('strong', { text: 'Where to practise next' }), el('ul', {}, gaps.map(g =>
+        el('li', {}, el('a', { href: '/practice?mode=tutor&unit=' + encodeURIComponent(g.id), text: g.name }),
+          g.attempts ? ` · ${g.misses} missed` : ' · untried'))));
+    }
+  }
+
   async renderResults() {
     const s = this.state;
     const root = clear(this.root);
@@ -347,19 +366,10 @@ class Session {
           el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
         el('div', { class: 'card', 'data-readiness': '' })));
     const card = $('[data-readiness]', root);
-    if (this.historyFailed) card.append(el('p', { role: 'status', text: 'Some answers could not be saved. Readiness only includes saved answers.' }));
-    const active = selectBank(this.bank, this.cfg.shadow, false);
-    const score = readinessScore(active);
-    const { first, attempts, covered, total, gaps } = evidence(active.items, getHistory());
-    card.append(el('p', { class: 'muted', text: 'Readiness band' }),
-      el('p', { class: 'stat', text: score === null ? 'Answer 15+' : readinessBand(score) }),
-      el('p', { class: 'small', text: `${first} first attempts · ${covered} of ${total} units` }),
-      el('p', { class: 'muted small', text: `Based on ${attempts} answers in the available practice bank on this device.` }));
-    if (gaps.length) {
-      card.append(el('strong', { text: 'Where to practise next' }), el('ul', {}, gaps.map(g =>
-        el('li', {}, el('a', { href: '/practice?mode=tutor&unit=' + encodeURIComponent(g.id), text: g.name }),
-          g.attempts ? ` · ${g.misses} missed` : ' · untried'))));
-    }
+    this.renderEvidence(card);
+    if (this.lastWrite) this.lastWrite.then(() => {
+      if (card.isConnected) this.renderEvidence(card);
+    });
 
     if (this.cfg.mode === 'shadow' && !this.cfg.preview) {
       store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });

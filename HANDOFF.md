@@ -10,10 +10,12 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Phase** | P0, launch window (19 Dec 2026 to 17 Jan 2027). AKT 2027.1 is Fri 15 Jan, KFP Sat 16 Jan. |
 | **Top 3 now** | 1. Review the GP fixes and separate governance branch. 2. Review the IELTS acquisition pilot independently. 3. Resume P0.8 recovery and P0.12 launch checks. |
 | **Governance** | Proposed in PR #27. ADR-0001 still records conditional approvals. Do not activate until independent review is resolved. `docs/ROADMAP.md` 1.0.0 and `docs/RULEBOOK.md` 1.0.0 (ADR-0001), after the review committee's appraisal (`docs/reviews/REVIEW-2026-12-19-plan.md`). The proposed workflow is not active on main. Required-check configuration is separate. |
-| **Updated** | 19 Dec 2026. Latest review branch `codex/review-history`. Recover saved answers, refresh expired dates and exclude held items from readiness. Keep the audience pilot and governance workflow subject to separate approval. No merge or deployment. |
+| **Updated** | 19 Dec 2026. Latest review branch `codex/reviewed-exercises`. Require review evidence for every exercise and keep results usable during delayed saves. Recheck main-targeted CI and approve ADR-0006 before launch. No merge or deployment. |
 <!-- BANNER:end -->
 
 ## Current review stack (19 Dec 2026)
+
+- `codex/reviewed-exercises` (Audience pilot). Require review evidence for every exercise and keep results usable during delayed saves.
 
 - #62 fixes the pending finish and the three reserved-domain test fixtures from #61. The independent audience pilot is #63 (IELTS Reading), #64 (science), #66 (professions and specialties). See [teacher guide](docs/READING_LESSON.md) for a proposed first lesson. The site and links are not live. No outreach or payment collection.
 - #65 follows #58 separately with explicit governance decisions. 23 focused tests passed. This is not activation. The newest app PR includes the follow-up for #59–61 and delays mounting answer buttons until interactive.
