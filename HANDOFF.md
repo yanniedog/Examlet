@@ -13,6 +13,11 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+## Local advisory review proposal · 20 December 2026
+
+Manual CodeRabbit requests only. No automatic review, approval, progress check, commit status or default summary. The active main ruleset required ci_result only when checked. Recheck live rules and effective settings before adoption. The existing issue-comment rate-limit workflow can request another review on a matching bot comment and remains unchanged. This proposal has not been applied on GitHub.
+
+
 ## Jay's instructions (the brief, in his words where it matters)
 
 These are Jay's standing instructions collected from every project conversation up to 19 Dec 2026. They outrank
