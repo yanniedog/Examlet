@@ -1,1 +1,25 @@
-{ "schema_version": 1, "entries": [] }
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "date": "2026-12-19",
+      "item_id": "akt-cvs-004",
+      "change": "Removed an absolute term from a distractor. The correct answer is unchanged."
+    },
+    {
+      "date": "2026-12-19",
+      "item_id": "kfp-end-101",
+      "change": "Specified the interval between urine tests to establish persistent albuminuria."
+    },
+    {
+      "date": "2026-12-19",
+      "item_id": "kfp-pal-001",
+      "change": "Changed the initial assessment for constipation. Rectal examination is reserved for selected circumstances."
+    },
+    {
+      "date": "2026-12-19",
+      "item_id": "kfp-men-001",
+      "change": "Clarified immediate safety assessment and lawful, secure storage away from the property."
+    }
+  ]
+}

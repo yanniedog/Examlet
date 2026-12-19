@@ -82,15 +82,15 @@
           "accessed": "2026-12-18"
         },
         {
-          "title": "Up-titrating heart failure medicines: a practical guide",
-          "publisher": "NPS MedicineWise",
-          "url": "https://www.nps.org.au/news/up-titrating-heart-failure-medicines",
-          "version": "Web page, undated (based on 2018 Australian HF guideline)",
-          "accessed": "2026-12-18"
+          "title": "Pharmacological management of heart failure: treat early and treat fast",
+          "publisher": "Australian Prescriber",
+          "url": "https://australianprescriber.tg.org.au/articles/pharmacological-management-of-heart-failure-treat-early-and-treat-fast.html",
+          "version": "2026",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "2022 MJA consensus; NHFA/CSANZ 2018 HF guideline",
-      "review_by": "2027-03-31",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:gp-examiner-cardioresp"
@@ -98,7 +98,13 @@
       "reviewers": [
         "panel:hostile-clinical-reviewer-1",
         "panel:psychometrician",
-        "panel:ai-legal-reviewer"
+        "panel:ai-legal-reviewer",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
       ],
       "originality": "Written new from the cited free public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
@@ -1395,13 +1401,13 @@
         {
           "title": "Delirium Clinical Care Standard",
           "publisher": "Australian Commission on Safety and Quality in Health Care",
-          "url": "https://www.safetyandquality.gov.au/sites/default/files/2021-09/delirium_clinical_care_standard_2021.pdf",
+          "url": "https://www.safetyandquality.gov.au/resources/delirium-clinical-care-standard-revised-2021",
           "version": "2021",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "ACSQHC Delirium Clinical Care Standard 2021",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:gp-examiner-mind-ageing"
@@ -1409,7 +1415,13 @@
       "reviewers": [
         "panel:hostile-clinical-reviewer-1",
         "panel:psychometrician",
-        "panel:ai-legal-reviewer"
+        "panel:ai-legal-reviewer",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
       ],
       "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
@@ -1486,18 +1498,18 @@
       "lead_in": "Select the THREE most appropriate initial actions.",
       "difficulty": "moderate",
       "cognitive_level": "application",
-      "explanation": "Restlessness in the dying has frequent reversible contributors that should be sought first: pain, opioid or other medicine toxicity, delirium, urinary retention, faecal loading, infection, metabolic disturbance and existential distress. Practical first steps are a bladder scan with catheterisation if retention is found, a rectal examination for faecal loading, and non-drug measures such as soft lighting, minimal noise, music, touch, a comfortable temperature and familiar people. Haloperidol or midazolam may be needed if distress persists once causes are addressed, with specialist palliative advice available. Here the palpable bladder, constipation and noisy room are all treatable. Stopping or escalating the opioid, restraint or transfer for CT does not suit her goals of care.",
+      "explanation": "Restlessness in the dying has frequent reversible contributors that should be sought first: pain, opioid or other medicine toxicity, delirium, urinary retention, faecal loading, infection, metabolic disturbance and existential distress. Practical first steps are a bladder scan with catheterisation if retention is found, abdominal assessment for constipation, and non-drug measures such as soft lighting, minimal noise, music, touch, a comfortable temperature and familiar people. Only rarely consider rectal examination, with consent, if the finding would guide relief of distress. Haloperidol or midazolam may be needed if distress persists once causes are addressed, with specialist palliative advice available. Here the palpable bladder, constipation and noisy room are all treatable. Stopping or escalating the opioid, restraint or transfer for CT does not suit her goals of care.",
       "sources": [
         {
-          "title": "Symptom assessment and management fact sheet: agitation and restlessness in the last days of life",
-          "publisher": "Queensland Health",
-          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0020/1501490/agitation-and-restlessness-in-the-last-days-of-life.pdf",
-          "version": "Qld Health fact sheet (undated; references to 2025), accessed 2026-12-18",
-          "accessed": "2026-12-18"
+          "title": "Care Plan for the Dying Person: Health Professional Guidelines",
+          "publisher": "Clinical Excellence Queensland",
+          "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0028/1429336/care-plan-dying-person-health-professional.pdf",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "Queensland Health resource, agitation and restlessness in the last days of life",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:gp-examiner-mind-ageing"
@@ -1505,7 +1517,13 @@
       "reviewers": [
         "panel:hostile-clinical-reviewer-1",
         "panel:psychometrician",
-        "panel:ai-legal-reviewer"
+        "panel:ai-legal-reviewer",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
       ],
       "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
@@ -1524,7 +1542,7 @@
         },
         {
           "key": "D",
-          "text": "Check for faecal loading with a rectal examination and treat it"
+          "text": "Assess for constipation and faecal loading and relieve it if present"
         },
         {
           "key": "E",
@@ -1557,7 +1575,7 @@
         "A": "Wrong.",
         "B": "Correct: retention is a reversible cause.",
         "C": "Premature: look for and treat reversible causes before sedating.",
-        "D": "Correct: faecal loading is a recognised reversible cause.",
+        "D": "Correct: assess the abdomen first and relieve constipation in line with her comfort goals.",
         "E": "Wrong: analgesia is good on a stable dose and rotation is not a first response to this picture.",
         "F": "Premature: reversible causes first.",
         "G": "Correct: non-drug measures.",
@@ -1572,22 +1590,29 @@
       "format": "select-n",
       "unit": "Mental health",
       "topic": "Suicide risk: safety planning in general practice",
-      "stem": "A 29-year-old farmer and regular patient of the practice attends with his partner. He lost his job after a drought-related sale and has fallen out with a close friend. He has had low mood for six weeks and passive thoughts of death. Today he discloses he has thought of using the rifle in the shed but has no intent to act, and says his family is the reason he would not. He is not intoxicated, agrees to engage and will see you again. His partner is supportive and he agrees that she can take the rifle to her brother's property today. K10 score is 34.",
+      "stem": "A 29-year-old farmer and regular patient of the practice attends with his partner. He lost his job after a drought-related sale and has fallen out with a close friend. He has had low mood for six weeks and passive thoughts of death. Today he discloses he has thought of using the rifle in the shed but has no intent to act, and says his family is the reason he would not. He is not intoxicated, agrees to engage and will see you again. There has been no preparation. His partner can stay with him. You establish he can remain safe with immediate support and effective restriction of access to lethal means. He agrees to both.",
       "lead_in": "Select the FOUR most appropriate actions.",
       "difficulty": "moderate",
       "cognitive_level": "application",
-      "explanation": "Ask directly about suicide and formulate risk from thoughts, plans and intent together with warning signs, risk factors and protective factors; the resource notes that no reliable method has been developed to identify who will die by suicide, so tools such as the K10 only gather information. He has access to a method but no intent, strong protective factors, no intoxication and an engaged partner, so community management is appropriate: a collaborative written safety plan, removal of the rifle by a trusted person today, early follow-up with crisis numbers, and ongoing care such as a GP Mental Health Treatment Plan (he is a regular patient of the practice). If intent emerges, he cannot agree a safety plan or means cannot be removed, contact the acute mental health crisis team the same day; if he cannot stay safe, use emergency services.",
+      "explanation": "Ask directly about suicide and formulate risk from thoughts, plans and intent together with warning signs, risk factors and protective factors; the resource notes that no reliable method has been developed to identify who will die by suicide, so tools such as the K10 only gather information. He has access to a method but no intent, strong protective factors, no intoxication and an engaged partner, so community management is appropriate: a collaborative written safety plan, immediate loss of access to the rifle through lawful secure storage, early follow-up with crisis numbers, and ongoing care such as a GP Mental Health Treatment Plan (he is a regular patient of the practice). If intent emerges, he cannot agree a safety plan or means cannot be removed, contact the acute mental health crisis team the same day; if he cannot stay safe, use emergency services.",
       "sources": [
         {
           "title": "Suicide prevention and first aid: a resource for GPs",
           "publisher": "RACGP / GPMHSC",
-          "url": "https://mentalhealth.racgp.org.au/getattachment/43234f03-e4b5-4684-bf21-ee269e96c518/suicide-prevention-and-first-aid-a-resource-for-gps.pdf",
+          "url": "https://mentalhealth.racgp.org.au/getattachment/b3181edf-46a2-4de9-8eff-4af41ce4d481/suicide-prevention-and-first-aid-a-resource-for-gps.pdf",
           "version": "July 2016 (RACGP/GPMHSC)",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Safe storage",
+          "publisher": "NSW Police Force",
+          "version": "Online edition",
+          "url": "https://www.police.nsw.gov.au/online_services/firearms/safe_storage",
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "RACGP/GPMHSC Suicide prevention and first aid resource",
-      "review_by": "2027-12-18",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:gp-examiner-mind-ageing"
@@ -1595,7 +1620,13 @@
       "reviewers": [
         "panel:hostile-clinical-reviewer-1",
         "panel:psychometrician",
-        "panel:ai-legal-reviewer"
+        "panel:ai-legal-reviewer",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
       ],
       "originality": "Written new from the cited public guideline; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
@@ -1609,7 +1640,7 @@
         },
         {
           "key": "B",
-          "text": "Arrange for the rifle to be stored away from the property by a trusted person"
+          "text": "Arrange immediate secure off-site storage of the rifle through an authorised dealer"
         },
         {
           "key": "C",
@@ -1653,7 +1684,7 @@
       ],
       "option_notes": {
         "A": "Wrong: contracts are not an evidence-based protection.",
-        "B": "Correct: means restriction reduces risk.",
+        "B": "Correct: restrict access immediately. A trusted relative may lack authority to possess the rifle.",
         "C": "Wrong: involving supports, with his agreement, is protective.",
         "D": "Correct: collaborative safety planning is core GP care.",
         "E": "Wrong: scales cannot predict risk; risk is formulated clinically.",
@@ -2882,7 +2913,7 @@
         "Aboriginal and Torres Strait Islander health",
         "Rural and remote"
       ],
-      "stem": "A 38-year-old Aboriginal woman attends a remote community clinic after a diagnosis of type 2 diabetes (HbA1c 9.1%). Her mother receives dialysis. She uses a contraceptive implant. Metformin has been started and she is receiving lifestyle support from the Aboriginal health practitioner. BMI is 34 kg/m2 and BP 142/88 mmHg. Repeat testing shows uACR 40 mg/mmol on two occasions, eGFR 85 mL/min/1.73 m2 and potassium 4.2 mmol/L. LDL cholesterol is 3.4 mmol/L. She is a non-smoker.",
+      "stem": "A 38-year-old Aboriginal woman attends a remote community clinic after a diagnosis of type 2 diabetes (HbA1c 9.1%). Her mother receives dialysis. She uses a contraceptive implant. Metformin has been started and she is receiving lifestyle support from the Aboriginal health practitioner. BMI is 34 kg/m2 and BP 142/88 mmHg. Repeat testing shows uACR 40 mg/mmol on two of three first-morning samples over four months, eGFR 85 mL/min/1.73 m2 and potassium 4.2 mmol/L. LDL cholesterol is 3.4 mmol/L. She is a non-smoker.",
       "lead_in": "Select the THREE most appropriate medicines to add now.",
       "options": [
         {
@@ -2944,11 +2975,11 @@
       "cognitive_level": "application",
       "sources": [
         {
-          "title": "Assessing and managing cardiovascular disease risk - 2023 Australian guideline and calculator",
+          "title": "Use the calculator to assess CVD risk",
           "publisher": "Heart Foundation / CVD Check",
-          "url": "https://www.cvdcheck.org.au/",
+          "url": "https://www.cvdcheck.org.au/using-the-calculator-to-assess-cvd-risk",
           "version": "2023 guideline and calculator",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         },
         {
           "title": "Management of type 2 diabetes: type 2 diabetes and cardiovascular risk",
@@ -2960,13 +2991,13 @@
         {
           "title": "Chronic Kidney Disease (CKD) Management in Primary Care, 5th edition",
           "publisher": "Kidney Health Australia",
-          "url": "https://jcu.pressbooks.pub/app/uploads/sites/119/2024/09/KHA-CKD-Handbook-5th-Ed-July2024.pdf",
+          "url": "https://kidney.org.au/wp-content/uploads/2025/11/KHA-CKD-Handbook-5th-Ed-July2024.pdf#page=21",
           "version": "5th edition, July 2024",
-          "accessed": "2026-12-18"
+          "accessed": "2026-12-19"
         }
       ],
       "guideline_version": "2023 Australian CVD risk guideline; RACGP T2D handbook (current web edition); KHA CKD handbook 5th ed",
-      "review_by": "2027-06-30",
+      "review_by": "2027-06-18",
       "written": "2026-12-18",
       "authors": [
         "panel:gp-examiner-kfp"
@@ -2975,7 +3006,13 @@
         "panel:hostile-clinical-reviewer-2",
         "panel:psychometrician",
         "panel:ai-legal-reviewer",
-        "panel:hostile-clinical-auditor-2"
+        "panel:hostile-clinical-auditor-2",
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
       ],
       "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
