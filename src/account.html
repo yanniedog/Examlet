@@ -1,0 +1,34 @@
+<div class="narrow stack">
+  <header>
+    <h1>Sign in or join free</h1>
+    <p class="lede">Everything is free during alpha. <a href="/#try">Try 5 free questions</a> without signing in.</p>
+  </header>
+  <div class="card auth-gate" data-login-box><p class="muted">Loading sign-in…</p></div>
+  <div class="stack" id="membership">
+    <h2>Founding membership</h2>
+    <p>The first {{founding_limit}} people to join get every individual paid plan free for life, for as long as Examlet operates the service.</p>
+    <p>Signing in does not reserve a place. Join below with your Google email or another address.</p>
+    <p class="muted" data-founding-counter></p>
+  </div>
+  <form class="card" data-founding-form novalidate>
+    <div class="field">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="254">
+    </div>
+    <div class="field">
+      <label for="f-exam">Which exam are you preparing for?</label>
+      <select id="f-exam" name="exam_id" required>
+        <option value="racgp-akt">RACGP AKT</option>
+        <option value="acrrm-stamps">ACRRM StAMPS</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="check"><input type="checkbox" name="adult" required> <span>I am 18 or older and agree to the <a href="/terms">Terms of Use</a>, including the founding member terms.</span></label>
+      <label class="check"><input type="checkbox" name="results_email"> Email me on results day so I can add my result and get my post-mortem.</label>
+      <label class="check"><input type="checkbox" name="updates"> Send me occasional product updates. Unsubscribe any time.</label>
+    </div>
+    <button class="btn btn-lg" type="submit">Join free</button>
+    <p class="status" role="status" data-status></p>
+    <p class="muted small">We store your email, your exam and these choices. Nothing else. See the <a href="/privacy">Privacy Policy</a>.</p>
+  </form>
+</div>

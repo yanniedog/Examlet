@@ -83,7 +83,7 @@ export function renderAuthGate(root, { title, description, next } = {}) {
 }
 
 function loginHref() {
-  if (location.pathname === '/login') return '/login';
+  if ($('[data-login-box]')) return location.pathname + location.search;
   const next = `${location.pathname}${location.search}`;
   return `/login?next=${encodeURIComponent(next)}`;
 }
@@ -99,14 +99,14 @@ async function hydrateHeader() {
   if (auth.user) {
     if (navSlot) {
       clear(navSlot).append(
-        el('span', { class: 'auth-user', title: auth.user.email, text: auth.user.name }),
+        el('a', { href: '/login', class: 'auth-user', title: auth.user.email, text: auth.user.name }),
         el('button', { type: 'button', class: 'btn btn-ghost btn-sm', text: 'Sign out', onclick: signOut }),
       );
       navSlot.classList.remove('hidden');
     }
     if (menuSlot) {
       clear(menuSlot).append(
-        el('p', { class: 'auth-menu-user muted small', text: `Signed in as ${auth.user.name}` }),
+        el('a', { href: '/login', class: 'auth-menu-user muted small', text: `Signed in as ${auth.user.name}` }),
         el('button', { type: 'button', class: 'btn btn-ghost btn-sm auth-menu-btn', text: 'Sign out', onclick: signOut }),
       );
       menuSlot.classList.remove('hidden');
@@ -117,13 +117,13 @@ async function hydrateHeader() {
       clear(navSlot).append(el('a', {
         class: 'auth-link',
         href,
-        'aria-current': location.pathname === '/login' ? 'page' : false,
-        text: 'Sign in',
+        'aria-current': $('[data-login-box]') ? 'page' : false,
+        text: 'Sign in or join',
       }));
       navSlot.classList.remove('hidden');
     }
     if (menuSlot) {
-      clear(menuSlot).append(el('a', { href, text: 'Sign in' }));
+      clear(menuSlot).append(el('a', { href, text: 'Sign in or join' }));
       menuSlot.classList.remove('hidden');
     }
   }
@@ -134,7 +134,8 @@ async function hydrateLoginPage() {
   if (!box) return;
   const params = new URLSearchParams(location.search);
   const errCode = params.get('error') || '';
-  const next = params.get('next') || '/akt';
+  const joining = location.pathname === '/founding' || location.hash === '#membership';
+  const next = params.get('next') || (joining ? '/login#membership' : '/akt');
   const auth = await getAuth();
 
   if (auth.error) {
@@ -150,7 +151,7 @@ async function hydrateLoginPage() {
         el('p', { text: 'Google sign-in is being configured right now. Full practice features remain open while sign-in is being set up.' })),
       el('div', { class: 'row' },
         el('a', { class: 'btn', href: '/akt', text: 'Go to AKT practice' }),
-        el('a', { class: 'btn btn-ghost', href: '/founding', text: 'Join free' })));
+        el('a', { class: 'btn btn-ghost', href: '#membership', text: 'Join free' })));
     return;
   }
 
@@ -171,11 +172,11 @@ async function hydrateLoginPage() {
   adult.addEventListener('change', () => { signIn.disabled = !adult.checked; });
   append(clear(box),
     errMsg ? el('p', { class: 'status status-bad', role: 'status', text: errMsg }) : null,
-    el('p', { text: 'Use your Google account to unlock full RACGP AKT practice, timed simulations, your daily plan and the Shadow Sitting. Free during alpha.' }),
+    el('p', { text: 'Sign in for timed simulations, your daily plan and the Shadow Sitting.' }),
     el('label', { class: 'check', for: 'login-adult' }, adult, el('span', { text: 'I am 18 or older.' })),
     el('div', { class: 'row' },
       signIn,
-      el('a', { class: 'btn btn-ghost', href: '/#try', text: 'Try 5 free questions' })),
+      el('a', { class: 'btn btn-ghost', href: '#membership', text: 'Join free' })),
     el('p', { class: 'muted small' },
       'You must be 18 or older. By signing in you agree to the ',
       el('a', { href: '/terms', text: 'Terms of Use' }),

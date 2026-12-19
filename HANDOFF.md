@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+Account maintenance (19 Dec 2026): /login and /founding share src/account.html. Google sign-in opens practice. Founding membership still requires separate submission.
+
 ## Jay's instructions (the brief, in his words where it matters)
 
 These are Jay's standing instructions collected from every project conversation up to 19 Dec 2026. They outrank
