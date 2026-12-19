@@ -12,3 +12,22 @@ test('references require complete provenance and a deep HTTPS link', () => {
   for (const key of ['publisher', 'title', 'version']) assert.ok(check({ [key]: ' ' }).length);
   assert.ok(referenceProblems([{ id: 'case', sources: [] }]).length);
 });
+
+import { correctionProblems, editorialDate } from '../../scripts/reference-check.mjs';
+
+test('reference fields reject coerced arrays, future dates and network-local hosts', () => {
+  const today = '2026-12-19';
+  const valid = { url: 'https://example.org/a', accessed: today, title: 'T', publisher: 'P', version: '1' };
+  const check = patch => referenceProblems([{ id: 'i', sources: [{ ...valid, ...patch }] }], today);
+  for (const host of ['localhost', 'sub.localhost.', '10.0.0.1', '172.16.1.2', '192.168.1.1', '127.1', '[::1]', '[fe80::1]']) {
+    assert.ok(check({ url: 'https://' + host + '/topic' }).length);
+  }
+  for (const patch of [{ url: [valid.url] }, { accessed: [today] }, { accessed: '2026-12-20' }]) assert.ok(check(patch).length);
+  assert.equal(editorialDate(new Date('2026-12-18T13:00:00Z')), today);
+});
+
+test('corrections require a known ID, real date and explanation', () => {
+  const check = patch => correctionProblems([{ item_id: 's', date: '2024-02-29', change: 'Fixed', ...patch }], new Set(['s']), '2026-12-19');
+  assert.deepEqual(check({}), []);
+  for (const patch of [{ item_id: 'x' }, { date: '2025-02-29' }, { date: 'bad' }, { change: ' ' }, { change: [] }]) assert.ok(check(patch).length);
+});

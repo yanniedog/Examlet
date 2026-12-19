@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { selectBank } from '../src/js/shadow-pool.js';
-import { referenceProblems } from './reference-check.mjs';
+import { correctionProblems, referenceProblems } from './reference-check.mjs';
 import { validateContent } from './content-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
@@ -26,6 +26,9 @@ const guards = readJSON('content/legal/guards.json');
 
 const problems = validateContent({ site, items, kfp, units, stamps, labs, errata });
 problems.push(...referenceProblems([...items.items, ...kfp.items, ...stamps.scenarios]));
+const scenarioCorrections = errata.scenarios === undefined ? [] : errata.scenarios;
+problems.push(...correctionProblems(scenarioCorrections, new Set(stamps.scenarios.map(s => s.id))));
+problems.push(...correctionProblems(errata.entries, new Set([...items.items, ...kfp.items].map(i => i.id))));
 if (problems.length) {
   console.error('Content validation failed:\n- ' + problems.join('\n- '));
   process.exit(1);
@@ -195,12 +198,6 @@ const practice = selectBank(items, site.shadow, false, Date.parse(site.shadow.op
 const unitCounts = units.units.map((u) => [u.id, u.label, practice.items.filter((i) => i.unit_id === u.id).length]);
 const coverage = `<table class="table"><caption class="sr-only">Questions per curriculum area</caption><thead><tr><th scope="col">Curriculum area</th><th scope="col">Questions</th></tr></thead><tbody>${
   unitCounts.map(([id, l, n]) => `<tr><td>${esc(l)}</td><td data-unit-count="${esc(id)}">${n}</td></tr>`).join('')}</tbody></table>`;
-const scenarioCorrections = errata.scenarios ?? [];
-for (const entry of scenarioCorrections) {
-  if (!stamps.scenarios.some(s => s.id === entry.item_id) || !entry.date || !entry.change) {
-    throw new Error('Invalid StAMPS correction: ' + entry.item_id);
-  }
-}
 const corrections = [...errata.entries, ...scenarioCorrections];
 const errataList = corrections.length
   ? `<table class="table"><thead><tr><th scope="col">Date</th><th scope="col">Item</th><th scope="col">What changed</th></tr></thead><tbody>${

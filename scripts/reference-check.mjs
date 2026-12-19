@@ -1,5 +1,28 @@
+import { referenceURL } from '../src/js/reference.js';
+
+export function editorialDate(now = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Australia/Hobart' }).format(now);
+}
+
+function validDate(value, today) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > today) return false;
+  const time = Date.parse(value);
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0, 10) === value;
+}
+
+export function correctionProblems(entries, ids, today = editorialDate()) {
+  if (!Array.isArray(entries)) return ['Invalid correction list'];
+  return entries.flatMap(entry => {
+    if (!ids.has(entry?.item_id) || !validDate(entry.date, today) ||
+        typeof entry.change !== 'string' || !entry.change.trim()) {
+      return ['Invalid correction for ' + (entry?.item_id ?? 'missing ID')];
+    }
+    return [];
+  });
+}
+
 // Offline validation. Editorial review still has to verify the page and its support for the key.
-export function referenceProblems(entries) {
+export function referenceProblems(entries, today = editorialDate()) {
   const problems = [];
   for (const { id, sources } of entries) {
     if (!Array.isArray(sources) || !sources.length) {
@@ -9,16 +32,8 @@ export function referenceProblems(entries) {
     for (const [index, source] of sources.entries()) {
       const at = `${id} source ${index + 1}`;
       const { url, accessed } = source ?? {};
-      let ref;
-      try { ref = new URL(url); } catch { /* Report together with the other invalid links. */ }
-      if (ref?.protocol !== 'https:' || ref.username || ref.password || !/[^/]/.test(ref.pathname)) {
-        problems.push(`${at}: expected a deep HTTPS link without credentials`);
-      }
-      const day = Date.parse(accessed);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(accessed) || !Number.isFinite(day) ||
-          new Date(day).toISOString().slice(0, 10) !== accessed) {
-        problems.push(`${at}: invalid access date`);
-      }
+      if (!referenceURL(url)) problems.push(`${at}: expected a public deep HTTPS link without credentials`);
+      if (!validDate(accessed, today)) problems.push(`${at}: invalid access date`);
       for (const field of ['publisher', 'title', 'version']) {
         if (typeof source?.[field] !== 'string' || !source[field].trim()) problems.push(`${at}: missing ${field}`);
       }

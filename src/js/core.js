@@ -1,3 +1,4 @@
+import { referenceURL } from './reference.js';
 // Shared helpers. No innerHTML anywhere: the CSP enforces Trusted Types.
 export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -29,10 +30,8 @@ export function append(node, ...children) {
 export function sourceList(sources) {
   return el('p', { class: 'small' }, el('strong', { text: 'Sources: ' }),
     sources.flatMap(({ title, publisher, version, url }, i) => {
-      let ref;
-      try { ref = new URL(url); } catch { /* Keep the source as text. */ }
-      const linkable = ref?.protocol === 'https:' && !ref.username && !ref.password && ref.pathname !== '/';
-      const label = linkable
+      const ref = referenceURL(url);
+      const label = ref
         ? el('a', { href: ref.href, target: '_blank', rel: 'noopener noreferrer', text: title })
         : title;
       return [i ? '; ' : '', label, ` (${publisher}${version ? `, ${version}` : ''})`];
