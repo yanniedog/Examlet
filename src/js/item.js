@@ -29,20 +29,24 @@ export function reportDialog(item) {
     e.preventDefault();
     if (send.disabled) return;
     send.disabled = true;
-    const problem = await checkNote(note.value);
-    if (problem) { setStatus(status, problem, 'bad'); send.disabled = false; return; }
-    const noteText = note.value.trim();
-    const sentKey = `report-sent:${item.id}:${kind.value}:${noteText}`;
-    if (store.get(sentKey, false)) {
-      setStatus(status, 'Thanks. Report received.', 'good');
-      form.reset();
+    try {
+      const problem = await checkNote(note.value);
+      if (problem) { setStatus(status, problem, 'bad'); return; }
+      const noteText = note.value.trim();
+      const sentKey = `report-sent:${item.id}:${kind.value}:${noteText}`;
+      if (store.get(sentKey, false)) {
+        setStatus(status, 'Thanks. Report received.', 'good');
+        form.reset();
+        return;
+      }
+      const res = await submit({ kind: 'report', item: item.id, problem: kind.value, note: noteText });
+      if (res.ok) { store.set(sentKey, true); setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
+      else { setStatus(status, res.error || 'Could not send. Please check your connection and try again.', 'bad'); }
+    } catch {
+      setStatus(status, 'Could not check the note. Please try again.', 'bad');
+    } finally {
       send.disabled = false;
-      return;
     }
-    const res = await submit({ kind: 'report', item: item.id, problem: kind.value, note: noteText });
-    if (res.ok) { store.set(sentKey, true); setStatus(status, 'Thanks. Report received.', 'good'); form.reset(); }
-    else { setStatus(status, res.error || 'Could not send. Please check your connection and try again.', 'bad'); }
-    send.disabled = false;
   });
   dialog('Report an error', form);
 }

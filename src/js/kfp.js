@@ -87,9 +87,29 @@ class KfpSession {
   save() {
     const latest = store.get(SESSION, null);
     if (latest && this.state && latest.started === this.state.started && Array.isArray(latest.ids) && latest.ids.join() === this.state.ids.join()) {
-      this.state.checked = { ...(latest.checked || {}), ...(this.state.checked || {}) };
-      this.state.recorded = { ...(latest.recorded || {}), ...(this.state.recorded || {}) };
-      this.state.picks = { ...(latest.picks || {}), ...(this.state.picks || {}) };
+      const picks = {};
+      const checked = {};
+      const recorded = {};
+      for (const id of this.state.ids) {
+        const latestChecked = !!(latest.checked && latest.checked[id]);
+        const localChecked = !!(this.state.checked && this.state.checked[id]);
+        if (latestChecked) {
+          checked[id] = true;
+          recorded[id] = !!(latest.recorded && latest.recorded[id]) || !!(this.state.recorded && this.state.recorded[id]);
+          picks[id] = (latest.picks && latest.picks[id]) || (this.state.picks && this.state.picks[id]) || [];
+        } else if (localChecked) {
+          checked[id] = true;
+          recorded[id] = !!(this.state.recorded && this.state.recorded[id]);
+          picks[id] = (this.state.picks && this.state.picks[id]) || [];
+        } else if (this.state.picks && this.state.picks[id]) {
+          picks[id] = this.state.picks[id];
+        } else if (latest.picks && latest.picks[id]) {
+          picks[id] = latest.picks[id];
+        }
+      }
+      this.state.picks = picks;
+      this.state.checked = checked;
+      this.state.recorded = recorded;
     }
     if (!store.set(SESSION, this.state)) this.storageFailed = true;
   }
@@ -119,9 +139,10 @@ class KfpSession {
   }
 
   check() {
+    this.save();
     const item = this.current();
     const picks = this.state.picks[item.id] || [];
-    if (!picks.length || this.state.checked[item.id]) return;
+    if (!picks.length || this.state.checked[item.id]) { this.render(); return; }
     this.state.checked[item.id] = true;
     this.state.recorded = this.state.recorded || {};
     this.save();
