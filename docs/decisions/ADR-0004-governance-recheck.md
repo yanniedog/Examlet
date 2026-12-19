@@ -5,7 +5,7 @@ status: accepted
 date: 2026-12-19
 proposer: codex/gpt-6
 roadmap: P0.1a
-paths: [scripts/governance/check-pr.mjs, .github/workflows/governance.yml]
+paths: [scripts/governance/check-pr.mjs, scripts/governance/auto-merge.cjs, .github/workflows/governance.yml, tests/unit/governance-recheck.test.mjs]
 jay_required: false
 ---
 
@@ -26,3 +26,13 @@ The check requires an additional comparison request. Body and draft edits still 
 | --- | --- | --- | --- |
 | Codex ec_recheck | EC | approve | Isolate the author’s changes and recheck state. Body and draft changes still require event handling. |
 | Codex rt_recheck | RT | approve | Common ancestor comparison, head pinning and failed-disable propagation address the review findings. |
+
+## Amendment for #51
+Load the auto-merge module from the trusted base checkout. Compare both refs, repository identities, commit IDs, PR identity, state, draft and body before acting on either decision. Fail a stale run without mutating the newer PR. After enabling, read the metadata again before allowing the job to pass. A change during enablement fails the check and leaves reconciliation to the current event. This depends on requiring governance before merge. The extra read cannot make metadata edits atomic. Test the module directly, including the mutation inputs, variables and error paths. Replace the earlier test that required stale runs to disable auto-merge because that could undo a newer approval.
+
+Independent design review before implementation, scores out of five.
+
+| Reviewer | Seat | Verdict | Note |
+| --- | --- | --- | --- |
+| Codex device_ec | EC | approve | Committee scores in template order 4/3/5/3/4/5/5/5/4. |
+| Codex device_rt | RT | approve | Containment 5, engineering 4, privacy and cost 5. Keep event rechecks for metadata edits. |

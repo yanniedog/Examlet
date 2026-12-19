@@ -3,6 +3,7 @@
 // PR's code: it reads the PR body, file list and changed files through the GitHub API. No dependencies.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { assertCurrent } from './auto-merge.cjs';
 
 export function globToRegExp(glob) {
   let re = '';
@@ -52,10 +53,7 @@ export function reviewed(md, fm) {
 }
 
 export function checkSnapshot(initial, latest, files) {
-  if (initial.head.sha !== latest.head.sha || initial.base.sha !== latest.base.sha ||
-      initial.body !== latest.body || initial.draft !== latest.draft || latest.state !== 'open') {
-    throw new Error('PR changed during governance review. Run again on the latest revision.');
-  }
+  assertCurrent(initial, latest);
   if (files.length !== latest.changed_files || new Set(files.map((f) => f.filename)).size !== files.length) {
     throw new Error('Incomplete or duplicated changed-file listing. Split large pull requests.');
   }
