@@ -47,3 +47,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-19 Codex [P0.4]: Bring the AKT bank to 193 with 18 reviewed items spanning acute care, musculoskeletal and respiratory presentations, cardiovascular care, child and mental health and women’s health. Next: Reserve 50 new questions before deploying any growth branch.
 - 2026-12-19 Codex [P0.4b]: Add 20 reviewed KFP cases, including eight in the four least represented AKT units. Next: Verify the combined banks and the January Shadow selection.
 - 2026-12-19 Codex [P0.4]: Reserve 50 of the 55 new AKT items. Keep 143 available in practice and release the full 193 after the sitting closes. Next: Review the complete stack, governance blockers and launch checklist before any release.
+- 2026-12-19 Codex [P0.4]: Add an opt-in check of the Worker report validator for every published question ID. Next: Verify the existing compatibility fix under RB-1.6 before release.
