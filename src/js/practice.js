@@ -317,7 +317,7 @@ class Session {
 
     if (this.cfg.mode === 'shadow') {
       store.set(`shadow-result:${this.cfg.shadowId}`, { pct, at: new Date().toISOString() });
-      root.append(this.shadowPanel(pct));
+      root.append(await this.shadowPanel(pct));
     }
 
     const bars = el('div', { class: 'bars' });
@@ -366,11 +366,19 @@ class Session {
     root.querySelector('h2').focus();
   }
 
-  shadowPanel(pct) {
+  async shadowPanel(pct) {
     const box = el('div', { class: 'card' }, el('h3', { text: 'Shadow Sitting' }));
+    // Keep the existing bounded score submission ahead of onward navigation.
+    const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
+    if (sittingOpen && store.get('shadow-submitted', null) !== this.cfg.shadowId) {
+      const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
+      if (res.ok) store.set('shadow-submitted', this.cfg.shadowId);
+      else box.append(el('p', { class: 'status status-bad', role: 'status',
+        text: res.error || 'Could not submit your score. Please sign in and try again.' }));
+    }
     const status = el('p', { class: 'status', role: 'status', text: 'Checking comparison availability…' });
     box.append(status);
-    // Only this status depends on the network. Keep personal results available.
+    // The public comparison can settle after the personal review is usable.
     this.updateShadowStatus(pct, status).catch(() => {
       setStatus(status, 'The comparison is unavailable right now.', 'bad');
     });
@@ -378,21 +386,23 @@ class Session {
   }
 
   async updateShadowStatus(pct, status) {
-    const sittingOpen = !this.cfg.shadowCloses || Date.now() <= Date.parse(this.cfg.shadowCloses);
-    let submitError = '';
-    if (sittingOpen && store.get('shadow-submitted', null) !== this.cfg.shadowId) {
-      const res = await submit({ kind: 'shadow', sitting: this.cfg.shadowId, pct: Math.round(pct) });
-      if (res.ok) store.set('shadow-submitted', this.cfg.shadowId);
-      else submitError = res.error || 'Could not submit your score. Please sign in and try again.';
+    let timer;
+    let stats;
+    try {
+      stats = await Promise.race([
+        getStats(),
+        new Promise(resolve => { timer = setTimeout(() => resolve(null), 5000); }),
+      ]);
+    } finally {
+      clearTimeout(timer);
     }
-    const stats = await getStats();
-    const dist = stats ? stats.all(`shadow:${this.cfg.shadowId}`) : [];
+    if (!stats) return setStatus(status, 'The comparison is unavailable right now.', 'bad');
+    const dist = stats.all(`shadow:${this.cfg.shadowId}`);
     const n = dist.reduce((t, r) => t + r.n, 0);
     const below = dist.filter((r) => Number(r.k2) < pct - (pct % 2)).reduce((t, r) => t + r.n, 0);
-    if (submitError) setStatus(status, submitError, 'bad');
-    else setStatus(status, n >= this.cfg.minN
+    setStatus(status, n >= this.cfg.minN
       ? `You scored higher than ${Math.round((100 * below) / n)}% of ${n} Examlet sitters so far (updates every few minutes).`
-      : `Your score is counted anonymously. Comparisons appear once at least ${this.cfg.minN} Examlet sitters have finished${stats ? ` (${n} so far)` : ''}.`, 'good');
+      : `Comparisons appear once at least ${this.cfg.minN} Examlet sitters have finished (${n} so far).`, 'good');
   }
 }
 
@@ -432,7 +442,7 @@ async function mount(root) {
       // Submissions are closed, but your own result and the comparison stay readable.
       const session = new Session(root, cfg, bank);
       clear(root).append(el('h2', { tabindex: '-1', text: 'Your Shadow Sitting result' }),
-        el('p', { class: 'score-ring', text: `${mine.pct}%` }), session.shadowPanel(mine.pct));
+        el('p', { class: 'score-ring', text: `${mine.pct}%` }), await session.shadowPanel(mine.pct));
       return;
     }
     if (now < Date.parse(site.shadow.opens) || now > Date.parse(site.shadow.closes)) {

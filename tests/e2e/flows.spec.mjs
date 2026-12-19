@@ -285,7 +285,7 @@ test('Shadow review is usable before the comparison request completes', async ({
   await cdp.send('Network.emulateNetworkConditionsByRule', {
     offline: false,
     matchedNetworkConditions: [{
-      urlPattern: new URL('/api/stats', baseURL).href, latency: 4000, downloadThroughput: -1, uploadThroughput: -1,
+      urlPattern: new URL('/api/stats', baseURL).href, latency: 7000, downloadThroughput: -1, uploadThroughput: -1,
     }],
   });
   await page.goto('/practice?mode=shadow&preview=1');
@@ -295,17 +295,34 @@ test('Shadow review is usable before the comparison request completes', async ({
   if (!await navigator.isVisible()) await page.getByText('All questions', { exact: true }).click();
   await navigator.getByRole('button').last().click();
   await page.getByRole('button', { name: 'Review and submit' }).click();
-  const request = page.waitForRequest('**/api/stats');
-  let responded = false;
-  const response = page.waitForResponse('**/api/stats').then(() => { responded = true; });
+  // Use the browser clock for both events, independent of Playwright action latency.
+  await page.evaluate(() => {
+    const observer = new MutationObserver(() => {
+      if (!performance.getEntriesByName('shadow-review-ready').length &&
+          document.querySelector('details.card > summary')?.checkVisibility()) {
+        performance.mark('shadow-review-ready');
+      }
+      if (document.querySelector('[data-practice]').textContent.includes('The comparison is unavailable right now.')) {
+        performance.mark('shadow-comparison-timeout');
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.querySelector('[data-practice]'), { childList: true, subtree: true });
+  });
+  const response = page.waitForResponse('**/api/stats');
   await page.getByRole('button', { name: 'Submit now' }).click();
-  await request;
   await expect(page.getByRole('heading', { name: 'Review', exact: true })).toBeVisible();
   await expect(page.locator('.bars .bar-row').first()).toBeVisible();
   await page.locator('details.card > summary').first().click();
   await expect(page.locator('details.card[open] .lead').first()).toBeVisible();
-  expect(responded).toBe(false);
-  await response;
+  await expect(page.getByText('The comparison is unavailable right now.')).toBeVisible({ timeout: 9000 });
+  const timing = (await response).request().timing();
+  const [review, timeout] = await page.evaluate(() =>
+    ['shadow-review-ready', 'shadow-comparison-timeout'].map(name =>
+      performance.timeOrigin + performance.getEntriesByName(name)[0].startTime));
+  expect(review).toBeLessThan(timeout);
+  expect(timeout).toBeLessThan(timing.startTime + timing.responseStart);
+  await expect(page.getByText('The comparison is unavailable right now.')).toBeVisible();
 });
 
 test('Shadow Sitting result stays readable after submissions close', async ({ page }) => {

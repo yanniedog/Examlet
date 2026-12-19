@@ -38,3 +38,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [P0.2] retained full citation labels and suppressed referrers on direct links. Replace 24 homepage and 26 missing URL occurrences with verified direct references in a separate content review.
 - 2026-12-20 Codex [M]: Show AKT progress before sign-in resolves. Chrome verified the plan during a delayed account response and after an answer in another tab. Next, review Shadow reservations separately.
 - 2026-12-20 Codex [M]: Separated personal Shadow results from the network status panel. Next, review cohort privacy and duplicate submissions separately.
+- 2026-12-20 Codex [M]: Restored submission ordering in #77, bounded comparison status and checked browser timestamps under network delay. Reload during submission remains a separate delivery risk.
