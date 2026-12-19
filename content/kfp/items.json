@@ -3410,6 +3410,1770 @@
       "originality": "Written new from the cited free public guidelines; not derived from any RACGP paper, practice paper, SAPT, recall or public exam report example.",
       "status": "reviewed",
       "unit_id": "emergency-rural"
+    },
+    {
+      "id": "kfp-new-001",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Haematology",
+      "topic": "Immune thrombocytopenia and school activities",
+      "stem": "A 9-year-old girl returns to the practice after hospital assessment for newly diagnosed immune thrombocytopenia. She remains well with scattered petechiae and a platelet count of 18 x 10^9/L. The paediatric team has arranged observation and repeat testing. Her father asks how to keep her safe this week.",
+      "lead_in": "Select THREE recommendations for her safety plan.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue soccer with shin guards"
+        },
+        {
+          "key": "B",
+          "text": "Pause trampoline sessions"
+        },
+        {
+          "key": "C",
+          "text": "Use ibuprofen for painful bruises"
+        },
+        {
+          "key": "D",
+          "text": "Book intramuscular catch-up vaccines this week"
+        },
+        {
+          "key": "E",
+          "text": "Attend emergency after any head injury"
+        },
+        {
+          "key": "F",
+          "text": "Monitor minor head knocks at school"
+        },
+        {
+          "key": "G",
+          "text": "Avoid aspirin for pain"
+        },
+        {
+          "key": "H",
+          "text": "Suspend reading and piano practice"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "E",
+        "G"
+      ],
+      "explanation": "Even a child who feels well can bleed after trauma while the platelet count is low. The Royal Children's Hospital recommends limiting activities with a risk of head injury and seeking emergency assessment after a blow to the head. Aspirin and other medicines affecting platelet function can increase bleeding. Agree on practical restrictions with the school while maintaining participation in safe activities.",
+      "option_notes": {
+        "A": "Contact carries a head injury risk.",
+        "B": "Correct: Falls can cause head trauma.",
+        "C": "NSAIDs impair platelet function.",
+        "D": "Defer intramuscular injections pending advice.",
+        "E": "Correct: Intracranial bleeding can initially be subtle.",
+        "F": "Observation alone risks delayed recognition.",
+        "G": "Correct: Aspirin inhibits platelet function.",
+        "H": "Neither activity carries meaningful trauma risk."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Immune thrombocytopenic purpura",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/immune_thrombocytopenic_purpura/",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Immune thrombocytopenic purpura (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "haematology"
+    },
+    {
+      "id": "kfp-new-002",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Haematology",
+      "topic": "Oral iron after haemoglobin recovery",
+      "stem": "A 6-year-old boy attends general practice after eight weeks of oral iron for dietary iron deficiency anaemia. His haemoglobin has just returned to the reference range. His diet has improved. His mother reports staining of his teeth with the prescribed liquid and asks whether treatment can finish today.",
+      "lead_in": "Select THREE recommendations for ongoing therapy and monitoring.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give the liquid through a straw"
+        },
+        {
+          "key": "B",
+          "text": "Change to a children's multivitamin"
+        },
+        {
+          "key": "C",
+          "text": "Check serum iron alone next month"
+        },
+        {
+          "key": "D",
+          "text": "Continue iron for at least three more months"
+        },
+        {
+          "key": "E",
+          "text": "Stop iron once his appetite improves"
+        },
+        {
+          "key": "F",
+          "text": "Arrange intravenous iron for tooth staining"
+        },
+        {
+          "key": "G",
+          "text": "Review haemoglobin alone at the next annual visit"
+        },
+        {
+          "key": "H",
+          "text": "Recheck haemoglobin and ferritin in three months"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "D",
+        "H"
+      ],
+      "explanation": "Normal haemoglobin does not establish that iron stores have recovered. The Royal Children's Hospital recommends continuing replacement for at least three months after correction of anaemia and checking haemoglobin and ferritin at that point. A straw reduces exposure of teeth to the liquid preparation. Brushing afterwards also helps. Review adherence and dietary sources of iron before deciding whether supplementation can stop.",
+      "option_notes": {
+        "A": "Correct: This reduces contact with teeth.",
+        "B": "These generally contain too little iron.",
+        "C": "This reflects recent intake rather than stores.",
+        "D": "Correct: Stores recover later than haemoglobin.",
+        "E": "Appetite cannot confirm repletion.",
+        "F": "Local staining does not justify infusion.",
+        "G": "This delays reassessment and misses depleted stores.",
+        "H": "Correct: Assess recovery and iron reserves together."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Iron deficiency",
+          "publisher": "Royal Children's Hospital Melbourne",
+          "url": "https://www.rch.org.au/clinicalguide/guideline_index/iron_deficiency/",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Iron deficiency (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "haematology"
+    },
+    {
+      "id": "kfp-new-003",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Professional and ethical practice",
+      "topic": "Open disclosure after a prescribing incident",
+      "stem": "A 56-year-old woman returns to your clinic after recovering from hypoglycaemia requiring hospital treatment. You have confirmed that the practice issued an incorrect insulin dose on her prescription. Her regimen has been corrected. The internal review has just begun and the cause of the prescribing error remains unclear.",
+      "lead_in": "Select THREE elements of your initial disclosure conversation.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Identify the staff member most likely responsible"
+        },
+        {
+          "key": "B",
+          "text": "Postpone discussion pending the final report"
+        },
+        {
+          "key": "C",
+          "text": "Apologise directly for the harm"
+        },
+        {
+          "key": "D",
+          "text": "Offer a likely technical explanation"
+        },
+        {
+          "key": "E",
+          "text": "Describe the confirmed prescribing error"
+        },
+        {
+          "key": "F",
+          "text": "Invite her account of events"
+        },
+        {
+          "key": "G",
+          "text": "Guarantee the error cannot recur"
+        },
+        {
+          "key": "H",
+          "text": "Read out internal staff performance records"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "C",
+        "E",
+        "F"
+      ],
+      "explanation": "The incorrect dose is established even though the underlying cause is unknown. The Australian Commission's open disclosure guidance supports an early apology, a factual account and space for the patient to explain what happened from her perspective. Avoid speculation about individuals or systems. Explain the next steps in the investigation, discuss consequences for her care and arrange a further conversation when more information becomes available.",
+      "option_notes": {
+        "A": "Responsibility remains uncertain.",
+        "B": "Initial communication should be prompt.",
+        "C": "Correct: A clear apology acknowledges her experience.",
+        "D": "Unverified explanations can mislead.",
+        "E": "Correct: Share the facts available now.",
+        "F": "Correct: Her experience forms part of disclosure.",
+        "G": "Risk reduction cannot guarantee prevention.",
+        "H": "Unrelated staff records are confidential."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Open disclosure",
+          "publisher": "Australian Commission on Safety and Quality in Health Care",
+          "url": "https://www.safetyandquality.gov.au/clinical-topics/open-disclosure",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Open disclosure principles, elements and process (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "professional-practice"
+    },
+    {
+      "id": "kfp-new-004",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Professional and ethical practice",
+      "topic": "Containment of an unintended disclosure",
+      "stem": "A 42-year-old man reports that the private practice has emailed him a working link to another patient's confidential assessment. He opened it and immediately contacted reception. The practice can revoke individual links and view access logs. The privacy lead has been alerted and asks you to help contain and assess the incident.",
+      "lead_in": "Select THREE immediate actions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Disable the exposed link"
+        },
+        {
+          "key": "B",
+          "text": "Wait for a formal patient complaint"
+        },
+        {
+          "key": "C",
+          "text": "Erase the link's access history"
+        },
+        {
+          "key": "D",
+          "text": "Ask the recipient to delete any copies"
+        },
+        {
+          "key": "E",
+          "text": "Treat the recipient's call as proof of containment"
+        },
+        {
+          "key": "F",
+          "text": "Delay access restrictions until the next audit"
+        },
+        {
+          "key": "G",
+          "text": "Forward the assessment to staff for identification"
+        },
+        {
+          "key": "H",
+          "text": "Examine logs and assess possible harm"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "D",
+        "H"
+      ],
+      "explanation": "The active link creates continuing exposure even after the recipient reports the mistake. The privacy regulator recommends containing a breach and assessing what happened, who was affected and what harm may follow. Revoke access, seek deletion of copies and preserve relevant evidence. Document the response and assess notification obligations promptly. A cooperative recipient can reduce risk without resolving the question of serious harm.",
+      "option_notes": {
+        "A": "Correct: This stops further access through it.",
+        "B": "Exposure continues during any delay.",
+        "C": "This destroys evidence needed for assessment.",
+        "D": "Correct: Reducing onward exposure can mitigate harm.",
+        "E": "Other users may have accessed the document.",
+        "F": "The file remains accessible meanwhile.",
+        "G": "This increases unnecessary exposure.",
+        "H": "Correct: Identify the scope and consequences."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Data breach preparation and response",
+          "publisher": "Office of the Australian Information Commissioner",
+          "url": "https://www.oaic.gov.au/__data/assets/pdf_file/0023/214637/NDB-Team-Data-Breach-Preparation-and-Response-guide-June-2024.pdf",
+          "version": "June 2024",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Data breach preparation and response (June 2024)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "professional-practice"
+    },
+    {
+      "id": "kfp-new-005",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Aboriginal and Torres Strait Islander health",
+      "topic": "Planning follow-up after a health assessment",
+      "stem": "A 35-year-old Aboriginal woman attends a community controlled health service for her annual health assessment. She wants help managing poor sleep while working rotating shifts. The team has identified a need for dental review and she is keen to address both concerns. She asks what will happen after today's visit.",
+      "lead_in": "Select THREE actions to complete collaborative care planning.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Substitute the clinic's standard goals for hers"
+        },
+        {
+          "key": "B",
+          "text": "Agree on achievable sleep goals with her"
+        },
+        {
+          "key": "C",
+          "text": "Document the agreed follow-up plan"
+        },
+        {
+          "key": "D",
+          "text": "Defer dental planning to the next annual check"
+        },
+        {
+          "key": "E",
+          "text": "Leave review arrangements to the dental service"
+        },
+        {
+          "key": "F",
+          "text": "Limit the record to examination findings"
+        },
+        {
+          "key": "G",
+          "text": "Explain where to access follow-up care"
+        },
+        {
+          "key": "H",
+          "text": "Send the plan to her employer for approval"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "C",
+        "G"
+      ],
+      "explanation": "The patient has identified what matters to her and wants both concerns addressed. The Medicare health assessment guidance calls for a documented plan reflecting assessment findings and the patient's priorities. Agree on workable steps around her roster and explain where she can obtain further care. Check whether practical barriers could prevent dental attendance and arrange a suitable time to review progress.",
+      "option_notes": {
+        "A": "Her priorities should inform planning.",
+        "B": "Correct: This addresses her stated priority.",
+        "C": "Correct: A written plan supports continuity.",
+        "D": "An identified need warrants timely follow-up.",
+        "E": "The primary care plan includes broader needs.",
+        "F": "Findings alone omit the management plan.",
+        "G": "Correct: Practical information supports access.",
+        "H": "No such disclosure has been authorised."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Medicare Benefits Schedule note AN.0.43",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www9.health.gov.au/mbs/fullDisplay.cfm?q=AN.0.43&qt=noteID&type=note",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "Annual health checks for Aboriginal and Torres Strait Islander people",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/topics/aboriginal-and-torres-strait-islander-health/primary-care/annual-health-checks",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Medicare Benefits Schedule note AN.0.43 (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "aboriginal-health"
+    },
+    {
+      "id": "kfp-new-006",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Aboriginal and Torres Strait Islander health",
+      "topic": "Preschool hearing support",
+      "stem": "A Torres Strait Islander father brings his 3-year-old daughter to a community clinic because she sometimes misses quiet speech. She has no current ear pain or fever. After examining her, you discuss referral to the locally available Hearing Assessment Program Early Ears. He asks what its audiologists can offer.",
+      "lead_in": "Select TWO services to expect directly from the program audiologist.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prescribe antibiotics for acute ear infections"
+        },
+        {
+          "key": "B",
+          "text": "Perform ventilation tube insertion"
+        },
+        {
+          "key": "C",
+          "text": "Assess ear health and hearing"
+        },
+        {
+          "key": "D",
+          "text": "Provide a definitive autism assessment"
+        },
+        {
+          "key": "E",
+          "text": "Deliver a course of speech therapy"
+        },
+        {
+          "key": "F",
+          "text": "Recommend further care based on findings"
+        },
+        {
+          "key": "G",
+          "text": "Arrange immediate surgical admission for missed speech"
+        },
+        {
+          "key": "H",
+          "text": "Certify normal language development from otoscopy"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "F"
+      ],
+      "explanation": "The family is asking about a specific preschool hearing service. The Australian Government describes audiological assessment and advice about follow-up as central to Early Ears. Explain what the assessment involves and agree on how results will reach the family and the clinic. Concerns about language or development may need additional assessment even if hearing is normal. The family can help identify concerns across different settings.",
+      "option_notes": {
+        "A": "Antibiotic prescribing requires a prescribing clinician.",
+        "B": "This requires surgical care.",
+        "C": "Correct: Assessment is a core service.",
+        "D": "This needs a broader developmental assessment.",
+        "E": "Speech therapy requires the relevant clinician.",
+        "F": "Correct: The audiologist advises on follow-up needs.",
+        "G": "The history does not establish a surgical indication.",
+        "H": "Otoscopy cannot establish language development."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Ear and hearing health for Aboriginal and Torres Strait Islander people",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/topics/aboriginal-and-torres-strait-islander-health/primary-care/ear-health-and-hearing-support",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Ear and hearing health for Aboriginal and Torres Strait Islander people (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "aboriginal-health"
+    },
+    {
+      "id": "kfp-new-007",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Infectious disease and immunisation",
+      "topic": "Preventing reinfection after chlamydia",
+      "stem": "A 25-year-old man at a suburban clinic has completed the recommended treatment for uncomplicated urethral chlamydia. He took every dose and symptoms have resolved. He has had several sexual partners over the past year and has not yet contacted them. He wants advice on partner notification and future testing.",
+      "lead_in": "Select TWO recommendations for contact tracing and retesting.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Trace partners from the past fortnight"
+        },
+        {
+          "key": "B",
+          "text": "Book routine testing for cure tomorrow"
+        },
+        {
+          "key": "C",
+          "text": "Arrange reinfection testing in twelve months"
+        },
+        {
+          "key": "D",
+          "text": "Contact partners from the past six months"
+        },
+        {
+          "key": "E",
+          "text": "Limit notification to symptomatic partners"
+        },
+        {
+          "key": "F",
+          "text": "Offer a routine urine culture in one month"
+        },
+        {
+          "key": "G",
+          "text": "Wait for recurrent symptoms before testing"
+        },
+        {
+          "key": "H",
+          "text": "Retest for reinfection in three months"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "D",
+        "H"
+      ],
+      "explanation": "Resolution of symptoms does not protect against reinfection. Australian STI guidance recommends contacting sexual partners from the previous six months so they can access testing and treatment where indicated. Arrange repeat testing at three months to detect reinfection. This differs from routine confirmation of cure, which is unnecessary after appropriate treatment of uncomplicated urethral infection with good adherence and symptom resolution.",
+      "option_notes": {
+        "A": "This misses earlier exposures.",
+        "B": "Residual nucleic acid can cause misleading results.",
+        "C": "Waiting a year misses the recommended interval.",
+        "D": "Correct: This is the recommended lookback period.",
+        "E": "Asymptomatic infection is common.",
+        "F": "Standard culture does not detect chlamydia.",
+        "G": "Reinfection can be asymptomatic.",
+        "H": "Correct: This is the recommended follow-up interval."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Chlamydia",
+          "publisher": "ASHM",
+          "url": "https://sti.guidelines.org.au/sexually-transmissible-infections/chlamydia/",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Chlamydia (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "infectious-disease"
+    },
+    {
+      "id": "kfp-new-008",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Infectious disease and immunisation",
+      "topic": "Pharyngeal gonorrhoea and resistance surveillance",
+      "stem": "A 29-year-old woman returns to a general practice after a positive pharyngeal nucleic acid amplification test for gonorrhoea. Other sampled sites are negative. She has had no antibiotics. Your clinic can transport swabs promptly to the laboratory. She has no symptoms and the recommended treatment is available now.",
+      "lead_in": "Select THREE actions for microbiological assessment and treatment timing.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Collect pharyngeal gonococcal culture before treatment"
+        },
+        {
+          "key": "B",
+          "text": "Wait for susceptibility results before treatment"
+        },
+        {
+          "key": "C",
+          "text": "Obtain routine throat culture for streptococci"
+        },
+        {
+          "key": "D",
+          "text": "Repeat the molecular test tomorrow to establish cure"
+        },
+        {
+          "key": "E",
+          "text": "Treat today after collecting the swab"
+        },
+        {
+          "key": "F",
+          "text": "Request blood cultures before giving antibiotics"
+        },
+        {
+          "key": "G",
+          "text": "Arrange pharyngeal molecular testing for cure at two weeks"
+        },
+        {
+          "key": "H",
+          "text": "Use a urine molecular test at two weeks to document throat clearance"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "E",
+        "G"
+      ],
+      "explanation": "The positive throat test identifies infection but does not provide a cultured isolate for susceptibility testing. Australian STI guidance recommends obtaining gonococcal culture from the infected site before administering antibiotics and treating without waiting for results. Arrange a pharyngeal nucleic acid test two weeks after treatment completion to check cure. Later testing for reinfection serves a different purpose from this early check.",
+      "option_notes": {
+        "A": "Correct: Culture allows susceptibility testing.",
+        "B": "Waiting unnecessarily delays treatment.",
+        "C": "This does not request gonococcal testing.",
+        "D": "Testing this early can detect residual material.",
+        "E": "Correct: Culture results need not delay therapy.",
+        "F": "There are no features of dissemination.",
+        "G": "Correct: This checks clearance at the infected site.",
+        "H": "Urine cannot establish pharyngeal clearance."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Gonorrhoea",
+          "publisher": "ASHM",
+          "url": "https://sti.guidelines.org.au/sexually-transmissible-infections/gonorrhoea/",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Gonorrhoea (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "infectious-disease"
+    },
+    {
+      "id": "kfp-new-009",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Addiction medicine and alcohol and other drugs",
+      "topic": "Breakthrough cravings during smoking cessation",
+      "stem": "A 48-year-old man attending your practice has stopped smoking using a nicotine patch. It controls his background withdrawal symptoms, but brief intense cravings still occur after meals. The patch is correctly applied and well tolerated. He wants a faster nicotine replacement product for these episodes and declines inhaled or sprayed preparations.",
+      "lead_in": "Select TWO suitable additional nicotine formulations for episodic cravings.",
+      "options": [
+        {
+          "key": "A",
+          "text": "A second low-strength patch after meals"
+        },
+        {
+          "key": "B",
+          "text": "Short-acting oral nicotine chewing gum"
+        },
+        {
+          "key": "C",
+          "text": "A larger morning patch for each craving"
+        },
+        {
+          "key": "D",
+          "text": "A replacement patch at the onset of cravings"
+        },
+        {
+          "key": "E",
+          "text": "Nicotine mouth spray"
+        },
+        {
+          "key": "F",
+          "text": "Nicotine lozenges for buccal absorption"
+        },
+        {
+          "key": "G",
+          "text": "A nicotine inhalator"
+        },
+        {
+          "key": "H",
+          "text": "An extra overnight patch before bed"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "B",
+        "F"
+      ],
+      "explanation": "His background symptoms are controlled, so a short-acting formulation can address cravings while he continues the patch. The Australian Government describes combining a steady nicotine supply with faster relief for breakthrough symptoms. Gum and lozenges fit his preferences. Explain how to use the chosen preparation correctly and review how often he needs it. Discuss routines after meals that could also reduce exposure to smoking cues.",
+      "option_notes": {
+        "A": "Patches deliver nicotine too slowly.",
+        "B": "Correct: Buccal absorption provides faster relief.",
+        "C": "Changing patch strength targets background symptoms.",
+        "D": "Replacing the patch offers no rapid delivery.",
+        "E": "He declines sprayed products.",
+        "F": "Correct: These provide short-acting nicotine via the mouth.",
+        "G": "He declines inhaled products.",
+        "H": "This cannot address immediate mealtime cravings."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Quitting methods",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/topics/smoking-vaping-and-tobacco/how-to-quit/quitting-methods",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Quitting methods (Online edition)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "addiction"
+    },
+    {
+      "id": "kfp-new-010",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Addiction medicine and alcohol and other drugs",
+      "topic": "Repeat dosing of nasal naloxone",
+      "stem": "A 37-year-old woman attends your clinic for take-home naloxone training. During a simulation she calls an ambulance, gives one single-use nasal dose for suspected opioid overdose and follows dispatcher instructions for resuscitation. Three minutes later the simulated patient remains unresponsive and is not breathing normally. A second nasal device is available.",
+      "lead_in": "Select TWO instructions for repeat nasal dosing while resuscitation continues.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Delay further dosing for another fifteen minutes"
+        },
+        {
+          "key": "B",
+          "text": "Reuse the original device for the next dose"
+        },
+        {
+          "key": "C",
+          "text": "Give a second dose with the fresh device now"
+        },
+        {
+          "key": "D",
+          "text": "Test the new spray in the air before use"
+        },
+        {
+          "key": "E",
+          "text": "Use the nostril opposite to the first dose"
+        },
+        {
+          "key": "F",
+          "text": "Deliver the second spray under the tongue"
+        },
+        {
+          "key": "G",
+          "text": "Divide the second device between both nostrils"
+        },
+        {
+          "key": "H",
+          "text": "Wait for the first dose to wear off before repeating"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "E"
+      ],
+      "explanation": "Three minutes have passed without recovery of normal breathing. Australian take-home naloxone training advises repeating the nasal dose with a fresh device in the opposite nostril after two to three minutes if needed. Continue resuscitation according to emergency instructions. Even when breathing improves, ambulance assessment remains important because opioid effects can persist beyond the action of naloxone and respiratory depression can recur.",
+      "option_notes": {
+        "A": "Persistent respiratory depression warrants earlier action.",
+        "B": "The device delivers one dose.",
+        "C": "Correct: Three minutes have elapsed without response.",
+        "D": "Priming wastes the single dose.",
+        "E": "Correct: Alternate nostrils for the second dose.",
+        "F": "The preparation is intended for nasal use.",
+        "G": "The device releases a single spray.",
+        "H": "Duration of action does not determine this interval."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Take Home Naloxone training package for pharmacists",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/sites/default/files/2026-12/take-home-naloxone-thn-program-training-package-for-pharmacists.pdf",
+          "version": "December 2026",
+          "accessed": "2026-12-19"
+        },
+        {
+          "title": "How to administer naloxone",
+          "publisher": "Australian Government Department of Health, Disability and Ageing",
+          "url": "https://www.health.gov.au/our-work/take-home-naloxone-program/how-to-administer-naloxone",
+          "version": "Online edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Take Home Naloxone training package for pharmacists (December 2026)",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-k1"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette and options written from public Australian guidance without exam material or recalls.",
+      "status": "reviewed",
+      "unit_id": "addiction"
+    },
+    {
+      "id": "kfp-new-011",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Musculoskeletal",
+      "unit_id": "musculoskeletal",
+      "topic": "Back pain and work",
+      "stem": "A 37-year-old warehouse worker comes to your clinic with two days of central lumbar pain after repositioning boxes. He walks comfortably but bending to lift reproduces pain. Neurological examination is normal and assessment finds no red flags. His supervisor can provide desk duties while he recovers.",
+      "lead_in": "Select TWO appropriate recommendations about activity this week.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Continue comfortable daily walks"
+        },
+        {
+          "key": "B",
+          "text": "Take bed rest between meals"
+        },
+        {
+          "key": "C",
+          "text": "Postpone work until pain resolves"
+        },
+        {
+          "key": "D",
+          "text": "Wear a rigid brace for desk work"
+        },
+        {
+          "key": "E",
+          "text": "Start intensive weighted lumbar exercises"
+        },
+        {
+          "key": "F",
+          "text": "Try temporary modified duties"
+        },
+        {
+          "key": "G",
+          "text": "Wait for spinal imaging before exercising"
+        },
+        {
+          "key": "H",
+          "text": "Avoid bending for the next six weeks"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "A",
+        "F"
+      ],
+      "explanation": "Pain with lifting alongside preserved mobility supports continued activity with temporary adjustment of the provoking task. The Australian Low Back Pain Clinical Care Standard encourages participation in everyday activities and early return to suitable work. Discuss fluctuations in pain and plan a gradual return to lifting. Agree on review if recovery stalls and explain which new neurological symptoms warrant urgent assessment.",
+      "option_notes": {
+        "A": "Correct: Walking maintains function.",
+        "B": "Prolonged rest delays recovery.",
+        "C": "Modified duties are available.",
+        "D": "There is no evidence of instability.",
+        "E": "Heavy loading is currently provocative.",
+        "F": "Correct: Work can continue with adjustments.",
+        "G": "No red flags suggest structural injury.",
+        "H": "Prolonged restriction promotes fear."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Low Back Pain Clinical Care Standard",
+          "publisher": "Australian Commission on Safety and Quality in Health Care",
+          "url": "https://www.safetyandquality.gov.au/sites/default/files/2022-08/low_back_pain_clinical_care_standard.pdf",
+          "version": "2022",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "2022",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-012",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Musculoskeletal",
+      "unit_id": "musculoskeletal",
+      "topic": "Knee osteoarthritis and exercise",
+      "stem": "A 69-year-old woman attends general practice for activity advice after a clinical diagnosis of knee osteoarthritis. She has brief morning stiffness and medial pain on stairs without locking, effusion or instability. She prefers community activities and has no medical restriction on exercise. She can walk comfortably for ten minutes.",
+      "lead_in": "Select THREE activities strongly recommended in the RACGP guideline for knee osteoarthritis.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Competitive downhill running"
+        },
+        {
+          "key": "B",
+          "text": "Progressive leg strengthening"
+        },
+        {
+          "key": "C",
+          "text": "Passive machine mobilisation"
+        },
+        {
+          "key": "D",
+          "text": "Regular walking"
+        },
+        {
+          "key": "E",
+          "text": "Repeated maximal box jumps"
+        },
+        {
+          "key": "F",
+          "text": "Supervised mechanical traction"
+        },
+        {
+          "key": "G",
+          "text": "Daily stretching in isolation"
+        },
+        {
+          "key": "H",
+          "text": "Tai chi classes"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "H"
+      ],
+      "explanation": "The question concerns activities with strong guideline support rather than what she could safely attempt. The RACGP guideline identifies walking, strengthening and tai chi as effective land-based approaches for knee osteoarthritis. Choose activities she can maintain and build up gradually from her current tolerance. Review function and barriers at follow-up. A passive programme misses opportunities to develop muscular capacity and confidence.",
+      "option_notes": {
+        "A": "Impact training is not a core recommendation.",
+        "B": "Correct: This improves function.",
+        "C": "Passive movement does not train strength.",
+        "D": "Correct: Walking is a recommended aerobic activity.",
+        "E": "Explosive loading is unnecessary.",
+        "F": "Traction is not recommended exercise.",
+        "G": "Flexibility work alone lacks equivalent support.",
+        "H": "Correct: Tai chi has specific guideline support."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Guideline for the management of knee and hip osteoarthritis",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/getattachment/71ab5b77-afdf-4b01-90c3-04f61a910be6/Guideline-for%20the-management-of-knee-and-hip-osteoarthritis.aspx",
+          "version": "2nd edition",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "2nd edition",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-013",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Eyes and ENT",
+      "unit_id": "eyes-ent",
+      "topic": "Rapid unilateral loss of hearing",
+      "stem": "A 51-year-old man attends your clinic eight hours after his left hearing suddenly faded. Both eardrums appear normal. Weber lateralises to the right and air conduction exceeds bone conduction bilaterally. There is no vertigo, trauma or focal neurological deficit. He has no contraindication to corticosteroids and audiometry is unavailable today.",
+      "lead_in": "Select TWO priority management actions now.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Start topical ciprofloxacin"
+        },
+        {
+          "key": "B",
+          "text": "Arrange routine hearing aid assessment"
+        },
+        {
+          "key": "C",
+          "text": "Start oral prednisolone"
+        },
+        {
+          "key": "D",
+          "text": "Prescribe an oral decongestant"
+        },
+        {
+          "key": "E",
+          "text": "Trial an oral antiviral course"
+        },
+        {
+          "key": "F",
+          "text": "Irrigate the left ear canal"
+        },
+        {
+          "key": "G",
+          "text": "Seek urgent ENT assessment"
+        },
+        {
+          "key": "H",
+          "text": "Review after a week of observation"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "G"
+      ],
+      "explanation": "Weber lateralisation away from the symptomatic ear with preserved air conduction relative to bone suggests sudden sensorineural loss. RACGP guidance supports prompt oral corticosteroids after discussion of uncertain benefit and possible harms. Seek urgent specialist assessment and audiometry in parallel. Waiting for outpatient confirmation can waste the treatment window. Specialist investigation also addresses potential retrocochlear disease even if hearing subsequently improves.",
+      "option_notes": {
+        "A": "There is no canal infection.",
+        "B": "Early treatment takes priority.",
+        "C": "Correct: Discuss benefits and risks without delay.",
+        "D": "This pattern is not conductive.",
+        "E": "Routine antiviral therapy lacks support.",
+        "F": "There is no obstruction.",
+        "G": "Correct: Specialist review and audiometry are urgent.",
+        "H": "Delay may reduce treatment benefit."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Onset of sudden sensorineural hearing loss: An update",
+          "publisher": "RACGP",
+          "url": "https://www1.racgp.org.au/getattachment/d39f2d73-d2f0-444c-ba2d-59c9b86689f3/Onset-of-sudden-sensorineural-hearing-loss.aspx",
+          "version": "July 2025",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "July 2025",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-014",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Eyes and ENT",
+      "unit_id": "eyes-ent",
+      "topic": "Acute flashes and a shadow",
+      "stem": "A 61-year-old woman reports new flashes and a spreading dark shadow in the right eye at your clinic. You have arranged immediate ophthalmology assessment for suspected retinal detachment. Transport is coming. You have a few minutes to document visual function without delaying transfer. There is no eye trauma.",
+      "lead_in": "Select THREE bedside checks to document afferent visual function for handover.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Corrected acuity in each eye"
+        },
+        {
+          "key": "B",
+          "text": "Extraocular movement testing"
+        },
+        {
+          "key": "C",
+          "text": "Corneal fluorescein staining"
+        },
+        {
+          "key": "D",
+          "text": "Digital estimation of globe pressure"
+        },
+        {
+          "key": "E",
+          "text": "Confrontation visual fields"
+        },
+        {
+          "key": "F",
+          "text": "Inspection for anterior chamber blood"
+        },
+        {
+          "key": "G",
+          "text": "Assessment of eyelid closure strength"
+        },
+        {
+          "key": "H",
+          "text": "Swinging flashlight test"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "E",
+        "H"
+      ],
+      "explanation": "A progressive monocular shadow with flashes raises concern for retinal detachment. RACGP assessment guidance includes separate visual acuity testing with correction, confrontation fields and assessment for a relative afferent pupillary defect. These findings help communicate functional impairment during urgent referral. Preserved central acuity can coexist with a peripheral detachment. A reassuring bedside examination cannot exclude a retinal break or justify delaying transfer.",
+      "option_notes": {
+        "A": "Correct: Acuity documents central function.",
+        "B": "This primarily tests motor pathways.",
+        "C": "Staining assesses the ocular surface.",
+        "D": "Pressure is not afferent function.",
+        "E": "Correct: This maps gross field loss.",
+        "F": "This checks for structural injury.",
+        "G": "Closure tests facial motor function.",
+        "H": "Correct: This assesses relative afferent pupillary function."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Flashes and floaters: A practical approach to assessment and management",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/afp/2014/april/flashes-and-floaters/",
+          "version": "April 2014",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "April 2014",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-015",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Men's health and sexual health",
+      "unit_id": "mens-sexual-health",
+      "topic": "Gradual erectile difficulty",
+      "stem": "A 54-year-old man presents to general practice with progressively less reliable erections and reduced libido over nine months. He takes no regular medicines. His waist circumference is 112 cm. Testes are normal and there is no gynaecomastia, headache or visual change. He has had no recent blood tests.",
+      "lead_in": "Select THREE initial blood tests to assess metabolic and androgen contributors.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Serum cortisol after dexamethasone"
+        },
+        {
+          "key": "B",
+          "text": "HbA1c"
+        },
+        {
+          "key": "C",
+          "text": "Serum growth hormone"
+        },
+        {
+          "key": "D",
+          "text": "Morning total testosterone"
+        },
+        {
+          "key": "E",
+          "text": "Serum dihydrotestosterone"
+        },
+        {
+          "key": "F",
+          "text": "Lipid profile"
+        },
+        {
+          "key": "G",
+          "text": "Fasting serum insulin concentration"
+        },
+        {
+          "key": "H",
+          "text": "Serum alpha-fetoprotein"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "B",
+        "D",
+        "F"
+      ],
+      "explanation": "Progressive erectile difficulty with central adiposity warrants assessment of glucose and lipid abnormalities because vascular disease can manifest as erectile dysfunction. Reduced libido additionally raises the possibility of androgen deficiency. RACGP guidance includes an early morning testosterone measurement alongside metabolic testing. Confirm a low testosterone result on another morning before diagnosing deficiency. A broader cardiovascular and psychosocial assessment is also important.",
+      "option_notes": {
+        "A": "No specific features suggest cortisol excess.",
+        "B": "Correct: Screen for dysglycaemia.",
+        "C": "Random levels are difficult to interpret.",
+        "D": "Correct: Reduced libido supports androgen assessment.",
+        "E": "This is not the initial androgen test.",
+        "F": "Correct: Assess vascular risk.",
+        "G": "This does not diagnose diabetes.",
+        "H": "There is no testicular mass."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Assessment and treatment of erectile dysfunction: Much more than prescribing a pill",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/getattachment/4cef4bea-d36a-4fc8-bcf8-1065f9d2c425/Much-more-than-prescribing-a-pill.aspx",
+          "version": "2017",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "2017",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-016",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Women's health and obstetrics",
+      "unit_id": "womens-health",
+      "topic": "Stable vulval lichen sclerosus",
+      "stem": "A 58-year-old woman with biopsy-confirmed vulval lichen sclerosus attends general practice after completing specialist induction treatment. She has no itching and examination confirms stable anatomy without active inflammation or suspicious lesions. She asks how her follow-up should change now that she feels well. She tolerates her prescribed topical treatment.",
+      "lead_in": "Select TWO elements of ongoing care.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Change to daily antifungal prophylaxis"
+        },
+        {
+          "key": "B",
+          "text": "Arrange routine six-monthly vulval biopsies"
+        },
+        {
+          "key": "C",
+          "text": "Continue maintenance topical corticosteroid"
+        },
+        {
+          "key": "D",
+          "text": "Switch to systemic corticosteroid therapy"
+        },
+        {
+          "key": "E",
+          "text": "Substitute topical oestrogen monotherapy"
+        },
+        {
+          "key": "F",
+          "text": "Limit reviews to symptomatic relapses"
+        },
+        {
+          "key": "G",
+          "text": "Replace prescribed treatment with barrier ointment"
+        },
+        {
+          "key": "H",
+          "text": "Schedule regular vulval examinations"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "H"
+      ],
+      "explanation": "Resolution of itch does not reliably indicate sustained disease control. RACGP guidance supports long-term maintenance topical corticosteroid treatment tailored to examination findings and continuing clinical surveillance. Review application technique and document changes in anatomy with consent. Explain the need for earlier assessment of persistent soreness, ulceration or a new lump. Suspicious changes warrant prompt investigation even in someone who has previously responded well.",
+      "option_notes": {
+        "A": "There is no candidiasis.",
+        "B": "Biopsy is directed by findings.",
+        "C": "Correct: Ongoing suppression protects anatomy.",
+        "D": "Systemic treatment is unnecessary.",
+        "E": "Oestrogen does not suppress this inflammation.",
+        "F": "Progression may be silent.",
+        "G": "Emollients are adjuncts.",
+        "H": "Correct: Examination detects silent change."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "A practical reference for the management of stable vulval lichen sclerosus in general practice",
+          "publisher": "RACGP",
+          "url": "https://www1.racgp.org.au/getattachment/47484fa5-6130-46cf-9761-53b06e3cd73a/A-practical-reference-for-the-management-of-stable.aspx",
+          "version": "August 2026",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "August 2026",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-017",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Mental health",
+      "unit_id": "mental-health",
+      "topic": "Conditioned wakefulness at bedtime",
+      "stem": "A 43-year-old woman attends your clinic with eight months of difficulty falling asleep and daytime fatigue. She spends two hours reading work messages in bed and worries about sleeping. Assessment suggests chronic insomnia without another sleep disorder. She chooses cognitive behavioural therapy and asks specifically about stimulus control.",
+      "lead_in": "Select THREE stimulus control instructions.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Go to bed when sleepy"
+        },
+        {
+          "key": "B",
+          "text": "Move bedtime earlier after poor sleep"
+        },
+        {
+          "key": "C",
+          "text": "Read work messages under dim lighting"
+        },
+        {
+          "key": "D",
+          "text": "Keep work outside the bedroom"
+        },
+        {
+          "key": "E",
+          "text": "Check the clock every ten minutes"
+        },
+        {
+          "key": "F",
+          "text": "Remain in bed doing mental arithmetic"
+        },
+        {
+          "key": "G",
+          "text": "Leave bed during prolonged wakefulness"
+        },
+        {
+          "key": "H",
+          "text": "Watch familiar programmes from bed"
+        }
+      ],
+      "select_count": 3,
+      "answer": [
+        "A",
+        "D",
+        "G"
+      ],
+      "explanation": "Repeated work and worry in bed can condition the bedroom as a cue for wakefulness. RACGP guidance on cognitive behavioural therapy for insomnia describes stimulus control as rebuilding the association between bed and sleep. Wait for sleepiness before retiring, keep stimulating activities elsewhere and get up for a quiet activity if sleep is elusive after roughly twenty minutes. Return when sleepy without repeatedly checking the time.",
+      "option_notes": {
+        "A": "Correct: This pairs bed with sleepiness.",
+        "B": "This may extend wakefulness in bed.",
+        "C": "Work maintains alertness in bed.",
+        "D": "Correct: Remove competing associations.",
+        "E": "Clock monitoring increases arousal.",
+        "F": "Prolonged wakefulness reinforces conditioning.",
+        "G": "Correct: Return when sleepy again.",
+        "H": "Screen use reinforces wakeful activity."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Cognitive behavioural therapy for chronic insomnia",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/FSDEDEV/media/documents/Clinical%20Resources/HANDI/Cognitive-behavioural-therapy-for-chronic-insomnia.pdf",
+          "version": "HANDI online",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "HANDI online",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-018",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Emergency medicine and rural procedural practice",
+      "unit_id": "emergency-rural",
+      "topic": "Immediate care after a scald",
+      "stem": "A 32-year-old man arrives at a rural clinic five minutes after spilling boiling water over his wrist. There is a painful blistering patch beneath a loose metal watch. His fingers are warm with normal sensation. He has had no first aid. Cool running tap water and commercial burn gel are available.",
+      "lead_in": "Select TWO immediate first aid measures before dressing the wound.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Apply a refrigerated gel pack"
+        },
+        {
+          "key": "B",
+          "text": "Remove the loose watch"
+        },
+        {
+          "key": "C",
+          "text": "Puncture the intact blisters"
+        },
+        {
+          "key": "D",
+          "text": "Start with a commercial hydrogel dressing"
+        },
+        {
+          "key": "E",
+          "text": "Cool under running water for 20 minutes"
+        },
+        {
+          "key": "F",
+          "text": "Apply a firm circumferential elastic bandage"
+        },
+        {
+          "key": "G",
+          "text": "Rub antiseptic cream into the area"
+        },
+        {
+          "key": "H",
+          "text": "Immerse the whole arm in iced water"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "B",
+        "E"
+      ],
+      "explanation": "An uncooled thermal burn with removable jewellery needs prompt cooling and removal of potential constriction before swelling develops. ANZCOR recommends cool running water for at least twenty minutes while keeping the rest of the person warm. Remove the loose watch during first aid. Avoid ice and blister disruption. Cover loosely after cooling, reassess circulation and arrange further care according to burn severity and joint involvement.",
+      "option_notes": {
+        "A": "Excessive cold risks further injury.",
+        "B": "Correct: Swelling may trap it.",
+        "C": "This disrupts the skin barrier.",
+        "D": "Running water is readily available.",
+        "E": "Correct: Prompt cooling limits ongoing injury.",
+        "F": "Swelling may compromise perfusion.",
+        "G": "Cream can obscure subsequent assessment.",
+        "H": "Ice risks cold injury."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Guideline 9.1.3 - First aid for burns",
+          "publisher": "ANZCOR",
+          "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-9-1-3-first-aid-for-burns-227.pdf",
+          "version": "Guideline 9.1.3",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Guideline 9.1.3",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-019",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Emergency medicine and rural procedural practice",
+      "unit_id": "emergency-rural",
+      "topic": "Snakebite before retrieval",
+      "stem": "A 46-year-old woman is bitten on the calf by a snake outside a remote clinic. She is lying still in a safe location and breathing normally. An ambulance has been called and a colleague is monitoring her airway and breathing. The clinic's emergency kit is immediately available.",
+      "lead_in": "Select TWO local first aid measures while awaiting retrieval.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clean the punctures with saline"
+        },
+        {
+          "key": "B",
+          "text": "Apply an arterial thigh tourniquet"
+        },
+        {
+          "key": "C",
+          "text": "Apply a pressure immobilisation bandage"
+        },
+        {
+          "key": "D",
+          "text": "Massage the calf towards the knee"
+        },
+        {
+          "key": "E",
+          "text": "Apply an ice pack over the wound"
+        },
+        {
+          "key": "F",
+          "text": "Splint the affected leg"
+        },
+        {
+          "key": "G",
+          "text": "Use a commercial venom suction device"
+        },
+        {
+          "key": "H",
+          "text": "Walk her slowly to the treatment room"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "C",
+        "F"
+      ],
+      "explanation": "A suspected Australian snakebite requires pressure immobilisation even when the person initially looks well. ANZCOR recommends a firm pressure bandage over the bite and along the limb with splinting to prevent movement. Preserve arterial circulation and keep the person still. Leave the dressing in place pending assessment in an appropriately equipped hospital. Continue watching for deterioration and prepare to provide resuscitation if needed.",
+      "option_notes": {
+        "A": "Washing may remove venom residue.",
+        "B": "Arterial occlusion risks limb injury.",
+        "C": "Correct: Firm compression reduces lymphatic spread.",
+        "D": "Movement can promote venom transport.",
+        "E": "Cooling does not immobilise the limb.",
+        "F": "Correct: Restrict muscle movement.",
+        "G": "Suction is ineffective.",
+        "H": "Walking promotes lymphatic transport."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "Guideline 9.4.8 - Envenomation - Pressure immobilisation technique",
+          "publisher": "ANZCOR",
+          "url": "https://www.anzcor.org/assets/generated-anzcor-guideline-pdfs/guideline-9-4-8-envenomation-pressure-immobilisation-technique-296.pdf?v=1790646993",
+          "version": "Guideline 9.4.8",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "Guideline 9.4.8",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
+    },
+    {
+      "id": "kfp-new-020",
+      "exam": "racgp-kfp",
+      "format": "select-n",
+      "unit": "Gastroenterology and hepatology",
+      "unit_id": "gastroenterology",
+      "topic": "Watery diarrhoea with normal endoscopy",
+      "stem": "A 67-year-old woman attends general practice with persistent watery diarrhoea. Her colon appeared normal at endoscopy but random biopsies confirm lymphocytic colitis. She takes regular over-the-counter ibuprofen for hand pain. She eats gluten daily and has had no testing for associated autoimmune disease. There is no visible bleeding.",
+      "lead_in": "Select TWO actions to assess potential contributors and associated disease.",
+      "options": [
+        {
+          "key": "A",
+          "text": "Arrange repeat colonoscopy for visible ulceration"
+        },
+        {
+          "key": "B",
+          "text": "Request a serum carcinoembryonic antigen level"
+        },
+        {
+          "key": "C",
+          "text": "Arrange pancreatic cancer surveillance"
+        },
+        {
+          "key": "D",
+          "text": "Investigate for coeliac disease"
+        },
+        {
+          "key": "E",
+          "text": "Request a food-specific IgG panel"
+        },
+        {
+          "key": "F",
+          "text": "Arrange testing for hereditary polyposis"
+        },
+        {
+          "key": "G",
+          "text": "Review ibuprofen as a trigger"
+        },
+        {
+          "key": "H",
+          "text": "Measure fasting serum gastrin"
+        }
+      ],
+      "select_count": 2,
+      "answer": [
+        "D",
+        "G"
+      ],
+      "explanation": "Lymphocytic colitis is a form of microscopic colitis that can cause watery diarrhoea despite a normal endoscopic appearance. RACGP guidance highlights the association with coeliac disease and the potential contribution of nonsteroidal anti-inflammatory medicines. Check coeliac serology while she is consuming gluten and discuss withdrawing ibuprofen with a suitable alternative for hand pain. Review symptom persistence and coordinate further treatment with gastroenterology.",
+      "option_notes": {
+        "A": "The diagnosis is histological.",
+        "B": "This is not a screening test.",
+        "C": "No supporting risk factors are described.",
+        "D": "Correct: There is an autoimmune association.",
+        "E": "This cannot identify relevant triggers.",
+        "F": "The biopsy does not suggest polyposis.",
+        "G": "Correct: NSAIDs can precipitate microscopic colitis.",
+        "H": "There is no supporting ulcer history."
+      },
+      "difficulty": "moderate",
+      "cognitive_level": "application",
+      "sources": [
+        {
+          "title": "A GP primer to understanding biopsy reports of the lower gastrointestinal tract",
+          "publisher": "RACGP",
+          "url": "https://www.racgp.org.au/afp/2016/june/a-gp-primer-to-understanding-biopsy-reports-of-the",
+          "version": "June 2016",
+          "accessed": "2026-12-19"
+        }
+      ],
+      "guideline_version": "June 2016",
+      "review_by": "2027-06-18",
+      "written": "2026-12-19",
+      "authors": [
+        "panel:gp-examiner-adult-kfp"
+      ],
+      "reviewers": [
+        "2026-12-19:AI:panel:clinical-1",
+        "2026-12-19:AI:panel:clinical-2",
+        "2026-12-19:AI:panel:psychometrics",
+        "2026-12-19:AI:panel:integrity",
+        "2026-12-19:AI:panel:clinical-audit",
+        "2026-12-19:AI:panel:psychometric-audit"
+      ],
+      "originality": "Original vignette written from the cited Australian guidance without using exam material or recalls.",
+      "status": "reviewed"
     }
   ]
 }
