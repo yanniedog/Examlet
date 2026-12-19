@@ -199,6 +199,13 @@ export async function getSessionUser(request, env, nowSec = Math.floor(Date.now(
   return { sub: payload.sub, email: payload.email, name: payload.name };
 }
 
+export function loginErrorUrl(origin, code, next) {
+  const login = new URL('/login', origin);
+  login.searchParams.set('error', code);
+  if (next) login.searchParams.set('next', sanitizeNext(next));
+  return login.href;
+}
+
 function redirectWithCookies(location, cookies = []) {
   const headers = new Headers({
     location,
@@ -259,7 +266,8 @@ export async function handleAuth(request, env) {
 
   if (pathname === '/api/auth/google/callback' && request.method === 'GET') {
     const clearOauth = `${OAUTH_COOKIE}=; ${cookieAttrs(url, { path: '/api/auth', maxAge: 0 })}`;
-    const failRedirect = (code) => redirectWithCookies(`${url.origin}/login?error=${code}`, [clearOauth]);
+    let retryNext;
+    const failRedirect = (code) => redirectWithCookies(loginErrorUrl(url.origin, code, retryNext), [clearOauth]);
 
     if (!isAuthEnabled(env)) return failRedirect('unavailable');
     if (env.WRITE_LIMIT) {
@@ -281,6 +289,8 @@ export async function handleAuth(request, env) {
     if (!oauth || !state) {
       return failRedirect('invalid_state');
     }
+    // Use only the matched flow's original destination, never callback query data.
+    retryNext = oauth.next;
     const errParam = url.searchParams.get('error');
     if (errParam) return failRedirect(errParam === 'access_denied' ? 'cancelled' : 'oauth_failed');
     if (!code) return failRedirect('invalid_state');
