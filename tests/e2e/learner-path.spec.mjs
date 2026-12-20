@@ -26,8 +26,11 @@ test('AKT learner follows a timed rehearsal into an optional preparation check-i
   const timer = page.getByRole('timer', { name: 'Time remaining' });
   await expect(timer).toBeVisible();
   const initial = (await timer.innerText()).split(':').reduce((n, s) => n * 60 + Number(s), 0);
-  expect(initial).toBeGreaterThan(4700);
-  expect(initial).toBeLessThanOrEqual(4800);
+  const expectedSeconds = 80 * 60;
+  // The exam timer starts before Playwright can observe it; allow up to 10 seconds.
+  const startupToleranceSeconds = 10;
+  expect(initial).toBeGreaterThanOrEqual(expectedSeconds - startupToleranceSeconds);
+  expect(initial).toBeLessThanOrEqual(expectedSeconds);
   await page.clock.fastForward(3000);
   const later = (await timer.innerText()).split(':').reduce((n, s) => n * 60 + Number(s), 0);
   expect(later).toBeLessThan(initial);
