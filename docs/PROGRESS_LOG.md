@@ -46,6 +46,10 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [M]: Show AKT progress before sign-in resolves. Chrome verified the plan during a delayed account response and after an answer in another tab. Next, review Shadow reservations separately.
 - 2026-12-20 Codex [P0.8]: Warn on failed AKT saves while keeping results and review available. Chrome verified tutor and exam with storage disabled. Keep replay and cross-tab writes separate.
 - 2026-12-20 Codex [M]: Separated personal Shadow results from the network status panel. Next, review cohort privacy and duplicate submissions separately.
+  - 2026-12-21 00:39 AEDT Codex [M] follow-up: Connected AKT rehearsal and Shadow to the optional preparation check-in; 58 local unit and 209 local browser tests passed, and CI unit/browser jobs passed after tightening the 80-minute assertion. Next: after release verify the live Shadow-to-check-in link and displayed survey dates without submitting feedback.
 - 2026-12-20 Codex [M]: Restored submission ordering in #77, bounded comparison status and checked browser timestamps under network delay. Reload during submission remains a separate delivery risk.
 - 2026-12-20 Codex [M]: Applied Jaffa orange on chocolate to the header, icons and social card. Review the light and dark header captures in docs/brand/jaffa.
 - 2026-12-20 Codex [P0.10]: Applied the study theme across both colour schemes and put the untimed question first. Check the mobile practice and KFP navigation tests.
+- 2026-12-21 (AEDT) Codex [M]: Corrected one misleading AKT rationale, kept the key, and added an exact-digest regression and erratum (#89). Next: verify the reviewed correction in the public build.
+- 2026-12-21 Codex [P0.13]: Added a USMLE study-guide option with official per-Step outlines and resources, without altering the Australian question banks. No USMLE question content or prediction shipped.
+- 2026-12-21 Codex [P0.14]: add sourced exam dates and a bounded calendar export. Next: keep official dates current through reviewed updates.

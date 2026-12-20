@@ -1,9 +1,9 @@
 // Preserve provider calendar days regardless of the visitor's time zone.
 const encoder = new TextEncoder();
 function dayOnly(value, next = false) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error('Invalid calendar date');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
   const d = new Date(value + 'T00:00:00Z');
-  if (d.toISOString().slice(0, 10) !== value) throw new Error('Invalid calendar date');
+  if (!Number.isFinite(d.valueOf()) || d.toISOString().slice(0, 10) !== value) return null;
   if (next) d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10).replaceAll('-', '');
 }
@@ -32,18 +32,23 @@ const download = calendar?.querySelector('[data-calendar-download]');
 if (download) {
   download.addEventListener('click', () => {
     const events = [];
-    const createdAt = new Date().toISOString().replace(/[^0-9TZ]/g, '').slice(0, 15) + 'Z';
+    const seen = new Set();
+    const createdAt = new Date().toISOString().slice(0, 19).replace(/[:-]/g, '') + 'Z';
     for (const entry of calendar.querySelectorAll('[data-calendar-entry]')) {
       const { id, title, start, end, status } = entry.dataset;
       const source = entry.closest('[data-calendar-program]')
         ?.querySelector('[data-calendar-source]')?.href;
-      if (!source || !/^[a-z0-9-]+$/.test(id) || end < start ||
-          !['scheduled', 'conditional'].includes(status)) continue;
+      if (!source?.startsWith('https://') || !title || !/^[a-z0-9-]+$/.test(id) ||
+          seen.has(id) || !['scheduled', 'conditional'].includes(status)) continue;
+      const from = dayOnly(start);
+      const through = dayOnly(end, true);
+      if (!from || !through || from >= through) continue;
+      seen.add(id);
       events.push('BEGIN:VEVENT',
         'UID:' + id + '@examlet.com',
         'DTSTAMP:' + createdAt,
-        'DTSTART;VALUE=DATE:' + dayOnly(start),
-        'DTEND;VALUE=DATE:' + dayOnly(end, true),
+        'DTSTART;VALUE=DATE:' + from,
+        'DTEND;VALUE=DATE:' + through,
         'SUMMARY:' + calendarText(title),
         'STATUS:' + (status === 'conditional' ? 'TENTATIVE' : 'CONFIRMED'),
         'DESCRIPTION:Provider date or date range. Check your own appointment.',

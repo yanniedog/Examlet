@@ -5,16 +5,37 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateContent } from './content-check.mjs';
+import { validateProgramGuides } from './program-guide-check.mjs';
 import { calendarProblems } from './calendar-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
+const pagesDir = join(ROOT, 'src/pages');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const readJSON = (p) => JSON.parse(read(p));
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 
 const site = readJSON('content/site.json');
+const programGuides = readJSON('content/program-guides.json').programs;
+const guideLedger = readJSON('content/provenance/ledger.json').programGuides;
+validateProgramGuides(programGuides, guideLedger, read);
+const usedRoutes = new Set([
+  'api', 'css', 'data', 'js',
+  ...readdirSync(pagesDir).filter((file) => file.endsWith('.html')).map((file) => file.slice(0, -5)),
+]);
+function claimSlug(slug, used, label) {
+  if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || used.has(slug)) {
+    throw new Error(`Invalid or duplicate ${label}: ${slug}`);
+  }
+  used.add(slug);
+}
+for (const guide of programGuides) {
+  claimSlug(guide.id, usedRoutes, 'program route');
+  const usedAnchors = new Set(['main', 'guide-title', 'step-title', 'resources-title']);
+  for (const stage of guide.stages) claimSlug(stage.id, usedAnchors, 'program stage');
+}
+
 const items = readJSON('content/akt/items.json');
 const kfp = readJSON('content/kfp/items.json');
 const units = readJSON('content/akt/units.json');
@@ -75,6 +96,7 @@ const NAV = [
   ['akt', '/akt', 'AKT'],
   ['kfp', '/kfp', 'KFP'],
   ['stamps', '/stamps', 'StAMPS'],
+  ...programGuides.map(({ id, name }) => [id, `/${id}`, name]),
   ['shadow', '/shadow', 'Shadow Sitting'],
   ['checkin', '/checkin', 'Exam check-in'],
   ['pricing', '/pricing', 'Pricing'],
@@ -82,9 +104,41 @@ const NAV = [
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const guideLinks = programGuides.map(({ id, name, summary }) =>
+  `<a href="/${id}"><strong>${esc(name)}</strong><span>${esc(summary)}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>`).join('');
+
+function guideBody(guide) {
+  const cards = guide.stages.map(({ id, name, focus, outline, samples, plan }) => `<section class="card" id="${id}">
+<h3>${esc(name)}</h3>
+<p class="card-kicker">${esc(focus)}</p>
+<p>${esc(plan)}</p>
+<ul>
+<li><a href="${esc(outline)}">Official ${esc(name)} content outline</a></li>
+<li><a href="${esc(samples)}">${esc(name)} sample questions and format</a></li>
+</ul>
+</section>`).join('');
+  return `<div class="wrap stack">
+<section aria-labelledby="guide-title">
+<p class="card-kicker">${esc(guide.region)} · ${esc(guide.discipline)}</p>
+<h1 id="guide-title">${esc(guide.name)} study guide</h1>
+<p>Use the official blueprint to plan your study and choose what to practise next.</p>
+</section>
+<section aria-labelledby="step-title">
+<h2 id="step-title">${esc(guide.stagesTitle)}</h2>
+<nav aria-labelledby="step-title"><ul>${guide.stages.map(({ id, name }) => `<li><a href="#${id}">${esc(name)}</a></li>`).join('')}</ul></nav>
+<div class="grid">${cards}</div>
+</section>
+<section aria-labelledby="resources-title">
+<h2 id="resources-title">Official resources</h2>
+<ul>${guide.resources.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ul>
+${guide.notes.map((note) => `<p class="muted">${esc(note)}</p>`).join('')}
+</section>
+</div>`;
+}
+
 function header(active) {
   const links = NAV.map(([id, href, label]) =>
-    `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+    `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${esc(label)}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Examlet home"><span class="brand-art">${LOGO}</span><span class="badge-alpha">Alpha</span></a>
@@ -185,7 +239,6 @@ const fill = (s) => s
 
 const sitemap = [];
 const account = read('src/account.html');
-const pagesDir = join(ROOT, 'src/pages');
 const pricingRows = PLANNED_PRICES.map((p) =>
   `<div class="card"><p class="card-kicker">${esc(p.label)}</p><p class="price"><span data-price-tier="${p.id}">AU$${p.price_aud}</span></p><p class="muted">${esc(p.period)}, including GST. Planned, not charged during alpha.</p></div>`).join('');
 const incumbentRows = INCUMBENTS.map((c) =>
@@ -212,6 +265,7 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
     .replaceAll('{{incumbent_rows}}', incumbentRows)
     .replaceAll('{{contact_email}}', site.contact_email)
     .replaceAll('{{coverage}}', coverage)
+    .replaceAll('{{program_guides}}', guideLinks)
     .replaceAll('{{errata_list}}', errataList)
     .replaceAll('{{item_count}}', String(items.items.length))
     .replaceAll('{{kfp_count}}', String(kfp.items.length))
@@ -222,6 +276,14 @@ for (const file of readdirSync(pagesDir).filter((f) => f.endsWith('.html'))) {
   const path = meta.id === 'index' ? '/index' : `/${meta.id}`;
   writeFileSync(join(DIST, `${meta.id}.html`), page({ meta, body, path }));
   if (meta.indexable !== false) sitemap.push(meta.id === 'index' ? '/' : path);
+}
+
+for (const guide of programGuides) {
+  const { id, name, description } = guide;
+  const path = `/${id}`;
+  const meta = { id, nav: id, title: `${name} study guide | Examlet`, description };
+  writeFileSync(join(DIST, `${id}.html`), page({ meta, path, body: guideBody(guide) }));
+  sitemap.push(path);
 }
 
 writeFileSync(join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>

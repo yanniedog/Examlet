@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+USMLE study guide (21 December 2026). Added an independent blueprint-led study option for Step 1, Step 2 CK and Step 3. Region and discipline are metadata, not eligibility limits. This route does not include a question bank or forecast. The Australian pilot and routes stay unchanged.
+
 Study interface (20 Dec 2026). The home page starts with five untimed questions. The shared theme covers navigation, practice, feedback, forms and reports. See [study screens](docs/brand/study/).
 
 Branding (20 Dec 2026). The stepped rabbit and name use Jaffa orange on chocolate in both themes. See [the identity guide](docs/BRAND.md) for the header and icon variants.
@@ -20,6 +22,8 @@ Branding (20 Dec 2026). The stepped rabbit and name use Jaffa orange on chocolat
 Source links (20 Dec 2026). The About panels keep full citation labels. Only direct HTTPS paths
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
+
+AKT learner path (21 Dec 2026). Timed rehearsal and the Shadow Sitting now link to the optional RACGP preparation check-in, with the existing survey dates. The check-in links back to AKT practice. This changes navigation only: Google access, survey questions and score publication are unchanged. Verify the browser journey locally without submitting a real score or feedback.
 
 KFP progress (20 Dec 2026). Each history update saves the set start time with the score so replaying that case can skip a completed write. Resume and Finish retry pending answers. Results offer Retry saving if history remains pending. Web Locks serialize history updates where available. Older browsers retain single-tab saves without cross-tab serialization.
 
