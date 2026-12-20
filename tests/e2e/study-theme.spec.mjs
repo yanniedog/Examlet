@@ -8,6 +8,7 @@ for (const colorScheme of ['light', 'dark']) {
     await expect(page.locator('.question .stem')).toBeInViewport();
     await expect(page.locator('.app-bar')).toContainText('Question 1 of 5');
     await expect(page.getByRole('timer')).toHaveCount(0);
+    await expect(page.locator('.timer, [data-timer]')).toHaveCount(0);
     await expect(page.locator('.site-header')).toHaveCSS('background-color', 'rgb(73, 35, 17)');
     await page.locator('.option').first().click();
     await expect(page.locator('.explain')).toBeVisible();
