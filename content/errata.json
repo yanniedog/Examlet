@@ -1,1 +1,10 @@
-{ "schema_version": 1, "entries": [] }
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "date": "2026-12-21",
+      "item_id": "akt-0055",
+      "change": "Limited the explanation of nebulised adrenaline to the mild croup scenario. The previous wording could mislead readers about when it is used for severe croup. The correct answer is unchanged."
+    }
+  ]
+}
