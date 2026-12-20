@@ -49,3 +49,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [M]: Restored submission ordering in #77, bounded comparison status and checked browser timestamps under network delay. Reload during submission remains a separate delivery risk.
 - 2026-12-20 Codex [M]: Applied Jaffa orange on chocolate to the header, icons and social card. Review the light and dark header captures in docs/brand/jaffa.
 - 2026-12-20 Codex [P0.10]: Applied the study theme across both colour schemes and put the untimed question first. Check the mobile practice and KFP navigation tests.
+- 2026-12-21 (AEDT) Codex [M]: Corrected one misleading AKT rationale, kept the key, and added an exact-digest regression and erratum (#89). Next: verify the reviewed correction in the public build.
