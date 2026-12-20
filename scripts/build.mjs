@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateContent } from './content-check.mjs';
+import { validateProgramGuides } from './program-guide-check.mjs';
 import { calendarProblems } from './calendar-check.mjs';
 import { PLANNED_PRICES, INCUMBENTS } from '../src/economics/pricing.mjs';
 
@@ -17,6 +18,8 @@ const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 
 const site = readJSON('content/site.json');
 const programGuides = readJSON('content/program-guides.json').programs;
+const guideLedger = readJSON('content/provenance/ledger.json').programGuides;
+validateProgramGuides(programGuides, guideLedger, read);
 const usedRoutes = new Set([
   'api', 'css', 'data', 'js',
   ...readdirSync(pagesDir).filter((file) => file.endsWith('.html')).map((file) => file.slice(0, -5)),
@@ -101,14 +104,6 @@ const NAV = [
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function externalGuideUrl(value) {
-  const url = new URL(value);
-  if (url.protocol !== 'https:' || url.username || url.password) {
-    throw new Error('Guide resources require HTTPS without credentials');
-  }
-  return esc(url.href);
-}
-
 const guideLinks = programGuides.map(({ id, name, summary }) =>
   `<a href="/${id}"><strong>${esc(name)}</strong><span>${esc(summary)}</span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>`).join('');
 
@@ -118,8 +113,8 @@ function guideBody(guide) {
 <p class="card-kicker">${esc(focus)}</p>
 <p>${esc(plan)}</p>
 <ul>
-<li><a href="${externalGuideUrl(outline)}">Official ${esc(name)} content outline</a></li>
-<li><a href="${externalGuideUrl(samples)}">${esc(name)} sample questions and format</a></li>
+<li><a href="${esc(outline)}">Official ${esc(name)} content outline</a></li>
+<li><a href="${esc(samples)}">${esc(name)} sample questions and format</a></li>
 </ul>
 </section>`).join('');
   return `<div class="wrap stack">
@@ -135,7 +130,7 @@ function guideBody(guide) {
 </section>
 <section aria-labelledby="resources-title">
 <h2 id="resources-title">Official resources</h2>
-<ul>${guide.resources.map(({ label, url }) => `<li><a href="${externalGuideUrl(url)}">${esc(label)}</a></li>`).join('')}</ul>
+<ul>${guide.resources.map(({ label, url }) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ul>
 ${guide.notes.map((note) => `<p class="muted">${esc(note)}</p>`).join('')}
 </section>
 </div>`;

@@ -84,6 +84,43 @@ async function revealAktNotes(scope, it) {
   }
 }
 
+for (const miss of [true, false]) {
+  test(`Free AKT finish: ${miss ? 'review the first miss after a skip' : 'no review shortcut for a perfect score'}`, async ({ page }) => {
+    const { items } = await (await page.request.get('/data/akt-items.json')).json();
+    await page.goto('/');
+    const practice = page.locator('[data-practice]');
+    let target;
+    for (let n = 1; n <= 5; n++) {
+      const stem = await practice.locator('.question .stem').textContent();
+      const item = items.find((i) => i.stem === stem);
+      if (!miss || n !== 1) {
+        const wrong = miss && (n === 2 || n === 4);
+        const choice = item.options.find((o) => wrong ? o.key !== item.answer[0] : o.key === item.answer[0]);
+        if (n === 2) target = { item, choice };
+        await practice.locator('.option').filter({ has: page.locator('.key', { hasText: choice.key }) }).click();
+      }
+      await practice.getByRole('button', { name: n === 5 ? 'Finish' : 'Next', exact: true }).click();
+    }
+    const shortcut = page.getByRole('button', { name: /^Review question / });
+    await expect(practice.getByRole('heading', { name: 'Review', exact: true })).toBeVisible();
+    if (!miss) {
+      await expect(practice.getByText('5 of 5 correct')).toBeVisible();
+      await expect(shortcut).toHaveCount(0);
+      return;
+    }
+    const { item, choice } = target;
+    await expect(shortcut).toHaveText('Review question 2');
+    const card = practice.locator('.card').filter({ has: shortcut });
+    await expect(card).toContainText(item.topic);
+    await expect(card).toContainText(item.option_notes[choice.key]);
+    await shortcut.press('Enter');
+    const opened = practice.locator('details.card[open]');
+    await expect(opened.locator(':scope > summary')).toBeFocused();
+    await expect(opened).toContainText(item.stem);
+    await revealAktNotes(opened, item);
+  });
+}
+
 test('AKT tutor: every option is explained and direct sources are linked', async ({ page }) => {
   const items = (await (await page.request.get('/data/akt-items.json')).json()).items;
   const byStem = Object.fromEntries(items.map((i) => [i.stem, i]));

@@ -1,0 +1,16 @@
+{
+  "items": {
+    "akt-0055": {
+      "contentSha256": "747f34c968191dfb010afbe88f3fe085634987225871b78e226bb5486a4dde9d",
+      "reviewPath": "docs/reviews/content/RV-AKT-0055-20261221.md",
+      "reviewSha256": "0fbb881d9c7037c9b7baf6e149e179ebea19037ea7bc3228cf040087bd52e8c6"
+    }
+  },
+  "programGuides": {
+    "usmle": {
+      "contentSha256": "84f01e9dd8eb614d68a8ff2cf415679d4c622305038e03cd056d151c2d6eb4de",
+      "reviewPath": "docs/reviews/content/RV-USMLE-0001.md",
+      "reviewSha256": "ee9239eb80917c12ce5a985b0b175761fb81b1fcf1e8599e009f76f9f232d07b"
+    }
+  }
+}

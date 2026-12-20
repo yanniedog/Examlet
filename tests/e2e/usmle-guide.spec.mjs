@@ -12,12 +12,19 @@ test('USMLE can be selected from home without replacing the Australian sessions'
   await expect(page).toHaveURL(/\/usmle$/);
   await expect(page.getByRole('heading', { name: 'USMLE study guide', exact: true })).toBeVisible();
   const steps = page.getByRole('navigation', { name: 'Choose your Step' });
-  for (const [name, id] of [['Step 1', 'step-1'], ['Step 2 CK', 'step-2-ck'], ['Step 3', 'step-3']]) {
+  const cases = [
+    ['Step 1', 'step-1', 'https://www.usmle.org/exam-resources/step-1-materials/step-1-test-question-formats'],
+    ['Step 2 CK', 'step-2-ck', 'https://www.usmle.org/exam-resources/step-2-ck-materials/step-2-ck-sample-test-questions'],
+    ['Step 3', 'step-3', 'https://www.usmle.org/exam-resources/step-3-materials/step-3-formats-questions'],
+  ];
+  for (const [name, id, samples] of cases) {
     await steps.getByRole('link', { name, exact: true }).click();
     await expect(page).toHaveURL(new RegExp('#' + id + '$'));
-    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: name + ' sample questions and format', exact: true })).toHaveAttribute('href', /^https:\/\/www\.usmle\.org\/exam-resources\//);
-    await expect(page.getByRole('link', { name: 'Official ' + name + ' content outline', exact: true }))
+    const target = page.locator('section:target');
+    await expect(target).toHaveAttribute('id', id);
+    await expect(target.getByRole('heading', { name, exact: true })).toBeVisible();
+    await expect(target.getByRole('link', { name: name + ' sample questions and format', exact: true })).toHaveAttribute('href', samples);
+    await expect(target.getByRole('link', { name: 'Official ' + name + ' content outline', exact: true }))
       .toHaveAttribute('href', 'https://www.usmle.org/step-exams/' + id + '/' + id + '-exam-content');
   }
   await expect(page.getByRole('link', { name: 'USMLE sample questions and tutorials' })).toHaveAttribute('href', 'https://www.usmle.org/exam-resources');

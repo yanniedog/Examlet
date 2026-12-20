@@ -90,8 +90,9 @@ Pre-exam self-rating 12 to 14 Jan. Content freeze from Fri 8 Jan (`RB-5.11`).
 - [ ] **P0.12 Launch operations (Jay plus agents).** Google login secrets set, inbox delivery tested, link #1 to 3 to 5
       named candidates, Shadow Sitting run, domain auto-renew on, Cloudflare billing alert and `/api/*` rate limit.
 
-**Out.** Payments, new exams, redesigns, new pages beyond the above, unreviewed content, anything after the freeze
-except S1 fixes.
+- [ ] **P0.13 USMLE study guide (ADR-0013).** Add one independent, official-blueprint-led guide for Step 1, Step 2 CK and Step 3. Acceptance: the home and mobile menu open the guide, Step links land on their real sections, the official source paths and review evidence are verified, and existing Australian practice stays unchanged.
+
+**Out.** Payments, new exams beyond the scoped P0.13 study guide, redesigns, new pages beyond the above, unreviewed content, anything after the freeze except S1 fixes.
 
 **Gate (Sun 17 Jan).** 20+ accounts; 10+ Shadow finishers; 40%+ of finishers active in 2+ distinct weeks; 0 open
 critical errors; spend A$0.
