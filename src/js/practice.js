@@ -330,10 +330,12 @@ class Session {
       if (s.answers[id] === it.answer[0]) { right += 1; u.r += 1; }
     }
     const pct = Math.round((100 * right) / s.ids.length);
+    const scoreCard = el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }),
+      el('p', { class: 'score-ring', text: `${pct}%` }),
+      el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` }));
     root.append(el('h2', { text: `${this.cfg.title}: results` }),
       el('div', { class: 'grid' },
-        el('div', { class: 'card' }, el('p', { class: 'muted', text: 'Score' }), el('p', { class: 'score-ring', text: `${pct}%` }),
-          el('p', { class: 'muted', text: `${right} of ${s.ids.length} correct${s.limit ? ` in ${fmtTime(Math.min(s.elapsed, s.limit))}` : ''}` })),
+        scoreCard,
         el('div', { class: 'card', 'data-readiness': '' }, el('p', { class: 'muted', text: 'Readiness score' }), el('p', { class: 'score-ring', text: '…' }),
           el('p', { class: 'muted small', text: 'Based on saved answers on this device, weighted by curriculum coverage. After each sitting we publish how readiness bands compared with real results.' }))));
     const score = await readiness();
@@ -353,17 +355,35 @@ class Session {
     root.append(el('section', { class: 'section' }, el('h3', { text: 'By curriculum area, weakest first' }), bars));
 
     const review = el('section', { class: 'section' }, el('h3', { text: 'Review' }));
+    let suggestedReview = false;
     s.ids.forEach((id, n) => {
       const it = this.byId[id];
       const a = s.answers[id];
       const ok = a === it.answer[0];
-      review.append(el('details', { class: 'card' },
+      const details = el('details', { class: 'card' },
         el('summary', {}, `${n + 1}. `, el('span', { class: `pill ${ok ? 'pill-good' : 'pill-bad'}`, text: ok ? 'Correct' : a ? 'Incorrect' : 'Unanswered' }), ` ${it.topic}`),
         el('p', { text: it.stem }), el('p', { class: 'lead', text: it.lead_in }),
         el('ul', {}, it.options.map((o) => el('li', { text: `${o.key}. ${o.text}${o.key === it.answer[0] ? '  (answer)' : ''}${o.key === a && !ok ? '  (your choice)' : ''}` }))),
-        el('p', { text: it.explanation }), optionNotes(it), citation(it, () => reportDialog(it))));
+        el('p', { text: it.explanation }), optionNotes(it), citation(it, () => reportDialog(it)));
+      review.append(details);
+      if (this.cfg.mode === 'taste' && !suggestedReview && a && !ok) {
+        suggestedReview = true;
+        scoreCard.append(
+          el('h3', { text: it.topic }),
+          el('p', { text: `You chose ${a}. The answer was ${it.answer[0]}.` }),
+          el('p', { text: it.option_notes?.[a] || it.explanation }),
+          el('button', { class: 'btn', type: 'button', text: `Review question ${n + 1}`, onclick: () => {
+            details.open = true;
+            details.querySelector('summary').focus();
+            details.scrollIntoView({ block: 'start' });
+          } }),
+        );
+      }
     });
     root.append(review);
+    const heading = root.querySelector('h2');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus();
     const next = el('div', { class: 'row' });
     if (this.cfg.mode === 'taste') {
       const auth = await getAuth();
@@ -386,8 +406,6 @@ class Session {
     }
     root.append(next);
     pmfCard(root);
-    root.querySelector('h2').setAttribute('tabindex', '-1');
-    root.querySelector('h2').focus();
   }
 
   async shadowPanel(pct) {
