@@ -21,6 +21,8 @@ Source links (20 Dec 2026). The About panels keep full citation labels. Only dir
 without credentials open in a new tab, with the referrer suppressed. P0.2 still needs direct
 references for homepage-only and missing links. Check those against the publisher before linking.
 
+AKT learner path (21 Dec 2026). Timed rehearsal and the Shadow Sitting now link to the optional RACGP preparation check-in, with the existing survey dates. The check-in links back to AKT practice. This changes navigation only: Google access, survey questions and score publication are unchanged. Verify the browser journey locally without submitting a real score or feedback.
+
 KFP progress (20 Dec 2026). Each history update saves the set start time with the score so replaying that case can skip a completed write. Resume and Finish retry pending answers. Results offer Retry saving if history remains pending. Web Locks serialize history updates where available. Older browsers retain single-tab saves without cross-tab serialization.
 
 Older sessions may have a recorded flag without a matching write. Aggregate history cannot distinguish a missed write from a previous attempt or a deliberate reset. Preserve ambiguous flags without reconstructing attempts.
