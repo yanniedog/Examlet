@@ -73,6 +73,7 @@ const LOGO = read('src/brand/examlet.svg')
 
 const NAV = [
   ['akt', '/akt', 'AKT'],
+  ['kfp', '/kfp', 'KFP'],
   ['stamps', '/stamps', 'StAMPS'],
   ['shadow', '/shadow', 'Shadow Sitting'],
   ['checkin', '/checkin', 'Exam check-in'],
@@ -84,12 +85,11 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function header(active) {
   const links = NAV.map(([id, href, label]) =>
     `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  const menu = NAV.map(([, href, label]) => `<a href="${href}">${label}</a>`).join('');
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap">
 <a class="brand" href="/" aria-label="Examlet home"><span class="brand-art">${LOGO}</span><span class="badge-alpha">Alpha</span></a>
 <nav class="nav" aria-label="Main">${links}<span class="auth-slot" data-auth-nav><a class="btn btn-sm" href="/founding">Join free</a></span></nav>
-<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${menu}<div class="auth-slot-menu" data-auth-menu><a href="/founding">Join free</a></div></nav></details>
+<details class="menu"><summary aria-label="Open menu">Menu</summary><nav class="menu-panel" aria-label="Mobile">${links}<div class="auth-slot-menu" data-auth-menu><a href="/founding">Join free</a></div></nav></details>
 </div></header>`;
 }
 
@@ -117,8 +117,8 @@ function page({ meta, body, path }) {
 <meta name="description" content="${esc(meta.description)}">
 ${meta.indexable === false ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f7f9">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0e15">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#492311">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#492311">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Examlet">
 <meta property="og:title" content="${esc(meta.title)}">

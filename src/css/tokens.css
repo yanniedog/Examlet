@@ -1,23 +1,30 @@
 /* Design tokens. Every colour in the site comes from here (tests enforce it). */
 :root {
   color-scheme: light dark;
-  --bg: #f6f7f9;
+  --bg: #faf7f1;
   --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --ink: #0d1422;
-  --ink-2: #3d4757;
-  --line: #d9dee6;
-  --accent: #007749;
+  --surface-2: #f1ebe1;
+  --ink: #281c16;
+  --ink-2: #615248;
+  --line: #ddd3c5;
+  --control: #907e6f;
+  --accent: #913604;
   --accent-ink: #ffffff;
-  --accent-soft: #e2f4eb;
-  --good: #146c2e;
-  --good-soft: #e3f3e7;
-  --bad: #a3271f;
-  --bad-soft: #fbe7e5;
-  --warn: #7a4d00;
-  --warn-soft: #fdf1da;
-  --focus: #1f5fd1;
-  --backdrop: rgb(5 8 14 / 55%);
+  --accent-soft: #ffead8;
+  --good: #14613c;
+  --good-soft: #e6f5ea;
+  --bad: #9e2032;
+  --bad-soft: #ffedef;
+  --warn: #744800;
+  --warn-soft: #fff2cf;
+  --focus: #005d85;
+  --chocolate: #492311;
+  --jaffa: #ff781f;
+  --on-jaffa: #271506;
+  --on-chocolate: #fff6eb;
+  --nav-hover: #68351e;
+  --nav-line: #bc8c70;
+  --backdrop: rgb(32 17 9 / 55%);
 
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -25,8 +32,8 @@
   --fs-base: 1rem;
   --fs-md: 1.125rem;
   --fs-lg: 1.375rem;
-  --fs-xl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
-  --fs-xxl: clamp(2.25rem, 1.5rem + 3.6vw, 3.75rem);
+  --fs-xl: clamp(1.375rem, 1.15rem + 1vw, 1.75rem);
+  --fs-xxl: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
 
   --s1: 4px;
   --s2: 8px;
@@ -37,11 +44,11 @@
   --s7: 48px;
   --s8: 64px;
 
-  --r-sm: 8px;
-  --r-md: 14px;
+  --r-sm: 6px;
+  --r-md: 10px;
   --r-pill: 999px;
-  --shadow-1: 0 1px 2px rgb(13 20 34 / 6%), 0 1px 1px rgb(13 20 34 / 4%);
-  --shadow-2: 0 12px 32px rgb(13 20 34 / 10%);
+  --shadow-1: 0 1px 2px rgb(67 36 16 / 6%), 0 1px 1px rgb(67 36 16 / 4%);
+  --shadow-2: 0 12px 32px rgb(67 36 16 / 10%);
   --z-header: 10;
   --z-drawer: 20;
   --z-toast: 30;
@@ -51,22 +58,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0a0e15;
-    --surface: #111722;
-    --surface-2: #19212f;
-    --ink: #e9edf4;
-    --ink-2: #aeb8c8;
-    --line: #2a3344;
-    --accent: #83e4b4;
-    --accent-ink: #062321;
-    --accent-soft: #103428;
-    --good: #7ad694;
-    --good-soft: #10291a;
-    --bad: #ff9b91;
-    --bad-soft: #331513;
-    --warn: #f2c46b;
-    --warn-soft: #2c2310;
-    --focus: #8ab4ff;
+    --bg: #191512;
+    --surface: #26201c;
+    --surface-2: #342b25;
+    --ink: #faf5ec;
+    --ink-2: #d4c7ba;
+    --line: #51443a;
+    --control: #978475;
+    --accent: #ffab70;
+    --accent-ink: #281608;
+    --accent-soft: #492b19;
+    --good: #89e1b4;
+    --good-soft: #133428;
+    --bad: #ffacb4;
+    --bad-soft: #431f27;
+    --warn: #ffda83;
+    --warn-soft: #402e0b;
+    --focus: #8cd9ff;
     --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
     --shadow-2: 0 12px 32px rgb(0 0 0 / 45%);
   }

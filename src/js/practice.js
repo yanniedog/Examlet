@@ -266,7 +266,7 @@ class Session {
         optionNotes(item),
         citation(item, () => reportDialog(item))));
     } else if (this.cfg.feedback === 'instant') {
-      q.append(el('p', { class: 'muted small', text: `Choose an option to see the answer and explanation. Keys A to ${item.options[item.options.length - 1].key} work too.` }));
+      q.append(el('p', { class: 'muted small', text: `Choose an answer or use keys A to ${item.options[item.options.length - 1].key}.` }));
     }
     return q;
   }
@@ -454,9 +454,9 @@ async function mount(root) {
   const [bank, site] = await Promise.all([getData('akt-items'), getData('site')]);
   const exam = site.exams.find((e) => e.id === 'racgp-akt');
   const n = isPreview ? 5 : Math.min(Number(root.dataset.n || params.get('n') || base.n) || base.n, bank.items.length);
-  const timing = params.get('timing') || base.timing;
+  const timing = isPreview ? base.timing : params.get('timing') || base.timing;
   const cfg = {
-    ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: params.get('unit') || '',
+    ...base, mode: isPreview ? 'taste' : mode, n, timing, unit: isPreview ? '' : params.get('unit') || '',
     secondsPerItem: exam.seconds_per_item, shadowId: site.shadow.id, shadowCloses: site.shadow.closes, minN: site.shadow.min_n_for_percentile,
   };
   if (mode === 'shadow') {

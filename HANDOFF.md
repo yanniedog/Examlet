@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+Study interface (20 Dec 2026). The home page starts with five untimed questions. The shared theme covers navigation, practice, feedback, forms and reports. See [study screens](docs/brand/study/).
+
 Branding (20 Dec 2026). The stepped rabbit and name use Jaffa orange on chocolate in both themes. See [the identity guide](docs/BRAND.md) for the header and icon variants.
 
 Source links (20 Dec 2026). The About panels keep full citation labels. Only direct HTTPS paths

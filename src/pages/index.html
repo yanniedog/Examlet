@@ -1,57 +1,23 @@
 <!--meta
-{"title": "Examlet: free AKT practice and StAMPS rehearsal for GP trainees", "description": "Original AKT-style questions in a realistic exam interface, a free Shadow Sitting and a StAMPS viva studio for Australian GP and rural generalist trainees.", "nav": "", "scripts": ["practice", "forms"]}
+{"title": "Examlet: free AKT practice and StAMPS rehearsal for GP trainees", "description": "Original AKT-style questions in a realistic exam interface, a free Shadow Sitting and a StAMPS viva studio for Australian GP and rural generalist trainees.", "nav": "", "scripts": ["practice"]}
 -->
-<section class="hero wrap">
-  <p class="eyebrow">Free alpha · RACGP AKT and ACRRM StAMPS</p>
-  <h1>Rehearse the exam before you sit it.</h1>
-  <p class="lede">Original AKT-style questions written from current Australian guidelines, a free timed Shadow Sitting, and a StAMPS viva studio for solo or partner practice.</p>
-  <div class="row">
-    <a class="btn btn-lg" href="#try">Start 5 free questions</a>
-    <a class="btn btn-ghost btn-lg" href="/stamps">Open the StAMPS studio</a>
-  </div>
-  <p class="muted small hero-note">Try five questions with no sign-up. Your progress stays on your device.</p>
-</section>
-
-<section class="section section-try wrap" id="try" aria-labelledby="try-title">
-  <h2 id="try-title">Five free questions</h2>
-  <p class="muted">No sign-up. Pick an answer to see the explanation and the guideline it comes from.</p>
-  <div data-practice data-mode="taste" data-n="5" data-autostart><p class="muted">Loading questions…</p></div>
-</section>
-
-<section class="section wrap" aria-labelledby="what-title">
-  <h2 id="what-title">What you get</h2>
-  <div class="grid">
-    <a class="card" href="/akt">
-      <p class="card-kicker">RACGP AKT</p>
-      <h3>Practice that feels like the day</h3>
-      <p>Single-best-answer questions written from current Australian guidelines, with a timer, flagging, a question navigator and lab values. Revision, timed simulation and a daily plan counted down to your exam.</p>
-    </a>
-    <a class="card" href="/shadow">
-      <p class="card-kicker">3 to 10 January 2027</p>
-      <h3>AKT Shadow Sitting</h3>
-      <p>A free timed mock at exam pace in the fortnight before the January AKT. See how you compare with other Examlet sitters once enough people have finished.</p>
-    </a>
-    <a class="card" href="/stamps">
-      <p class="card-kicker">ACRRM StAMPS</p>
-      <h3>A viva studio, not a question bank</h3>
-      <p>Timed reading and answering, record yourself on your own device, then score against behavioural anchors. Partner mode gives your study buddy the examiner script.</p>
-    </a>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="diff-title">
-  <h2 id="diff-title">Built to be trusted</h2>
-  <div class="grid">
-    <div class="card"><h3>Original, sourced, dated</h3><p>Every question is original and written from current public Australian guidelines. Sources and review details sit under "About this question".</p></div>
-    <div class="card"><h3>Readiness you can check</h3><p>Your readiness score is frozen on exam day. After results, people who choose to add their result let us publish how well readiness matched real outcomes.</p></div>
-    <div class="card"><h3>Private by design</h3><p>No ads, no trackers, no third-party scripts. Practice history and recordings stay on your device. We never ask what was on your exam.</p></div>
-  </div>
-</section>
-
-<section class="section wrap" aria-labelledby="join-title">
-  <div class="card card-cta">
-    <h2 id="join-title">Be one of the first {{founding_limit}}</h2>
-    <p>Founding members get Examlet free for life, for as long as we run it, when paid plans start. All it takes is your email.</p>
-    <div class="row"><a class="btn btn-lg" href="/founding">Join free</a><span class="muted" data-founding-counter></span></div>
-  </div>
-</section>
+<div class="wrap study">
+  <section id="try" aria-labelledby="try-title">
+    <h1 id="try-title">Five free AKT questions</h1>
+    <p class="muted">Untimed. No sign-up. Each answer explained.</p>
+    <div data-practice data-mode="taste" data-n="5" data-autostart><p class="muted">Loading questions…</p></div>
+  </section>
+  <aside aria-labelledby="sessions-title">
+    <h2 id="sessions-title">Choose a session</h2>
+    <nav class="sessions" aria-labelledby="sessions-title">
+      <a href="/akt"><strong>AKT practice</strong><span>Daily plan, revision and timed sets</span></a>
+      <a href="/kfp"><strong>KFP cases</strong><span>{{kfp_count}} clinical cases</span></a>
+      <a href="/stamps"><strong>StAMPS rehearsal</strong><span>Solo or with a partner</span></a>
+      <a href="/shadow"><strong>Shadow Sitting</strong><span>50 questions in 80 minutes</span></a>
+    </nav>
+    <h2>Check the reasoning</h2>
+    <p>Open “About this question” after answering to check the sources and review date.</p>
+    <a href="/errata">View the error log</a>
+    <a href="/founding">Free membership</a>
+  </aside>
+</div>
