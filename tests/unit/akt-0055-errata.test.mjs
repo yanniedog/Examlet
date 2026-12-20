@@ -12,7 +12,9 @@ test('S1 mild croup erratum is disclosed and the exact reviewed AKT rationale sh
   assert.match(item.explanation, /Nebulised adrenaline is not indicated for the mild presentation described here\./);
   assert.doesNotMatch(item.explanation, /moderate to severe croup that persists or worsens/i);
   const receipt = JSON.parse(read('../../content/provenance/ledger.json')).items[item.id];
-  assert.equal(sha(JSON.stringify(item)), receipt.contentSha256);
+  const reviewedDigest = '747f34c968191dfb010afbe88f3fe085634987225871b78e226bb5486a4dde9d';
+  assert.equal(sha(JSON.stringify(item)), reviewedDigest);
+  assert.equal(receipt.contentSha256, reviewedDigest);
   assert.equal(sha(read('../../' + receipt.reviewPath).toString('utf8').replace(/\r\n/g, '\n')), receipt.reviewSha256);
   const errata = JSON.parse(read('../../content/errata.json')).entries;
   assert(errata.some(entry => entry.item_id === item.id && /correct answer is unchanged/.test(entry.change)));
