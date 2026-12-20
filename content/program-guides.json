@@ -1,0 +1,54 @@
+{
+  "programs": [
+    {
+      "id": "usmle",
+      "name": "USMLE",
+      "region": "United States",
+      "discipline": "Medicine",
+      "summary": "Step 1, Step 2 CK and Step 3 study guides",
+      "resources": [
+        {
+          "label": "USMLE sample questions and tutorials",
+          "url": "https://www.usmle.org/exam-resources"
+        },
+        {
+          "label": "USMLE performance data",
+          "url": "https://www.usmle.org/performance-data"
+        }
+      ],
+      "stages": [
+        {
+          "id": "step-1",
+          "name": "Step 1",
+          "focus": "Foundational science",
+          "outline": "https://www.usmle.org/step-exams/step-1/step-1-exam-content",
+          "plan": "Choose a body system from the outline. Practise connecting normal function, disease mechanisms and drug actions, then revisit the links you could not explain.",
+          "samples": "https://www.usmle.org/exam-resources/step-1-materials/step-1-test-question-formats"
+        },
+        {
+          "id": "step-2-ck",
+          "name": "Step 2 CK",
+          "focus": "Clinical knowledge",
+          "outline": "https://www.usmle.org/step-exams/step-2-ck/step-2-ck-exam-content",
+          "plan": "Pick a clinical area and practise two decisions separately: which diagnosis best fits, and what you should do next. Use missed decisions to choose your next block.",
+          "samples": "https://www.usmle.org/exam-resources/step-2-ck-materials/step-2-ck-sample-test-questions"
+        },
+        {
+          "id": "step-3",
+          "name": "Step 3",
+          "focus": "Independent practice",
+          "outline": "https://www.usmle.org/step-exams/step-3/step-3-exam-content",
+          "plan": "Practise multiple-choice reasoning and computer-based case simulations separately. For simulations, rehearse the sequence from initial assessment through management and follow-up.",
+          "samples": "https://www.usmle.org/exam-resources/step-3-materials/step-3-formats-questions"
+        }
+      ],
+      "description": "Plan your USMLE Step 1, Step 2 CK or Step 3 study with official exam outlines, study priorities and free sample materials.",
+      "stagesTitle": "Choose your Step",
+      "notes": [
+        "The outlines describe exam scope. Sample materials and pass rates do not show which topics appeared on past exam forms.",
+        "Examlet provides study planning here, not a USMLE question bank. Examlet is independent of the USMLE programme."
+      ],
+      "status": "reviewed"
+    }
+  ]
+}

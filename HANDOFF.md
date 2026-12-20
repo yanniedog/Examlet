@@ -13,6 +13,8 @@ Antigravity, any other AI, or a human. Read it before you start. Update it, and 
 | **Updated** | 2026-12-19 by Claude, handing over to Codex. |
 <!-- BANNER:end -->
 
+USMLE study guide (21 December 2026). Added an independent blueprint-led study option for Step 1, Step 2 CK and Step 3. Region and discipline are metadata, not eligibility limits. This route does not include a question bank or forecast. The Australian pilot and routes stay unchanged.
+
 Study interface (20 Dec 2026). The home page starts with five untimed questions. The shared theme covers navigation, practice, feedback, forms and reports. See [study screens](docs/brand/study/).
 
 Branding (20 Dec 2026). The stepped rabbit and name use Jaffa orange on chocolate in both themes. See [the identity guide](docs/BRAND.md) for the header and icon variants.
