@@ -52,3 +52,4 @@ One line per session, newest last: date, who, what changed, what's next.
 - 2026-12-20 Codex [P0.10]: Applied the study theme across both colour schemes and put the untimed question first. Check the mobile practice and KFP navigation tests.
 - 2026-12-21 (AEDT) Codex [M]: Corrected one misleading AKT rationale, kept the key, and added an exact-digest regression and erratum (#89). Next: verify the reviewed correction in the public build.
 - 2026-12-21 Codex [P0.13]: Added a USMLE study-guide option with official per-Step outlines and resources, without altering the Australian question banks. No USMLE question content or prediction shipped.
+- 2026-12-21 Codex [P0.14]: add sourced exam dates and a bounded calendar export. Next: keep official dates current through reviewed updates.
